@@ -247,7 +247,7 @@
   <p class="sec-sub">Every combination of weights on the grid is evaluated on the fit window. A Sharpe objective alone does not fix the size of the book, because doubling every weight leaves the Sharpe ratio unchanged, so the search is constrained by a maximum drawdown, the usual form of a desk risk limit. The range sliders cap each model's weight. Each point on the chart is one combination.</p>
   <div class="grid g-side">
     <div class="card controls">
-      <div class="ctl"><label>Objective</label><div class="seg" id="pf-obj"><button data-v="pnl" class="on">Max P&amp;L</button><button data-v="sharpe">Max Sharpe</button></div><div class="hint">Both subject to the drawdown limit.</div></div>
+      <div class="ctl"><label>Objective</label><div class="seg" id="pf-obj"><button data-v="pnl" class="on">Max P&amp;L</button><button data-v="sharpe">Max Sharpe</button></div><div class="hint">Both subject to the drawdown limit. Max P&amp;L grows with size, so it runs to the largest book the limit or the weight range allows. Max Sharpe does not change with size, so it chooses the best mix; the result line then sizes that mix to the drawdown limit.</div></div>
       <div class="ctl"><label>Drawdown limit <b id="pf-dd-v"></b></label><input type="range" id="pf-dd" min="5000" max="80000" step="2500" value="25000"></div>
       <div class="ctl"><label>Grid step</label><div class="seg" id="pf-step"><button data-v="1">1×</button><button data-v="0.5" class="on">0.5×</button></div></div>
       <div class="ctl"><label>Weight range per model</label></div>
@@ -259,6 +259,7 @@
   </div>
   <div class="grid g-side" style="margin-top:14px">
     <div class="card controls">
+      <div class="ctl"><label>Objective</label><div class="seg" id="pf-3d-obj"><button data-v="pnl" class="on">Max P&amp;L</button><button data-v="sharpe">Max Sharpe</button></div></div>
       <div class="ctl"><label>Horizontal axis 1</label><select id="pf-3d-a"></select></div>
       <div class="ctl"><label>Horizontal axis 2</label><select id="pf-3d-b"></select></div>
       <div class="hint">The other three weights are held at their slider values.</div>
@@ -271,6 +272,7 @@
 
   <div class="grid g-side" style="margin-top:14px">
     <div class="card controls">
+      <div class="ctl"><label>Objective</label><div class="seg" id="pf-cube-obj"><button data-v="pnl" class="on">Max P&amp;L</button><button data-v="sharpe">Max Sharpe</button></div></div>
       <div class="ctl"><label>Colour</label><div class="seg" id="pf-cube-m"><button data-v="sharpe" class="on">Sharpe</button><button data-v="pnl">P&amp;L</button><button data-v="dd">Drawdown</button></div></div>
       <div class="ctl"><label>Show</label><div class="seg" id="pf-cube-show"><button data-v="all" class="on">All</button><button data-v="ok">Inside limit</button><button data-v="top">Top 10%</button></div><div class="hint">Top 10% keeps points within the top tenth of the colour range.</div></div>
       <div class="btns"><button class="btn primary" id="pf-cube-play">▶ Animate search</button><button class="btn" id="pf-cube-use">Use optimum</button><button class="btn" id="pf-cube-spin">Rotate on/off</button></div>

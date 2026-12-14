@@ -133,13 +133,22 @@
     ], { xFmt: (v) => gbpShort(v), yFmt: gbpShort, xLabel: "max drawdown in fit window", yLabel: "P&L" });
   }
 
+  // Sharpe is unchanged when every weight is multiplied by k, while P&L and drawdown scale with k. So in Sharpe mode
+  // the search fixes the MIX, and the size is set separately: k = drawdown limit / drawdown of the mix.
+  function sharpeSizing(w, r, names) {
+    const mx = Math.max(...w); if (!(mx > 0) || !(r.dd < 0)) return "";
+    const mix = w.map((v) => +(v / mx).toFixed(2)), k = st.dd / -r.dd * mx, sized = w.map((v) => +(v / mx * k).toFixed(2));
+    return ` Best mix (largest = 1): ${names.map((n, i) => `${n} ${mix[i]}`).join(", ")}, Sharpe <b>${r.sharpe.toFixed(2)}</b>. ` +
+      `Sharpe does not depend on size, so the size is set by the drawdown limit: ${k.toFixed(2)}× that mix gives a ${gbp(-st.dd)} drawdown and ${gbp(r.pnl / mx * k)} P&amp;L` +
+      `${Math.max(...sized) > 3 ? `, which needs weights above the 3× range (${sized.join(" / ")})` : ` (${sized.join(" / ")})`}.`;
+  }
   function optimise() {
     const fit = idxRange(st.fitA, st.fitB), t0 = performance.now();
     lastGrid = search(mat(fit), { step: st.step, caps: st.cap, dd: st.dd, obj: st.obj });
     const n = lastGrid.all.length, ms_ = performance.now() - t0;
     if (lastGrid.best) { M.forEach((m, k) => { st.w[m] = lastGrid.best.w[k]; sliders[m].set(st.w[m]); }); }
     $("pf-opt-s").innerHTML = lastGrid.best
-      ? `${fmtNum(n)} weight combinations evaluated in ${ms_.toFixed(0)} ms. Selected: <b>${lastGrid.best.w.join(" / ")}</b>.`
+      ? `${n.toLocaleString()} weight combinations evaluated in ${ms_.toFixed(0)} ms. Selected: <b>${lastGrid.best.w.join(" / ")}</b>.` + (st.obj === "sharpe" ? sharpeSizing(lastGrid.best.w, lastGrid.best, ["Imb", "REMIT E", "REMIT I", "WF spread", "WF limit"]) : "")
       : `${fmtNum(n)} combinations evaluated. None stays within the drawdown limit.`;
     render(); renderWF();
   }
@@ -398,7 +407,9 @@
   function renderCube() { cubeCompute(); cubeText(); drawCube(); }
   function cubeText() {
     const b = cb.best, corner = b && b.w.some((v) => v >= 3), mix = GROUPS.map((gr) => gr.ids.length > 1 ? `${gr.name} ${mixOf(gr.ids).map((v) => +v.toFixed(2)).join(" : ")}` : null).filter(Boolean).join(", ");
-    $("pf-cube-s").innerHTML = b ? `Optimum on the cube (${cb.pts.length.toLocaleString()} points): imbalance <b>${b.w[0]}×</b>, REMIT <b>${b.w[1]}×</b>, weather fade <b>${b.w[2]}×</b>. P&amp;L ${gbp(b.pnl)}, Sharpe ${b.sharpe.toFixed(2)}, drawdown ${gbp(b.dd)}. Mix within each strategy: ${mix}.${corner ? " The optimum sits on the 3× face of the cube, so the weight range, not the drawdown limit, is what stops it." : ""}`
+    const sh = st.obj === "sharpe";
+    $("pf-cube-s").innerHTML = b ? `<b>${sh ? "Max Sharpe" : "Max P&amp;L"}</b> optimum on the cube (${cb.pts.length.toLocaleString()} points): imbalance <b>${b.w[0]}×</b>, REMIT <b>${b.w[1]}×</b>, weather fade <b>${b.w[2]}×</b>. P&amp;L ${gbp(b.pnl)}, Sharpe ${b.sharpe.toFixed(2)}, drawdown ${gbp(b.dd)}. Mix within each strategy: ${mix}.` +
+      (sh ? sharpeSizing(b.w, b, ["imbalance", "REMIT", "weather fade"]) : corner ? " P&amp;L rises in proportion to size and every strategy made money in the fit window, so the optimum sits on the 3× face: the weight range, not the drawdown limit, stops it. Switch to Max Sharpe, or lower the drawdown limit, for an optimum inside the cube." : "")
       : "No point on the cube stays inside the drawdown limit.";
   }
   function animateCube() {
@@ -448,7 +459,13 @@
     Lab.slider("pf-cost", (v) => "£" + (st.cost = v).toFixed(2) + "/MWh", () => { render(); });
     Lab.slider("pf-dd", (v) => gbp(-(st.dd = v)), () => { renderFrontier(); draw3d(); if (cb.pts) renderCube(); });
     Lab.slider("pf-look", (v) => (st.look = v) + " months", () => renderWF());
-    Lab.seg("pf-obj", (v) => { st.obj = v; });
+    const setObj = (v) => {
+      st.obj = v;
+      ["pf-obj", "pf-cube-obj", "pf-3d-obj"].forEach((id) => $(id).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.v === v)));
+      if (cb.pts) renderCube();
+      if (s3.surf) { s3.path = []; draw3d(); }
+    };
+    ["pf-obj", "pf-cube-obj", "pf-3d-obj"].forEach((id) => Lab.seg(id, setObj));
     Lab.seg("pf-step", (v) => { st.step = +v; });
     $("pf-run").onclick = optimise;
     $("pf-reset").onclick = () => { M.forEach((m) => { st.w[m] = D.weights[m]; sliders[m].set(st.w[m]); }); render(); };
