@@ -103,6 +103,7 @@
     trial(JSON.stringify([w, st.cost, st.fitA, st.fitB]), sf.sharpe);
     renderTable(fit);
     renderFrontier();
+    if (s3.surf) { s3.path = []; render3d(); }
   }
 
   function renderTable(fit) {
@@ -168,6 +169,150 @@
     $("pf-live-s").innerHTML = `${L.days.length} settled days since ${L.start}: <b class="${Lab.cls(c)}">${gbp(c)}</b> at the published weights (data exported ${D.generated_utc} UTC).`;
   }
 
+
+  // ================================================================ animated search on the P&L / drawdown chart
+  let scanRaf = 0;
+  function animateSearch() {
+    cancelAnimationFrame(scanRaf); cancelAnimationFrame(climbRaf);
+    const fit = idxRange(st.fitA, st.fitB);
+    const res = search(mat(fit), { step: st.step, caps: st.cap, dd: st.dd, obj: st.obj });
+    const A = res.all, N = A.length, frames = 200, batch = Math.ceil(N / frames);
+    // improving sequence: every time a feasible combination beats the best so far
+    const trail = []; let bs = -Infinity;
+    const score = (r) => (st.obj === "sharpe" ? r.sharpe + 1e-9 * r.pnl : r.pnl - 1e-6 * r.w.reduce((a, b) => a + b, 0));
+    for (let c = 0; c < N; c++) { const r = A[c]; if (r.dd < -st.dd) continue; const v = score(r); if (v > bs) { bs = v; trail.push(c); } }
+    let xmax = 0, ymin = Infinity, ymax = -Infinity;
+    for (const r of A) { xmax = Math.max(xmax, -r.dd); ymin = Math.min(ymin, r.pnl); ymax = Math.max(ymax, r.pnl); }
+    let k = 0;
+    const blue = Lab.c("--s1"), grey = Lab.c("--muted"), good = Lab.c("--pos"), warn = Lab.c("--warn");
+    const step = () => {
+      k = Math.min(N, k + batch);
+      const tr = trail.filter((c) => c < k), cur = tr.length ? A[tr[tr.length - 1]] : null;
+      plots.front.set([
+        { type: "custom", draw: (g, P) => {
+          for (let c = 0; c < k; c++) { const r = A[c]; g.fillStyle = -r.dd <= st.dd ? Lab.alpha(blue, 0.45) : Lab.alpha(grey, 0.3); g.fillRect(P.X(-r.dd) - 1, P.Y(r.pnl) - 1, 2.2, 2.2); }
+          // the batch just evaluated, highlighted
+          g.fillStyle = warn; for (let c = Math.max(0, k - batch); c < k; c++) { const r = A[c]; g.fillRect(P.X(-r.dd) - 1.5, P.Y(r.pnl) - 1.5, 3, 3); }
+          if (tr.length > 1) { g.strokeStyle = good; g.lineWidth = 1.5; g.beginPath(); tr.forEach((c, j) => { const r = A[c]; const x = P.X(-r.dd), y = P.Y(r.pnl); j ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+          tr.forEach((c) => { const r = A[c]; g.fillStyle = good; g.beginPath(); g.arc(P.X(-r.dd), P.Y(r.pnl), 2.5, 0, 7); g.fill(); });
+          if (cur) { g.strokeStyle = good; g.lineWidth = 2.5; g.beginPath(); g.arc(P.X(-cur.dd), P.Y(cur.pnl), 8, 0, 7); g.stroke(); }
+        } },
+        { type: "vline", x0: st.dd, color: warn, label: "drawdown limit" },
+        { type: "points", x: [0, xmax * 1.03], y: [Math.min(0, ymin), ymax * 1.05], r: 0, alpha: 0, color: blue },
+      ], { xFmt: (v) => gbpShort(v), yFmt: gbpShort, xLabel: "max drawdown in fit window", yLabel: "P&L", crosshair: false });
+      $("pf-scan-s").innerHTML = `Combination <b>${k.toLocaleString()}</b> of ${N.toLocaleString()} · improvements so far <b>${tr.length}</b>` +
+        (cur ? ` · best so far <b>${cur.w.join(" / ")}</b>: ${gbp(cur.pnl)}, drawdown ${gbp(cur.dd)}, Sharpe ${cur.sharpe.toFixed(2)}` : "");
+      if (k < N) scanRaf = requestAnimationFrame(step);
+      else { lastGrid = res; if (res.best) M.forEach((m, j) => { st.w[m] = res.best.w[j]; sliders[m].set(st.w[m]); }); render(); renderWF(); render3d(); }
+    };
+    scanRaf = requestAnimationFrame(step);
+  }
+
+  // ================================================================ 3D surface: P&L over two weights
+  const s3 = { yaw: -0.75, pitch: 0.8, a: 0, b: 3, spin: true, path: [], surf: null, metric: "sharpe" };
+  let climbRaf = 0, spinRaf = 0;
+  function surface() {
+    const fit = idxRange(st.fitA, st.fitB), rows = mat(fit), lv = []; for (let v = 0; v <= 3 + 1e-9; v += 0.25) lv.push(+v.toFixed(2));
+    const w0 = wVec(), Z = [], DD = [], SH = [];
+    for (const u of lv) { const zr = [], dr = [], sr = []; for (const v of lv) { const w = w0.slice(); w[s3.a] = u; w[s3.b] = v; const x = series(rows, w), q = stats(x); zr.push(q.pnl); dr.push(q.dd); sr.push(q.sharpe); } Z.push(zr); DD.push(dr); SH.push(sr); }
+    const Hh = s3.metric === "sharpe" ? SH : s3.metric === "dd" ? DD : Z;
+    let zmin = Infinity, zmax = -Infinity; Hh.flat().forEach((z) => { zmin = Math.min(zmin, z); zmax = Math.max(zmax, z); });
+    if (zmax - zmin < 1e-6) zmax = zmin + 1;
+    s3.surf = { lv, Z, DD, SH, H: Hh, zmin, zmax };
+  }
+  function proj(x, y, z, W, H) {
+    const S = s3.surf, px = x / 3 - 0.5, py = y / 3 - 0.5, pz = ((z - S.zmin) / (S.zmax - S.zmin) - 0.5) * 0.75;
+    const ca = Math.cos(s3.yaw), sa = Math.sin(s3.yaw), cb = Math.cos(s3.pitch), sb = Math.sin(s3.pitch);
+    const x1 = px * ca - py * sa, y1 = px * sa + py * ca;
+    const sy = pz * cb + y1 * sb, depth = y1 * cb - pz * sb;
+    const f = 1 / (1 + depth * 0.35), sc = Math.min(W, H * 1.3) * 0.5;
+    return [W / 2 + x1 * sc * f, H * 0.47 - sy * sc * f, depth];
+  }
+  function draw3d() {
+    const c = $("pf-3d"); if (!c || !s3.surf || c.offsetParent === null) return;
+    const dpr = window.devicePixelRatio || 1, r = c.parentElement.getBoundingClientRect(), W = r.width, H = r.height;
+    if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const S = s3.surf, L = S.lv, n = L.length, quads = [];
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < n - 1; j++) {
+      const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => proj(L[a], L[b], S.H[a][b], W, H));
+      const zc = (S.H[i][j] + S.H[i + 1][j] + S.H[i + 1][j + 1] + S.H[i][j + 1]) / 4;
+      const ok = Math.min(S.DD[i][j], S.DD[i + 1][j], S.DD[i + 1][j + 1], S.DD[i][j + 1]) >= -st.dd;
+      quads.push({ pts, d: pts.reduce((s, p) => s + p[2], 0) / 4, t: (zc - S.zmin) / (S.zmax - S.zmin), ok });
+    }
+    // floor grid and axes
+    const axis = Lab.c("--axis"), muted = Lab.c("--muted");
+    g.strokeStyle = Lab.c("--grid"); g.lineWidth = 1;
+    for (const v of [0, 1, 2, 3]) { let a = proj(v, 0, S.zmin, W, H), b = proj(v, 3, S.zmin, W, H); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); a = proj(0, v, S.zmin, W, H); b = proj(3, v, S.zmin, W, H); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    quads.sort((p, q) => q.d - p.d);
+    const lo = Lab.c("--s1"), hi = Lab.c("--pos");
+    const mix = (t) => { const h = (x) => [parseInt(x.slice(1, 3), 16), parseInt(x.slice(3, 5), 16), parseInt(x.slice(5, 7), 16)]; const A = h(lo), B = h(hi); return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * t)).join(",")})`; };
+    for (const q of quads) {
+      g.beginPath(); q.pts.forEach((p, k) => (k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath();
+      g.fillStyle = mix(q.t); g.globalAlpha = q.ok ? 0.95 : 0.28; g.fill(); g.globalAlpha = 1;
+      g.strokeStyle = Lab.alpha(Lab.c("--bg").length === 7 ? Lab.c("--bg") : "#000000", 0.35); g.lineWidth = 0.6; g.stroke();
+    }
+    // axis labels
+    g.font = "11px " + Lab.c("--mono"); g.fillStyle = muted; g.textAlign = "center";
+    for (const v of [0, 1, 2, 3]) { let p = proj(v, -0.25, S.zmin, W, H); g.fillText(v + "×", p[0], p[1] + 4); p = proj(-0.25, v, S.zmin, W, H); g.fillText(v + "×", p[0], p[1] + 4); }
+    let p = proj(1.5, -0.55, S.zmin, W, H); g.fillStyle = Lab.c("--text"); g.fillText(D.models[s3.a].label, p[0], p[1] + 6);
+    p = proj(-0.55, 1.5, S.zmin, W, H); g.fillText(D.models[s3.b].label, p[0], p[1] + 6);
+    // current weights marker and climb path
+    const w = wVec(), zAt = (u, v) => { const i = Math.round(u / 0.25), j = Math.round(v / 0.25); return S.H[i] ? S.H[i][j] : null; };
+    if (s3.path.length) {
+      g.strokeStyle = Lab.c("--warn"); g.lineWidth = 2.5; g.beginPath();
+      s3.path.forEach(([u, v], k) => { const q = proj(u, v, zAt(u, v), W, H); k ? g.lineTo(q[0], q[1] - 2) : g.moveTo(q[0], q[1] - 2); }); g.stroke();
+      s3.path.forEach(([u, v]) => { const q = proj(u, v, zAt(u, v), W, H); g.fillStyle = Lab.c("--warn"); g.beginPath(); g.arc(q[0], q[1] - 2, 3, 0, 7); g.fill(); });
+    }
+    const z = zAt(w[s3.a], w[s3.b]);
+    if (z != null) { const q = proj(w[s3.a], w[s3.b], z, W, H), q0 = proj(w[s3.a], w[s3.b], S.zmin, W, H);
+      g.strokeStyle = Lab.c("--text"); g.setLineDash([3, 3]); g.beginPath(); g.moveTo(q0[0], q0[1]); g.lineTo(q[0], q[1]); g.stroke(); g.setLineDash([]);
+      g.fillStyle = Lab.c("--text"); g.beginPath(); g.arc(q[0], q[1] - 2, 5, 0, 7); g.fill(); }
+    // z scale
+    g.textAlign = "left"; g.fillStyle = muted; const f3 = (v) => (s3.metric === "sharpe" ? v.toFixed(2) : gbpShort(v));
+    g.fillText(`height = fit-window ${{ sharpe: "Sharpe ratio", pnl: "P&L", dd: "max drawdown" }[s3.metric]}, ${f3(S.zmin)} to ${f3(S.zmax)}`, 8, 16);
+    g.fillText("faded = drawdown beyond the limit · drag to rotate", 8, 31);
+  }
+  function render3d() { surface(); draw3d(); }
+  function spin() { cancelAnimationFrame(spinRaf); const go = () => { if (s3.spin) { s3.yaw += 0.004; draw3d(); } spinRaf = requestAnimationFrame(go); }; spinRaf = requestAnimationFrame(go); }
+  // hill climb on the 2-weight surface: from 0/0, move to the best feasible neighbour until none is better
+  function climb() {
+    cancelAnimationFrame(climbRaf); render3d();
+    // objective: any point inside the drawdown limit beats any point outside it; outside, a smaller breach is better
+    const S = s3.surf, n = S.lv.length, Ob = st.obj === "sharpe" ? S.SH : S.Z, obj = (i, j) => (-S.DD[i][j] <= st.dd ? Ob[i][j] : -1e12 + S.DD[i][j] + st.dd);
+    let i = 0, j = 0; s3.path = [[0, 0]];
+    let t0 = 0;
+    const stepFn = (ts) => {
+      if (ts - t0 > 380) {
+        t0 = ts; let bi = i, bj = j, bz = obj(i, j);
+        for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= n || b >= n) continue; if (obj(a, b) > bz) { bz = obj(a, b); bi = a; bj = b; } }
+        const done = bi === i && bj === j; i = bi; j = bj;
+        if (!done) s3.path.push([S.lv[i], S.lv[j]]);
+        $("pf-3d-s").innerHTML = `Hill climb step ${s3.path.length - 1}: ${D.models[s3.a].label} ${S.lv[i]}×, ${D.models[s3.b].label} ${S.lv[j]}× · P&L ${gbp(S.Z[i][j])}, Sharpe ${S.SH[i][j].toFixed(2)}, drawdown ${gbp(S.DD[i][j])}` + (done ? `. <b>No better neighbour: optimum on this slice${S.DD[i][j] < -st.dd ? ", but it breaches the drawdown limit, so the other three weights are too large" : ""}.</b>` : "");
+        draw3d();
+        if (done) { st.w[M[s3.a]] = S.lv[i]; st.w[M[s3.b]] = S.lv[j]; sliders[M[s3.a]].set(S.lv[i]); sliders[M[s3.b]].set(S.lv[j]); render(); draw3d(); return; }
+      }
+      climbRaf = requestAnimationFrame(stepFn);
+    };
+    climbRaf = requestAnimationFrame(stepFn);
+  }
+  function init3d() {
+    const c = $("pf-3d"); let drag = null;
+    c.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; s3.spin = false; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", (e) => { if (!drag) return; s3.yaw += (e.clientX - drag[0]) * 0.01; s3.pitch = Math.max(0.1, Math.min(1.45, s3.pitch + (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; draw3d(); });
+    c.addEventListener("pointerup", () => (drag = null));
+    const opts = D.models.map((m, k) => `<option value="${k}">${m.label}</option>`).join("");
+    $("pf-3d-a").innerHTML = opts; $("pf-3d-b").innerHTML = opts; $("pf-3d-a").value = s3.a; $("pf-3d-b").value = s3.b;
+    $("pf-3d-a").onchange = (e) => { s3.a = +e.target.value; s3.path = []; render3d(); };
+    $("pf-3d-b").onchange = (e) => { s3.b = +e.target.value; s3.path = []; render3d(); };
+    Lab.seg("pf-3d-m", (v) => { s3.metric = v; render3d(); });
+    $("pf-3d-spin").onclick = () => { s3.spin = !s3.spin; };
+    $("pf-3d-climb").onclick = climb;
+    $("pf-scan").onclick = animateSearch;
+    new ResizeObserver(() => draw3d()).observe(c.parentElement);
+    render3d(); spin();
+  }
+
   // ---------------------------------------------------------------- init
   Lab.hooks.portfolio = async () => {
     D = await Lab.load("portfolio"); M = D.models.map((m) => m.id); ND = D.days.length;
@@ -192,7 +337,7 @@
     $("pf-fa").onchange = (e) => { st.fitA = e.target.value + "-01"; if (st.fitA > st.fitB) st.fitB = endOf(e.target.value); render(); renderWF(); };
     $("pf-fb").onchange = (e) => { st.fitB = endOf(e.target.value); render(); renderWF(); };
     Lab.slider("pf-cost", (v) => "£" + (st.cost = v).toFixed(2) + "/MWh", () => { render(); });
-    Lab.slider("pf-dd", (v) => gbp(-(st.dd = v)), () => { renderFrontier(); });
+    Lab.slider("pf-dd", (v) => gbp(-(st.dd = v)), () => { renderFrontier(); draw3d(); });
     Lab.slider("pf-look", (v) => (st.look = v) + " months", () => renderWF());
     Lab.seg("pf-obj", (v) => { st.obj = v; });
     Lab.seg("pf-step", (v) => { st.step = +v; });
@@ -201,7 +346,7 @@
     $("pf-fitw").onclick = () => { M.forEach((m) => { st.w[m] = D.fit_weights[m]; sliders[m].set(st.w[m]); }); render(); };
     $("pf-equal").onclick = () => { M.forEach((m) => { st.w[m] = 1; sliders[m].set(1); }); render(); };
     $("pf-pub").innerHTML = M.map((m) => `${D.models[M.indexOf(m)].label}: <b>${D.weights[m]}×</b>`).join(" · ");
-    render(); renderWF(); renderLive();
+    render(); renderWF(); renderLive(); init3d();
     Lab.onLock.push(() => { render(); renderWF(); renderLive(); });
   };
 })();

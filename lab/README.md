@@ -8,7 +8,7 @@ All model fitting and backtesting runs in the browser (plain JavaScript, no libr
 | Imbalance | L2 logistic regression: gradient descent (animated) and Newton's method (walk-forward, monthly refit), trade pricing, backtest, calibration, cost and parameter maps |
 | REMIT | variant E's rule and the shared scorer (50 MW cap, £10k daily stop), event study, single-outage pricing |
 | Weather fade | animated least-squares fit, decile analysis, fade rule backtest |
-| Portfolio | weighted sum of the five live models, exhaustive weight search under a drawdown limit, monthly walk-forward (data: `portfolio/live.py`) |
+| Portfolio | weighted sum of the five live models, animated exhaustive weight search under a drawdown limit, rotatable 3D Sharpe/P&L/drawdown surface over two weights with an animated hill climb, monthly walk-forward (data: `portfolio/live.py`) |
 
 The data files in `docs/lab/data/` are snapshots made by the scripts here:
 
