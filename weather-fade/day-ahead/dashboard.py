@@ -60,6 +60,26 @@ R3_INTRO = ("<div class='finding'><b>Round 3</b> used what the market itself see
             "handful of tight days in late 2026, so this needs live paper trading before anyone trusts it.</div>")
 
 
+def _live() -> str:
+    f = C.RESULTS / "live" / "summary.json"
+    if not f.exists():
+        return ""
+    s = json.loads(f.read_text())
+    cards, opens = [], []
+    for name, m in s["models"].items():
+        hit = f"{m['hit_rate']:.0%}" if m["hit_rate"] is not None else "n/a"
+        cards.append(f"<tr><td><b>{name}</b></td><td>{_money(m['pnl_gbp'])}</td><td>{m['days_settled']}</td>"
+                     f"<td>{m['hours_traded']}</td><td>{hit}</td><td>{len(m['open_positions'])}</td></tr>")
+        opens += [f"<tr><td>{name}</td><td>{o['hour_uk']}</td><td>{o['side']}</td><td>{o['da']:.2f}</td></tr>"
+                  for o in m["open_positions"][:24]]
+    return (f"<section><h2>Live paper trading</h2><p>Both round-3 finalists, trading every delivery day from "
+            f"{s['live_start']} with inputs public by 09:00 UK the day before. Settled at the intraday index when Elexon "
+            f"publishes it. Updated {s['updated_utc']} UTC.</p><table><tr><th>Model</th><th>Live P&amp;L</th>"
+            "<th>Days settled</th><th>Hours traded</th><th>Hit rate</th><th>Open hours</th></tr>" + "".join(cards) +
+            "</table>" + ("<h3>Open positions</h3><table><tr><th>Model</th><th>Hour (UK)</th><th>Side</th>"
+                          "<th>Day-ahead £</th></tr>" + "".join(opens) + "</table>" if opens else "") + "</section>")
+
+
 def build(r: dict) -> str:
     s, st, b = r["summary"], r["stress"], r["benchmarks"]
     tiles = "".join(f'<div class="card" style="margin:0;padding:14px 16px"><div class="muted">{k}</div>'
@@ -90,6 +110,7 @@ def build(r: dict) -> str:
 is in the extreme 10% and the weather models disagree, fade it: sell day-ahead on calm days, buy on windy days, and close the
 position in the intraday market. A swarm of competing variants then tried other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
 
+{_live()}
 {_leaderboard("leaderboard3.json", "Round 3: better inputs (current)", R3_INTRO)}
 {_leaderboard()}
 <h2 style="margin-top:28px">The original rule in detail</h2>
