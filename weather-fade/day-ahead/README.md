@@ -58,3 +58,10 @@ The leaderboard adds a **luck bar** (expected best Sharpe of N skill-less tries)
 Both make most of their money selling day-ahead, and most hold-out profit came from a few tight days in
 late 2026 (top 5 days: 71% and 99% of P&L). Treat as promising, not proven: the next test is live paper trading.
 Run: `python data.py`, `python data3.py`, then `python swarm3.py` (`--final` is already used, see `results/holdout_used.json`).
+
+## Live paper trading (`live.py`, from delivery day 2026-12-15)
+
+`.github/workflows/weather-fade.yml` runs `live.py` at 13:20 and 19:20 UTC. It records both round-3
+finalists' positions for each new delivery day once the auction result is out, using only inputs
+published by 09:00 UK on D-1, and settles hours once Elexon publishes the intraday index.
+Ledger: `results/live/trades.csv`; summary: `results/live/summary.json`; shown on the dashboard.

@@ -44,7 +44,9 @@ def build() -> pd.DataFrame:
     df["residual_fc"] = df.elexon_demand_fc - df.elexon_wind_fc
 
     # gas, lagged 10 days, averaged over the last 7 available days
-    gas = pd.read_pickle(DATA / "gas_sap.pkl").set_index("day").gas_sap.asfreq("D").ffill()
+    gas = pd.read_pickle(DATA / "gas_sap.pkl").set_index("day").gas_sap.asfreq("D")
+    # extend to the last delivery day so recent days use the newest published price (still lagged 10+ days)
+    gas = gas.reindex(pd.date_range(gas.index.min(), df.delivery_day.max())).ffill()
     gas_known = gas.rolling(7, min_periods=3).mean().shift(10)
     df["gas_sap"] = df.delivery_day.map(gas_known)
 
