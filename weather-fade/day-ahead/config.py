@@ -12,6 +12,7 @@ TZ = "Europe/London"
 
 # ---------------------------------------------------------------- data
 START = "2024-03-15"                     # Open-Meteo keeps forecasts by lead time from about here
+PRICE_START = "2021-09-20"               # prices, wind outturn and Elexon forecasts (round 3) from here
 MODELS = ["ecmwf_ifs025", "gfs_global", "icon_global"]   # UK Met Office has no 100 m wind in the archive
 
 # Rough centres of the big GB wind clusters (same points as the week-ahead research)

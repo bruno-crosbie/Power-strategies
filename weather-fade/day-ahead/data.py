@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 import requests
 
-from config import DATA, MODELS, SOLAR_SITES, START, TEMP_SITES, WIND_SITES
+from config import DATA, MODELS, PRICE_START, SOLAR_SITES, START, TEMP_SITES, WIND_SITES
 
 ELEXON = "https://data.elexon.co.uk/bmrs/api/v1"
 N2EX_CSV = "https://api.neso.energy/datastore/dump/4f27eea5-7038-4f73-9740-e3e4ad47c26a"
@@ -60,7 +60,7 @@ def day_ahead_prices() -> pd.DataFrame:
     start = df["Delivery Period"].str.slice(0, 5)
     t = pd.to_datetime(df.Date + " " + start, utc=True)
     out = pd.DataFrame({"hour": t, "da": df.Price.astype(float)})
-    out = out[out.hour >= pd.Timestamp(START, tz="UTC")]
+    out = out[out.hour >= pd.Timestamp(PRICE_START, tz="UTC")]
     return _save(out.drop_duplicates("hour").sort_values("hour").reset_index(drop=True), "da")
 
 
@@ -78,7 +78,7 @@ def intraday_prices() -> pd.DataFrame:
                                              "to": w[1].strftime("%Y-%m-%dT%H:%MZ"),
                                              "dataProviders": "APXMIDP"}).json()["data"]
     with ThreadPoolExecutor(8) as ex:
-        rows = sum(ex.map(one, list(_weeks(START, _end()))), [])
+        rows = sum(ex.map(one, list(_weeks(PRICE_START, _end()))), [])
     df = pd.DataFrame(rows)
     df = df[(df.dataProvider == "APXMIDP") & (df.volume > 0)].drop_duplicates("startTime")
     df["hour"] = pd.to_datetime(df.startTime, utc=True).dt.floor("h")
@@ -91,7 +91,7 @@ def intraday_prices() -> pd.DataFrame:
 
 def imbalance_prices() -> pd.DataFrame:
     """Elexon single imbalance (system) price, averaged into hourly prices. Used only as a stress test."""
-    days = pd.date_range(pd.Timestamp(START, tz="UTC"), _end() - pd.Timedelta(days=2), freq="D")
+    days = pd.date_range(pd.Timestamp(PRICE_START, tz="UTC"), _end() - pd.Timedelta(days=2), freq="D")
     def one(d):
         try:
             return get(f"{ELEXON}/balancing/settlement/system-prices/{d:%Y-%m-%d}", retries=3).json()["data"]
@@ -112,7 +112,7 @@ def metered_wind() -> pd.DataFrame:
                                                 "settlementDateTo": str((w[0] + pd.Timedelta(days=6)).date()),
                                                 "fuelType": "WIND"}).json()["data"]
     with ThreadPoolExecutor(8) as ex:
-        rows = sum(ex.map(one, list(_weeks(START, _end()))), [])
+        rows = sum(ex.map(one, list(_weeks(PRICE_START, _end()))), [])
     df = pd.DataFrame(rows).drop_duplicates("startTime")
     df["hour"] = pd.to_datetime(df.startTime, utc=True).dt.floor("h")
     out = df.groupby("hour").generation.mean().rename("wind_mw").reset_index()

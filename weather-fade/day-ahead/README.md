@@ -41,3 +41,27 @@ Results: `results/leaderboard.json` and the dashboard.
 - `dashboard.py` – builds `docs/weather-fade-day-ahead.html`
 - `swarm.py`, `variants/` – competing variants and the leaderboard
 - `run.py` – all of the above: `python run.py` (or `--no-download`)
+
+## Round 3: better inputs (`swarm3.py`, `features3.py`, `data3.py`, `variants3/`)
+
+Inputs the market itself sees before the 09:50 auction, back to Oct 2021 (4+ years of history):
+Elexon's published wind (WINDFOR) and demand (NDF) forecasts, latest vintage by 09:00 UK on D-1;
+gas price (ONS SAP, lagged 10 days); D-1 auction prices; D-2 realised spreads and wind forecast errors.
+Variants may bid **auction limit orders** (sell only if the auction clears above a level fixed beforehand).
+The leaderboard adds a **luck bar** (expected best Sharpe of N skill-less tries) so a lucky result is flagged.
+
+| Finalist | Validation (H1 2026) | Hold-out (Jul to early Dec 2026, run once) |
+|---|---|---|
+| ridge_spread3 | +£7.8k, Sharpe 1.71, 147 h | +£32.0k, Sharpe 3.84, 515 h (+£21.7k at £5/MWh cost) |
+| ridge_limit3 | +£10.0k, Sharpe 0.95, 582 h | +£41.2k, Sharpe 2.34, 1,067 h (+£19.9k at £5/MWh cost) |
+
+Both make most of their money selling day-ahead, and most hold-out profit came from a few tight days in
+late 2026 (top 5 days: 71% and 99% of P&L). Treat as promising, not proven: the next test is live paper trading.
+Run: `python data.py`, `python data3.py`, then `python swarm3.py` (`--final` is already used, see `results/holdout_used.json`).
+
+## Live paper trading (`live.py`, from delivery day 2026-12-15)
+
+`.github/workflows/weather-fade.yml` runs `live.py` at 13:20 and 19:20 UTC. It records both round-3
+finalists' positions for each new delivery day once the auction result is out, using only inputs
+published by 09:00 UK on D-1, and settles hours once Elexon publishes the intraday index.
+Ledger: `results/live/trades.csv`; summary: `results/live/summary.json`; shown on the dashboard.

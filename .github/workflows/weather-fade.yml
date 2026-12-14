@@ -1,0 +1,41 @@
+name: Weather fade paper trade
+
+on:
+  schedule:
+    - cron: "20 13,19 * * *"   # after the N2EX day-ahead result is public on NESO; decides tomorrow, settles past days
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-fade
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install pandas==3.0.5 numpy requests openpyxl scikit-learn
+
+      - name: Decide, settle and rebuild dashboard
+        working-directory: weather-fade/day-ahead
+        run: python live.py
+
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather-fade/day-ahead/results/live docs/weather-fade-day-ahead.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Weather fade paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
