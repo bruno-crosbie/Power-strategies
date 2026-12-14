@@ -104,6 +104,7 @@
     renderTable(fit);
     renderFrontier();
     if (s3.surf) { s3.path = []; render3d(); }
+    if (cb.pts) renderCube();
   }
 
   function renderTable(fit) {
@@ -313,6 +314,114 @@
     render3d(); spin();
   }
 
+
+  // ================================================================ 3D cube: one axis per strategy
+  // Axis weight g scales a strategy's models together, keeping their current slider mix (largest model = g).
+  const GROUPS = [{ name: "Imbalance", ids: ["imbalance"] }, { name: "REMIT", ids: ["remit_E", "remit_I"] }, { name: "Weather fade", ids: ["ridge_spread3", "ridge_limit3"] }];
+  const cb = { yaw: -0.65, pitch: 0.42, spin: true, metric: "sharpe", show: "all", pts: null, k: Infinity, trail: [], raf: 0, spinRaf: 0 };
+  function mixOf(ids) { const v = ids.map((m) => st.w[m]), mx = Math.max(...v); return mx > 0 ? v.map((x) => x / mx) : v.map(() => 1); }
+  function cubeCompute() {
+    const fit = idxRange(st.fitA, st.fitB), rows = mat(fit), K = M.length;
+    // collapse each strategy to one daily series at weight 1 (current mix)
+    const G = GROUPS.map((gr) => { const mix = mixOf(gr.ids), ks = gr.ids.map((m) => M.indexOf(m)); return rows.map((r) => ks.reduce((s, k, j) => s + r[k] * mix[j], 0)); });
+    const lv = []; for (let v = 0; v <= 3 + 1e-9; v += 0.25) lv.push(+v.toFixed(2));
+    const pts = [], n = fit.length;
+    for (const a of lv) for (const b of lv) for (const c of lv) {
+      if (!a && !b && !c) continue;
+      let s = 0, s2 = 0, cum = 0, peak = 0, dd = 0;
+      for (let d = 0; d < n; d++) { const v = a * G[0][d] + b * G[1][d] + c * G[2][d]; s += v; s2 += v * v; cum += v; if (cum > peak) peak = cum; if (cum - peak < dd) dd = cum - peak; }
+      const m = s / n, sd = Math.sqrt(Math.max(0, (s2 / n - m * m) * n / Math.max(1, n - 1)));
+      pts.push({ w: [a, b, c], pnl: s, dd, sharpe: sd > 0 ? (m / sd) * Math.sqrt(365) : 0 });
+    }
+    const score = (r) => (r.dd < -st.dd ? -Infinity : st.obj === "sharpe" ? r.sharpe + 1e-9 * r.pnl : r.pnl - 1e-6 * (r.w[0] + r.w[1] + r.w[2]));
+    let best = null, bs = -Infinity; const trail = [];
+    pts.forEach((r, i) => { const v = score(r); if (v > bs) { bs = v; best = r; trail.push(i); } });
+    cb.pts = pts; cb.best = best; cb.trail = trail;
+  }
+  function cproj(x, y, z, W, H) {
+    const px = x / 3 - 0.5, py = y / 3 - 0.5, pz = z / 3 - 0.5;
+    const ca = Math.cos(cb.yaw), sa = Math.sin(cb.yaw), cp = Math.cos(cb.pitch), sp = Math.sin(cb.pitch);
+    const x1 = px * ca - py * sa, y1 = px * sa + py * ca;
+    const sy = pz * cp + y1 * sp, depth = y1 * cp - pz * sp;
+    const f = 1 / (1 + depth * 0.35), sc = Math.min(W, H * 1.2) * 0.46;
+    return [W / 2 + x1 * sc * f, H * 0.56 - sy * sc * f, depth, f];
+  }
+  const metricOf = (r) => (cb.metric === "sharpe" ? r.sharpe : cb.metric === "dd" ? r.dd : r.pnl);
+  function drawCube() {
+    const c = $("pf-cube"); if (!c || !cb.pts || c.offsetParent === null) return;
+    const dpr = window.devicePixelRatio || 1, rc = c.parentElement.getBoundingClientRect(), W = rc.width, H = rc.height;
+    if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const muted = Lab.c("--muted"), text = Lab.c("--text");
+    // cube edges
+    g.strokeStyle = Lab.c("--axis"); g.lineWidth = 1;
+    const E = [[0,0,0,3,0,0],[0,0,0,0,3,0],[0,0,0,0,0,3],[3,0,0,3,3,0],[3,0,0,3,0,3],[0,3,0,3,3,0],[0,3,0,0,3,3],[0,0,3,3,0,3],[0,0,3,0,3,3],[3,3,0,3,3,3],[3,0,3,3,3,3],[0,3,3,3,3,3]];
+    g.globalAlpha = 0.5; for (const e of E) { const a = cproj(e[0], e[1], e[2], W, H), b = cproj(e[3], e[4], e[5], W, H); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } g.globalAlpha = 1;
+    // colour scale over the visible, feasible range
+    const k = Math.min(cb.k, cb.pts.length), vis = [];
+    for (let i = 0; i < k; i++) { const r = cb.pts[i], ok = r.dd >= -st.dd; if (cb.show === "ok" && !ok) continue; vis.push(i); }
+    let lo = Infinity, hi = -Infinity; for (const i of vis) { const v = metricOf(cb.pts[i]); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    if (cb.show === "top") { const th = lo + (hi - lo) * 0.9; for (let j = vis.length - 1; j >= 0; j--) if (metricOf(cb.pts[vis[j]]) < th) vis.splice(j, 1); }
+    if (!(hi > lo)) hi = lo + 1;
+    const ramp = [Lab.c("--s1"), Lab.c("--s3"), Lab.c("--pos"), Lab.c("--warn")];
+    const hx = (x) => [parseInt(x.slice(1, 3), 16), parseInt(x.slice(3, 5), 16), parseInt(x.slice(5, 7), 16)];
+    const R = ramp.map(hx), col = (t) => { t = Math.max(0, Math.min(1, t)) * (R.length - 1); const i = Math.min(R.length - 2, Math.floor(t)), f = t - i; return `rgb(${R[i].map((v, j) => Math.round(v + (R[i + 1][j] - v) * f)).join(",")})`; };
+    const P = vis.map((i) => { const r = cb.pts[i], q = cproj(r.w[0], r.w[1], r.w[2], W, H); return { r, q, ok: r.dd >= -st.dd }; }).sort((a, b) => b.q[2] - a.q[2]);
+    for (const { r, q, ok } of P) {
+      g.fillStyle = col((metricOf(r) - lo) / (hi - lo)); g.globalAlpha = ok ? 0.9 : 0.16;
+      const rad = (ok ? 2.7 : 1.8) * q[3]; g.beginPath(); g.arc(q[0], q[1], rad, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+    // search trail (best so far, in evaluation order)
+    const tr = cb.trail.filter((i) => i < k);
+    if (tr.length > 1) { g.strokeStyle = text; g.lineWidth = 1.4; g.setLineDash([4, 3]); g.beginPath(); tr.forEach((i, j) => { const r = cb.pts[i], q = cproj(r.w[0], r.w[1], r.w[2], W, H); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.stroke(); g.setLineDash([]); }
+    const cur = tr.length ? cb.pts[tr[tr.length - 1]] : null;
+    if (cur) { const q = cproj(cur.w[0], cur.w[1], cur.w[2], W, H); g.strokeStyle = text; g.lineWidth = 2.5; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.stroke();
+      g.fillStyle = text; g.font = "600 12px " + Lab.c("--sans"); g.textAlign = "left"; g.fillText(`${k < cb.pts.length ? "best so far" : "optimum"} ${cur.w.join(" / ")}`, q[0] + 13, q[1] - 6); }
+    // axis labels
+    g.font = "11px " + Lab.c("--mono"); g.fillStyle = muted; g.textAlign = "center";
+    for (const v of [0, 1, 2, 3]) { let q = cproj(v, -0.3, 0, W, H); g.fillText(v + "×", q[0], q[1] + 4); q = cproj(-0.3, v, 0, W, H); g.fillText(v + "×", q[0], q[1] + 4); q = cproj(-0.3, 3.3, v, W, H); g.fillText(v + "×", q[0], q[1]); }
+    g.fillStyle = text; g.font = "600 12px " + Lab.c("--sans");
+    let q = cproj(1.5, -0.75, 0, W, H); g.fillText(GROUPS[0].name, q[0], q[1] + 6);
+    q = cproj(-0.75, 1.5, 0, W, H); g.fillText(GROUPS[1].name, q[0], q[1] + 6);
+    q = cproj(0, 0, 3.35, W, H); g.fillText(GROUPS[2].name + " ↑", q[0], q[1]);
+    // legend
+    g.font = "11px " + Lab.c("--mono"); g.textAlign = "left"; g.fillStyle = muted;
+    const f3 = (v) => (cb.metric === "sharpe" ? v.toFixed(2) : gbpShort(v));
+    const name = { sharpe: "Sharpe ratio", pnl: "P&L", dd: "max drawdown" }[cb.metric];
+    g.fillText(`colour = fit-window ${name}`, 8, 16);
+    for (let i = 0; i < 120; i++) { g.fillStyle = col(i / 119); g.fillRect(8 + i, 24, 1.2, 8); }
+    g.fillStyle = muted; g.fillText(f3(lo), 8, 46); g.textAlign = "right"; g.fillText(f3(hi), 128, 46);
+    g.textAlign = "left"; g.fillText("faint = drawdown beyond the limit · drag to rotate", 8, 62);
+    if (k < cb.pts.length) g.fillText(`evaluated ${k.toLocaleString()} of ${cb.pts.length.toLocaleString()}`, 8, 78);
+  }
+  function renderCube() { cubeCompute(); cubeText(); drawCube(); }
+  function cubeText() {
+    const b = cb.best, corner = b && b.w.some((v) => v >= 3), mix = GROUPS.map((gr) => gr.ids.length > 1 ? `${gr.name} ${mixOf(gr.ids).map((v) => +v.toFixed(2)).join(" : ")}` : null).filter(Boolean).join(", ");
+    $("pf-cube-s").innerHTML = b ? `Optimum on the cube (${cb.pts.length.toLocaleString()} points): imbalance <b>${b.w[0]}×</b>, REMIT <b>${b.w[1]}×</b>, weather fade <b>${b.w[2]}×</b>. P&amp;L ${gbp(b.pnl)}, Sharpe ${b.sharpe.toFixed(2)}, drawdown ${gbp(b.dd)}. Mix within each strategy: ${mix}.${corner ? " The optimum sits on the 3× face of the cube, so the weight range, not the drawdown limit, is what stops it." : ""}`
+      : "No point on the cube stays inside the drawdown limit.";
+  }
+  function animateCube() {
+    cancelAnimationFrame(cb.raf); cubeCompute(); cubeText(); cb.k = 0;
+    const N = cb.pts.length, per = Math.ceil(N / 180);
+    const go = () => { cb.k = Math.min(N, cb.k + per); drawCube(); if (cb.k < N) cb.raf = requestAnimationFrame(go); else cb.k = Infinity; };
+    cb.raf = requestAnimationFrame(go);
+  }
+  function initCube() {
+    const c = $("pf-cube"); let drag = null;
+    c.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; cb.spin = false; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", (e) => { if (!drag) return; cb.yaw += (e.clientX - drag[0]) * 0.01; cb.pitch = Math.max(-0.2, Math.min(1.45, cb.pitch + (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; drawCube(); });
+    c.addEventListener("pointerup", () => (drag = null));
+    Lab.seg("pf-cube-m", (v) => { cb.metric = v; drawCube(); });
+    Lab.seg("pf-cube-show", (v) => { cb.show = v; drawCube(); });
+    $("pf-cube-play").onclick = animateCube;
+    $("pf-cube-spin").onclick = () => { cb.spin = !cb.spin; };
+    $("pf-cube-use").onclick = () => { if (!cb.best) return; GROUPS.forEach((gr, j) => { const mix = mixOf(gr.ids); gr.ids.forEach((m, k) => { st.w[m] = +(cb.best.w[j] * mix[k]).toFixed(2); sliders[m].set(st.w[m]); }); }); render(); };
+    new ResizeObserver(() => drawCube()).observe(c.parentElement);
+    const spinF = () => { if (cb.spin) { cb.yaw += 0.004; drawCube(); } cb.spinRaf = requestAnimationFrame(spinF); };
+    renderCube(); cb.spinRaf = requestAnimationFrame(spinF);
+  }
+
   // ---------------------------------------------------------------- init
   Lab.hooks.portfolio = async () => {
     D = await Lab.load("portfolio"); M = D.models.map((m) => m.id); ND = D.days.length;
@@ -337,7 +446,7 @@
     $("pf-fa").onchange = (e) => { st.fitA = e.target.value + "-01"; if (st.fitA > st.fitB) st.fitB = endOf(e.target.value); render(); renderWF(); };
     $("pf-fb").onchange = (e) => { st.fitB = endOf(e.target.value); render(); renderWF(); };
     Lab.slider("pf-cost", (v) => "£" + (st.cost = v).toFixed(2) + "/MWh", () => { render(); });
-    Lab.slider("pf-dd", (v) => gbp(-(st.dd = v)), () => { renderFrontier(); draw3d(); });
+    Lab.slider("pf-dd", (v) => gbp(-(st.dd = v)), () => { renderFrontier(); draw3d(); if (cb.pts) renderCube(); });
     Lab.slider("pf-look", (v) => (st.look = v) + " months", () => renderWF());
     Lab.seg("pf-obj", (v) => { st.obj = v; });
     Lab.seg("pf-step", (v) => { st.step = +v; });
@@ -346,7 +455,7 @@
     $("pf-fitw").onclick = () => { M.forEach((m) => { st.w[m] = D.fit_weights[m]; sliders[m].set(st.w[m]); }); render(); };
     $("pf-equal").onclick = () => { M.forEach((m) => { st.w[m] = 1; sliders[m].set(1); }); render(); };
     $("pf-pub").innerHTML = M.map((m) => `${D.models[M.indexOf(m)].label}: <b>${D.weights[m]}×</b>`).join(" · ");
-    render(); renderWF(); renderLive(); init3d();
+    render(); renderWF(); renderLive(); init3d(); initCube();
     Lab.onLock.push(() => { render(); renderWF(); renderLive(); });
   };
 })();
