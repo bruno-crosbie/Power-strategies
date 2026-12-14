@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB imbalance strategy</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#16191d;--muted:#646b75;--border:#e3e6ea;--grid:rgba(0,0,0,.06);
+ --pos:#15803d;--neg:#dc2626;--s1:#2563eb;--s2:#e0662a;--base:#64748b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#171b21;--text:#e8eaed;--muted:#9aa3ad;
+ --border:#262c34;--grid:rgba(255,255,255,.07);--pos:#4ade80;--neg:#f87171;--s1:#60a5fa;--s2:#fb923c;--base:#94a3b8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:30px 0 10px}
+a{color:var(--s1)}.sub{color:var(--muted);font-size:13px}.muted{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:12px}
+.chart{position:relative;height:290px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}td.n,th.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.Kept{color:var(--pos)}.Cut{color:var(--neg)}.Baseline{color:var(--muted)}
+.lead{font-size:15px;max-width:900px}
+</style></head><body><main>
+<p class="sub"><a href="index.html">&larr; All strategies</a></p>
+<h1>GB imbalance strategy</h1>
+<p class="sub">Paper trading only, no real money. Updated <span id="upd"></span>. Data: Elexon Insights API, Jan 2024 to Nov 2026.</p>
+
+<div class="card lead" id="lead"></div>
+
+<h2>Chosen model on the locked test (Jan to Nov 2026): <span id="chosen"></span></h2>
+<div class="tiles" id="tiles"></div>
+
+<div id="livewrap"></div>
+
+<h2>The swarm: seven variants, ranked on validation, then cut</h2>
+<p class="sub" id="rule"></p>
+<div class="card scroll"><table id="board"><thead><tr><th>Variant</th><th>Status</th><th>Idea</th>
+<th class="n">Valid P&amp;L £</th><th class="n">Valid, +£3 slippage</th><th class="n">Valid hit</th><th class="n">Valid trades</th>
+<th class="n">Test P&amp;L £</th><th class="n">Test, +£3 slippage</th><th>Why kept or cut</th></tr></thead><tbody></tbody></table></div>
+
+<div class="grid2" style="margin-top:12px">
+ <div class="card"><b>Cumulative P&amp;L: Linear NIV vs the LightGBM it beat</b><div class="sub">£, after £1/MWh cost. Grey line marks the start of the locked test.</div><div class="chart"><canvas id="eq"></canvas></div></div>
+ <div class="card"><b>How much trading cost the edge can take</b><div class="sub">Test-period P&amp;L, £, if every MWh cost this much to trade</div><div class="chart"><canvas id="cost"></canvas></div></div>
+</div>
+
+<h2>Where the chosen model makes its money (test period)</h2>
+<div class="grid2">
+ <div class="card"><b>P&amp;L by hour of day</b><div class="sub">£, UK time</div><div class="chart"><canvas id="hour"></canvas></div></div>
+ <div class="card"><b>P&amp;L by month</b><div class="sub">£</div><div class="chart"><canvas id="month"></canvas></div></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+ <div class="card"><b>Which calls pay</b><div class="sub">P&amp;L £ (trades), by the side we took and what the system actually did</div><table id="grid"></table><p class="sub" id="spike"></p></div>
+ <div class="card"><b>Why it trades</b><div class="sub">Logistic regression weights on standardised inputs, as fitted at the start of the test. Positive = pushes towards a long position (system short).</div><div class="chart"><canvas id="coef"></canvas></div></div>
+</div>
+
+<h2>How it works</h2>
+<div class="card">
+<p><b>The trade.</b> 90 minutes before each half-hour, the model estimates the chance that the system imbalance price (SIP) will settle above the market index price (MID). If it is confident, it buys (or sells) up to <span class="mw"></span> MW at MID and is settled at SIP. P&amp;L = position &times; 0.5 h &times; (SIP &minus; MID) &minus; £<span class="c"></span>/MWh traded.</p>
+<p><b>Timing.</b> At decision time the latest settled half-hour is the one that started 2.5 hours earlier (prices publish about 30 minutes after a period ends). Forecasts (wind, demand, NESO indicated imbalance) are matched on their publish time, so nothing published after the decision is used.</p>
+<p><b>Testing.</b> Train from Jan 2024. Every variant was scored walk-forward on Jul to Dec 2025 (retrained each month); the kept/cut decision was made there. Only survivors, plus the two baselines, were then run once on Jan to Nov 2026.</p>
+<table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Decision time</td><td>90 min before delivery (30 min to trade before gate closure)</td></tr>
+<tr><td>Position limit</td><td><span class="mw"></span> MW, scaled by confidence (minimum 30% of the limit)</td></tr>
+<tr><td>Entry rule</td><td>trade only if the probability is more than 0.20 away from 50%</td></tr>
+<tr><td>Trading cost</td><td>£<span class="c"></span>/MWh, plus a £<span class="st"></span>/MWh slippage stress test</td></tr>
+<tr><td>Retraining</td><td>monthly, on all history since Jan 2024</td></tr>
+</tbody></table>
+<p><b>Data (all free, Elexon Insights API):</b> system prices and NIV, market index (APX), FUELHH wind outturn, INDO demand outturn, WINDFOR, NDF and IMBALNGC forecasts with publish times.</p>
+<p><b>Caveats.</b> MID is a volume-weighted average, not a guaranteed fill. Historical SIPs are the latest settlement run, not always the first published. About 8% of half-hours settle with SIP exactly equal to MID (no balancing action set the price), so a trade there only loses the cost. Deliberately leaving a position open to the imbalance price draws regulator attention in GB, so this stays a paper strategy.</p>
+</div>
+</main>
+<script>
+const D = __DATA__;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const gbp = v => (v < 0 ? '−£' : '£') + Math.abs(Math.round(v)).toLocaleString('en-GB');
+const cls = v => v >= 0 ? 'pos' : 'neg';
+const COL = {linear_niv: css('--s1'), lgbm_recent: css('--s2')};
+Chart.defaults.color = css('--muted'); Chart.defaults.borderColor = css('--grid'); Chart.defaults.font.family = 'system-ui';
+document.getElementById('upd').textContent = D.updated;
+document.querySelectorAll('.mw').forEach(e => e.textContent = D.max_mw);
+document.querySelectorAll('.c').forEach(e => e.textContent = D.cost);
+document.querySelectorAll('.st').forEach(e => e.textContent = D.stress);
+document.getElementById('chosen').textContent = D.chosen_label;
+const H = D.headline, be = D.costs[D.chosen].breakeven;
+document.getElementById('lead').innerHTML =
+ `<b>Bottom line.</b> Seven variants competed. The simplest one, a logistic regression on recent imbalance and forecast errors, was the only one to hold up on unseen 2026 data: ${gbp(H.pnl_gbp)} over 11 months on ${H.mwh_traded.toLocaleString('en-GB')} MWh, a ${Math.round(H.hit_rate*100)}% hit rate. ` +
+ `The edge is thin: about £${be}/MWh before costs, so it survives £1/MWh of trading cost but not £${Math.ceil(be*2)/2}. A LightGBM variant topped the first ranking, but removing 34 duplicated half-hours from the data flipped its result. On 2026 data it lost heavily. That fragility is exactly what the validation-then-test discipline is there to expose.`;
+const tiles = [['Net P&L', gbp(H.pnl_gbp), cls(H.pnl_gbp)], ['Per MWh traded', '£' + H.gbp_per_mwh, cls(H.gbp_per_mwh)],
+ ['Hit rate', Math.round(H.hit_rate*100) + '%', ''], ['Sharpe (daily, annualised)', H.sharpe, cls(H.sharpe)],
+ ['Max drawdown', gbp(H.max_drawdown_gbp), 'neg'], ['Break-even cost', '£' + be + '/MWh', ''],
+ ['Positive months', H.positive_months, ''], ['With +£3 slippage', gbp(H.pnl_stress_gbp), cls(H.pnl_stress_gbp)]];
+document.getElementById('tiles').innerHTML = tiles.map(t => `<div class="card"><div class="label">${t[0]}</div><div class="big ${t[2]}">${t[1]}</div></div>`).join('');
+document.getElementById('rule').textContent = D.rule;
+document.querySelector('#board tbody').innerHTML = D.board.map(r => `<tr><td><b>${r.label}</b></td><td><span class="tag ${r.status}">${r.status}</span></td><td>${r.idea}</td>
+ <td class="n ${cls(r.pnl_gbp)}">${gbp(r.pnl_gbp)}</td><td class="n ${cls(r.pnl_stress_gbp)}">${gbp(r.pnl_stress_gbp)}</td><td class="n">${r.hit_rate == null ? '' : Math.round(r.hit_rate*100) + '%'}</td><td class="n">${r.trades.toLocaleString('en-GB')}</td>
+ <td class="n ${r.test ? cls(r.test.pnl_gbp) : ''}">${r.test ? gbp(r.test.pnl_gbp) : '<span class="muted">not run</span>'}</td><td class="n ${r.test ? cls(r.test.pnl_stress_gbp) : ''}">${r.test ? gbp(r.test.pnl_stress_gbp) : ''}</td><td>${r.why}</td></tr>`).join('');
+
+const vline = {id: 'vline', afterDraw(c) { const x = c.scales.x, i = c.data.labels.indexOf(D.test_start); if (i < 0) return;
+ const px = x.getPixelForValue(i), ctx = c.ctx; ctx.save(); ctx.strokeStyle = css('--base'); ctx.setLineDash([4,4]); ctx.beginPath();
+ ctx.moveTo(px, c.chartArea.top); ctx.lineTo(px, c.chartArea.bottom); ctx.stroke(); ctx.fillStyle = css('--muted'); ctx.fillText('test starts', px + 4, c.chartArea.top + 10); ctx.restore(); }};
+const days = D.curves[D.chosen].map(p => p[0]);
+new Chart(document.getElementById('eq'), {type: 'line', plugins: [vline],
+ data: {labels: days, datasets: Object.entries(D.curves).map(([k, v]) => ({label: D.labels[k], data: v.map(p => p[1]), borderColor: COL[k], backgroundColor: COL[k], borderWidth: 2, pointRadius: 0}))},
+ options: {maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, scales: {x: {ticks: {maxTicksLimit: 8}}, y: {ticks: {callback: gbp}}},
+  plugins: {tooltip: {callbacks: {label: c => `${c.dataset.label}: ${gbp(c.raw)}`}}}}});
+new Chart(document.getElementById('cost'), {type: 'line',
+ data: {labels: D.costs[D.chosen].points.map(p => '£' + p[0]), datasets: Object.entries(D.costs).map(([k, v]) => ({label: D.labels[k], data: v.points.map(p => p[1]), borderColor: COL[k], backgroundColor: COL[k], borderWidth: 2, pointRadius: 4}))},
+ options: {maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, scales: {x: {title: {display: true, text: 'cost per MWh traded'}}, y: {ticks: {callback: gbp}}},
+  plugins: {tooltip: {callbacks: {label: c => `${c.dataset.label}: ${gbp(c.raw)}`}}}}});
+const bars = (id, labels, vals) => new Chart(document.getElementById(id), {type: 'bar',
+ data: {labels, datasets: [{data: vals, backgroundColor: vals.map(v => v >= 0 ? css('--pos') : css('--neg')), borderRadius: 4, borderSkipped: 'start'}]},
+ options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => gbp(c.raw)}}}, scales: {y: {ticks: {callback: gbp}}}}});
+bars('hour', [...Array(24).keys()].map(h => String(h).padStart(2, '0') + ':00'), D.where.hour);
+bars('month', D.where.month.map(m => m[0]), D.where.month.map(m => m[1]));
+const sides = [...new Set(D.where.grid.map(g => g.side))], states = [...new Set(D.where.grid.map(g => g.state))];
+document.getElementById('grid').innerHTML = `<thead><tr><th></th>${states.map(s => `<th class="n">${s}</th>`).join('')}</tr></thead><tbody>` +
+ sides.map(s => `<tr><td>${s}</td>${states.map(st => { const g = D.where.grid.find(x => x.side == s && x.state == st); return `<td class="n ${cls(g.pnl)}">${gbp(g.pnl)} (${g.n})</td>`; }).join('')}</tr>`).join('') + '</tbody>';
+document.getElementById('spike').textContent = D.where.spike_share == null ? '' :
+ `${D.where.spike_trades} of ${D.where.n} trades landed on a price spike (gap over £50/MWh) and together made ${gbp(D.where.spike_pnl)}. The other trades made ${gbp(D.where.calm_pnl)}: the edge comes from ordinary half-hours, not from catching spikes.`;
+new Chart(document.getElementById('coef'), {type: 'bar', data: {labels: D.coefs.map(c => c[0]), datasets: [{data: D.coefs.map(c => c[1]),
+ backgroundColor: D.coefs.map(c => c[1] >= 0 ? css('--s1') : css('--s2')), borderRadius: 4, borderSkipped: 'start'}]},
+ options: {indexAxis: 'y', maintainAspectRatio: false, plugins: {legend: {display: false}}}});
+
+if (D.live) {
+ const L = D.live;
+ document.getElementById('livewrap').innerHTML = `<h2>Live paper book (since launch)</h2><div class="tiles">
+  <div class="card"><div class="label">Settled P&L</div><div class="big ${cls(L.pnl)}">${gbp(L.pnl)}</div></div>
+  <div class="card"><div class="label">Trades / decisions</div><div class="big">${L.trades} / ${L.decisions}</div></div>
+  <div class="card"><div class="label">Last run</div><div class="big" style="font-size:18px">${L.last_run}</div></div></div>
+  <div class="card scroll" style="margin-top:12px"><table><thead><tr><th>Half-hour (UK)</th><th class="n">Position MW</th><th class="n">P(SIP&gt;MID)</th><th class="n">MID</th><th class="n">SIP</th><th class="n">Net £</th></tr></thead><tbody>
+  ${L.recent.map(r => `<tr><td>${r.period}</td><td class="n">${r.pos}</td><td class="n">${r.p}</td><td class="n">${r.mid ?? '<span class="muted">pending</span>'}</td><td class="n">${r.sip ?? ''}</td><td class="n ${r.pnl == null ? '' : cls(r.pnl)}">${r.pnl == null ? '' : gbp(r.pnl)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No trades yet: the model has not been confident enough.</td></tr>'}
+  </tbody></table></div>`;
+}
+</script></body></html>
