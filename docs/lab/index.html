@@ -17,6 +17,7 @@
     <button data-tab="imbalance">Imbalance</button>
     <button data-tab="remit">REMIT outages</button>
     <button data-tab="weather">Weather fade</button>
+    <button data-tab="portfolio">Portfolio</button>
     <button data-tab="method">Method</button>
   </nav>
   <div class="top-right">
@@ -209,6 +210,70 @@
   </div>
 </section>
 
+<!-- =========================================================== PORTFOLIO -->
+<section class="tab" id="tab-portfolio">
+  <h1>Portfolio: the five live models run as one book</h1>
+  <p class="lede">The imbalance, REMIT and weather fade models are paper traded separately. This tab combines their daily P&amp;L. Each weight is a multiple of the model's standard position size, so 2× doubles every trade of that model. Weights are set by hand or by an exhaustive search that maximises P&amp;L in a fit window subject to a drawdown limit. The weights are then checked on later data that the search did not see.</p>
+  <div class="card" style="margin-top:6px">
+    <h3>Summary</h3>
+    <p><b>Fit window Jul 2025 – Jun 2026.</b> At 1× each, the combined book returns £96k with a Sharpe ratio of 2.70, against 2.14 for the best single model (imbalance). In the fit window, daily P&amp;L correlations between strategies lie between −0.20 and 0.18, so combining reduces risk. The two weather fade models are correlated at 0.83 and behave largely as one position. The two REMIT models are uncorrelated in the fit window (−0.02) but correlated at 0.32 over Jul 2025 – Nov 2026, because both lost on the same days in Nov 2026.</p>
+    <p><b>Check window Jul – Nov 2026.</b> The fit-window optimum (imbalance 3×, REMIT E 1×, REMIT I 3×, weather spread 2.5×, weather limit 1×) returns £211k in the fit window and loses £45k in the check window, with a £107k drawdown against a £25k limit. The loss comes from REMIT: E and I lose £63k at 1× in Nov 2026, mostly on 16–20 Nov. Both REMIT models trade the same outages, so the optimiser had doubled the same risk.</p>
+    <p><b>Walk-forward.</b> Re-choosing weights each month from the previous 3, 6 or 12 months returns −£5k, £9k and £134k (Sharpe −0.03, 0.06, 1.01) over Jul 2025 – Nov 2026. Short lookbacks chase the last few months and a drawdown measured over a short window understates tail risk. Weight optimisation adds little over fixed sizes on this length of history.</p>
+    <p><b>Live weights.</b> Imbalance 3×, REMIT E 0×, REMIT I 1×, weather spread 3×, weather limit 0.5×: the same search over the whole Jul 2025 – Nov 2026 history (£177k, Sharpe 2.20, drawdown £22k in that history). These weights were selected after the check window was seen, so the backtest figure is in-sample. The live paper book from 15 Dec 2026 is the only independent test.</p>
+  </div>
+
+  <div class="sec-head"><span class="step">1</span><h2>Inputs: daily P&amp;L of each model</h2></div>
+  <p class="sec-sub">Daily P&amp;L in the fit window at 1× size, after each strategy's own trading cost. The ρ columns give the correlation of daily P&amp;L between models. Low correlation is the reason to run the models together: losses on one model are not expected on the same days as losses on another. Imbalance P&amp;L is available from Jul 2025, REMIT from Jan 2024 and weather fade from 2024 in this file.</p>
+  <div class="card"><table class="t" id="pf-table"></table></div>
+
+  <div class="sec-head"><span class="step">2</span><h2>Weights and date range</h2></div>
+  <p class="sec-sub">Moving a slider recomputes the combined book. The fit window is the period on which weights are judged. Everything after it is the check window, which stays hidden until the test period is unlocked in the header.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div id="pf-weights"></div>
+      <div class="ctl"><label>Fit window</label><div style="display:flex;gap:6px"><select id="pf-fa"></select><select id="pf-fb"></select></div><div class="hint">From the first month to the end of the second month.</div></div>
+      <div class="ctl"><label>Extra cost, all models <b id="pf-cost-v"></b></label><input type="range" id="pf-cost" min="0" max="5" step="0.25" value="0"><div class="hint">Added to each strategy's own cost (imbalance £1, REMIT £2, weather £3 per MWh).</div></div>
+      <div class="btns"><button class="btn" id="pf-reset">Live weights</button><button class="btn" id="pf-fitw">Fit-window optimum</button><button class="btn" id="pf-equal">All 1×</button></div>
+      <div class="trials" id="pf-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="kpis" id="pf-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L: portfolio (black) and each weighted model</span><span class="s">£, after costs</span></div><div class="chart tall"><canvas id="pf-eq"></canvas></div></div>
+      <div class="card"><div class="card-h"><span class="t">Contribution by model, fit window</span><span class="s">weighted P&amp;L</span></div><div class="chart"><canvas id="pf-contrib"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="step">3</span><h2>Weight search</h2></div>
+  <p class="sec-sub">Every combination of weights on the grid is evaluated on the fit window. A Sharpe objective alone does not fix the size of the book, because doubling every weight leaves the Sharpe ratio unchanged, so the search is constrained by a maximum drawdown, the usual form of a desk risk limit. The range sliders cap each model's weight. Each point on the chart is one combination.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Objective</label><div class="seg" id="pf-obj"><button data-v="pnl" class="on">Max P&amp;L</button><button data-v="sharpe">Max Sharpe</button></div><div class="hint">Both subject to the drawdown limit.</div></div>
+      <div class="ctl"><label>Drawdown limit <b id="pf-dd-v"></b></label><input type="range" id="pf-dd" min="5000" max="80000" step="2500" value="25000"></div>
+      <div class="ctl"><label>Grid step</label><div class="seg" id="pf-step"><button data-v="1">1×</button><button data-v="0.5" class="on">0.5×</button></div></div>
+      <div class="ctl"><label>Weight range per model</label></div>
+      <div id="pf-caps"></div>
+      <div class="btns"><button class="btn primary" id="pf-run">Find optimum</button></div>
+      <div class="hint" id="pf-opt-s">Press to search. The result is written to the weight sliders above.</div>
+    </div>
+    <div class="card"><div class="card-h"><span class="t">P&amp;L against drawdown for every weight combination</span><span class="s">fit window · green = selected</span></div><div class="chart tall"><canvas id="pf-front"></canvas></div><div class="note">Points to the right of the limit are excluded. The selected point is the highest one to the left of it (or the highest Sharpe ratio there).</div></div>
+  </div>
+
+  <div class="sec-head"><span class="step">4</span><h2>Out-of-sample check: walk-forward</h2></div>
+  <p class="sec-sub">A weight search on the same data it is scored on overstates the result. In the walk-forward, each month is traded with weights chosen only on the preceding months (lookback below), using the current objective, limit, grid and ranges. The dashed line holds the current slider weights fixed for comparison.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Lookback <b id="pf-look-v"></b></label><input type="range" id="pf-look" min="3" max="12" step="1" value="12"></div>
+      <div class="hint" id="pf-wf-s"></div>
+    </div>
+    <div class="card"><div class="card-h"><span class="t">Walk-forward against fixed weights</span><span class="s">cumulative £</span></div><div class="chart tall"><canvas id="pf-wf"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Weights chosen each month</span><span class="s">multiples of standard size</span></div><table class="t" id="pf-wf-table"></table></div>
+
+  <div class="sec-head"><span class="step">5</span><h2>Live paper book</h2></div>
+  <p class="sec-sub">From 15 Dec 2026 the five live ledgers are combined at the published weights, which were fixed before the live start: <span id="pf-pub"></span>. A GitHub Actions job rebuilds this data every few hours. Weights are not re-optimised on live data.</p>
+  <div class="card"><div class="card-h"><span class="t">Live daily and cumulative P&amp;L</span><span class="s" id="pf-live-s"></span></div><div class="chart"><canvas id="pf-live"></canvas></div></div>
+</section>
+
 <!-- =========================================================== METHOD -->
 <section class="tab" id="tab-method">
   <h1>Test method</h1>
@@ -255,5 +320,6 @@
 <script src="js/remit.js"></script>
 <script src="js/weather.js"></script>
 <script src="js/overview.js"></script>
+<script src="js/portfolio.js"></script>
 </body>
 </html>
