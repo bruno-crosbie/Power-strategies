@@ -2,19 +2,22 @@
 
 THE TIMING RULE
 The N2EX auction for delivery day D closes at 09:50 UK on D-1, and a delivery day runs 23:00-23:00 UK.
-We decide at 09:00 UK on D-1, so every input must be public by then:
-  - lead1 weather = the D-1 00Z model run (public ~07:00-08:00 UTC). For the first hour of the delivery
-    day (23:00 on D-1) lead1 is the older D-2 run, which is earlier still, so nothing leaks.
-  - lead2 weather = the run a day before that (yesterday's view), for forecast momentum.
+We decide at 09:00 UK on D-1, so every input must be public by then.
+Open-Meteo's previous_dayK value for valid hour T comes from the 6-hourly run started at floor6(T) - 24K h,
+public ~8 h after it starts. Lead 1 for hours from 06 UTC on D is a D-1 06/12/18Z run, published AFTER the
+auction, so it is NOT used for day-ahead decisions. (An earlier version did use it: a swarm agent caught it.)
+  - wind_fc, disagree, temp_fc, solar_fc = lead 2 (public by 02:00 UTC on D-1 at the latest)
+  - wind_prev = lead 3, momentum = wind_fc - wind_prev (how the forecast moved over the previous day)
   - "Extreme" and "disagree more than usual" compare with the previous 90 delivery days only.
-lead0 (the latest run) and metered wind are kept only to check the thesis after the fact.
+Raw wind_l1/wind_l2/wind_l3 are kept for intraday variants that decide later and check timing themselves.
+wind_latest (lead 0) and metered wind are only for checking the thesis after the fact.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from config import CLIMATE_WINDOW_DAYS, TZ
+from config import CLIMATE_WINDOW_DAYS, LEAD_NOW, LEAD_PREV, TZ
 from data import load
 
 CUT_IN, RATED, CUT_OUT = 3.0, 12.0, 25.0     # m/s, a generic turbine power curve
@@ -46,19 +49,22 @@ def _trailing_rank(values: pd.Series, day: pd.Series, window: int) -> tuple[pd.S
 
 def build() -> pd.DataFrame:
     fc = load("forecasts")
+    leads = ["lead0", "lead1", "lead2", "lead3"]
+    now, prev = f"lead{LEAD_NOW}", f"lead{LEAD_PREV}"
     wind = fc[fc["var"] == "wind_speed_100m"].copy()
-    for k in ("lead0", "lead1", "lead2"):
+    for k in leads:
         wind[k] = capacity_factor(wind[k])
-    per_model = wind.groupby(["hour", "model"])[["lead0", "lead1", "lead2"]].mean()   # GB average per model
-    ens = per_model.groupby("hour").mean()                                             # ensemble of models
+    per_model = wind.groupby(["hour", "model"])[leads].mean()      # GB average per model
+    ens = per_model.groupby("hour").mean()                         # ensemble of models
     w = pd.DataFrame({
-        "wind_fc": ens.lead1,                                           # this morning's view
-        "wind_prev": ens.lead2,                                         # yesterday's view
-        "wind_latest": ens.lead0,                                       # thesis check only
-        "disagree": per_model.lead1.groupby("hour").std(),             # spread across ECMWF, GFS, ICON
+        "wind_fc": ens[now],                                       # newest forecast public before the auction
+        "wind_prev": ens[prev],                                    # the run a day earlier
+        "wind_latest": ens.lead0,                                  # thesis check only
+        "wind_l1": ens.lead1, "wind_l2": ens.lead2, "wind_l3": ens.lead3,
+        "disagree": per_model[now].groupby("hour").std(),         # spread across ECMWF, GFS, ICON
     })
     w["momentum"] = w.wind_fc - w.wind_prev
-    other = fc[fc["var"] != "wind_speed_100m"].groupby(["hour", "var"]).lead1.mean().unstack()
+    other = fc[fc["var"] != "wind_speed_100m"].groupby(["hour", "var"])[now].mean().unstack()
     w["temp_fc"] = other["temperature_2m"]
     w["solar_fc"] = other["shortwave_radiation"]
 

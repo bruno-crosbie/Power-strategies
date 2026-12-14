@@ -19,10 +19,18 @@ days, buy on windy days, and close the position intraday. Paper trading only.
 
 ## No-peeking rules
 
-- Decision at 09:00 UK on D-1, before the N2EX auction closes at 09:50. Weather uses the D-1 00Z run
-  (`previous_day1`) and, for momentum, the D-2 run. See the docstring in `features.py`.
+- Decision at 09:00 UK on D-1, before the N2EX auction closes at 09:50. Open-Meteo's `previous_day1` for
+  most delivery hours comes from runs published *after* the auction, so day-ahead decisions use `previous_day2`
+  (and `previous_day3` for momentum). See the docstring in `features.py`.
 - "Extreme" and "disagree more than usual" are measured against the previous 90 days only.
 - Train to 2025-12-31, validate to 2026-06-30. The hold-out after that is not evaluated until a final model is chosen.
+
+## Swarm
+
+`swarm.py` scores every module in `variants/` the same way (10 MW, £3/MWh, daily loss limit). A variant
+survives only if it made money in training **and** validation with validation Sharpe ≥ 0.5; the top 2
+survivors run once on the hold-out (`python swarm.py --final`, logged in `results/holdout_used.json`).
+Results: `results/leaderboard.json` and the dashboard.
 
 ## Files
 
@@ -31,4 +39,5 @@ days, buy on windy days, and close the position intraday. Paper trading only.
 - `features.py` – one row per delivery hour, only what was known at decision time
 - `backtest.py` – baseline rule, P&L, stress tests, attribution
 - `dashboard.py` – builds `docs/weather-fade-day-ahead.html`
+- `swarm.py`, `variants/` – competing variants and the leaderboard
 - `run.py` – all of the above: `python run.py` (or `--no-download`)

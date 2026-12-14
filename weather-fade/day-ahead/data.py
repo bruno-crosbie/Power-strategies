@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 import requests
 
-from config import DATA, LEAD_NOW, LEAD_PREV, MODELS, SOLAR_SITES, START, TEMP_SITES, WIND_SITES
+from config import DATA, MODELS, SOLAR_SITES, START, TEMP_SITES, WIND_SITES
 
 ELEXON = "https://data.elexon.co.uk/bmrs/api/v1"
 N2EX_CSV = "https://api.neso.energy/datastore/dump/4f27eea5-7038-4f73-9740-e3e4ad47c26a"
@@ -122,7 +122,7 @@ def metered_wind() -> pd.DataFrame:
 # ------------------------------------------------------------------ weather forecasts
 
 def _forecast(lat, lon, var, model) -> pd.DataFrame:
-    leads = [0, LEAD_NOW, LEAD_PREV]
+    leads = [0, 1, 2, 3]
     cols = [var if k == 0 else f"{var}_previous_day{k}" for k in leads]
     params = {"latitude": lat, "longitude": lon, "hourly": ",".join(cols), "models": model,
               "start_date": START, "end_date": (_end() - pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
@@ -134,7 +134,7 @@ def _forecast(lat, lon, var, model) -> pd.DataFrame:
 
 
 def forecasts() -> pd.DataFrame:
-    """Long table: hour, var, site, model, lead0 (latest run, ~what happened), lead1 (D-1 run), lead2 (D-2 run)."""
+    """Long table: hour, var, site, model, leadK = value from the run started ~K days (24K h, 6-hourly runs) earlier."""
     jobs = [("wind_speed_100m", s, ll, m) for s, ll in WIND_SITES.items() for m in MODELS]
     jobs += [("temperature_2m", s, ll, "ecmwf_ifs025") for s, ll in TEMP_SITES.items()]
     jobs += [("shortwave_radiation", s, ll, "ecmwf_ifs025") for s, ll in SOLAR_SITES.items()]

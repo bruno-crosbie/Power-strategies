@@ -13,6 +13,7 @@ import backtest
 import dashboard
 import data
 import features
+import swarm
 from config import RESULTS
 
 if __name__ == "__main__":
@@ -24,6 +25,8 @@ if __name__ == "__main__":
     print("Backtesting baseline", flush=True)
     result = backtest.run(df)
     (RESULTS / "baseline.json").write_text(json.dumps(result, indent=1))
+    print("Scoring swarm variants", flush=True)
+    swarm.main(final=False)
     page = dashboard.write(result)
     s = result["summary"]
     for p in ("train", "validation", "all"):

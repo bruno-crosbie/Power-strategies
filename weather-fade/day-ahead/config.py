@@ -29,11 +29,13 @@ TEMP_SITES = {"london": (51.5, -0.12), "birmingham": (52.48, -1.9), "manchester"
 SOLAR_SITES = {"south_east": (51.3, 0.5), "south_west": (50.9, -3.0)}
 
 # ---------------------------------------------------------------- timing
-# We decide at 09:00 UK time on D-1, before the N2EX auction closes (09:50).
-# Open-Meteo "previous_day1" is the run made the day before the hour, i.e. the D-1 00Z run,
-# which is public by ~07:00-08:00 UTC. "previous_day2" is the D-2 run (yesterday's view).
-LEAD_NOW = 1                             # this morning's run
-LEAD_PREV = 2                            # yesterday's run, for forecast momentum
+# We decide at 09:00 UK on D-1, before the N2EX auction closes (09:50).
+# Open-Meteo "previous_dayK" for valid hour T comes from the 6-hourly run started at floor6(T) - 24K h.
+# A run is assumed public 8 h after it starts. So for delivery hours from 06 UTC on D, lead 1 comes from
+# D-1 06/12/18Z runs that are published AFTER the auction: not usable. Lead 2 (run at floor6(T) - 48 h)
+# is public by 02:00 UTC on D-1 at the latest, so it is the newest forecast we can safely use for every hour.
+LEAD_NOW = 2                             # newest run public before the auction, for every delivery hour
+LEAD_PREV = 3                            # the run a day earlier, for forecast momentum
 
 # ---------------------------------------------------------------- baseline rule
 EXTREME_PCT = 0.10                       # fade when wind forecast is in the bottom or top 10%

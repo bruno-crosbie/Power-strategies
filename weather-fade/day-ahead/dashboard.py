@@ -27,6 +27,30 @@ def _row(name, s) -> str:
 HEAD = "<tr><th></th><th>P&amp;L</th><th>Trades (hours)</th><th>£/MWh</th><th>Hit rate</th><th>Sharpe</th><th>Max drawdown</th></tr>"
 
 
+def _leaderboard() -> str:
+    f = C.RESULTS / "leaderboard.json"
+    if not f.exists():
+        return ""
+    b = json.loads(f.read_text())
+    rows = []
+    for v in b["variants"]:
+        if "train" not in v:
+            rows.append(f"<tr><td>{v['name']}</td><td colspan='5'>{v['reason']}</td></tr>")
+            continue
+        badge = {"finalist": "green", "survivor": "amber", "cut": "red"}[v["status"]]
+        ho = v.get("holdout")
+        rows.append(f"<tr><td><b>{v['name']}</b><div class='muted'>{v['thesis']}</div></td>"
+                    f"<td>{_money(v['train']['pnl_gbp'])}<div class='muted'>Sharpe {v['train']['sharpe']:+.2f}</div></td>"
+                    f"<td>{_money(v['validation']['pnl_gbp'])}<div class='muted'>Sharpe {v['validation']['sharpe']:+.2f}, "
+                    f"{v['validation']['trades']} h</div></td>"
+                    f"<td>{_money(ho['pnl_gbp']) if ho else '<span class=muted>not run</span>'}</td>"
+                    f"<td><span class='badge {badge}'>{v['status']}</span></td><td>{v['reason']}</td></tr>")
+    return (f"<section><h2>Swarm leaderboard</h2><p>Competing versions of the strategy, built by separate agents and scored "
+            f"the same way (10 MW, £{C.COST_GBP_MWH:.0f}/MWh cost). Ranked by validation Sharpe. {b['rule']}</p>"
+            "<table><tr><th>Variant</th><th>Train P&amp;L</th><th>Validation P&amp;L</th><th>Hold-out</th>"
+            f"<th>Status</th><th>Why</th></tr>{''.join(rows)}</table></section>")
+
+
 def build(r: dict) -> str:
     s, st, b = r["summary"], r["stress"], r["benchmarks"]
     tiles = "".join(f'<div class="card" style="margin:0;padding:14px 16px"><div class="muted">{k}</div>'
@@ -35,6 +59,7 @@ def build(r: dict) -> str:
         ("Hit rate", f"{s['all']['hit_rate']:.0%}"), ("Sharpe", f"{s['all']['sharpe']:+.2f}"),
         ("Max drawdown", _money(s["all"]["max_drawdown_gbp"])), ("Hours traded", f"{s['all']['trades']:,}")])
     params = [("Decision time", "09:00 UK on D-1, before the N2EX auction closes at 09:50"),
+              ("Forecast used", "newest model runs public before the auction (Open-Meteo lead 2); lead 3 for momentum"),
               ("Weather models", ", ".join(C.MODELS) + " (100 m wind at 8 GB wind-farm areas)"),
               ("Extreme forecast", f"bottom or top {C.EXTREME_PCT:.0%} versus the previous {C.CLIMATE_WINDOW_DAYS} days"),
               ("Models disagree", "spread across models above its 90-day median"),
@@ -54,8 +79,10 @@ def build(r: dict) -> str:
 <h1>Day-ahead weather fade</h1>
 <p class="lead">Does the GB day-ahead auction over-price extreme, uncertain wind forecasts? When this morning's wind forecast
 is in the extreme 10% and the weather models disagree, fade it: sell day-ahead on calm days, buy on windy days, and close the
-position in the intraday market. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
+position in the intraday market. A swarm of competing variants then tried other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
 
+{_leaderboard()}
+<h2 style="margin-top:28px">The original rule in detail</h2>
 <section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">{tiles}</div></section>
 
 <section><h2>Is there an edge?</h2>
