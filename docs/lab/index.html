@@ -252,10 +252,21 @@
       <div class="ctl"><label>Grid step</label><div class="seg" id="pf-step"><button data-v="1">1×</button><button data-v="0.5" class="on">0.5×</button></div></div>
       <div class="ctl"><label>Weight range per model</label></div>
       <div id="pf-caps"></div>
-      <div class="btns"><button class="btn primary" id="pf-run">Find optimum</button></div>
+      <div class="btns"><button class="btn primary" id="pf-scan">▶ Animate search</button><button class="btn" id="pf-run">Find optimum</button></div>
       <div class="hint" id="pf-opt-s">Press to search. The result is written to the weight sliders above.</div>
     </div>
-    <div class="card"><div class="card-h"><span class="t">P&amp;L against drawdown for every weight combination</span><span class="s">fit window · green = selected</span></div><div class="chart tall"><canvas id="pf-front"></canvas></div><div class="note">Points to the right of the limit are excluded. The selected point is the highest one to the left of it (or the highest Sharpe ratio there).</div></div>
+    <div class="card"><div class="card-h"><span class="t">P&amp;L against drawdown for every weight combination</span><span class="s">fit window · green = selected</span></div><div class="chart tall"><canvas id="pf-front"></canvas></div><div class="note">Points to the right of the limit are excluded. The selected point is the highest one to the left of it (or the highest Sharpe ratio there).</div><div class="note" id="pf-scan-s">Animate search evaluates the combinations in order. Orange points are the batch just evaluated; the green line joins each combination that beat the best feasible result so far.</div></div>
+  </div>
+  <div class="grid g-side" style="margin-top:14px">
+    <div class="card controls">
+      <div class="ctl"><label>Horizontal axis 1</label><select id="pf-3d-a"></select></div>
+      <div class="ctl"><label>Horizontal axis 2</label><select id="pf-3d-b"></select></div>
+      <div class="hint">The other three weights are held at their slider values.</div>
+      <div class="ctl"><label>Height</label><div class="seg" id="pf-3d-m"><button data-v="sharpe" class="on">Sharpe</button><button data-v="pnl">P&amp;L</button><button data-v="dd">Drawdown</button></div><div class="hint">P&amp;L is linear in the weights, so its surface is a flat plane. Sharpe ratio and drawdown are not: the curvature is the diversification effect.</div></div>
+      <div class="btns"><button class="btn primary" id="pf-3d-climb">▶ Hill climb</button><button class="btn" id="pf-3d-spin">Rotate on/off</button></div>
+      <div class="hint" id="pf-3d-s">Hill climb starts at 0× / 0× and moves one 0.25× step at a time to the neighbouring point with the best objective (P&amp;L or Sharpe, as set above) inside the drawdown limit. From a point outside the limit it first moves to reduce the breach. It stops when no neighbour is better. The exhaustive search above does not rely on this, so it cannot stop on a local peak.</div>
+    </div>
+    <div class="card"><div class="card-h"><span class="t">3D: fit window result against two weights</span><span class="s">0 to 3× in 0.25× steps · white dot = current weights</span></div><div class="chart" style="height:460px"><canvas id="pf-3d" style="cursor:grab;touch-action:none"></canvas></div></div>
   </div>
 
   <div class="sec-head"><span class="step">4</span><h2>Out-of-sample check: walk-forward</h2></div>
