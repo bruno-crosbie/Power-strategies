@@ -5,6 +5,8 @@ Three GB power trading strategies, backtested on 12 months of Elexon data and pa
 
 **Live dashboard:** https://bruno-crosbie.github.io/Power-strategies/
 
+**Interactive Trading Lab:** https://bruno-crosbie.github.io/Power-strategies/lab/ - watch the models train, price a single trade, and move every parameter yourself. All maths runs in the browser on exported real data (`lab/`).
+
 ## Weather fade research
 The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas prices lean too hard on the
 weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:

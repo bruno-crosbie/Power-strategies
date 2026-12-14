@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Power Trading Lab</title>
+<meta name="description" content="Interactive lab for three GB power trading strategies: watch the models train, price a trade, and move the parameters yourself. Real Elexon, NESO and Open-Meteo data.">
+<link rel="stylesheet" href="lab.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23338ced%22/%3E%3Cpath d=%22M2 11l4-4 3 3 5-6%22 stroke=%22white%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Power Trading Lab <small>· paper trading, real data</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="imbalance">Imbalance</button>
+    <button data-tab="remit">REMIT outages</button>
+    <button data-tab="weather">Weather fade</button>
+    <button data-tab="method">Method</button>
+  </nav>
+  <div class="top-right">
+    <button class="lock" id="lock" title="The test period is hidden while you tune. Reveal it once you have settled on a setting."><span class="dot"></span><span id="lock-txt">Test period locked</span></button>
+    <button class="iconbtn" id="theme" title="Light / dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+
+<main>
+<!-- =========================================================== OVERVIEW -->
+<section class="tab on" id="tab-overview">
+  <div class="hero">
+    <canvas class="bg" id="hero-bg"></canvas>
+    <div class="eyebrow">GB power · three strategies · 24 competing models</div>
+    <h1>Every number on this page is recomputed in your browser.</h1>
+    <p class="lede">Three trading ideas for the GB power market, each tested on years of real Elexon, NESO and Open-Meteo data. Watch a model learn, price a single trade step by step, then drag the parameters and see the P&amp;L, Sharpe and drawdown move. The test period stays locked until you choose to look, so you can feel how easy it is to overfit.</p>
+    <div class="pill-row">
+      <button class="btn primary" data-goto="imbalance">Start with the imbalance model →</button>
+      <button class="btn" data-goto="method">How it was tested</button>
+    </div>
+  </div>
+  <div class="strat-cards" id="strat-cards"></div>
+
+  <div class="sec-head"><span class="step">◆</span><h2>The swarm: 24 models competed, 3 survived</h2></div>
+  <p class="sec-sub">For each strategy, separate agents built competing variants. Each was ranked once on a period it never trained on, and anything that lost money there was cut. Bars show P&amp;L in the ranking period. Hover for why each one lived or died.</p>
+  <div class="grid g-3" id="swarm-boards"></div>
+</section>
+
+<!-- =========================================================== IMBALANCE -->
+<section class="tab" id="tab-imbalance">
+  <h1>Imbalance: call the system's direction 90 minutes ahead</h1>
+  <p class="lede">Every half-hour, GB settles anyone out of balance at the system imbalance price (SIP). When the grid is short, SIP is pushed above the traded market price (MID). When it is long, SIP falls below. A logistic regression estimates P(SIP &gt; MID) from what is public 90 minutes before delivery. If it is confident enough, it buys or sells at MID and is settled at SIP.</p>
+
+  <div class="sec-head"><span class="step">1</span><h2>Watch the model learn</h2></div>
+  <p class="sec-sub">Press <b>Train</b>. Each frame is one step of gradient descent on 18 months of real half-hours (Jan 2024 – Jun 2025). The background shows the model's probability that the system goes short, plotted across two features you choose, with the others held at their average. The dashed lines are the confidence needed to trade.</p>
+  <div class="grid g-side">
+    <div class="card controls" id="imb-train-ctl">
+      <div class="btns"><button class="btn primary" id="imb-play">▶ Train</button><button class="btn" id="imb-stepbtn">Step</button><button class="btn" id="imb-reset">Reset</button><button class="btn" id="imb-snap" title="Solve to the optimum instantly (Newton's method)">Solve</button></div>
+      <div class="ctl"><label>Learning rate <b id="imb-lr-v"></b></label><input type="range" id="imb-lr" min="-2" max="0.6" step="0.05" value="-0.7"><div class="hint">Too high and the loss bounces; too low and it crawls.</div></div>
+      <div class="ctl"><label>Regularisation λ = 1/C <b id="imb-l2-v"></b></label><input type="range" id="imb-l2" min="-4" max="3" step="0.25" value="0"><div class="hint">Shrinks every weight towards zero. The published model uses C = 1. Push it high to watch the weights collapse.</div></div>
+      <div class="ctl"><label>Features the model can use</label><div class="chips" id="imb-feats"></div><div class="hint">Changing these retrains everything below.</div></div>
+      <div class="ctl"><label>Plot axes</label><div class="grid g-2" style="gap:6px"><select id="imb-ax"></select><select id="imb-ay"></select></div></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="grid g-main-side">
+        <div class="card"><div class="card-h"><span class="t">Decision surface</span><span class="s" id="imb-epoch">epoch 0</span></div><div class="chart tall"><canvas id="imb-surface"></canvas></div>
+          <div class="legend"><span><i style="background:var(--long)"></i>System went short (SIP &gt; MID): a long would have won</span><span><i style="background:var(--short)"></i>System went long (SIP &lt; MID)</span></div></div>
+        <div class="grid" style="gap:14px">
+          <div class="card"><div class="card-h"><span class="t">Log-loss</span><span class="s" id="imb-loss-v"></span></div><div class="chart short"><canvas id="imb-loss"></canvas></div>
+            <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Train</span><span><i class="ln" style="background:var(--s2)"></i>Validation (Jul–Dec 2025)</span></div></div>
+          <div class="card"><div class="card-h"><span class="t">Weights (per 1 std. dev.)</span><span class="s">+ pushes towards long</span></div><div class="chart" style="height:230px"><canvas id="imb-weights"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="step">2</span><h2>Price a trade</h2></div>
+  <p class="sec-sub">Pick any half-hour. The model only sees what was public 90 minutes before delivery: the outturn of periods that settled at least 2.5 hours earlier, and NESO's latest forecasts. Here is how it turns that into a position.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Delivery date</label><input type="date" id="imb-date"></div>
+      <div class="ctl"><label>Settlement period (UK time) <b id="imb-sp-v"></b></label><input type="range" id="imb-sp" min="0" max="47" step="1" value="35"></div>
+      <div class="btns"><button class="btn small" id="imb-rand">🎲 Random trade</button><button class="btn small" id="imb-best">Best trade</button><button class="btn small" id="imb-worst">Worst trade</button></div>
+      <div class="note">Uses the walk-forward model that was live for that month, and the trading rules from step 3.</div>
+    </div>
+    <div class="card">
+      <div class="timeline" id="imb-tl"></div>
+      <div class="grid g-2" style="margin-top:6px">
+        <div><h3>Each feature's push on the log-odds</h3><div class="chart" style="height:290px"><canvas id="imb-contrib"></canvas></div></div>
+        <div>
+          <h3>Probability the system is short</h3>
+          <div class="gauge" id="imb-gauge"><div class="zone" id="imb-zone"></div><div class="needle" id="imb-needle"></div></div>
+          <div class="ticket two" id="imb-ticket"></div>
+          <div class="note" id="imb-why"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="step">3</span><h2>Backtest it, with your settings</h2></div>
+  <p class="sec-sub">The model is refitted at the start of every month on all earlier data (walk-forward), as in the published run. Drag a slider and everything recomputes. The defaults are the published settings. One correction: the published run treated 1,535 half-hours where SIP equals MID as tiny non-zero gaps (floating-point noise, mostly labelled "long"). Here they count as zero, which cuts validation P&amp;L from £9.8k to about £5.1k. Test barely moves (£19.9k → £19.7k).</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Confidence needed |p − 0.5| <b id="imb-edge-v"></b></label><input type="range" id="imb-edge" min="0" max="0.4" step="0.01" value="0.2"><div class="hint">Higher: fewer, better trades.</div></div>
+      <div class="ctl"><label>Position limit <b id="imb-mw-v"></b></label><input type="range" id="imb-mw" min="5" max="100" step="5" value="50"></div>
+      <div class="ctl"><label>Size ramp width <b id="imb-ramp-v"></b></label><input type="range" id="imb-ramp" min="0.02" max="0.3" step="0.01" value="0.15"><div class="hint">Full size once confidence is this far past the threshold. Minimum is 30% of the limit.</div></div>
+      <div class="ctl"><label>Trading cost <b id="imb-cost-v"></b></label><input type="range" id="imb-cost" min="0" max="6" step="0.25" value="1"><div class="hint">Fees and bid-offer on every MWh.</div></div>
+      <div class="ctl"><label>Direction</label><div class="seg" id="imb-dir"><button data-v="both" class="on">Both</button><button data-v="long">Long only</button><button data-v="short">Short only</button></div></div>
+      <div class="ctl"><label>Retraining</label><div class="seg" id="imb-wf"><button data-v="wf" class="on">Monthly walk-forward</button><button data-v="once">Fit once</button></div></div>
+      <div class="trials" id="imb-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="kpis" id="imb-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L, net of costs</span><span class="s" id="imb-eq-s"></span></div><div class="chart tall"><canvas id="imb-eq"></canvas></div></div>
+    </div>
+  </div>
+  <div class="grid g-3" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Is the model honest? Calibration</span><span class="s">validation</span></div><div class="chart"><canvas id="imb-calib"></canvas></div><div class="note">Each dot is a confidence bucket. On the diagonal means "says 70%, right 70% of the time".</div></div>
+    <div class="card"><div class="card-h"><span class="t">Where the money is made</span><span class="s">by hour of day</span></div><div class="chart"><canvas id="imb-hour"></canvas></div><div class="note" id="imb-hour-note"></div></div>
+    <div class="card"><div class="card-h"><span class="t">What it can survive: cost</span><span class="s">£/MWh</span></div><div class="chart"><canvas id="imb-costcurve"></canvas></div><div class="note" id="imb-be"></div></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Parameter map: validation Sharpe</span><span class="s">threshold × cost, ● = your setting</span></div><div class="chart"><canvas id="imb-heat"></canvas></div><div class="note">A real edge holds up across a broad area of the map. If only one sharp peak works, that is overfitting.</div></div>
+    <div class="card"><div class="card-h"><span class="t">Long vs short, and big vs small gaps</span><span class="s" id="imb-split-s"></span></div><div class="chart"><canvas id="imb-split"></canvas></div><div class="note">P&amp;L by the size of the SIP − MID gap the trade landed on. Profit comes from many ordinary half-hours, not spikes.</div></div>
+  </div>
+</section>
+
+<!-- =========================================================== REMIT -->
+<section class="tab" id="tab-remit">
+  <h1>REMIT: trade the news when a power station trips</h1>
+  <p class="lede">When a GB unit fails, its owner must publish a REMIT message, usually within an hour. Less supply should lift the price for the hours affected. The edge is measured against a frozen "fair price before the news" model (LightGBM on day-ahead information, trained on 2021–23). P&amp;L = MID − fair price − costs, entering at the first half-hour starting 15 minutes after the message.</p>
+
+  <div class="sec-head"><span class="step">1</span><h2>What actually happens after a trip</h2></div>
+  <p class="sec-sub">The average move of the price against its pre-news fair value, half-hour by half-hour after entry, for the outages your filters select. It is compared with every other outage of 200 MW or more. Watch it redraw as you move the sliders in step 2.</p>
+  <div class="grid g-main-side">
+    <div class="card"><div class="card-h"><span class="t">Event study: MID − fair price after entry</span><span class="s" id="rm-es-s"></span></div><div class="chart tall"><canvas id="rm-es"></canvas></div>
+      <div class="legend"><span><i class="ln" style="background:var(--s2)"></i>Selected outages, with 95% band</span><span><i class="ln" style="background:var(--faint)"></i>All other outages ≥ 200 MW</span><span><i class="ln" style="background:var(--warn)"></i>Cost hurdle</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Every outage in the period</span><span class="s">click one to price it</span></div><div class="chart tall"><canvas id="rm-scatter"></canvas></div>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Traded, won</span><span><i style="background:var(--neg)"></i>Traded, lost</span><span><i style="background:var(--faint)"></i>Filtered out</span></div></div>
+  </div>
+
+  <div class="sec-head"><span class="step">2</span><h2>Build the rule</h2></div>
+  <p class="sec-sub">This is variant E from the swarm: no model, just trader rules. Buy when a big unit trips and the day-ahead forecasts said the system would be tight. The scorer enforces a 50 MW open-position cap and a £10k daily stop, as in the backtest. The defaults are the settings the swarm picked on 2023.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Minimum MW lost <b id="rm-mw-v"></b></label><input type="range" id="rm-mw" min="200" max="1500" step="50" value="500"></div>
+      <div class="ctl"><label>Tight margin: forecast below <b id="rm-mg-v"></b></label><input type="range" id="rm-mg" min="1000" max="12000" step="250" value="5000"><div class="hint">NESO's day-ahead margin forecast over the hours held. Far right = no filter.</div></div>
+      <div class="ctl"><label>High demand: net demand above <b id="rm-nd-v"></b></label><input type="range" id="rm-nd" min="10000" max="32000" step="500" value="22000"><div class="hint">Far left = no filter.</div></div>
+      <div class="ctl"><label>Hours held <b id="rm-h-v"></b></label><input type="range" id="rm-h" min="0" max="6" step="1" value="4"></div>
+      <div class="ctl"><label>When</label><div class="seg" id="rm-win"><button data-v="any">Any time</button><button data-v="pw" class="on">Peak or weekday</button><button data-v="peak">Peak only</button></div></div>
+      <div class="ctl"><label>Size per trade <b id="rm-sz-v"></b></label><input type="range" id="rm-sz" min="5" max="50" step="5" value="25"></div>
+      <div class="ctl"><label>Slippage on top of £2 cost <b id="rm-sl-v"></b></label><input type="range" id="rm-sl" min="0" max="8" step="0.5" value="0"><div class="hint">Free data cannot show the price at the minute of the message. £3–5 is realistic.</div></div>
+      <div class="ctl"><label>Fuels</label><div class="chips" id="rm-fuels"></div></div>
+      <div class="trials" id="rm-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="kpis" id="rm-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L</span><span class="s">train 2021–23 · rank 2024 · test 2025–Nov 26 · live</span></div><div class="chart tall"><canvas id="rm-eq"></canvas></div></div>
+      <div class="card scroll"><table class="t" id="rm-table"></table></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="step">3</span><h2>Price an outage</h2></div>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Pick an outage</label><select id="rm-pick"></select></div>
+      <div class="btns"><button class="btn small" id="rm-rand">🎲 Random big trip</button></div>
+      <div id="rm-checks"></div>
+    </div>
+    <div class="card"><div class="card-h"><span class="t" id="rm-ev-title">–</span><span class="s" id="rm-ev-sub"></span></div>
+      <div class="chart"><canvas id="rm-ev"></canvas></div>
+      <div class="ticket" id="rm-ticket" style="margin-top:10px"></div></div>
+  </div>
+</section>
+
+<!-- =========================================================== WEATHER -->
+<section class="tab" id="tab-weather">
+  <h1>Weather fade: does day-ahead over-react to the wind forecast?</h1>
+  <p class="lede">The bet: when the morning wind forecast is extreme and the weather models disagree, the day-ahead auction leans too hard on it. Sell day-ahead on calm days, buy on windy days, and close intraday. Eight variants tried it, and every one was cut. This tab shows why: the auction already prices the forecast in.</p>
+
+  <div class="sec-head"><span class="step">1</span><h2>The market prices the forecast in</h2></div>
+  <p class="sec-sub">On the left, the day-ahead price against the wind forecast that was public before the 09:50 auction, with a regression line that fits itself as you watch. More wind means a cheaper auction, by about £5–6/MWh for every extra 10% of wind capacity, though gas still sets most of the level. On the right, what a trader would actually earn: intraday minus day-ahead, by wind-forecast percentile. It is flat, so the forecast is already priced in.</p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Day-ahead price vs wind forecast</span><span class="s" id="wf-fit-s"></span></div><div class="chart tall"><canvas id="wf-fit"></canvas></div><div class="btns" style="margin-top:8px"><button class="btn small" id="wf-refit">↻ Refit</button></div></div>
+    <div class="card"><div class="card-h"><span class="t">What you can earn: MID − day-ahead</span><span class="s">mean ± 95% CI, £/MWh</span></div><div class="chart tall"><canvas id="wf-dec"></canvas></div><div class="note">Calm (left) to windy (right), against the past 90 days. A real fade edge would slope downwards here: negative on calm days and positive on windy days.</div></div>
+  </div>
+
+  <div class="sec-head"><span class="step">2</span><h2>Try to make the fade work</h2></div>
+  <p class="sec-sub">Baseline rule from the plan: trade 10 MW in every hour whose forecast is in the extreme tails, optionally only when ECMWF, GFS and ICON disagree more than usual. Enter at the N2EX day-ahead price and exit at intraday MID or the system price.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Extreme tail size <b id="wf-pct-v"></b></label><input type="range" id="wf-pct" min="0.02" max="0.4" step="0.01" value="0.1"></div>
+      <div class="ctl"><label>Only when models disagree</label><div class="seg" id="wf-dis"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div></div>
+      <div class="ctl"><label>Side</label><div class="seg" id="wf-side"><button data-v="both" class="on">Both</button><button data-v="calm">Calm: sell</button><button data-v="windy">Windy: buy</button></div></div>
+      <div class="ctl"><label>Direction</label><div class="seg" id="wf-flip"><button data-v="1" class="on">Fade</button><button data-v="-1">Follow</button></div><div class="hint">Follow flips every trade. If neither direction works, there is no signal.</div></div>
+      <div class="ctl"><label>Hours</label><div class="seg" id="wf-hrs"><button data-v="all" class="on">All</button><button data-v="peak">16–19h</button><button data-v="day">07–19h</button><button data-v="night">Night</button></div></div>
+      <div class="ctl"><label>Exit at</label><div class="seg" id="wf-exit"><button data-v="mid" class="on">Intraday MID</button><button data-v="sip">System price</button></div></div>
+      <div class="ctl"><label>Round-trip cost <b id="wf-cost-v"></b></label><input type="range" id="wf-cost" min="0" max="6" step="0.25" value="3"></div>
+      <div class="trials" id="wf-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="kpis" id="wf-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L (10 MW per hour traded)</span><span class="s">train to Dec 2025 · validation to Jun 2026 · hold-out</span></div><div class="chart tall"><canvas id="wf-eq"></canvas></div></div>
+    </div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Did the extreme forecasts come true?</span><span class="s">forecast vs metered wind</span></div><div class="chart"><canvas id="wf-err"></canvas></div><div class="note">The trade needs forecasts that over-shoot, so that metered wind ends up less extreme than forecast. Points are traded hours.</div></div>
+    <div class="card"><div class="card-h"><span class="t">P&amp;L by hour of day</span><span class="s">train + validation</span></div><div class="chart"><canvas id="wf-hour"></canvas></div></div>
+  </div>
+</section>
+
+<!-- =========================================================== METHOD -->
+<section class="tab" id="tab-method">
+  <h1>How every result here was tested</h1>
+  <p class="lede">These rules are what separate a backtest from a story. They were followed for all three strategies, and this page enforces the last one for you.</p>
+  <div class="flow">
+    <div><b>1 · No peeking at the clock</b><span>Every feature is matched on its publish time. The imbalance model decides 90 min before delivery, using only periods settled 2.5 h earlier. The weather fade uses only forecast runs public before the 09:50 D-1 auction.</span></div>
+    <div><b>2 · Train, rank, test</b><span>Variants are fitted on the oldest data, ranked once on a later period, and only survivors see the locked test. The test is run once, and it is logged.</span></div>
+    <div><b>3 · Costs and stress</b><span>Every P&amp;L is net of trading costs, re-run with extra slippage. If a strategy only works at zero cost, it does not work.</span></div>
+    <div><b>4 · Live paper trading</b><span>Survivors trade on paper from Dec 2026, using first-published prices, on GitHub Actions. That is the cleanest test there is.</span></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card">
+      <h3>Why the test period is locked on this page</h3>
+      <p>Every time you move a slider and look at the result, you are fitting a parameter by hand. If you could see the test period while tuning, you would be fitting to it, and the test would no longer be a test. So test numbers stay hidden until you press <b>Test period locked</b> at the top. Pressing it is logged, just as the swarm logged its single use of each hold-out.</p>
+      <p>The counter under each set of sliders tracks how many settings you have tried. It shows the Sharpe ratio you would expect from the <i>best</i> of that many strategies with no edge at all, a rough version of López de Prado's deflated Sharpe. Try 30 settings and luck alone gives you a validation Sharpe near 2.</p>
+    </div>
+    <div class="card">
+      <h3>Data, all free and public</h3>
+      <table class="t"><tr><th>What</th><th>Source</th></tr>
+        <tr><td class="txt">System price, NIV, MID, wind &amp; demand outturn</td><td class="txt">Elexon Insights API</td></tr>
+        <tr><td class="txt">Wind &amp; demand forecasts, NESO indicated imbalance (with publish times)</td><td class="txt">Elexon WINDFOR, NDF, IMBALNGC</td></tr>
+        <tr><td class="txt">REMIT outage messages, 2021 onwards</td><td class="txt">Elexon REMIT</td></tr>
+        <tr><td class="txt">N2EX day-ahead price</td><td class="txt">NESO Data Portal</td></tr>
+        <tr><td class="txt">Weather forecasts as issued (ECMWF, GFS, ICON)</td><td class="txt">Open-Meteo previous-runs API</td></tr>
+      </table>
+      <p class="note">Code: <a href="https://github.com/bruno-crosbie/Power-strategies">github.com/bruno-crosbie/Power-strategies</a>. The data behind this page is exported by <code>lab/export_*.py</code>.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>What a real desk would worry about</h3>
+    <div class="grid g-3" style="gap:18px">
+      <div><b>Execution.</b> <span class="muted">MID is an average traded price, not a guaranteed fill. The imbalance edge is about £3.50/MWh before costs. Intraday slippage close to gate closure could take all of it.</span></div>
+      <div><b>Regulation.</b> <span class="muted">Deliberately spilling to the imbalance price draws regulator attention in GB. A real desk would express the imbalance view through a flexible asset's position, not naked spill.</span></div>
+      <div><b>Data vintage.</b> <span class="muted">Historical system prices are the latest settlement run, which can differ from the first published price a trader saw. The live books use first-published prices.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Paper trading on public data. Not financial advice. Built on Elexon, NESO and Open-Meteo data. Charts are drawn with a small canvas library in <code>js/plot.js</code>, with no tracking and no external scripts.</footer>
+
+<script src="js/plot.js"></script>
+<script src="js/common.js"></script>
+<script src="js/imbalance.js"></script>
+<script src="js/remit.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/overview.js"></script>
+</body>
+</html>
