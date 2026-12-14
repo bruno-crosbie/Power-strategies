@@ -7,7 +7,7 @@ from config import MAX_MW
 
 class Shape:
     name = "shape"
-    idea = "Trade the time-of-day pattern: half-hours where the imbalance price has persistently beaten the market."
+    idea = "Trades the time-of-day pattern: half-hours where the imbalance price has been above the market price on average."
     min_median = 3.0       # £/MWh
     min_agree = 0.6        # share of the last 28 days with the same sign
 

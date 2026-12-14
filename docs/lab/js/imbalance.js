@@ -267,7 +267,7 @@
     const be = (a) => (a.mwh ? a.gross / a.mwh : 0);
     Lab.kpis($("imb-kpis"), [
       { l: "Validation P&L", v: gbp(per.val.pnl), cls: Lab.cls(per.val.pnl), d: `Jul–Dec 2025 · ${per.val.trades} trades` },
-      { l: "Test P&L", v: open ? gbp(per.test.pnl) : lock, cls: open ? Lab.cls(per.test.pnl) : "", d: open ? `Jan–Nov 2026 · ${per.test.trades} trades` : "press the lock to reveal" },
+      { l: "Test P&L", v: open ? gbp(per.test.pnl) : lock, cls: open ? Lab.cls(per.test.pnl) : "", d: open ? `Jan–Nov 2026 · ${per.test.trades} trades` : "locked; press the lock to show" },
       { l: "Live paper", v: gbp(per.live.pnl), cls: Lab.cls(per.live.pnl), d: `Dec 2026 · ${per.live.trades} trades` },
       { l: "Sharpe", v: per.val.st.sharpe.toFixed(2) + (open ? " / " + per.test.st.sharpe.toFixed(2) : ""), cls: Lab.cls(per.val.st.sharpe), d: open ? "val / test, annualised" : "validation, annualised" },
       { l: "Hit rate", v: per.val.dec ? (per.val.hit / per.val.dec * 100).toFixed(0) + "%" : "–", d: open && per.test.dec ? `test ${(per.test.hit / per.test.dec * 100).toFixed(0)}%` : "right direction" },
@@ -323,9 +323,9 @@
     plots.cost.set([
       { type: "line", x: cs, y: vc, color: Lab.c("--s1"), name: "Validation" },
       ...(open ? [{ type: "line", x: cs, y: tc, color: Lab.c("--warn"), name: "Test" }] : []),
-      { type: "vline", x0: st.cost, label: "your cost" },
+      { type: "vline", x0: st.cost, label: "selected cost" },
     ], { yFmt: gbpShort, xFmt: (v) => "£" + v, tipHead: (x) => `cost £${x}/MWh` });
-    $("imb-be").innerHTML = `Break-even cost: <b>£${be(per.val).toFixed(2)}/MWh</b> on validation${open ? `, <b>£${be(per.test).toFixed(2)}</b> on test` : ""}. Real intraday slippage near gate closure is often £2–5.`;
+    $("imb-be").innerHTML = `Break-even cost: <b>£${be(per.val).toFixed(2)}/MWh</b> on validation${open ? `, <b>£${be(per.test).toFixed(2)}</b> on test` : ""}. Intraday slippage near gate closure is typically £2–5.`;
 
     // long/short by gap size
     const labs = ["< £5", "£5–10", "£10–20", "£20–50", "> £50"], bx = [0, 1, 2, 3, 4];
@@ -427,7 +427,7 @@
     [...$("imb-ticket").children].forEach((el, j) => animTimers.push(setTimeout(() => el.classList.add("lit"), 250 + j * 380)));
     const per = periodOf(i);
     const top = labels.map((l, j) => [l, vals[j]]).filter((x) => x[0] !== "b").sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
-    $("imb-why").innerHTML = `Biggest driver: <b>${top[0] === "tod" ? "time of day" : D.labels[top[0]]}</b> (${top[1] >= 0 ? "towards long" : "towards short"}). ${per === "test" && !Lab.testOpen ? "<span class='tag lock'>test period</span> You are looking at one test-period trade. The totals stay locked." : ""}`;
+    $("imb-why").innerHTML = `Biggest driver: <b>${top[0] === "tod" ? "time of day" : D.labels[top[0]]}</b> (${top[1] >= 0 ? "towards long" : "towards short"}). ${per === "test" && !Lab.testOpen ? "<span class='tag lock'>test period</span> This is a single test-period trade. The totals remain locked." : ""}`;
   }
   function pickExtreme(kind) {
     const bt = lastBT || backtest();

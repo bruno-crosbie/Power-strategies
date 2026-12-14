@@ -29,18 +29,18 @@ td.n,th.n{text-align:right}.tag{display:inline-block;padding:1px 8px;border-radi
 <p class="sub"><a href="index.html">← All strategies</a></p>
 <h1>REMIT outage strategy (GB power)</h1>
 <p class="sub">Paper trading only, no real money. Updated <span id="upd"></span>. Last data run: <span id="lastrun"></span>.</p>
-<div class="card" style="margin-top:12px">When a GB power station trips, its owner must publish a REMIT message within about an hour.
-Less supply should lift prices for the hours affected. The strategy buys power for those hours, but only when it expects the rise to beat
-what the market had already priced in. P&amp;L per MWh = settled half-hourly price (Elexon MID) &minus; a shared "fair price before the news" model &minus; £2/MWh cost.
-Because free data cannot show the exact price at the minute of the message, every figure is also shown with extra slippage.</div>
+<div class="card" style="margin-top:12px">When a GB generating unit trips, its owner must publish a REMIT message within about one hour.
+The loss of supply is expected to raise prices for the affected hours. The strategy buys power for those hours only when the expected rise exceeds
+the rise already priced in. P&amp;L per MWh = settled half-hourly price (Elexon MID) &minus; a shared "fair price before the news" model &minus; £2/MWh cost.
+Free data does not give the price at the minute of the message, so every figure is also reported with additional slippage.</div>
 
 <h2>Live paper trading, since 1 Dec 2026</h2>
 <div class="tiles" id="livetiles"></div>
 <div class="card" style="margin-top:12px"><div class="chart short"><canvas id="liveCurve"></canvas></div>
 <p class="sub" id="livenote"></p></div>
 
-<h2>Swarm leaderboard</h2>
-<p class="sub">Nine competing variants were built by separate agents, trained on 2021&ndash;2023 and ranked on 2024 by one shared scorer. Variants that lost money in 2024 or rarely traded were cut.</p>
+<h2>Variant comparison</h2>
+<p class="sub">Nine variants were built independently, trained on 2021&ndash;2023 and ranked on 2024 with one shared scorer. Variants that lost money in 2024 or traded rarely were cut.</p>
 <div class="grid2">
 <div class="card"><div class="label">2024 P&amp;L by variant, best case (£)</div><div class="chart"><canvas id="boardChart"></canvas></div></div>
 <div class="card scroll"><table id="board"></table></div>
@@ -49,9 +49,9 @@ Because free data cannot show the exact price at the minute of the message, ever
 <h2>Backtest, out of sample</h2>
 <div class="tiles" id="bttiles"></div>
 <div class="card" style="margin-top:12px"><div class="chart"><canvas id="btCurve"></canvas></div>
-<p class="sub">Cumulative P&amp;L before slippage. 2024 was the ranking year. Jan 2025 &ndash; Nov 2026 was the locked test, opened once for the round 1 survivor (E). Variant I came from round 2, after the test was used, so its clean test is live trading.</p></div>
+<p class="sub">Cumulative P&amp;L before slippage. 2024 is the ranking year. Jan 2025 &ndash; Nov 2026 is the locked test, run once for the round 1 survivor (E). Variant I was built in round 2, after the test period had been used, so live trading is its only out-of-sample test.</p></div>
 
-<h2>Where the value comes from</h2>
+<h2>Sources of P&amp;L</h2>
 <div class="toggle" id="wtoggle"></div>
 <p class="sub" id="wnote"></p>
 <div class="grid2">
@@ -68,9 +68,9 @@ Because free data cannot show the exact price at the minute of the message, ever
 <h2>Parameters and method</h2>
 <div class="grid2">
 <div class="card"><b>E. Tight-system filter</b><br>After an unplanned outage of 500 MW or more, if the day-ahead margin is below 5,000 MW and net demand above 22,000 MW
-during peak (16:00&ndash;19:30) or weekday daytime, buy 25 MW for 6 hours (shorter if the outage ends first). No model: rules picked from 50 combinations on 2021&ndash;22 and 2023.</div>
-<div class="card"><b>I. Robust outage-only ML</b><br>A shallow LightGBM model (depth 2, at least 400 events per leaf) scores each unplanned outage over 100 MW from outage features (MW lost, fuel, share of unit lost, publish delay, duration, other capacity already out vs its 30-day normal) and tightness (margin, net demand, wind vs normal, time of day). No price features. The top 5% of scores are traded: 25 MW for 1.5 hours.</div>
-<div class="card"><b>Shared rules</b><br>Entry at the first half-hour starting 15+ minutes after the message. Cost £2/MWh. Max 50 MW open. £10,000 daily loss limit. Features use only forecasts published before 09:00 UTC the day before delivery, and only REMIT revisions published before the decision.</div>
+during peak (16:00&ndash;19:30) or weekday daytime, buy 25 MW for 6 hours (shorter if the outage ends first). No model is used. The rules were selected from 50 combinations on 2021&ndash;22 and 2023.</div>
+<div class="card"><b>I. Robust outage-only ML</b><br>A shallow LightGBM model (depth 2, at least 400 events per leaf) scores each unplanned outage over 100 MW from outage features (MW lost, fuel, share of unit lost, publish delay, duration, other capacity already out vs its 30-day normal) and tightness (margin, net demand, wind vs normal, time of day). No price features are used. The top 5% of scores are traded at 25 MW for 1.5 hours.</div>
+<div class="card"><b>Shared rules</b><br>Entry at the first half-hour starting at least 15 minutes after the message. Cost £2/MWh. Maximum open position 50 MW. Daily loss limit £10,000. Features use only forecasts published before 09:00 UTC on the day before delivery and only REMIT revisions published before the decision.</div>
 <div class="card"><b>Data (all free, Elexon Insights API, no key)</b><br>REMIT messages (325,000 since 2021), Market Index Data (APX) half-hourly prices, system prices, and as-issued wind (WINDFOR), demand (NDF) and margin (OCNMFD) forecasts. Code: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/remit">remit/</a>.</div>
 </div>
 </main>
@@ -94,7 +94,7 @@ for (const k of Object.keys(D.names)) {
 }
 document.getElementById('livetiles').innerHTML = lt;
 const n0 = Object.values(D.live).reduce((s, v) => s + ((v.summary.slip0 || {}).trades || 0), 0);
-document.getElementById('livenote').textContent = `${n0} live trades so far. Roughly three months (about 35 trades for I) are needed before the result means anything.`;
+document.getElementById('livenote').textContent = `${n0} live trades to date. About three months (approximately 35 trades for I) are required before the result is statistically meaningful.`;
 function lineChart(id, series) {
   const days = [...new Set(Object.values(series).flat().map(p => p[0]))].sort();
   new Chart(document.getElementById(id), {type: 'line', data: {labels: days, datasets: Object.entries(series).map(([k, pts]) => {

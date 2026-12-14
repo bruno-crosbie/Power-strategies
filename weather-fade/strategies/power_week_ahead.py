@@ -179,20 +179,20 @@ def run() -> Result:
         summary="Bet that the market over-trusts 5-7 day wind forecasts: price next week from the forecast "
                 "pulled back toward normal by how reliable it has been, and trade any gap to the market price.",
         how_it_works=[
-            "Every Sunday at 10pm, take the European, US and German weather models' wind forecasts for 8 GB wind-farm areas for each of the next 7 days (only forecasts already published by then).",
-            "Turn wind speeds into a GB wind output forecast with a learned power curve (checked against Elexon metered wind).",
-            "Measure how reliable forecasts have been at each lead time: 1 day ahead is almost perfect, 7 days ahead needs pulling ~40% back toward normal.",
-            "Convert the pulled-back wind forecast into a price with a model of how GB prices react to wind and weekday (the 'fair' price).",
-            "Compare with the market price. If the market trusts the raw forecast, fair differs from it whenever the forecast is extreme: that difference is the fade.",
+            "Every Sunday at 22:00, the ECMWF, GFS and ICON wind forecasts are taken for 8 GB wind-farm areas for each of the next 7 days. Only forecasts already published at that time are used.",
+            "Wind speeds are converted into a GB wind output forecast with a fitted power curve, validated against Elexon metered wind.",
+            "Forecast reliability is measured at each lead time. At 1 day ahead the forecast is almost exact; at 7 days ahead it is shrunk about 40% towards normal.",
+            "The shrunk wind forecast is converted to a price with a model of the GB price response to wind and weekday (the 'fair' price).",
+            "The fair price is compared with the market price. If the market trusts the raw forecast, the two differ whenever the forecast is extreme, and this difference is the fade.",
             f"Trade 1 MW if the gap is at least £{MIN_EDGE_POWER_GBP_MWH:g}/MWh; settle against the actual average price of the delivery days; £{COST_POWER_GBP_MWH:g}/MWh cost.",
         ],
         data=["Elexon market index price and metered wind (2022-2026)",
               "Open-Meteo forecast archive: ECMWF, GFS and ICON, 100 m wind at 8 sites, forecasts 1-7 days ahead (Mar 2024 on)",
               "Open-Meteo ERA5 observed temperatures (4 GB cities)"],
-        caveats=["Real week-ahead quotes are not free, so the market price is simulated (0-100% trust in the forecast). The real market is somewhere in that range - the results show what each case would earn.",
-                 "Decisions are on Sunday night because the free forecast archive stops at 7 days; the real week-ahead contract mostly trades Monday-Friday of the week before.",
-                 "About 2.5 years of forecast history: the holdout year is ~55 weeks, so results are noisy.",
-                 "Settles against the APX market index, a stand-in for the official week-ahead settlement."],
+        caveats=["Real week-ahead quotes are not freely available, so the market price is simulated with 0 to 100% trust in the forecast. The real market lies within this range, and the results give the return in each case.",
+                 "Decisions are made on Sunday night because the free forecast archive ends at 7 days ahead. The real week-ahead contract trades mainly Monday to Friday of the preceding week.",
+                 "About 2.5 years of forecast history is available. The holdout year contains about 55 weeks, so the results are noisy.",
+                 "Trades settle against the APX market index as a substitute for the official week-ahead settlement."],
         split=split)
 
     products = {}

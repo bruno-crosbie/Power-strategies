@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 NAME = "winter_weather_gap_fade"
-THESIS = "In winter, a strongly calm/cold (windy/mild) fortnight that has lifted (dropped) spot makes the forward over-price that weather persisting: sell (buy) it."
+THESIS = "In winter, a strongly calm/cold (windy/mild) fortnight that has raised (lowered) spot causes the forward to over-price that weather persisting. Sells (buys) the forward."
 W, T = 0.3, 2.0
 
 

@@ -20,7 +20,7 @@ PARAMS = dict(n_estimators=250, max_depth=DEPTH, num_leaves=2 ** DEPTH - 1, lear
 
 class LGBMRecent:
     name = "lgbm_recent"
-    idea = "Same trees as the main model, but trained on the last year with recent months weighted most, and pickier entry."
+    idea = "Same trees as the main LightGBM model, trained on the last 12 months with recent months weighted higher and a stricter entry threshold."
     threshold = THRESHOLD
 
     def fit(self, train):

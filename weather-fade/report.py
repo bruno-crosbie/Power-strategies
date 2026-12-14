@@ -86,7 +86,7 @@ def scenario_tables(r):
                      f"<td>{s.get('t_stat', 0)}</td><td>{t.get('trades', 0)}</td><td class='{('pos' if t.get('pnl', 0) > 0 else 'neg')}'>{money(t.get('pnl'), cur)}</td><td>{t.get('t_stat', 0)}</td></tr>")
         acc = info["accuracy"]
         if r["key"] == "weather_month_ahead":
-            names = {"fair": "Our fair price (normal weather)", "spot14": "Last 14 days' spot", "spot28": "Last 28 days' spot"}
+            names = {"fair": "Fair price (normal weather)", "spot14": "Last 14 days' spot", "spot28": "Last 28 days' spot"}
             acc_rows = "".join(f"<tr><td>{names[k]}</td><td>{acc['selection'][k]['rmse_pct']}%</td><td>{acc['holdout'][k]['rmse_pct']}%</td></tr>"
                                for k in names)
             acc_rows += (f"<tr><td>Fair closer than 14-day spot</td><td>{acc['selection']['fair_closer_share']:.0%} of the time</td>"
@@ -96,7 +96,7 @@ def scenario_tables(r):
 <div class="two"><div><table><thead><tr><th>If the market price…</th><th>Tuning trades</th><th>Tuning P&L</th><th>t</th><th>Test trades</th><th>Test P&L</th><th>t</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div><table><thead><tr><th>Typical % miss predicting the period</th><th>Tuning</th><th>Test</th></tr></thead><tbody>{acc_rows}</tbody></table></div></div>""")
             continue
-        acc_rows = "".join(f"<tr><td>{esc({'fair': 'Our fair price (forecast pulled back)', 'face': 'Forecast at face value', 'naive': 'Recent prices (ignore weather)', 'level': 'Weather-neutral price'}.get(k, k))}</td>"
+        acc_rows = "".join(f"<tr><td>{esc({'fair': 'Fair price (forecast shrunk)', 'face': 'Forecast at face value', 'naive': 'Recent prices (ignore weather)', 'level': 'Weather-neutral price'}.get(k, k))}</td>"
                            f"<td>{acc['selection'][k]['rmse']}</td><td>{acc['holdout'][k]['rmse']}</td></tr>" for k in acc["selection"])
         out.append(f"""<h4>{esc(info['description'])}</h4>
 <p class="muted">Model variant chosen on the tuning period: {esc(info['chosen_model'])}</p>
@@ -125,9 +125,9 @@ def extras(r):
     if k == "power_week_ahead":
         rows = "".join(f"<tr><td>{s['days_ahead']}</td><td>{s['forecast_vs_actual_corr']}</td><td>{s['trust_factor']}</td>"
                        f"<td>{s['error_raw']}</td><td>{s['error_pulled_back']}</td></tr>" for s in e["skill"])
-        return f"""<h4>How much can you trust a wind forecast?</h4><table><thead><tr><th>Days ahead</th><th>Correlation with what happened</th>
+        return f"""<h4>Wind forecast reliability by lead time</h4><table><thead><tr><th>Days ahead</th><th>Correlation with what happened</th>
 <th>Trust factor (1 = take at face value)</th><th>Error, raw (capacity factor)</th><th>Error, pulled back</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="muted">The trust factor falling below 1 at longer leads is the whole basis of the fade: a forecast for 6-7 days out should be pulled part of the way back toward normal.</p>"""
+<p class="muted">The trust factor falls below 1 at longer leads, which is the basis of the fade: a forecast for 6 to 7 days ahead should be shrunk part of the way towards normal.</p>"""
     if k == "nbp_week_ahead":
         s = e["price_sensitivity"]
         return f"""<h4>What moves NBP (learned from 2018-2026)</h4><ul>
@@ -179,13 +179,13 @@ def section(r, findings):
   <div class="two">
     <div><h3>How it works</h3><ol>{''.join(f'<li>{esc(x)}</li>' for x in r['how_it_works'])}</ol>
       <p class="muted">Size: {esc(r['unit'])}. Tuning period ends {esc(r['split'])}; everything after is the untouched test.</p></div>
-    <div><h3>Growth of profit &amp; loss</h3><div class="chart"><canvas id="{chart_id}"></canvas></div>
+    <div><h3>Cumulative profit and loss</h3><div class="chart"><canvas id="{chart_id}"></canvas></div>
       <p class="muted">Cumulative P&L after costs. The test period starts at {esc(r['split'])}.</p></div>
   </div>
   <h3>Results</h3>{body}{alt}
   {extras(r)}
   {grid_table(r)}
-  <h3>Things to be aware of</h3><ul>{''.join(f'<li>{esc(x)}</li>' for x in r['caveats'])}</ul>
+  <h3>Limitations</h3><ul>{''.join(f'<li>{esc(x)}</li>' for x in r['caveats'])}</ul>
   <p class="muted"><b>Data:</b> {esc('; '.join(r['data']))}</p>
   {recent_table(r)}
 </section>"""
@@ -202,7 +202,7 @@ def scoreboard(res, findings):
                  f"<td class='{('pos' if t.get('pnl', 0) > 0 else 'neg')}'>{money(t.get('pnl'), r['currency'])}</td>"
                  f"<td>{t.get('t_stat', 0)}</td><td><span class='badge {colour}'>{v}</span></td></tr>")
     return f"""<table class="score"><thead><tr><th>Strategy</th><th>Market</th><th>Test period</th><th>Trades</th><th>Test P&L</th><th>t-stat</th><th>Verdict</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="muted">Fade strategies are scored as a pure fade (a market that fully trusts the forecast). Verdicts: <b>works</b> = test t-stat ≥ 2 and tuning t ≥ 1.5; <b>promising</b> = profitable in test with t ≥ 1; <b>inconclusive</b> = profitable but could easily be luck; <b>doesn't work</b> = lost money in the test.</p>"""
+<p class="muted">Fade strategies are scored as a pure fade, against a market that fully trusts the forecast. Verdicts: <b>works</b> = test t-stat ≥ 2 and tuning t ≥ 1.5; <b>promising</b> = profitable in test with t ≥ 1; <b>inconclusive</b> = profitable but consistent with chance; <b>doesn't work</b> = lost money in the test.</p>"""
 
 
 CSS = """
@@ -237,12 +237,12 @@ def build_report():
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energy Strategy Lab</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>{CSS}</style></head><body><main>
-<h1>Energy Strategy Lab</h1><p class="muted">Six paper-trading strategies across UK power, NBP gas and crude oil · built {pd.Timestamp.now().strftime('%d %b %Y %H:%M')} · nothing here is financial advice</p>
-<div class="card"><h3 style="margin-top:0">How to read this</h3><ul>
-<li><b>Paper trading only.</b> No real money; trades are simulated on historical prices, after an allowance for trading costs.</li>
-<li><b>Two periods.</b> Every setting was chosen using the <i>tuning</i> period only. The <i>test</i> period was never used to pick anything, so it is the honest estimate of how the strategy would do.</li>
-<li><b>t-stat</b> says how unlikely a result is to be luck: around 2 or more is hard to get by chance; below 1 could easily be noise.</li>
-<li><b>Sharpe</b> is profit per unit of risk, per year: 0.5 is decent for a single strategy, 1+ is excellent.</li></ul>
+<h1>Energy Strategy Lab</h1><p class="muted">Six paper-trading strategies across UK power, NBP gas and crude oil · built {pd.Timestamp.now().strftime('%d %b %Y %H:%M')} · not financial advice</p>
+<div class="card"><h3 style="margin-top:0">Definitions</h3><ul>
+<li><b>Paper trading only.</b> No real money is used. Trades are simulated on historical prices after an allowance for trading costs.</li>
+<li><b>Two periods.</b> Every setting was selected on the <i>tuning</i> period only. The <i>test</i> period was not used for any selection, so it gives an unbiased estimate of performance.</li>
+<li><b>t-stat</b> measures how unlikely a result is to arise by chance. A value of 2 or more is unlikely to be chance; a value below 1 is consistent with noise.</li>
+<li><b>Sharpe</b> is annualised profit per unit of risk. 0.5 is acceptable for a single strategy and above 1 is high.</li></ul>
 {OVERVIEW}</div>
 <div class="card"><h3 style="margin-top:0">Scoreboard</h3>{scoreboard(res, FINDINGS)}<p class="toc">{toc}</p></div>
 {''.join(section(r, FINDINGS) for r in res.values())}

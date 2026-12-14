@@ -80,7 +80,7 @@
     Lab.kpis($("rm-kpis"), [
       { l: "Rank 2024 P&L", v: gbp(out.val.pnl), cls: Lab.cls(out.val.pnl), d: `${out.val.n} trades · Sharpe ${out.val.sharpe.toFixed(2)}` },
       { l: "Train 2021–23", v: gbp(out.train.pnl), cls: Lab.cls(out.train.pnl), d: `${out.train.n} trades · Sharpe ${out.train.sharpe.toFixed(2)}` },
-      { l: "Test 2025–26", v: open ? gbp(out.test.pnl) : "🔒", cls: open ? Lab.cls(out.test.pnl) : "", d: open ? `${out.test.n} trades · Sharpe ${out.test.sharpe.toFixed(2)}` : "press the lock to reveal" },
+      { l: "Test 2025–26", v: open ? gbp(out.test.pnl) : "🔒", cls: open ? Lab.cls(out.test.pnl) : "", d: open ? `${out.test.n} trades · Sharpe ${out.test.sharpe.toFixed(2)}` : "locked; press the lock to show" },
       { l: "Live (Dec 26)", v: gbp(out.live.pnl), cls: Lab.cls(out.live.pnl), d: `${out.live.n} trades` },
       { l: "£/MWh, 2024", v: (out.val.gpm >= 0 ? "+" : "") + out.val.gpm.toFixed(2), cls: Lab.cls(out.val.gpm), d: `after £${COST + st.sl} cost` },
       { l: "2024 without best trade", v: gbp(out.val.pnl - out.val.best), cls: Lab.cls(out.val.pnl - out.val.best), d: `one trade made ${gbp(out.val.best)}` },
@@ -154,7 +154,7 @@
     $("rm-ev-sub").textContent = `entry ${Lab.ukTime(e.t)} · ${e.who || ""}${e.per === "test" && !Lab.testOpen ? " · test period" : ""}`;
     const cs = checks(e), ok = cs.every((c) => c[1]);
     $("rm-checks").innerHTML = `<h3 style="margin-top:6px">Rule check</h3>` + cs.map(([l, v, d]) => `<div style="display:flex;gap:8px;align-items:baseline;margin:3px 0"><span class="${v ? "pos" : "neg"}">${v ? "✓" : "✗"}</span><span>${l}</span><span class="faint mono" style="margin-left:auto;font-size:11.5px">${d}</span></div>`).join("") +
-      `<div class="callout ${ok ? "good" : "warn"}" style="margin-top:10px">${ok ? (e.trade ? `Signal fires: buy ${e.trade.size} MW for ${H()} h.` : "Signal fires, but the 50 MW cap or the daily stop blocked it.") : "No trade: at least one condition fails."}</div>`;
+      `<div class="callout ${ok ? "good" : "warn"}" style="margin-top:10px">${ok ? (e.trade ? `Signal triggered: buy ${e.trade.size} MW for ${H()} h.` : "Signal triggered, but blocked by the 50 MW cap or the daily loss limit.") : "No trade: at least one condition is not met."}</div>`;
     const xs = [...Array(24).keys()], n = held(e);
     plots.ev.set([
       { type: "band", from: -0.5, to: n - 0.5, color: Lab.alpha(Lab.c("--s2"), 0.08), label: ok ? "held" : "would hold" },
@@ -163,7 +163,7 @@
     ], { xTickVals: [0, 4, 8, 12, 16, 20], xFmt: (j) => "+" + j / 2 + "h", yFmt: (v) => "£" + fmtNum(v), barPad: 0.6 });
     const ed = edgeOf(e), t = e.trade;
     const cells = [
-      { l: "Fair price hurdle", v: `£${COST + st.sl}`, d: "move must beat cost + slippage" },
+      { l: "Fair price hurdle", v: `£${COST + st.sl}`, d: "move must exceed cost + slippage" },
       { l: `Avg move, ${H()} h`, v: ed ? `<span class="${Lab.cls(ed.m - COST - st.sl)}">£${ed.m.toFixed(2)}</span>` : "–", d: "MID − pre-news fair price" },
       { l: "Decision", v: t ? `BUY ${t.size} MW` : ok ? "BLOCKED" : "PASS", d: t ? `${t.mwh.toFixed(0)} MWh` : "" },
       { l: "P&L", v: t ? `<span class="${Lab.cls(t.pnl)}">${gbp(t.pnl)}</span>` : "£0", d: t ? `£${t.per.toFixed(2)}/MWh net` : ed ? `would have been £${(ed.m - COST - st.sl).toFixed(2)}/MWh` : "" },

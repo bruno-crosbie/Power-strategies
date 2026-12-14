@@ -9,13 +9,13 @@ import numpy as np, pandas as pd
 from evaluate import score, D
 OUT = ROOT / "results"
 V = {  # name, round, idea, status, reason
- "A": ("Rule of thumb", 1, "Ridge regression on MW lost x tightness", "Cut", "Never fired in 2024: lower prices kept every predicted edge under the threshold"),
- "B": ("Boosted trees", 1, "Two-stage LightGBM on outage, tightness and price features", "Cut", "Sharpe 3.4 in-sample, -3.2 in 2024: learned baseline errors, not outages"),
+ "A": ("Rule of thumb", 1, "Ridge regression on MW lost x tightness", "Cut", "No trades in 2024: lower prices kept every predicted edge below the threshold"),
+ "B": ("Boosted trees", 1, "Two-stage LightGBM on outage, tightness and price features", "Cut", "Sharpe 3.4 in-sample, -3.2 in 2024: fitted the baseline errors, not the outages"),
  "C": ("Lookup table", 1, "Average past impact by fuel, size and time of day", "Cut", "No bucket cleared its hurdle in 2024"),
  "D": ("Classifier", 1, "Calibrated LightGBM: chance the move beats costs", "Cut", "Confidence flipped in 2024: 0.5-0.6 picks hit only 7%"),
  "E": ("Tight-system filter", 1, "500 MW+ trip, margin < 5 GW, net demand > 22 GW, daytime: buy 25 MW for 6 h", "Kept", "Profitable in 2024; locked test broke even, live paper"),
  "F": ("Big single units", 2, "600 MW+ trip of one unit, fresh message, low margin", "Cut", "2021-23 profit came from one GBP 137k trade; lost in 2024"),
- "G": ("Early-return short", 2, "Short when a unit comes back sooner than announced (and long on extensions)", "Cut", "Early returns already priced in; lost in 2024"),
+ "G": ("Early-return short", 2, "Short when a unit comes back sooner than announced (and long on extensions)", "Cut", "Early returns were already priced in; lost in 2024"),
  "H": ("System-price exit", 2, "Value outage trades at the imbalance price", "Cut", "Training edge came from 2021-22 price spikes; lost in 2024"),
  "I": ("Robust outage-only ML", 2, "Shallow trees on outage and tightness features only; trade top 5%: 25 MW for 1.5 h", "Kept", "Positive in 2022, 2023 walk-forward and 2024; live paper"),
 }

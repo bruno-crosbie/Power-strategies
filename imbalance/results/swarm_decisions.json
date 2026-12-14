@@ -1,16 +1,16 @@
 {
  "rule": "Ranked on validation (Jul-Dec 2025) by P&L after an extra £3/MWh slippage stress. Kept: positive stress P&L with at least 50 trades. Baselines always run on test as a reference. Test (Jan-Nov 2026) run once, after the cut.",
  "kept": {
-  "linear_niv": "Only variant positive after stress (+£2.0k) on enough trades: 300 trades, 66% hit rate. Also the simplest to explain."
+  "linear_niv": "Only variant positive after the slippage stress (+£2.0k) with enough trades: 300 trades, 66% hit rate. It is also the simplest model."
  },
  "cut": {
-  "lgbm_recent": "Kept in the first ranking (+£3.1k after stress), so it was run on test. Fixing 34 duplicated half-hours in the data flipped its validation result to -£8.1k: the edge was noise, and on test it lost £33k.",
-  "lgbm_main": "Loses £9.6k after slippage: it trades too many marginal calls.",
-  "forecast_error": "Negative after stress (-£2.0k) and the result swings with the threshold.",
-  "tail_hunter": "Positive (+£1.4k) but only 19 trades in six months: too few to tell from luck."
+  "lgbm_recent": "Kept in the first ranking (+£3.1k after stress), so it was run on test. Removing 34 duplicated half-hours from the data changed its validation result to -£8.1k, so the original result was noise. It lost £33k on test.",
+  "lgbm_main": "Loses £9.6k after slippage because it trades too many low-confidence periods.",
+  "forecast_error": "Negative after stress (-£2.0k) and the result is sensitive to the threshold.",
+  "tail_hunter": "Positive (+£1.4k) but only 19 trades in six months, which is too few to separate from chance."
  },
  "baselines": {
-  "persistence": "Reference only. Gross positive but trades 6,000 times, so costs wipe it out.",
-  "shape": "Reference only. The time-of-day pattern alone loses money even before slippage."
+  "persistence": "Reference only. Positive before costs, but 6,000 trades mean costs remove the profit.",
+  "shape": "Reference only. The time-of-day pattern alone loses money before slippage is applied."
  }
 }

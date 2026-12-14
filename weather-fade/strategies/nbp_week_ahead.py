@@ -170,10 +170,10 @@ def run() -> Result:
         summary="Same idea as the power fade, for gas: forecast cold or calm weeks push gas prices up; we "
                 "price next week from the forecast pulled back toward normal and trade any gap.",
         how_it_works=[
-            "Every Sunday at 10pm, take 1-7 day temperature forecasts for 4 GB cities and 4 Continental cities (Berlin, Paris, Amsterdam, Milan) and the GB wind forecast.",
-            "Turn them into heating degree days (how far below 15.5°C each day is) and a GB wind capacity factor.",
-            "A price model learned on 2018-2026 history says how gas prices move when next week is colder / calmer than the last 7 days.",
-            "Pull each forecast back toward normal by how reliable it has been at that lead time, and price next week with it ('fair').",
+            "Every Sunday at 22:00, 1 to 7 day temperature forecasts are taken for 4 GB cities and 4 Continental cities (Berlin, Paris, Amsterdam, Milan), together with the GB wind forecast.",
+            "These are converted into heating degree days (degrees below 15.5°C per day) and a GB wind capacity factor.",
+            "A price model fitted on 2018-2026 data gives the gas price change when next week is colder or calmer than the last 7 days.",
+            "Each forecast is shrunk towards normal according to its reliability at that lead time, and next week is priced from it ('fair').",
             "Compare with the market price; trade if the gap is at least "
             f"{MIN_EDGE_GAS_P_THERM:g}p/therm; settle against the actual average System Average Price (SAP) of the delivery days.",
             f"Size: {GAS_POSITION_THERMS_PER_DAY:,} therms per day of delivery (25 standard lots), {COST_GAS_P_THERM:g}p/therm cost.",
@@ -181,10 +181,10 @@ def run() -> Result:
         data=["ONS / National Gas daily System Average Price of gas (2018-2026)",
               "Open-Meteo forecast archive: temperatures (8 cities) and 100 m wind (8 GB sites), Mar 2024 on",
               "Open-Meteo ERA5 observed temperatures and Elexon metered wind for fitting the price model"],
-        caveats=["Market price is simulated (0-100% trust in the forecast), as real week-ahead NBP quotes are not free.",
-                 "SAP is the National Gas balancing-market average, close to but not the same as NBP day-ahead.",
-                 "Gas prices react strongly to non-weather news (LNG, Norway, storage, geopolitics), which this ignores.",
-                 "About 2.5 years of forecast history: ~55 holdout weeks."],
+        caveats=["The market price is simulated with 0 to 100% trust in the forecast, because real week-ahead NBP quotes are not freely available.",
+                 "SAP is the National Gas balancing-market average. It is close to, but not equal to, NBP day-ahead.",
+                 "Gas prices react strongly to non-weather news (LNG, Norway, storage, geopolitics), which is not modelled.",
+                 "About 2.5 years of forecast history is available, giving about 55 holdout weeks."],
         split=split)
     products = {}
     for prod in PRODUCTS:

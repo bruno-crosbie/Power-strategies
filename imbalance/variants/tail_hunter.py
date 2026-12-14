@@ -22,7 +22,7 @@ def _extra(X):
 
 class TailHunter:
     name = "tail_hunter"
-    idea = "Trade only when a big imbalance price spike (above or below the market price) looks likely."
+    idea = "Trades only when a large imbalance price spike (above or below the market price) is predicted."
     X = float(os.environ.get("TAIL_X", 60))          # spike size, £/MWh
     bar = float(os.environ.get("TAIL_BAR", 0.25))     # min probability of the spike we bet on
     other = float(os.environ.get("TAIL_OTHER", 0.05)) # max probability of the opposite spike

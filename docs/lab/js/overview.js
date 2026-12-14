@@ -4,11 +4,11 @@
   const $ = Lab.$;
   const META = {
     imbalance: { name: "Imbalance", tab: "imbalance", period: "ranked Jul–Dec 2025", head: "+£19.7k", sub: "on the locked Jan–Nov 2026 test, 68% hit rate, Sharpe 1.7",
-      verdict: "Kept a plain logistic regression. The boosted trees looked better on validation and then lost £33k on test." },
+      verdict: "A plain logistic regression was retained. The boosted trees scored higher on validation but lost £33k on test." },
     remit: { name: "REMIT outages", tab: "remit", period: "ranked on 2024", head: "+£24k → −£10k", sub: "2024 rank → 2025–26 test, before slippage",
-      verdict: "Two rules survived 2024, but one trade made most of the money. The edge is £1–4/MWh, close to realistic slippage." },
-    weather: { name: "Weather fade", tab: "weather", period: "ranked Jan–Jun 2026", head: "0 of 8", sub: "variants survived train and validation",
-      verdict: "No variant survived. The day-ahead auction already prices the wind forecast, and that is a finding too." },
+      verdict: "Two rules were retained on 2024, but one trade made most of the profit. The edge is £1–4/MWh, close to realistic slippage." },
+    weather: { name: "Weather fade", tab: "weather", period: "ranked Jan–Jun 2026", head: "0 of 8", sub: "variants passed train and validation",
+      verdict: "No variant was retained. The day-ahead auction already prices in the wind forecast, which is itself a result." },
   };
 
   function heroBg() {

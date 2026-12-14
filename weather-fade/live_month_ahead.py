@@ -216,7 +216,7 @@ def build_page(today, contracts, fair, quotes, ledger, log, errors):
         except (TypeError, ValueError):
             q = None
         traded = ledger[ledger.contract == k]
-        status = traded.iloc[0].note if len(traded) else ("waiting for your quote" if q is None else "will trade next run")
+        status = traded.iloc[0].note if len(traded) else ("awaiting market quote" if q is None else "will trade next run")
         rows += (f"<tr><td><b>{c['what']}</b><div class='muted'>trade by {(c['start'] - pd.Timedelta(days=1)).date()}</div></td>"
                  f"<td>{c['tradingview']}</td><td>{f.get('fair', '–')}</td><td>{f.get('spot14', '–')}</td>"
                  f"<td>{q if q is not None else '–'}</td><td>{c['unit']}</td><td>{status}</td></tr>")
@@ -245,16 +245,16 @@ a{{color:var(--accent)}}.btn{{display:inline-block;background:var(--accent);colo
 <h1>Month-ahead weather fade: live</h1>
 <div class="muted">Updated {pd.Timestamp.now(tz='UTC').strftime('%a %d %b %Y %H:%M')} UTC · <a href="index.html">dashboard</a> · <a href="weather-fade.html">research write-up</a></div>
 {f'<div class="card warn"><b>Needs attention</b><ul>{err}</ul></div>' if err else ''}
-<div class="card"><h2>Fair prices right now</h2>
-<p class="muted">Our fair price assumes the recent weather won't carry on and next period's weather is normal for the time of year. The 14-day spot average is what a market anchored on recent prices would lean toward.</p>
-<table><thead><tr><th>Contract</th><th>TradingView symbol</th><th>Our fair price</th><th>Last 14 days' spot</th><th>Your quote</th><th>Unit</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table>
+<div class="card"><h2>Current fair prices</h2>
+<p class="muted">The fair price assumes that recent weather does not persist and that weather in the next period is normal for the time of year. The 14-day spot average is the price a market anchored on recent spot would move towards.</p>
+<table><thead><tr><th>Contract</th><th>TradingView symbol</th><th>Fair price</th><th>Last 14 days' spot</th><th>Market quote</th><th>Unit</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table>
 <p style="margin-top:12px"><a class="btn" href="{EDIT_URL}">Enter market prices</a></p>
-<p class="muted">Opens quotes.json on GitHub: type the prices you see into "price", then <b>Commit changes</b>. A run starts within a minute or two; refresh this page after ~3 minutes.</p></div>
+<p class="muted">Opens quotes.json on GitHub. Market prices are entered in "price" and saved with <b>Commit changes</b>. A run starts within 1 to 2 minutes and this page updates after about 3 minutes.</p></div>
 <div class="card"><h2>Trades</h2><p class="muted">{settled} settled · total {money(total)} · power 1 MW baseload, gas 25,000 therms/day · costs £1/MWh and 0.5p/therm</p>
-<table><thead><tr><th>Contract</th><th>Decided (UTC)</th><th>Market quote</th><th>Our fair</th><th>Gap</th><th>Side</th><th>Status</th><th>Actual average</th><th>P&L</th></tr></thead>
-<tbody>{trades or '<tr><td colspan="9" class="muted">No trades yet - enter a quote to make the first one.</td></tr>'}</tbody></table></div>
-<div class="card"><h2>How our fair price has moved</h2><div class="chart"><canvas id="c"></canvas></div></div>
-<p class="muted">Paper trading only; trades settle against daily spot averages (Elexon APX index for power, National Gas SAP for gas), a stand-in for the futures' own settlement. Not financial advice.</p>
+<table><thead><tr><th>Contract</th><th>Decided (UTC)</th><th>Market quote</th><th>Fair</th><th>Gap</th><th>Side</th><th>Status</th><th>Actual average</th><th>P&L</th></tr></thead>
+<tbody>{trades or '<tr><td colspan="9" class="muted">No trades yet. The first trade is made when a quote is entered.</td></tr>'}</tbody></table></div>
+<div class="card"><h2>Fair price history</h2><div class="chart"><canvas id="c"></canvas></div></div>
+<p class="muted">Paper trading only. Trades settle against daily spot averages (Elexon APX index for power, National Gas SAP for gas) as a substitute for the futures settlement price. Not financial advice.</p>
 </main><script>
 const H = {json.dumps(hist)}; const names = Object.keys(H); const labels = [...new Set(names.flatMap(n => H[n].map(r => r[0])))].sort();
 const colors = ['#2563eb', '#e0662a', '#16a34a', '#9333ea'];

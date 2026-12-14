@@ -45,10 +45,10 @@ def _leaderboard() -> str:
                     f"{v['validation']['trades']} h</div></td>"
                     f"<td>{_money(ho['pnl_gbp']) if ho else '<span class=muted>not run</span>'}</td>"
                     f"<td><span class='badge {badge}'>{v['status']}</span></td><td>{v['reason']}</td></tr>")
-    return (f"<section><h2>Swarm leaderboard</h2><p>Competing versions of the strategy, built by separate agents and scored "
+    return (f"<section><h2>Variant comparison</h2><p>Variants of the strategy were built independently and scored "
             f"the same way (10 MW, £{C.COST_GBP_MWH:.0f}/MWh cost). Ranked by validation Sharpe. {b['rule']}</p>"
             "<table><tr><th>Variant</th><th>Train P&amp;L</th><th>Validation P&amp;L</th><th>Hold-out</th>"
-            f"<th>Status</th><th>Why</th></tr>{''.join(rows)}</table></section>")
+            f"<th>Status</th><th>Reason</th></tr>{''.join(rows)}</table></section>")
 
 
 def build(r: dict) -> str:
@@ -77,26 +77,26 @@ def build(r: dict) -> str:
 {_style()}</head><body><main>
 <p class="muted"><a href="index.html">All strategies</a> · <a href="weather-fade.html">Weather fade research</a> · <a href="weather-fade-forward.html">Forward weather fade</a></p>
 <h1>Day-ahead weather fade</h1>
-<p class="lead">Does the GB day-ahead auction over-price extreme, uncertain wind forecasts? When this morning's wind forecast
-is in the extreme 10% and the weather models disagree, fade it: sell day-ahead on calm days, buy on windy days, and close the
-position in the intraday market. A swarm of competing variants then tried other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
+<p class="lead">This page tests whether the GB day-ahead auction over-prices extreme and uncertain wind forecasts. When the morning wind forecast
+is in the extreme 10% and the weather models disagree, the rule fades it: it sells day-ahead on calm days, buys on windy days and closes the
+position in the intraday market. Further variants then tested other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
 
 {_leaderboard()}
-<h2 style="margin-top:28px">The original rule in detail</h2>
+<h2 style="margin-top:28px">Baseline rule</h2>
 <section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">{tiles}</div></section>
 
 <section><h2>Is there an edge?</h2>
 <div class="finding">Average intraday minus day-ahead price, all hours, grouped by how extreme the morning wind forecast was
-(1 = calmest 10%, 10 = windiest 10%). If the market over-priced extremes, decile 1 would be clearly negative and decile 10
-clearly positive. A fade needs more than £{C.COST_GBP_MWH:.0f}/MWh to pay its costs.</div>
+(1 = calmest 10%, 10 = windiest 10%). If the market over-priced extremes, decile 1 would be negative and decile 10
+positive. A fade requires more than £{C.COST_GBP_MWH:.0f}/MWh to cover its costs.</div>
 <div class="chart"><canvas id="c_thesis"></canvas></div></section>
 
-<section><h2>Cumulative P&amp;L</h2><p class="muted">After costs, by delivery day. Training runs to {C.TRAIN_END}, validation to {C.VALID_END} (hover for the period).
-The hold-out (after {C.VALID_END}) is not shown: it is kept for the final test.</p>
+<section><h2>Cumulative P&amp;L</h2><p class="muted">After costs, by delivery day. Training runs to {C.TRAIN_END}, validation to {C.VALID_END} (hover to show the period).
+The hold-out (after {C.VALID_END}) is not shown because it is reserved for the final test.</p>
 <div class="chart"><canvas id="c_equity"></canvas></div></section>
 
 <section><h2>Where the P&amp;L comes from</h2><div class="two">
-<div><h3>By how extreme the forecast was</h3><div class="chart"><canvas id="c_bucket"></canvas></div></div>
+<div><h3>By forecast extremity</h3><div class="chart"><canvas id="c_bucket"></canvas></div></div>
 <div><h3>By side</h3><div class="chart"><canvas id="c_side"></canvas></div></div>
 <div><h3>By hour of day (UK)</h3><div class="chart"><canvas id="c_hour"></canvas></div></div>
 <div><h3>By month</h3><div class="chart"><canvas id="c_month"></canvas></div></div></div></section>

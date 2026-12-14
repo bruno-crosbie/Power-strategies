@@ -48,20 +48,20 @@ def build() -> str:
 {_style()}</head><body><main>
 <p class="muted"><a href="index.html">All strategies</a> · <a href="weather-fade-day-ahead.html">Day-ahead weather fade</a> ·
 <a href="weather-fade.html">Weather fade research</a></p>
-<h1>Forward weather fade: swarm against real quotes</h1>
-<p class="lead">Do GB quarterly power and gas forwards over-react to recent weather and recent spot prices? Variants built by
-separate agents trade Ofgem's weekly forward prices, deciding each Sunday with data public by then, marked to market weekly.
-Sizes: 10 MW baseload power and 15,000 therms/day gas for a quarter. Costs £1/MWh and 0.5p/therm round trip. Paper only.</p>
-<div class="finding"><b>Result:</b> no weather variant shows a robust edge. Only two of nine passed validation, and on the
-untouched hold-out the non-weather control lost heavily while the best weather rule roughly broke even.</div>
-<section><h2>Leaderboard</h2><p class="muted">Train {p['train']} · validation {p['validation']} · hold-out {p['holdout']}.
-{b['rule']}</p><table><tr><th>Variant</th><th>Train</th><th>Validation</th><th>Hold-out</th><th>Status</th><th>Why</th></tr>
+<h1>Forward weather fade: variants against real quotes</h1>
+<p class="lead">This page tests whether GB quarterly power and gas forwards over-react to recent weather and recent spot prices. Independently built variants
+trade Ofgem's weekly forward prices. Each decision is made on Sunday with data public at that time, and positions are marked to market weekly.
+Sizes: 10 MW baseload power and 15,000 therms/day of gas for one quarter. Costs £1/MWh and 0.5p/therm round trip. Paper trading only.</p>
+<div class="finding"><b>Result:</b> no weather variant shows a robust edge. Two of nine variants passed validation. On the
+untouched hold-out the non-weather control lost heavily and the best weather rule approximately broke even.</div>
+<section><h2>Variant comparison</h2><p class="muted">Train {p['train']} · validation {p['validation']} · hold-out {p['holdout']}.
+{b['rule']}</p><table><tr><th>Variant</th><th>Train</th><th>Validation</th><th>Hold-out</th><th>Status</th><th>Reason</th></tr>
 {rows}</table></section>
 <section><h2>Finalists: cumulative P&amp;L, all periods</h2><p class="muted">Hold-out starts 2025-01-01. Each finalist was
-scored on the hold-out once.</p><div class="chart"><canvas id="c"></canvas></div></section>
+scored on the hold-out once only.</p><div class="chart"><canvas id="c"></canvas></div></section>
 <section><h2>Data</h2><p>Forward prices: Ofgem wholesale market indicators, "forward delivery contracts - weekly average",
-Ofgem analysis of broker data (volume-weighted quarterly contracts; Ofgem does not say which quarter each week, so contract
-rolls may add jumps). Spot, wind and temperature: Elexon Insights API. Code: weather-fade/forward.</p></section>
+Ofgem analysis of broker data (volume-weighted quarterly contracts). Ofgem does not state which quarter is quoted each week, so contract
+rolls may introduce jumps. Spot, wind and temperature: Elexon Insights API. Code: weather-fade/forward.</p></section>
 </main><script>
 const C = {json.dumps(curves)};
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();

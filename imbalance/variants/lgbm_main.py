@@ -14,7 +14,7 @@ PARAMS = dict(n_estimators=500, max_depth=6, num_leaves=31, learning_rate=0.05, 
 
 class LGBMMain:
     name = "lgbm_main"
-    idea = "Gradient-boosted trees on system state, forecast errors, NESO's indicated imbalance and calendar."
+    idea = "Gradient-boosted trees on system state, forecast errors, NESO indicated imbalance and calendar features."
     threshold = 10.0
 
     def fit(self, train):

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 NAME = "recent_weather_fade"
-THESIS = "After a calm or cold fortnight the forward over-prices that weather carrying on, so sell it (and buy after windy or mild spells)."
+THESIS = "After a calm or cold fortnight the forward over-prices that weather persisting. Sells the forward, and buys after windy or mild spells."
 
 
 def positions(df: pd.DataFrame) -> pd.DataFrame:
