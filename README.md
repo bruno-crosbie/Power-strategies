@@ -10,6 +10,10 @@ The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas 
 weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:
 https://bruno-crosbie.github.io/Power-strategies/weather-fade.html
 
+## Imbalance strategy (swarm)
+The [`imbalance/`](imbalance/) folder pits seven models against each other on 2024 to 2026 Elexon data, keeps the one that survives a locked
+2026 test, and paper-trades it live every 30 minutes. Dashboard: https://bruno-crosbie.github.io/Power-strategies/imbalance.html
+
 ## How a trade works
 Each trade is 1 MW for one half-hour settlement period, entered at the Elexon market index price (MID) and settled at the
 system imbalance price (SIP): P&L = position × (SIP − MID) × 0.5 MWh, less an assumed £2/MWh cost. Decisions use only data

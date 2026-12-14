@@ -1,0 +1,48 @@
+name: Imbalance paper trade
+
+on:
+  schedule:
+    - cron: "8,38 * * * *"    # every 30 min: decide the half-hour starting 60-90 min ahead, settle old ones
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: imbalance
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r imbalance/requirements.txt
+
+      - name: Restore downloaded Elexon history
+        uses: actions/cache@v4
+        with:
+          path: imbalance/data
+          key: imbalance-data-${{ github.run_id }}
+          restore-keys: imbalance-data-
+
+      - name: Decide, settle and rebuild dashboard
+        working-directory: imbalance
+        run: python live.py
+
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imbalance/results/live_trades.csv docs/imbalance.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Imbalance paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
