@@ -58,6 +58,8 @@ def _cached(name, fetch_month):
         out.append(pd.read_parquet(f))
         print(name, f"{m:%Y-%m}", len(out[-1]), flush=True)
     df = pd.concat(out, ignore_index=True)
+    keys = ["publish", "target"] if "publish" in df.columns else ["start"]
+    df = df.drop_duplicates(keys, keep="last").sort_values(keys)   # month windows overlap by one period
     df.to_parquet(DATA / f"{name}.parquet")
     return df
 
@@ -133,8 +135,40 @@ def imbalngc(a, b):
     return _vintages("IMBALNGC", "imbalance", a, b, 8, {"boundary": "N"})
 
 
-SOURCES = {"system_prices": system_prices, "mid": mid, "wind_outturn": wind_outturn, "demand_outturn": demand_outturn,
-           "windfor": windfor, "ndf": ndf, "imbalngc": imbalngc}
+COLUMNS = {"system_prices": ["start", "sip", "niv"], "mid": ["start", "mid", "mid_vol"], "wind_outturn": ["start", "wind"],
+           "demand_outturn": ["start", "demand"], "windfor": ["publish", "target", "value"], "ndf": ["publish", "target", "value"],
+           "imbalngc": ["publish", "target", "value"]}
+
+
+def _safe(name, fn):
+    """An empty API answer (e.g. a day not yet published) becomes an empty frame, not a crash."""
+    def run(a, b):
+        try:
+            return fn(a, b)
+        except (KeyError, AttributeError):
+            return pd.DataFrame(columns=COLUMNS[name])
+    return run
+
+
+SOURCES = {n: _safe(n, f) for n, f in {"system_prices": system_prices, "mid": mid, "wind_outturn": wind_outturn,
+           "demand_outturn": demand_outturn, "windfor": windfor, "ndf": ndf, "imbalngc": imbalngc}.items()}
+
+
+def refresh(days=4):
+    """Live mode: re-download the last few days of every source and merge into the history files.
+    If a history file is missing (fresh machine), download the full history first."""
+    now = pd.Timestamp.now(tz="UTC")
+    a, b = (now - pd.Timedelta(days=days)).floor("D"), END
+    for name, fn in SOURCES.items():
+        path = DATA / f"{name}.parquet"
+        if not path.exists():
+            _cached(name, fn)
+        old = pd.read_parquet(path)
+        new = fn(a, b)
+        keys = ["publish", "target"] if "publish" in new.columns else ["start"]
+        df = pd.concat([old, new], ignore_index=True).drop_duplicates(keys, keep="last").sort_values(keys)
+        df.to_parquet(path)
+        print("refreshed", name, len(new), flush=True)
 
 
 def load(name):

@@ -1,0 +1,6 @@
+pandas==3.0.5
+numpy
+requests
+pyarrow
+scikit-learn
+lightgbm

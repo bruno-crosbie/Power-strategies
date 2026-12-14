@@ -11,10 +11,10 @@ for p in (DATA / "parts", RESULTS):
 
 # ---------------------------------------------------------------- history window and split
 START = pd.Timestamp("2024-01-01", tz="UTC")
-END = pd.Timestamp("2026-12-01", tz="UTC")
+END = max(pd.Timestamp("2026-12-01", tz="UTC"), pd.Timestamp.now(tz="UTC").ceil("D") + pd.Timedelta(days=1))  # data runs up to tomorrow
 TRAIN_END = pd.Timestamp("2025-07-01", tz="UTC")    # train: Jan 2024 - Jun 2025
 VALID_END = pd.Timestamp("2026-01-01", tz="UTC")    # validation: Jul - Dec 2025 (ranking and tuning)
-TEST_END = END                                        # test: Jan - Nov 2026 (locked, run once)
+TEST_END = pd.Timestamp("2026-12-01", tz="UTC")     # test: Jan - Nov 2026 (locked, run once)
 
 # ---------------------------------------------------------------- trade model
 DECISION_LEAD = pd.Timedelta(minutes=90)   # decide 90 min before the period starts
