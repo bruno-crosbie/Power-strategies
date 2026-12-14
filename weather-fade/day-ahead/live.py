@@ -105,7 +105,10 @@ def main():
     if "--no-download" not in sys.argv:
         download()
     df = features3.build()
-    ledger = pd.read_csv(LEDGER, dtype={"delivery_day": str}) if LEDGER.exists() else pd.DataFrame(columns=COLS)
+    text = {"model": "object", "delivery_day": "object", "hour": "object", "decided_at_utc": "object",
+            "inputs_cutoff_uk": "object", "settled_at_utc": "object"}
+    ledger = pd.read_csv(LEDGER, dtype=text) if LEDGER.exists() else pd.DataFrame(columns=COLS)
+    ledger = ledger.astype(text)            # empty settlement columns must stay text, not float
     ledger = settle(decide(df, ledger))
     ledger.to_csv(LEDGER, index=False)
     s = summary(ledger)
