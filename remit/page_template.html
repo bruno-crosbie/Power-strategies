@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB REMIT outage strategy</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#16191d;--muted:#646b75;--border:#e3e6ea;--grid:rgba(0,0,0,.06);
+ --pos:#15803d;--neg:#dc2626;--s1:#2563eb;--s2:#e0662a;--base:#64748b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#171b21;--text:#e8eaed;--muted:#9aa3ad;
+ --border:#262c34;--grid:rgba(255,255,255,.07);--pos:#4ade80;--neg:#f87171;--s1:#3b82f6;--s2:#ea580c;--base:#94a3b8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:30px 0 10px}
+a{color:var(--s1)}.sub{color:var(--muted);font-size:13px}.muted{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:12px}
+.chart{position:relative;height:300px}.chart.short{height:240px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right}.tag{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;border:1px solid var(--border)}
+.kept{border-color:var(--pos);color:var(--pos)}.cut{color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px;vertical-align:baseline}
+.toggle button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:4px 12px;margin-right:6px;cursor:pointer;font:inherit}
+.toggle button.on{border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1)}
+.scroll{overflow-x:auto}
+</style></head><body><main>
+<p class="sub"><a href="index.html">← All strategies</a></p>
+<h1>REMIT outage strategy (GB power)</h1>
+<p class="sub">Paper trading only, no real money. Updated <span id="upd"></span>. Last data run: <span id="lastrun"></span>.</p>
+<div class="card" style="margin-top:12px">When a GB power station trips, its owner must publish a REMIT message within about an hour.
+Less supply should lift prices for the hours affected. The strategy buys power for those hours, but only when it expects the rise to beat
+what the market had already priced in. P&amp;L per MWh = settled half-hourly price (Elexon MID) &minus; a shared "fair price before the news" model &minus; £2/MWh cost.
+Because free data cannot show the exact price at the minute of the message, every figure is also shown with extra slippage.</div>
+
+<h2>Live paper trading, since 1 Dec 2026</h2>
+<div class="tiles" id="livetiles"></div>
+<div class="card" style="margin-top:12px"><div class="chart short"><canvas id="liveCurve"></canvas></div>
+<p class="sub" id="livenote"></p></div>
+
+<h2>Swarm leaderboard</h2>
+<p class="sub">Nine competing variants were built by separate agents, trained on 2021&ndash;2023 and ranked on 2024 by one shared scorer. Variants that lost money in 2024 or rarely traded were cut.</p>
+<div class="grid2">
+<div class="card"><div class="label">2024 P&amp;L by variant, best case (£)</div><div class="chart"><canvas id="boardChart"></canvas></div></div>
+<div class="card scroll"><table id="board"></table></div>
+</div>
+
+<h2>Backtest, out of sample</h2>
+<div class="tiles" id="bttiles"></div>
+<div class="card" style="margin-top:12px"><div class="chart"><canvas id="btCurve"></canvas></div>
+<p class="sub">Cumulative P&amp;L before slippage. 2024 was the ranking year. Jan 2025 &ndash; Nov 2026 was the locked test, opened once for the round 1 survivor (E). Variant I came from round 2, after the test was used, so its clean test is live trading.</p></div>
+
+<h2>Where the value comes from</h2>
+<div class="toggle" id="wtoggle"></div>
+<p class="sub" id="wnote"></p>
+<div class="grid2">
+<div class="card"><div class="label">By fuel of the unit that tripped</div><div class="chart short"><canvas id="wFuel"></canvas></div></div>
+<div class="card"><div class="label">By MW lost</div><div class="chart short"><canvas id="wSize"></canvas></div></div>
+<div class="card"><div class="label">By day-ahead margin (tightness)</div><div class="chart short"><canvas id="wMargin"></canvas></div></div>
+<div class="card"><div class="label">By hour of entry (UK time)</div><div class="chart short"><canvas id="wHour"></canvas></div></div>
+</div>
+
+<h2>Live trade log</h2>
+<div class="toggle" id="ltoggle"></div>
+<div class="card scroll" style="margin-top:8px"><table id="log"></table></div>
+
+<h2>Parameters and method</h2>
+<div class="grid2">
+<div class="card"><b>E. Tight-system filter</b><br>After an unplanned outage of 500 MW or more, if the day-ahead margin is below 5,000 MW and net demand above 22,000 MW
+during peak (16:00&ndash;19:30) or weekday daytime, buy 25 MW for 6 hours (shorter if the outage ends first). No model: rules picked from 50 combinations on 2021&ndash;22 and 2023.</div>
+<div class="card"><b>I. Robust outage-only ML</b><br>A shallow LightGBM model (depth 2, at least 400 events per leaf) scores each unplanned outage over 100 MW from outage features (MW lost, fuel, share of unit lost, publish delay, duration, other capacity already out vs its 30-day normal) and tightness (margin, net demand, wind vs normal, time of day). No price features. The top 5% of scores are traded: 25 MW for 1.5 hours.</div>
+<div class="card"><b>Shared rules</b><br>Entry at the first half-hour starting 15+ minutes after the message. Cost £2/MWh. Max 50 MW open. £10,000 daily loss limit. Features use only forecasts published before 09:00 UTC the day before delivery, and only REMIT revisions published before the decision.</div>
+<div class="card"><b>Data (all free, Elexon Insights API, no key)</b><br>REMIT messages (325,000 since 2021), Market Index Data (APX) half-hourly prices, system prices, and as-issued wind (WINDFOR), demand (NDF) and margin (OCNMFD) forecasts. Code: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/remit">remit/</a>.</div>
+</div>
+</main>
+<script>
+const D = __DATA__;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = {E: css('--s1'), I: css('--s2')}, POS = css('--pos'), NEG = css('--neg'), GRID = css('--grid'), MUTED = css('--muted');
+Chart.defaults.color = MUTED; Chart.defaults.font.family = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+const gbp = v => (v < 0 ? '−£' : '£') + Math.abs(Math.round(v)).toLocaleString('en-GB');
+const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+document.getElementById('upd').textContent = D.updated;
+document.getElementById('lastrun').textContent = D.last_run ? D.last_run.replace('T', ' ') + ' UTC' : 'not yet';
+const scales = (xType) => ({x: {type: xType || 'category', grid: {display: false}, ticks: {maxTicksLimit: 8}}, y: {grid: {color: GRID}, ticks: {callback: v => gbp(v)}}});
+const tipPnl = {callbacks: {label: c => `${c.dataset.label}: ${gbp(c.parsed.y ?? c.parsed.x)}`}};
+// live tiles
+let lt = '';
+for (const k of Object.keys(D.names)) {
+  const s = D.live[k].summary || {}, a = s.slip0 || {}, b = s.slip3 || {};
+  lt += `<div class="card"><div class="label"><span class="dot" style="background:${C[k]}"></span>${k}. ${D.names[k]}</div>
+  <div class="big ${cls(a.pnl_gbp)}">${gbp(a.pnl_gbp || 0)}</div><div class="sub">${a.trades || 0} trades · £3 slippage: <span class="${cls(b.pnl_gbp)}">${gbp(b.pnl_gbp || 0)}</span></div></div>`;
+}
+document.getElementById('livetiles').innerHTML = lt;
+const n0 = Object.values(D.live).reduce((s, v) => s + ((v.summary.slip0 || {}).trades || 0), 0);
+document.getElementById('livenote').textContent = `${n0} live trades so far. Roughly three months (about 35 trades for I) are needed before the result means anything.`;
+function lineChart(id, series) {
+  const days = [...new Set(Object.values(series).flat().map(p => p[0]))].sort();
+  new Chart(document.getElementById(id), {type: 'line', data: {labels: days, datasets: Object.entries(series).map(([k, pts]) => {
+      const m = Object.fromEntries(pts); let last = null;
+      return {label: `${k}. ${D.names[k]}`, data: days.map(d => (d in m ? (last = m[d]) : last)), borderColor: C[k], backgroundColor: C[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, spanGaps: true, stepped: true};
+    })}, options: {maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, plugins: {tooltip: tipPnl, legend: {labels: {boxWidth: 10, boxHeight: 10}}}, scales: scales()}});
+}
+lineChart('liveCurve', Object.fromEntries(Object.keys(D.names).map(k => [k, D.live[k].curve])));
+lineChart('btCurve', D.hist_curve);
+// leaderboard
+const board = [...D.board].sort((a, b) => b.pnl - a.pnl);
+new Chart(document.getElementById('boardChart'), {type: 'bar', data: {labels: board.map(r => `${r.id}. ${r.name}`),
+  datasets: [{label: '2024 P&L', data: board.map(r => r.pnl), backgroundColor: board.map(r => r.pnl >= 0 ? POS : NEG), borderRadius: 4, barPercentage: .7}]},
+  options: {indexAxis: 'y', maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => { const r = board[c.dataIndex]; return [`Best case: ${gbp(r.pnl)}`, `£3 slippage: ${gbp(r.pnl_s3)}`, `${r.trades} trades`]; }}}},
+  scales: {x: {grid: {color: GRID}, ticks: {callback: v => gbp(v)}}, y: {grid: {display: false}}}}});
+document.getElementById('board').innerHTML = '<tr><th>Variant</th><th class="n">Round</th><th class="n">Trades</th><th class="n">Best case</th><th class="n">£3 slip</th><th>Verdict</th></tr>' +
+  board.map(r => `<tr><td><b>${r.id}. ${r.name}</b><br><span class="sub">${r.idea}${r.price === 'ssp' ? ' (scored at system price)' : ''}</span></td><td class="n">${r.round}</td><td class="n">${r.trades}</td>
+  <td class="n ${cls(r.pnl)}">${gbp(r.pnl)}</td><td class="n ${cls(r.pnl_s3)}">${gbp(r.pnl_s3)}</td><td><span class="tag ${r.status === 'Kept' ? 'kept' : 'cut'}">${r.status}</span><br><span class="sub">${r.why}</span></td></tr>`).join('');
+// backtest tiles
+const S = D.summary, bt = [['E', 'val', '2024'], ['E', 'test', 'Locked test 2025–26'], ['I', 'val', '2024']];
+document.getElementById('bttiles').innerHTML = bt.map(([k, p, lab]) => { const r = S[k][p]; return `<div class="card"><div class="label"><span class="dot" style="background:${C[k]}"></span>${k} · ${lab}</div>
+  <div class="big ${cls(r[0].pnl_gbp)}">${gbp(r[0].pnl_gbp)}</div><div class="sub">${r[0].trades} trades · £${r[0].gbp_per_mwh}/MWh · hit ${(r[0].hit_rate * 100).toFixed(0)}%<br>£3 slippage: <span class="${cls(r[3].pnl_gbp)}">${gbp(r[3].pnl_gbp)}</span> · £5: <span class="${cls(r[5].pnl_gbp)}">${gbp(r[5].pnl_gbp)}</span></div></div>`; }).join('');
+// where value
+const charts = {};
+function bars(id, rows, labels) {
+  if (charts[id]) charts[id].destroy();
+  const vals = rows.map(r => r[1]), ns = rows.map(r => r[2]);
+  charts[id] = new Chart(document.getElementById(id), {type: 'bar', data: {labels: labels || rows.map(r => r[0]), datasets: [{label: 'P&L', data: vals, backgroundColor: vals.map(v => v >= 0 ? POS : NEG), borderRadius: 4, barPercentage: .7}]},
+    options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => `${gbp(c.parsed.y)}${ns[c.dataIndex] !== undefined ? ' · ' + ns[c.dataIndex] + ' trades' : ''}`}}}, scales: scales()}});
+}
+function showWhere(k) {
+  const w = D.where[k] || {};
+  document.getElementById('wnote').textContent = k === 'E' ? 'Variant E, 2024 plus locked test 2025–26, P&L before slippage.' : 'Variant I, 2024 only (its backtest period), P&L before slippage.';
+  bars('wFuel', w.fuel || []); bars('wSize', w.size || []); bars('wMargin', w.margin || []);
+  bars('wHour', (w.hour || []).map((v, h) => [String(h).padStart(2, '0'), v]));
+  document.querySelectorAll('#wtoggle button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+}
+function showLog(k) {
+  const r = D.live[k].recent;
+  document.getElementById('log').innerHTML = r.length ? '<tr><th>Entry (UK)</th><th>Unit</th><th>Fuel</th><th class="n">MW lost</th><th class="n">Size MW</th><th class="n">Half-hours</th><th class="n">£/MWh</th><th class="n">P&amp;L</th></tr>' +
+    r.map(x => `<tr><td>${x.entry}</td><td>${x.unit}</td><td>${x.fuel}</td><td class="n">${x.mw_lost}</td><td class="n">${x.size}</td><td class="n">${x.hh}</td><td class="n ${cls(x.gbp_mwh)}">${x.gbp_mwh}</td><td class="n ${cls(x.pnl)}">${gbp(x.pnl)}</td></tr>`).join('')
+    : '<tr><td class="muted">No live trades yet.</td></tr>';
+  document.querySelectorAll('#ltoggle button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+}
+for (const [id, fn] of [['wtoggle', showWhere], ['ltoggle', showLog]]) {
+  const el = document.getElementById(id);
+  el.innerHTML = Object.keys(D.names).map(k => `<button data-k="${k}"><span class="dot" style="background:${C[k]}"></span>${k}. ${D.names[k]}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => fn(b.dataset.k));
+}
+showWhere('E'); showLog('I');
+</script></body></html>

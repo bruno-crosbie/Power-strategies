@@ -1,0 +1,8 @@
+{
+ "lost_min": 600,
+ "margin_filter": 3000.0,
+ "margin_tight": 3000.0,
+ "sizing": "flat",
+ "horizon": 12.0,
+ "stop_at_event_end": true
+}

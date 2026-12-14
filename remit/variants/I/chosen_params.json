@@ -1,0 +1,8 @@
+{
+ "kind": "lgb",
+ "H": 1.5,
+ "demean": true,
+ "min_lost": 100,
+ "q": 0.95,
+ "short": false
+}

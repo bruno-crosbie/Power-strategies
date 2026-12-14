@@ -1,0 +1,26 @@
+{
+ "slip0": {
+  "period": "live",
+  "trades": 4,
+  "pnl_gbp": 7489,
+  "gbp_per_mwh": 18.72,
+  "hit_rate": 0.75,
+  "sharpe_ann": 0.29,
+  "max_drawdown_gbp": -5811,
+  "worst_day_gbp": -5811,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0
+ },
+ "slip3": {
+  "period": "live",
+  "trades": 4,
+  "pnl_gbp": 6289,
+  "gbp_per_mwh": 15.72,
+  "hit_rate": 0.75,
+  "sharpe_ann": 0.26,
+  "max_drawdown_gbp": -6261,
+  "worst_day_gbp": -6261,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "board": [
+  {
+   "id": "A",
+   "name": "Rule of thumb",
+   "round": 1,
+   "idea": "Ridge regression on MW lost x tightness",
+   "status": "Cut",
+   "why": "Never fired in 2024: lower prices kept every predicted edge under the threshold",
+   "price": "mid",
+   "trades": 0,
+   "pnl": 0.0,
+   "pnl_s3": 0.0,
+   "gbp_mwh": 0,
+   "hit": 0,
+   "sharpe": 0
+  },
+  {
+   "id": "B",
+   "name": "Boosted trees",
+   "round": 1,
+   "idea": "Two-stage LightGBM on outage, tightness and price features",
+   "status": "Cut",
+   "why": "Sharpe 3.4 in-sample, -3.2 in 2024: learned baseline errors, not outages",
+   "price": "mid",
+   "trades": 65,
+   "pnl": -97164,
+   "pnl_s3": -120264,
+   "gbp_mwh": -12.62,
+   "hit": 0.231,
+   "sharpe": -3.12
+  },
+  {
+   "id": "C",
+   "name": "Lookup table",
+   "round": 1,
+   "idea": "Average past impact by fuel, size and time of day",
+   "status": "Cut",
+   "why": "No bucket cleared its hurdle in 2024",
+   "price": "mid",
+   "trades": 0,
+   "pnl": 0.0,
+   "pnl_s3": 0.0,
+   "gbp_mwh": 0,
+   "hit": 0,
+   "sharpe": 0
+  },
+  {
+   "id": "D",
+   "name": "Classifier",
+   "round": 1,
+   "idea": "Calibrated LightGBM: chance the move beats costs",
+   "status": "Cut",
+   "why": "Confidence flipped in 2024: 0.5-0.6 picks hit only 7%",
+   "price": "mid",
+   "trades": 75,
+   "pnl": -40984,
+   "pnl_s3": -46901,
+   "gbp_mwh": -20.78,
+   "hit": 0.147,
+   "sharpe": -2.44
+  },
+  {
+   "id": "E",
+   "name": "Tight-system filter",
+   "round": 1,
+   "idea": "500 MW+ trip, margin < 5 GW, net demand > 22 GW, daytime: buy 25 MW for 6 h",
+   "status": "Kept",
+   "why": "Profitable in 2024; locked test broke even, live paper",
+   "price": "mid",
+   "trades": 65,
+   "pnl": 24017,
+   "pnl_s3": 4705,
+   "gbp_mwh": 3.73,
+   "hit": 0.462,
+   "sharpe": 0.76
+  },
+  {
+   "id": "F",
+   "name": "Big single units",
+   "round": 2,
+   "idea": "600 MW+ trip of one unit, fresh message, low margin",
+   "status": "Cut",
+   "why": "2021-23 profit came from one GBP 137k trade; lost in 2024",
+   "price": "mid",
+   "trades": 18,
+   "pnl": -25897,
+   "pnl_s3": -37372,
+   "gbp_mwh": -6.77,
+   "hit": 0.333,
+   "sharpe": -1.54
+  },
+  {
+   "id": "G",
+   "name": "Early-return short",
+   "round": 2,
+   "idea": "Short when a unit comes back sooner than announced (and long on extensions)",
+   "status": "Cut",
+   "why": "Early returns already priced in; lost in 2024",
+   "price": "mid",
+   "trades": 116,
+   "pnl": -48495,
+   "pnl_s3": -101145,
+   "gbp_mwh": -2.76,
+   "hit": 0.397,
+   "sharpe": -1.74
+  },
+  {
+   "id": "H",
+   "name": "System-price exit",
+   "round": 2,
+   "idea": "Value outage trades at the imbalance price",
+   "status": "Cut",
+   "why": "Training edge came from 2021-22 price spikes; lost in 2024",
+   "price": "ssp",
+   "trades": 824,
+   "pnl": -102428,
+   "pnl_s3": -197173,
+   "gbp_mwh": -3.12,
+   "hit": 0.456,
+   "sharpe": -1.85
+  },
+  {
+   "id": "I",
+   "name": "Robust outage-only ML",
+   "round": 2,
+   "idea": "Shallow trees on outage and tightness features only; trade top 5%: 25 MW for 1.5 h",
+   "status": "Kept",
+   "why": "Positive in 2022, 2023 walk-forward and 2024; live paper",
+   "price": "mid",
+   "trades": 124,
+   "pnl": 13687,
+   "pnl_s3": 2175,
+   "gbp_mwh": 3.57,
+   "hit": 0.629,
+   "sharpe": 1.25
+  }
+ ],
+ "summary": {
+  "E": {
+   "val": {
+    "0": {
+     "period": "val",
+     "trades": 65,
+     "pnl_gbp": 24017,
+     "gbp_per_mwh": 3.73,
+     "hit_rate": 0.462,
+     "sharpe_ann": 0.76,
+     "max_drawdown_gbp": -19669,
+     "worst_day_gbp": -4909,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 0
+    },
+    "3": {
+     "period": "val",
+     "trades": 65,
+     "pnl_gbp": 4705,
+     "gbp_per_mwh": 0.73,
+     "hit_rate": 0.354,
+     "sharpe_ann": 0.15,
+     "max_drawdown_gbp": -24807,
+     "worst_day_gbp": -5659,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 3
+    },
+    "5": {
+     "period": "val",
+     "trades": 65,
+     "pnl_gbp": -8170,
+     "gbp_per_mwh": -1.27,
+     "hit_rate": 0.292,
+     "sharpe_ann": -0.27,
+     "max_drawdown_gbp": -28232,
+     "worst_day_gbp": -6159,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 5
+    }
+   },
+   "test": {
+    "0": {
+     "period": "test",
+     "trades": 161,
+     "pnl_gbp": -10000,
+     "gbp_per_mwh": -0.72,
+     "hit_rate": 0.491,
+     "sharpe_ann": -0.17,
+     "max_drawdown_gbp": -50994,
+     "worst_day_gbp": -16496,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 0
+    },
+    "3": {
+     "period": "test",
+     "trades": 160,
+     "pnl_gbp": -44371,
+     "gbp_per_mwh": -3.24,
+     "hit_rate": 0.431,
+     "sharpe_ann": -0.78,
+     "max_drawdown_gbp": -62774,
+     "worst_day_gbp": -15905,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 3
+    },
+    "5": {
+     "period": "test",
+     "trades": 160,
+     "pnl_gbp": -71796,
+     "gbp_per_mwh": -5.24,
+     "hit_rate": 0.394,
+     "sharpe_ann": -1.23,
+     "max_drawdown_gbp": -89099,
+     "worst_day_gbp": -16755,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 5
+    }
+   }
+  },
+  "I": {
+   "val": {
+    "0": {
+     "period": "val",
+     "trades": 124,
+     "pnl_gbp": 13687,
+     "gbp_per_mwh": 3.57,
+     "hit_rate": 0.629,
+     "sharpe_ann": 1.25,
+     "max_drawdown_gbp": -7412,
+     "worst_day_gbp": -2366,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 0
+    },
+    "3": {
+     "period": "val",
+     "trades": 124,
+     "pnl_gbp": 2175,
+     "gbp_per_mwh": 0.57,
+     "hit_rate": 0.556,
+     "sharpe_ann": 0.21,
+     "max_drawdown_gbp": -9699,
+     "worst_day_gbp": -3243,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 3
+    },
+    "5": {
+     "period": "val",
+     "trades": 124,
+     "pnl_gbp": -5500,
+     "gbp_per_mwh": -1.43,
+     "hit_rate": 0.508,
+     "sharpe_ann": -0.53,
+     "max_drawdown_gbp": -15163,
+     "worst_day_gbp": -3943,
+     "cost_gbp_per_mwh": 2.0,
+     "slippage_gbp_per_mwh": 5
+    }
+   }
+  }
+ },
+ "periods": {
+  "train": "2021-2023",
+  "rank": "2024",
+  "locked_test": "Jan 2025 - Nov 2026 (used once, by E)",
+  "live": "from 1 Dec 2026"
+ }
+}
