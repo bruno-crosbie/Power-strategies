@@ -8,7 +8,7 @@
  "variants": [
   {
    "name": "control_fwd_reversal",
-   "thesis": "CONTROL, no weather: the forward mean-reverts its own 3-week move, so sell after a rise and buy after a fall. Benchmark for whether weather variants add anything beyond generic price behaviour.",
+   "thesis": "CONTROL, no weather: assumes the forward mean-reverts its own 3-week move, so it sells after a rise and buys after a fall. Benchmark to test whether the weather variants add anything beyond generic price behaviour.",
    "train": {
     "pnl_gbp": 9307526.0,
     "active_weeks": 86,
@@ -44,7 +44,7 @@
   },
   {
    "name": "gas_cold_rally_fade",
-   "thesis": "A gas forward that rallied over the last month while it was cold has priced the cold too far ahead: sell it (buy after a mild-weather sell-off).",
+   "thesis": "A gas forward that rose over the last month during cold weather has extended the cold too far forward. Sells it, and buys after a fall in mild weather.",
    "train": {
     "pnl_gbp": 349296.0,
     "active_weeks": 15,
@@ -80,7 +80,7 @@
   },
   {
    "name": "fair_value_drift",
-   "thesis": "When the forward moves much more over a month than the weather-neutral spot level does, the excess is noise or weather over-reaction, so fade it.",
+   "thesis": "When the forward moves much more over a month than the weather-neutral spot level, the excess is treated as noise or weather over-reaction and faded.",
    "train": {
     "pnl_gbp": 5653284.0,
     "active_weeks": 35,
@@ -106,7 +106,7 @@
   },
   {
    "name": "fair_value_level",
-   "thesis": "The forward should sit at a stable premium to weather-neutral spot; when last week's forward is well above (below) that fair value relative to its recent premium, sell (buy) power.",
+   "thesis": "The forward is assumed to hold a stable premium to weather-neutral spot. When last week's forward is well above (below) that fair value relative to its recent premium, power is sold (bought).",
    "train": {
     "pnl_gbp": 5559154.0,
     "active_weeks": 65,
@@ -132,7 +132,7 @@
   },
   {
    "name": "ridge_weather_wf",
-   "thesis": "Weather anomalies, the spot-forward gap and forward momentum jointly predict next week's % forward move; a walk-forward ridge (refit weekly on past weeks only) trades the sign when the signal is strong.",
+   "thesis": "Weather anomalies, the spot-forward gap and forward momentum are used together to predict next week's % forward move. A walk-forward ridge regression (refitted weekly on past weeks only) trades the sign when the signal is strong.",
    "train": {
     "pnl_gbp": 2238464.0,
     "active_weeks": 45,
@@ -158,7 +158,7 @@
   },
   {
    "name": "ridge_noweather_wf",
-   "thesis": "CONTROL (weather ablation): the same walk-forward ridge as ridge_weather_wf but using only the spot-forward gap and forward momentum, to isolate what the weather inputs contribute.",
+   "thesis": "CONTROL (weather ablation): the same walk-forward ridge as ridge_weather_wf, using only the spot-forward gap and forward momentum, to isolate the contribution of the weather inputs.",
    "train": {
     "pnl_gbp": 1035134.0,
     "active_weeks": 45,
@@ -184,7 +184,7 @@
   },
   {
    "name": "recent_weather_fade",
-   "thesis": "After a calm or cold fortnight the forward over-prices that weather carrying on, so sell it (and buy after windy or mild spells).",
+   "thesis": "After a calm or cold fortnight the forward over-prices that weather persisting. Sells the forward, and buys after windy or mild spells.",
    "train": {
     "pnl_gbp": -10968703.0,
     "active_weeks": 61,
@@ -210,7 +210,7 @@
   },
   {
    "name": "winter_weather_gap_fade",
-   "thesis": "In winter, a strongly calm/cold (windy/mild) fortnight that has lifted (dropped) spot makes the forward over-price that weather persisting: sell (buy) it.",
+   "thesis": "In winter, a strongly calm/cold (windy/mild) fortnight that has raised (lowered) spot causes the forward to over-price that weather persisting. Sells (buys) the forward.",
    "train": {
     "pnl_gbp": 1303947.0,
     "active_weeks": 15,
@@ -236,7 +236,7 @@
   },
   {
    "name": "spot_anchor_gap_fade",
-   "thesis": "When recent spot sits unusually far above (below) the forward vs its normal gap, the forward has anchored on spot too much: sell (buy) and wait for reversion.",
+   "thesis": "When recent spot is unusually far above (below) the forward relative to its normal gap, the forward has anchored too strongly on spot. Sells (buys) and holds until reversion.",
    "train": {
     "pnl_gbp": 1268833.0,
     "active_weeks": 17,

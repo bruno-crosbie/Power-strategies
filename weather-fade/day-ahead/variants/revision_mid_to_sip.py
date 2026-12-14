@@ -32,7 +32,7 @@ import pandas as pd
 from config import TRAIN_END, TZ
 
 NAME = "revision_mid_to_sip"
-THESIS = "Intraday over-reacts to wind-forecast runs published after the auction; buy/sell at MID, settle at imbalance."
+THESIS = "Intraday over-reacts to wind forecast runs published after the auction. Trades at MID and settles at the imbalance price."
 
 TOP_FRACTION = 0.05       # chosen on train
 DIRECTION = +1            # +1 = follow the revision (chosen on train)

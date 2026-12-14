@@ -29,46 +29,46 @@ th{color:var(--muted);font-weight:500;font-size:12px}td.n,th.n{text-align:right;
 
 <div class="card lead" id="lead"></div>
 
-<h2>Chosen model on the locked test (Jan to Nov 2026): <span id="chosen"></span></h2>
+<h2>Retained model on the locked test (Jan to Nov 2026): <span id="chosen"></span></h2>
 <div class="tiles" id="tiles"></div>
 
 <div id="livewrap"></div>
 
-<h2>The swarm: seven variants, ranked on validation, then cut</h2>
+<h2>Variant comparison: seven variants ranked on validation</h2>
 <p class="sub" id="rule"></p>
 <div class="card scroll"><table id="board"><thead><tr><th>Variant</th><th>Status</th><th>Idea</th>
 <th class="n">Valid P&amp;L £</th><th class="n">Valid, +£3 slippage</th><th class="n">Valid hit</th><th class="n">Valid trades</th>
 <th class="n">Test P&amp;L £</th><th class="n">Test, +£3 slippage</th><th>Why kept or cut</th></tr></thead><tbody></tbody></table></div>
 
 <div class="grid2" style="margin-top:12px">
- <div class="card"><b>Cumulative P&amp;L: Linear NIV vs the LightGBM it beat</b><div class="sub">£, after £1/MWh cost. Grey line marks the start of the locked test.</div><div class="chart"><canvas id="eq"></canvas></div></div>
- <div class="card"><b>How much trading cost the edge can take</b><div class="sub">Test-period P&amp;L, £, if every MWh cost this much to trade</div><div class="chart"><canvas id="cost"></canvas></div></div>
+ <div class="card"><b>Cumulative P&amp;L: Linear NIV and LightGBM (recent)</b><div class="sub">£, after £1/MWh cost. Grey line marks the start of the locked test.</div><div class="chart"><canvas id="eq"></canvas></div></div>
+ <div class="card"><b>Sensitivity to trading cost</b><div class="sub">Test-period P&amp;L (£) against the cost charged per MWh traded</div><div class="chart"><canvas id="cost"></canvas></div></div>
 </div>
 
-<h2>Where the chosen model makes its money (test period)</h2>
+<h2>Breakdown of the retained model P&amp;L (test period)</h2>
 <div class="grid2">
  <div class="card"><b>P&amp;L by hour of day</b><div class="sub">£, UK time</div><div class="chart"><canvas id="hour"></canvas></div></div>
  <div class="card"><b>P&amp;L by month</b><div class="sub">£</div><div class="chart"><canvas id="month"></canvas></div></div>
 </div>
 <div class="grid2" style="margin-top:12px">
- <div class="card"><b>Which calls pay</b><div class="sub">P&amp;L £ (trades), by the side we took and what the system actually did</div><table id="grid"></table><p class="sub" id="spike"></p></div>
- <div class="card"><b>Why it trades</b><div class="sub">Logistic regression weights on standardised inputs, as fitted at the start of the test. Positive = pushes towards a long position (system short).</div><div class="chart"><canvas id="coef"></canvas></div></div>
+ <div class="card"><b>P&amp;L by position and system outcome</b><div class="sub">P&amp;L £ (number of trades), by position taken and the system state that settled</div><table id="grid"></table><p class="sub" id="spike"></p></div>
+ <div class="card"><b>Model weights</b><div class="sub">Logistic regression weights on standardised inputs, fitted at the start of the test period. A positive weight moves the position towards long (system short).</div><div class="chart"><canvas id="coef"></canvas></div></div>
 </div>
 
-<h2>How it works</h2>
+<h2>Method</h2>
 <div class="card">
-<p><b>The trade.</b> 90 minutes before each half-hour, the model estimates the chance that the system imbalance price (SIP) will settle above the market index price (MID). If it is confident, it buys (or sells) up to <span class="mw"></span> MW at MID and is settled at SIP. P&amp;L = position &times; 0.5 h &times; (SIP &minus; MID) &minus; £<span class="c"></span>/MWh traded.</p>
-<p><b>Timing.</b> At decision time the latest settled half-hour is the one that started 2.5 hours earlier (prices publish about 30 minutes after a period ends). Forecasts (wind, demand, NESO indicated imbalance) are matched on their publish time, so nothing published after the decision is used.</p>
-<p><b>Testing.</b> Train from Jan 2024. Every variant was scored walk-forward on Jul to Dec 2025 (retrained each month); the kept/cut decision was made there. Only survivors, plus the two baselines, were then run once on Jan to Nov 2026.</p>
+<p><b>Trade.</b> At 90 minutes before each half-hour the model estimates the probability that the system imbalance price (SIP) settles above the market index price (MID). When the probability exceeds the entry threshold the model buys (or sells) up to <span class="mw"></span> MW at MID and is settled at SIP. P&amp;L = position &times; 0.5 h &times; (SIP &minus; MID) &minus; £<span class="c"></span>/MWh traded.</p>
+<p><b>Timing.</b> At decision time the latest settled half-hour is the one that started 2.5 hours earlier, because prices are published about 30 minutes after a period ends. Forecasts (wind, demand, NESO indicated imbalance) are matched on publish time, so no data published after the decision is used.</p>
+<p><b>Testing.</b> Training data starts in Jan 2024. Each variant was scored walk-forward on Jul to Dec 2025 with monthly retraining, and the keep or cut decision was made on this period. The retained variants and the two baselines were then run once on Jan to Nov 2026.</p>
 <table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
 <tr><td>Decision time</td><td>90 min before delivery (30 min to trade before gate closure)</td></tr>
 <tr><td>Position limit</td><td><span class="mw"></span> MW, scaled by confidence (minimum 30% of the limit)</td></tr>
-<tr><td>Entry rule</td><td>trade only if the probability is more than 0.20 away from 50%</td></tr>
+<tr><td>Entry rule</td><td>trade only when the probability is more than 0.20 from 50%</td></tr>
 <tr><td>Trading cost</td><td>£<span class="c"></span>/MWh, plus a £<span class="st"></span>/MWh slippage stress test</td></tr>
 <tr><td>Retraining</td><td>monthly, on all history since Jan 2024</td></tr>
 </tbody></table>
-<p><b>Data (all free, Elexon Insights API):</b> system prices and NIV, market index (APX), FUELHH wind outturn, INDO demand outturn, WINDFOR, NDF and IMBALNGC forecasts with publish times.</p>
-<p><b>Caveats.</b> MID is a volume-weighted average, not a guaranteed fill. Historical SIPs are the latest settlement run, not always the first published. About 8% of half-hours settle with SIP exactly equal to MID (no balancing action set the price), so a trade there only loses the cost. Deliberately leaving a position open to the imbalance price draws regulator attention in GB, so this stays a paper strategy.</p>
+<p><b>Data (Elexon Insights API, free):</b> system prices and NIV, market index (APX), FUELHH wind outturn, INDO demand outturn, WINDFOR, NDF and IMBALNGC forecasts with publish times.</p>
+<p><b>Limitations.</b> MID is a volume-weighted average and not a guaranteed fill price. Historical SIPs are the latest settlement run, which can differ from the first published value. About 8% of half-hours settle with SIP equal to MID because no balancing action set the price, so a trade in those periods loses only the cost. Deliberately leaving a position open to the imbalance price attracts regulator attention in GB, so the strategy is paper traded only.</p>
 </div>
 </main>
 <script>
@@ -85,8 +85,8 @@ document.querySelectorAll('.st').forEach(e => e.textContent = D.stress);
 document.getElementById('chosen').textContent = D.chosen_label;
 const H = D.headline, be = D.costs[D.chosen].breakeven;
 document.getElementById('lead').innerHTML =
- `<b>Bottom line.</b> Seven variants competed. The simplest one, a logistic regression on recent imbalance and forecast errors, was the only one to hold up on unseen 2026 data: ${gbp(H.pnl_gbp)} over 11 months on ${H.mwh_traded.toLocaleString('en-GB')} MWh, a ${Math.round(H.hit_rate*100)}% hit rate. ` +
- `The edge is thin: about £${be}/MWh before costs, so it survives £1/MWh of trading cost but not £${Math.ceil(be*2)/2}. A LightGBM variant topped the first ranking, but removing 34 duplicated half-hours from the data flipped its result. On 2026 data it lost heavily. That fragility is exactly what the validation-then-test discipline is there to expose.`;
+ `<b>Summary.</b> Seven variants were compared. The simplest, a logistic regression on recent imbalance and forecast errors, is the only variant that remains profitable on the unseen 2026 data: ${gbp(H.pnl_gbp)} over 11 months on ${H.mwh_traded.toLocaleString('en-GB')} MWh, with a ${Math.round(H.hit_rate*100)}% hit rate. ` +
+ `The margin is about £${be}/MWh before costs, so the strategy remains profitable at £1/MWh of trading cost but not at £${Math.ceil(be*2)/2}. A LightGBM variant ranked first initially, but removing 34 duplicated half-hours from the data reversed its validation result, and it lost heavily on the 2026 data. The separate validation and test periods exist to detect this kind of instability.`;
 const tiles = [['Net P&L', gbp(H.pnl_gbp), cls(H.pnl_gbp)], ['Per MWh traded', '£' + H.gbp_per_mwh, cls(H.gbp_per_mwh)],
  ['Hit rate', Math.round(H.hit_rate*100) + '%', ''], ['Sharpe (daily, annualised)', H.sharpe, cls(H.sharpe)],
  ['Max drawdown', gbp(H.max_drawdown_gbp), 'neg'], ['Break-even cost', '£' + be + '/MWh', ''],
@@ -118,7 +118,7 @@ const sides = [...new Set(D.where.grid.map(g => g.side))], states = [...new Set(
 document.getElementById('grid').innerHTML = `<thead><tr><th></th>${states.map(s => `<th class="n">${s}</th>`).join('')}</tr></thead><tbody>` +
  sides.map(s => `<tr><td>${s}</td>${states.map(st => { const g = D.where.grid.find(x => x.side == s && x.state == st); return `<td class="n ${cls(g.pnl)}">${gbp(g.pnl)} (${g.n})</td>`; }).join('')}</tr>`).join('') + '</tbody>';
 document.getElementById('spike').textContent = D.where.spike_share == null ? '' :
- `${D.where.spike_trades} of ${D.where.n} trades landed on a price spike (gap over £50/MWh) and together made ${gbp(D.where.spike_pnl)}. The other trades made ${gbp(D.where.calm_pnl)}: the edge comes from ordinary half-hours, not from catching spikes.`;
+ `${D.where.spike_trades} of ${D.where.n} trades fell on a price spike (gap above £50/MWh) and made ${gbp(D.where.spike_pnl)} in total. The remaining trades made ${gbp(D.where.calm_pnl)}, so the profit comes from ordinary half-hours and not from spikes.`;
 new Chart(document.getElementById('coef'), {type: 'bar', data: {labels: D.coefs.map(c => c[0]), datasets: [{data: D.coefs.map(c => c[1]),
  backgroundColor: D.coefs.map(c => c[1] >= 0 ? css('--s1') : css('--s2')), borderRadius: 4, borderSkipped: 'start'}]},
  options: {indexAxis: 'y', maintainAspectRatio: false, plugins: {legend: {display: false}}}});
@@ -130,7 +130,7 @@ if (D.live) {
   <div class="card"><div class="label">Trades / decisions</div><div class="big">${L.trades} / ${L.decisions}</div></div>
   <div class="card"><div class="label">Last run</div><div class="big" style="font-size:18px">${L.last_run}</div></div></div>
   <div class="card scroll" style="margin-top:12px"><table><thead><tr><th>Half-hour (UK)</th><th class="n">Position MW</th><th class="n">P(SIP&gt;MID)</th><th class="n">MID</th><th class="n">SIP</th><th class="n">Net £</th></tr></thead><tbody>
-  ${L.recent.map(r => `<tr><td>${r.period}</td><td class="n">${r.pos}</td><td class="n">${r.p}</td><td class="n">${r.mid ?? '<span class="muted">pending</span>'}</td><td class="n">${r.sip ?? ''}</td><td class="n ${r.pnl == null ? '' : cls(r.pnl)}">${r.pnl == null ? '' : gbp(r.pnl)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No trades yet: the model has not been confident enough.</td></tr>'}
+  ${L.recent.map(r => `<tr><td>${r.period}</td><td class="n">${r.pos}</td><td class="n">${r.p}</td><td class="n">${r.mid ?? '<span class="muted">pending</span>'}</td><td class="n">${r.sip ?? ''}</td><td class="n ${r.pnl == null ? '' : cls(r.pnl)}">${r.pnl == null ? '' : gbp(r.pnl)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No trades yet. The model probability has not passed the entry threshold.</td></tr>'}
   </tbody></table></div>`;
 }
 </script></body></html>

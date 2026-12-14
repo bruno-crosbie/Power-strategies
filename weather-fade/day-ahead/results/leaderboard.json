@@ -3,7 +3,7 @@
  "variants": [
   {
    "name": "gbm_spread",
-   "thesis": "Small quantile-boosted trees on this morning's wind, momentum, model disagreement, temperature, solar, hour and recent spreads find hours where even a cautious spread forecast beats costs; trade only those.",
+   "thesis": "Small quantile-boosted trees on the morning wind forecast, its momentum, model disagreement, temperature, solar, hour and recent spreads. Only hours where a conservative (lower-quantile) spread forecast exceeds costs are traded.",
    "train": {
     "pnl_gbp": -22374.0,
     "trades": 317,
@@ -36,7 +36,7 @@
   },
   {
    "name": "peak_momentum_short",
-   "thesis": "When the wind forecast for the evening peak is revised up overnight, day-ahead still prices in too much gas, so sell the peak hours day-ahead and buy back intraday.",
+   "thesis": "When the evening-peak wind forecast is revised up overnight, day-ahead still prices in too much gas generation. The peak hours are sold day-ahead and bought back intraday.",
    "train": {
     "pnl_gbp": -1997.0,
     "trades": 519,
@@ -69,7 +69,7 @@
   },
   {
    "name": "ridge_spread",
-   "thesis": "A linear model of this morning's wind, its momentum and model disagreement, temperature, solar, hour and recent spreads predicts when day-ahead is mispriced versus intraday; trade only when the predicted edge beats costs.",
+   "thesis": "Linear model of the morning wind forecast, its momentum, model disagreement, temperature, solar, hour and recent spreads predicts when day-ahead is mispriced relative to intraday. Trades only when the predicted margin exceeds costs.",
    "train": {
     "pnl_gbp": 4471.0,
     "trades": 721,
@@ -102,7 +102,7 @@
   },
   {
    "name": "momentum_follow_short",
-   "thesis": "When this morning's wind forecast is revised up a lot versus yesterday's, the auction under-reacts and intraday trades lower, so sell day-ahead and buy back intraday.",
+   "thesis": "When the morning wind forecast is revised up strongly from the previous day, the auction under-reacts and intraday trades lower. Day-ahead is sold and bought back intraday.",
    "train": {
     "pnl_gbp": -30903.0,
     "trades": 1185,
@@ -135,7 +135,7 @@
   },
   {
    "name": "cold_calm_peak_short",
-   "thesis": "On cold, below-normal-wind evenings the auction pays up for scarcity that rarely shows up intraday, so sell the peak day-ahead and buy back intraday.",
+   "thesis": "On cold evenings with below-normal wind the auction prices in scarcity that rarely appears intraday. The peak is sold day-ahead and bought back intraday.",
    "train": {
     "pnl_gbp": 35527.0,
     "trades": 261,
@@ -168,7 +168,7 @@
   },
   {
    "name": "revision_mid_to_sip",
-   "thesis": "Intraday over-reacts to wind-forecast runs published after the auction; buy/sell at MID, settle at imbalance.",
+   "thesis": "Intraday over-reacts to wind forecast runs published after the auction. Trades at MID and settles at the imbalance price.",
    "train": {
     "pnl_gbp": -12018.0,
     "trades": 464,
@@ -201,7 +201,7 @@
   },
   {
    "name": "baseline_fade",
-   "thesis": "Day-ahead over-prices extreme wind forecasts when weather models disagree, so fade them and close intraday.",
+   "thesis": "Day-ahead over-prices extreme wind forecasts when the weather models disagree. The forecast is faded and the position closed intraday.",
    "train": {
     "pnl_gbp": -28758.0,
     "trades": 1029,
@@ -234,7 +234,7 @@
   },
   {
    "name": "nowcast_error_mid_to_sip",
-   "thesis": "The latest model analysis shows the wind forecast running wrong; intraday under-prices that, so trade MID vs imbalance.",
+   "thesis": "The latest model run shows the wind forecast in error and intraday under-prices this. Trades MID against the imbalance price.",
    "train": {
     "pnl_gbp": -18584.0,
     "trades": 684,

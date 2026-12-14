@@ -89,9 +89,9 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);font
 </style></head><body><main>
 <h1>Power Strategy Tracker</h1>
 <div class="sub" id="meta"></div>
-<div class="card" style="margin-top:12px;border-color:#3b82f6"><b><a href="lab/">&#9654; Trading Lab</a></b> - the interactive version: watch the models train, price a single trade, and drag the parameters yourself.</div>
-<div class="card" style="margin-top:12px"><b>Also here:</b> <a href="imbalance.html"><b>Imbalance strategy (swarm, ML)</b></a> - seven competing models, live paper book · <a href="remit.html"><b>REMIT outage strategy (swarm)</b></a> - nine competing variants on 325,000 outage messages, two paper-trading live · <a href="month-ahead.html"><b>Month-ahead weather fade, live</b></a> - our fair prices for next
-month and quarter (power and gas), trading against market prices you enter · <a href="weather-fade.html">Weather fade research</a> - the backtests behind it · <a href="weather-fade-day-ahead.html">Day-ahead weather fade</a> and <a href="weather-fade-forward.html">forward weather fade</a> - swarms testing weather fades against real prices.</div>
+<div class="card" style="margin-top:12px;border-color:#3b82f6"><b><a href="lab/">&#9654; Trading Lab</a></b> - interactive version of the three strategies. The page shows the model fit step by step, prices a single trade and recomputes the backtest when a parameter is changed.</div>
+<div class="card" style="margin-top:12px"><b>Also here:</b> <a href="imbalance.html"><b>Imbalance strategy (ML)</b></a> - seven variants compared, one retained and paper traded live · <a href="remit.html"><b>REMIT outage strategy</b></a> - nine variants tested on 325,000 outage messages, two retained and paper traded live · <a href="month-ahead.html"><b>Month-ahead weather fade, live</b></a> - fair prices for the next
+month and quarter (power and gas), compared with market prices entered by hand · <a href="weather-fade.html">Weather fade research</a> - backtests and method · <a href="weather-fade-day-ahead.html">Day-ahead weather fade</a> and <a href="weather-fade-forward.html">forward weather fade</a> - variant comparisons of weather fades against real prices.</div>
 
 <h2>Live paper trading (10 days)</h2>
 <div class="tiles" id="tiles"></div>
@@ -107,7 +107,7 @@ month and quarter (power and gas), trading against market prices you enter · <a
 
 <p class="note">Paper trading only. Each trade is 1 MW for one half-hour, bought or sold at the Elexon market index price (MID) and settled at the
 system imbalance price (SIP); P&amp;L = position &times; (SIP &minus; MID) &times; 0.5 MWh, net of an assumed £<span id="cost"></span>/MWh cost.
-Real trading would face extra costs, limited liquidity and access requirements. Not financial advice. Page reloads every 5 minutes.</p>
+Real trading would carry further costs, limited liquidity and market access requirements, which are not modelled. Not financial advice. The page reloads every 5 minutes.</p>
 </main>
 <script>
 const D = __DATA__;
@@ -142,7 +142,7 @@ new Chart(document.getElementById('live'), {type: 'line',
             borderWidth: 2, pointRadius: 0, stepped: true};
   })},
   options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
-    plugins: {legend: {labels: {color: muted, boxWidth: 12}}, title: {display: !times.length, text: 'Waiting for first settled trades…', color: muted}},
+    plugins: {legend: {labels: {color: muted, boxWidth: 12}}, title: {display: !times.length, text: 'No settled trades yet.', color: muted}},
     scales: axes('Cumulative net £')}});
 
 const tb = document.querySelector('#recent tbody');
@@ -163,7 +163,7 @@ new Chart(document.getElementById('eq'), {type: 'line',
          borderColor: COLORS[k], backgroundColor: COLORS[k], borderWidth: 2, pointRadius: 0}))},
   options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
     plugins: {legend: {labels: {color: muted, boxWidth: 12}}}, scales: axes('Cumulative net £ (1 MW)')}});
-document.getElementById('eqnote').textContent = `Settings were picked using data before ${D.split}; everything after that date is an out-of-sample test.`;
+document.getElementById('eqnote').textContent = `Settings were selected on data before ${D.split}. All data after that date is an out-of-sample test.`;
 </script></body></html>"""
 
 

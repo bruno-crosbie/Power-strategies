@@ -76,8 +76,8 @@ def main(final=False):
             r["status"], r["reason"] = "cut", "; ".join(reasons)
         else:
             r["status"] = "survivor"
-            r["reason"] = ("passed the cut, and beats the luck bar" if v["sharpe"] >= bar
-                           else f"passed the cut, but validation Sharpe is below the luck bar ({bar:.2f}): could be chance")
+            r["reason"] = ("passed the cut and exceeds the luck bar" if v["sharpe"] >= bar
+                           else f"passed the cut, but validation Sharpe is below the luck bar ({bar:.2f}), so consistent with chance")
         rows.append(r)
     ranked = sorted([r for r in rows if "validation" in r], key=lambda r: -r["validation"]["sharpe"])
     survivors = [r for r in ranked if r["status"] == "survivor"]

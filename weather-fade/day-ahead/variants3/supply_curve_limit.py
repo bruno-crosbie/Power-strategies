@@ -12,7 +12,7 @@ import pandas as pd
 from config import TRAIN_END
 
 NAME = "supply_curve_limit"
-THESIS = "The auction strays from a gas-and-residual-demand fair value and comes back intraday; bid limit orders against it."
+THESIS = "The auction departs from a fair value based on gas and residual demand and reverts intraday. Limit orders are placed against the departure."
 BAND = 0.25
 
 

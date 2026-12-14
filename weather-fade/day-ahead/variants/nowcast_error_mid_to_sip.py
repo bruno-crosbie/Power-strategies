@@ -28,7 +28,7 @@ import pandas as pd
 from config import TRAIN_END
 
 NAME = "nowcast_error_mid_to_sip"
-THESIS = "The latest model analysis shows the wind forecast running wrong; intraday under-prices that, so trade MID vs imbalance."
+THESIS = "The latest model run shows the wind forecast in error and intraday under-prices this. Trades MID against the imbalance price."
 
 TOP_FRACTION = 0.05       # chosen on train
 DIRECTION = -1            # -1: more wind than forecast -> short at MID (chosen on train)

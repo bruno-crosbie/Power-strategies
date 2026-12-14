@@ -191,19 +191,19 @@ def run() -> Result:
                 "quarter from the weather-neutral level and normal weather, and trade against a price "
                 "anchored on recent spot.",
         how_it_works=[
-            "On the 24th of each month, look at the last 2-4 weeks of spot prices and the weather behind them.",
-            "Strip the weather out to get a weather-neutral price level (power: wind/cold/weekday model; gas: cold in GB and the Continent, and GB wind).",
-            "Price next month (or quarter) at that level with normal weather for the time of year: normal wind for that month and normal temperature for each date, from history only.",
-            "A market anchored on recent spot quotes something closer to recent spot. If our fair price differs by 2% or more, trade toward fair.",
-            "Settle against the actual average spot price over the delivery month or quarter.",
+            "On the 24th of each month, the last 2 to 4 weeks of spot prices and the corresponding weather are taken.",
+            "The weather effect is removed to give a weather-neutral price level (power: wind, cold and weekday model; gas: cold in GB and on the Continent, and GB wind).",
+            "Next month (or quarter) is priced at that level with normal weather for the time of year: normal wind for the month and normal temperature for each date, from historical data only.",
+            "A market anchored on recent spot quotes a price closer to recent spot. If the fair price differs by 2% or more, a trade is made towards fair.",
+            "Trades settle against the average spot price over the delivery month or quarter.",
             "Size: £100k of power or gas at the entry price; costs £1/MWh (power) or 0.5p/therm (gas).",
         ],
         data=["Elexon daily average power price 2018-2026", "ONS / National Gas daily SAP 2018-2026",
               "Elexon metered wind and ERA5 observed temperatures (normal weather from history before each decision)"],
-        caveats=["Real month/quarter-ahead quotes are not free: the market price is simulated as anchored 50% or 100% on the last 14 or 28 days of spot.",
-                 "Monthly decisions mean few data points: ~49 months tuning (Dec 2018-Dec 2022, including the 2021-22 crisis) and ~45 months test; quarters have a quarter as many.",
-                 "Fuel-price trends (e.g. gas in 2021-22) move monthly prices far more than weather does, and this strategy has no view on them.",
-                 "Settles against spot averages (daily APX index / SAP), a stand-in for the real contracts' settlement."],
+        caveats=["Real month and quarter-ahead quotes are not freely available, so the market price is simulated as anchored 50% or 100% on the last 14 or 28 days of spot.",
+                 "Monthly decisions give few data points: about 49 tuning months (Dec 2018-Dec 2022, including the 2021-22 crisis) and about 45 test months. Quarters have one third as many.",
+                 "Fuel price trends (e.g. gas in 2021-22) move monthly prices far more than weather, and the strategy has no view on them.",
+                 "Trades settle against spot averages (daily APX index / SAP) as a substitute for the settlement of the real contracts."],
         split=split)
     products, curves = {}, {}
     for prod in PRODUCTS:

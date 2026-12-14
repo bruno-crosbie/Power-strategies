@@ -4,7 +4,7 @@ import pandas as pd
 from backtest import baseline_positions
 
 NAME = "baseline_fade"
-THESIS = "Day-ahead over-prices extreme wind forecasts when weather models disagree, so fade them and close intraday."
+THESIS = "Day-ahead over-prices extreme wind forecasts when the weather models disagree. The forecast is faded and the position closed intraday."
 
 
 def positions(df: pd.DataFrame) -> pd.DataFrame:

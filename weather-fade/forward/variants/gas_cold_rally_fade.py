@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 NAME = "gas_cold_rally_fade"
-THESIS = "A gas forward that rallied over the last month while it was cold has priced the cold too far ahead: sell it (buy after a mild-weather sell-off)."
+THESIS = "A gas forward that rose over the last month during cold weather has extended the cold too far forward. Sells it, and buys after a fall in mild weather."
 M, T = 0.05, 1.0
 
 

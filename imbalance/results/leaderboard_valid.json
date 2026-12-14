@@ -14,7 +14,7 @@
   "avg_month_gbp": 1641,
   "positive_months": "4/6",
   "name": "linear_niv",
-  "idea": "A logistic regression on recent NIV, NESO's indicated imbalance and forecast errors calls the direction.",
+  "idea": "Logistic regression on recent NIV, NESO indicated imbalance and forecast errors predicts the system direction.",
   "file": "linear_niv.py",
   "seconds": 0
  },
@@ -33,7 +33,7 @@
   "avg_month_gbp": 476,
   "positive_months": "3/6",
   "name": "tail_hunter",
-  "idea": "Trade only when a big imbalance price spike (above or below the market price) looks likely.",
+  "idea": "Trades only when a large imbalance price spike (above or below the market price) is predicted.",
   "file": "tail_hunter.py",
   "seconds": 5
  },
@@ -52,7 +52,7 @@
   "avg_month_gbp": 1406,
   "positive_months": "4/6",
   "name": "forecast_error",
-  "idea": "Follow fresh wind and demand forecast misses: under-delivered wind or extra demand leaves the system short.",
+  "idea": "Trades on recent wind and demand forecast errors. Wind below forecast or demand above forecast leaves the system short.",
   "file": "forecast_error.py",
   "seconds": 1
  },
@@ -71,7 +71,7 @@
   "avg_month_gbp": -413,
   "positive_months": "4/6",
   "name": "lgbm_recent",
-  "idea": "Same trees as the main model, but trained on the last year with recent months weighted most, and pickier entry.",
+  "idea": "Same trees as the main LightGBM model, trained on the last 12 months with recent months weighted higher and a stricter entry threshold.",
   "file": "lgbm_recent.py",
   "seconds": 1
  },
@@ -90,7 +90,7 @@
   "avg_month_gbp": 2367,
   "positive_months": "3/6",
   "name": "lgbm_main",
-  "idea": "Gradient-boosted trees on system state, forecast errors, NESO's indicated imbalance and calendar.",
+  "idea": "Gradient-boosted trees on system state, forecast errors, NESO indicated imbalance and calendar features.",
   "file": "lgbm_main.py",
   "seconds": 8
  },
@@ -109,7 +109,7 @@
   "avg_month_gbp": -2201,
   "positive_months": "2/6",
   "name": "shape",
-  "idea": "Trade the time-of-day pattern: half-hours where the imbalance price has persistently beaten the market.",
+  "idea": "Trades the time-of-day pattern: half-hours where the imbalance price has been above the market price on average.",
   "file": "shape.py",
   "seconds": 0
  },
@@ -128,7 +128,7 @@
   "avg_month_gbp": 1469,
   "positive_months": "2/6",
   "name": "persistence",
-  "idea": "Bet the last settled half-hour's imbalance-vs-market gap repeats.",
+  "idea": "Assumes the SIP − MID gap of the last settled half-hour repeats.",
   "file": "persistence.py",
   "seconds": 0
  }

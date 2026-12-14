@@ -25,7 +25,7 @@ def _x(X):
 
 class LinearNIV:
     name = "linear_niv"
-    idea = "A logistic regression on recent NIV, NESO's indicated imbalance and forecast errors calls the direction."
+    idea = "Logistic regression on recent NIV, NESO indicated imbalance and forecast errors predicts the system direction."
     edge = float(os.environ.get("LIN_EDGE", 0.20))   # trade only when |p - 0.5| > edge
 
     def fit(self, train):

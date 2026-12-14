@@ -11,7 +11,7 @@
  "variants": [
   {
    "name": "ridge_spread3",
-   "thesis": "A heavily regularised ridge on scale-free pre-auction inputs (residual demand vs its recent level, implied heat rate, D-2 spread) finds hours where the intraday index will sit clearly above or below the auction.",
+   "thesis": "Heavily regularised ridge regression on scale-free pre-auction inputs (residual demand relative to its recent level, implied heat rate, D-2 spread) identifies hours where the intraday index settles clearly above or below the auction.",
    "train": {
     "pnl_gbp": 121237.0,
     "trades": 2078,
@@ -40,7 +40,7 @@
     "max_drawdown_gbp": -6023.0
    },
    "status": "finalist",
-   "reason": "passed the cut, but validation Sharpe is below the luck bar (2.48): could be chance",
+   "reason": "passed the cut, but validation Sharpe is below the luck bar (2.48), so consistent with chance",
    "holdout": {
     "pnl_gbp": 32033.0,
     "trades": 515,
@@ -62,7 +62,7 @@
   },
   {
    "name": "ridge_limit3",
-   "thesis": "Bid limit orders around a ridge fair spread: when the auction clears far from where pre-auction residual demand, heat rate and recent spreads say it should, the intraday index partly reverts.",
+   "thesis": "Limit orders placed around a ridge fair spread. When the auction clears far from the level implied by pre-auction residual demand, heat rate and recent spreads, the intraday index partly reverts.",
    "train": {
     "pnl_gbp": 229731.0,
     "trades": 5155,
@@ -91,7 +91,7 @@
     "max_drawdown_gbp": -19492.0
    },
    "status": "finalist",
-   "reason": "passed the cut, but validation Sharpe is below the luck bar (2.48): could be chance",
+   "reason": "passed the cut, but validation Sharpe is below the luck bar (2.48), so consistent with chance",
    "holdout": {
     "pnl_gbp": 41199.0,
     "trades": 1067,
@@ -113,7 +113,7 @@
   },
   {
    "name": "intraday_fair_limit",
-   "thesis": "Given known fundamentals, intraday pulls the auction back toward fair: bid sell/buy limits where the expected intraday-minus-auction spread clears the \u00a33 cost by K.",
+   "thesis": "Given known fundamentals, intraday returns the auction price towards fair. Sell/buy limits are placed where the expected intraday-minus-auction spread exceeds the \u00a33 cost by K.",
    "train": {
     "pnl_gbp": 189392.0,
     "trades": 2077,
@@ -146,7 +146,7 @@
   },
   {
    "name": "steep_curve_fair_limit",
-   "thesis": "Auction over-reaction toward intraday fair value is sharper on a tight, steep supply curve; let the pull-back slope depend on residual demand and peak hours, then bid limits as in intraday_fair_limit.",
+   "thesis": "Auction over-reaction relative to intraday fair value is larger on a tight, steep supply curve. The reversion slope depends on residual demand and peak hours, and limits are placed as in intraday_fair_limit.",
    "train": {
     "pnl_gbp": 200291.0,
     "trades": 2541,
@@ -179,7 +179,7 @@
   },
   {
    "name": "tight_evening_short",
-   "thesis": "When Elexon's demand-minus-wind forecast makes an evening look unusually tight versus the last four weeks, the auction overprices scarcity and intraday clears lower: sell the evening peak.",
+   "thesis": "When the Elexon demand-minus-wind forecast shows an evening as unusually tight relative to the last four weeks, the auction over-prices scarcity and intraday clears lower. The evening peak is sold.",
    "train": {
     "pnl_gbp": 184766.0,
     "trades": 1205,
@@ -212,7 +212,7 @@
   },
   {
    "name": "supply_curve_limit",
-   "thesis": "The auction strays from a gas-and-residual-demand fair value and comes back intraday; bid limit orders against it.",
+   "thesis": "The auction departs from a fair value based on gas and residual demand and reverts intraday. Limit orders are placed against the departure.",
    "train": {
     "pnl_gbp": 433785.0,
     "trades": 11923,

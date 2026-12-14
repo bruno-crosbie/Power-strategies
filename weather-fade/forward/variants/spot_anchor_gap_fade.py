@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 NAME = "spot_anchor_gap_fade"
-THESIS = "When recent spot sits unusually far above (below) the forward vs its normal gap, the forward has anchored on spot too much: sell (buy) and wait for reversion."
+THESIS = "When recent spot is unusually far above (below) the forward relative to its normal gap, the forward has anchored too strongly on spot. Sells (buys) and holds until reversion."
 L, K = 26, 0.20
 
 

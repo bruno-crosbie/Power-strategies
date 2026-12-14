@@ -17,7 +17,7 @@ SETTING = dict(model="ridge", threshold=4.0, bias_days=90)
 
 class ForecastError:
     name = "forecast_error"
-    idea = "Follow fresh wind and demand forecast misses: under-delivered wind or extra demand leaves the system short."
+    idea = "Trades on recent wind and demand forecast errors. Wind below forecast or demand above forecast leaves the system short."
 
     def __init__(self, **kw):
         self.s = {**SETTING, **kw}

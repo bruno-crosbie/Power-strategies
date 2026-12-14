@@ -101,8 +101,8 @@
       const n = seen.size, luck = Lab.luckSharpe(n, days);
       const el = $(elId);
       el.innerHTML = n < 2
-        ? `Each new setting you try is a hypothesis tested on the ${label}. This box counts them.`
-        : `You've tried <b>${n}</b> settings on the ${label}. With no edge at all, the best of ${n} would still show a Sharpe of about <b>${luck.toFixed(2)}</b> by luck. Yours: <b class="${sharpe > luck ? "pos" : "neg"}">${sharpe.toFixed(2)}</b>.`;
+        ? `Each setting tried is a hypothesis tested on the ${label}. This box counts them.`
+        : `<b>${n}</b> settings tried on the ${label}. With no edge, the best of ${n} would still show a Sharpe of about <b>${luck.toFixed(2)}</b> by chance. Current setting: <b class="${sharpe > luck ? "pos" : "neg"}">${sharpe.toFixed(2)}</b>.`;
     };
   };
 

@@ -27,7 +27,7 @@ def _row(name, s) -> str:
 HEAD = "<tr><th></th><th>P&amp;L</th><th>Trades (hours)</th><th>£/MWh</th><th>Hit rate</th><th>Sharpe</th><th>Max drawdown</th></tr>"
 
 
-def _leaderboard(fname="leaderboard.json", title="Swarm leaderboard (rounds 1-2)", intro="") -> str:
+def _leaderboard(fname="leaderboard.json", title="Variant comparison (rounds 1-2)", intro="") -> str:
     f = C.RESULTS / fname
     if not f.exists():
         return ""
@@ -45,19 +45,19 @@ def _leaderboard(fname="leaderboard.json", title="Swarm leaderboard (rounds 1-2)
                     f"{v['validation']['trades']} h</div></td>"
                     f"<td>{_money(ho['pnl_gbp']) if ho else '<span class=muted>not run</span>'}</td>"
                     f"<td><span class='badge {badge}'>{v['status']}</span></td><td>{v['reason']}</td></tr>")
-    luck = (f" Luck bar: after {b['trials']} tries, a validation Sharpe below {b['luck_bar']:.2f} could be chance."
+    luck = (f" Luck bar: after {b['trials']} trials, a validation Sharpe below {b['luck_bar']:.2f} is consistent with chance."
             if "luck_bar" in b else "")
-    return (f"<section><h2>{title}</h2>{intro}<p>Competing versions of the strategy, built by separate agents and scored "
+    return (f"<section><h2>{title}</h2>{intro}<p>Variants of the strategy were built independently and scored "
             f"the same way (10 MW, £{C.COST_GBP_MWH:.0f}/MWh cost). Ranked by validation Sharpe. {b['rule']}{luck}</p>"
             "<table><tr><th>Variant</th><th>Train P&amp;L</th><th>Validation P&amp;L</th><th>Hold-out</th>"
-            f"<th>Status</th><th>Why</th></tr>{''.join(rows)}</table></section>")
+            f"<th>Status</th><th>Reason</th></tr>{''.join(rows)}</table></section>")
 
 
-R3_INTRO = ("<div class='finding'><b>Round 3</b> used what the market itself sees before the auction: Elexon's published "
-            "wind and demand forecasts (latest vintage by 09:00 UK on D-1, back to 2021), gas prices, yesterday's auction "
-            "prices and recent intraday spreads. Two ridge models passed validation (below the luck bar) and both made money on "
-            "the untouched Jul-Dec 2026 hold-out, mostly by selling day-ahead. <b>Caveat:</b> most hold-out profit came from a "
-            "handful of tight days in late 2026, so this needs live paper trading before anyone trusts it.</div>")
+R3_INTRO = ("<div class='finding'><b>Round 3</b> used only inputs available to the market before the auction: Elexon published "
+            "wind and demand forecasts (latest vintage by 09:00 UK on D-1, from 2021), gas prices, the previous day's auction "
+            "prices and recent intraday spreads. Two ridge models passed validation, below the luck bar, and both were profitable on "
+            "the untouched Jul-Dec 2026 hold-out, mainly from selling day-ahead. <b>Limitation:</b> most hold-out profit came from a "
+            "small number of tight days in late 2026, so live paper trading is required before the result can be relied on.</div>")
 
 
 def _live() -> str:
@@ -72,8 +72,8 @@ def _live() -> str:
                      f"<td>{m['hours_traded']}</td><td>{hit}</td><td>{len(m['open_positions'])}</td></tr>")
         opens += [f"<tr><td>{name}</td><td>{o['hour_uk']}</td><td>{o['side']}</td><td>{o['da']:.2f}</td></tr>"
                   for o in m["open_positions"][:24]]
-    return (f"<section><h2>Live paper trading</h2><p>Both round-3 finalists, trading every delivery day from "
-            f"{s['live_start']} with inputs public by 09:00 UK the day before. Settled at the intraday index when Elexon "
+    return (f"<section><h2>Live paper trading</h2><p>Both round-3 finalists trade every delivery day from "
+            f"{s['live_start']} with inputs public by 09:00 UK on the day before. Positions settle at the intraday index once Elexon "
             f"publishes it. Updated {s['updated_utc']} UTC.</p><table><tr><th>Model</th><th>Live P&amp;L</th>"
             "<th>Days settled</th><th>Hours traded</th><th>Hit rate</th><th>Open hours</th></tr>" + "".join(cards) +
             "</table>" + ("<h3>Open positions</h3><table><tr><th>Model</th><th>Hour (UK)</th><th>Side</th>"
@@ -106,28 +106,28 @@ def build(r: dict) -> str:
 {_style()}</head><body><main>
 <p class="muted"><a href="index.html">All strategies</a> · <a href="weather-fade.html">Weather fade research</a> · <a href="weather-fade-forward.html">Forward weather fade</a></p>
 <h1>Day-ahead weather fade</h1>
-<p class="lead">Does the GB day-ahead auction over-price extreme, uncertain wind forecasts? When this morning's wind forecast
-is in the extreme 10% and the weather models disagree, fade it: sell day-ahead on calm days, buy on windy days, and close the
-position in the intraday market. A swarm of competing variants then tried other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
+<p class="lead">This page tests whether the GB day-ahead auction over-prices extreme and uncertain wind forecasts. When the morning wind forecast
+is in the extreme 10% and the weather models disagree, the rule fades it: it sells day-ahead on calm days, buys on windy days and closes the
+position in the intraday market. Further variants then tested other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
 
 {_live()}
-{_leaderboard("leaderboard3.json", "Round 3: better inputs (current)", R3_INTRO)}
+{_leaderboard("leaderboard3.json", "Round 3: improved inputs (current)", R3_INTRO)}
 {_leaderboard()}
-<h2 style="margin-top:28px">The original rule in detail</h2>
+<h2 style="margin-top:28px">Baseline rule</h2>
 <section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">{tiles}</div></section>
 
-<section><h2>Is there an edge?</h2>
+<section><h2>Test for an edge</h2>
 <div class="finding">Average intraday minus day-ahead price, all hours, grouped by how extreme the morning wind forecast was
-(1 = calmest 10%, 10 = windiest 10%). If the market over-priced extremes, decile 1 would be clearly negative and decile 10
-clearly positive. A fade needs more than £{C.COST_GBP_MWH:.0f}/MWh to pay its costs.</div>
+(1 = calmest 10%, 10 = windiest 10%). If the market over-priced extremes, decile 1 would be negative and decile 10
+positive. A fade requires more than £{C.COST_GBP_MWH:.0f}/MWh to cover its costs.</div>
 <div class="chart"><canvas id="c_thesis"></canvas></div></section>
 
-<section><h2>Cumulative P&amp;L</h2><p class="muted">After costs, by delivery day. Training runs to {C.TRAIN_END}, validation to {C.VALID_END} (hover for the period).
-The hold-out (after {C.VALID_END}) is not shown: it is kept for the final test.</p>
+<section><h2>Cumulative P&amp;L</h2><p class="muted">After costs, by delivery day. Training runs to {C.TRAIN_END}, validation to {C.VALID_END} (hover to show the period).
+The hold-out (after {C.VALID_END}) is not shown because it is reserved for the final test.</p>
 <div class="chart"><canvas id="c_equity"></canvas></div></section>
 
-<section><h2>Where the P&amp;L comes from</h2><div class="two">
-<div><h3>By how extreme the forecast was</h3><div class="chart"><canvas id="c_bucket"></canvas></div></div>
+<section><h2>Sources of P&amp;L</h2><div class="two">
+<div><h3>By forecast extremity</h3><div class="chart"><canvas id="c_bucket"></canvas></div></div>
 <div><h3>By side</h3><div class="chart"><canvas id="c_side"></canvas></div></div>
 <div><h3>By hour of day (UK)</h3><div class="chart"><canvas id="c_hour"></canvas></div></div>
 <div><h3>By month</h3><div class="chart"><canvas id="c_month"></canvas></div></div></div></section>

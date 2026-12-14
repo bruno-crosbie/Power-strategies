@@ -7,7 +7,7 @@ from config import MAX_MW
 
 class Persistence:
     name = "persistence"
-    idea = "Bet the last settled half-hour's imbalance-vs-market gap repeats."
+    idea = "Assumes the SIP − MID gap of the last settled half-hour repeats."
     threshold = 10.0
 
     def fit(self, train):
