@@ -1,0 +1,115 @@
+{
+ "pick": {
+  "obj": "rel",
+  "H": 6,
+  "thr_kind": "rel",
+  "thr": 0.08,
+  "sizing": "flat50",
+  "ic": 0.1928,
+  "n": 140,
+  "pnl0": 85170,
+  "pnl3": 24645,
+  "sh3": 0.87,
+  "gbp_mwh3": 1.22
+ },
+ "train_insample_s0": {
+  "period": "train",
+  "trades": 245,
+  "pnl_gbp": 762827,
+  "gbp_per_mwh": 21.15,
+  "hit_rate": 0.849,
+  "sharpe_ann": 3.4,
+  "max_drawdown_gbp": -11396,
+  "worst_day_gbp": -11396,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "train_insample_s3": {
+  "period": "train",
+  "trades": 245,
+  "pnl_gbp": 654602,
+  "gbp_per_mwh": 18.15,
+  "hit_rate": 0.78,
+  "sharpe_ann": 3.12,
+  "max_drawdown_gbp": -11771,
+  "worst_day_gbp": -11771,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ },
+ "val_s0": {
+  "period": "val",
+  "trades": 65,
+  "pnl_gbp": -102421,
+  "gbp_per_mwh": -13.3,
+  "hit_rate": 0.231,
+  "sharpe_ann": -3.19,
+  "max_drawdown_gbp": -110434,
+  "worst_day_gbp": -21344,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "val_s3": {
+  "period": "val",
+  "trades": 64,
+  "pnl_gbp": -112722,
+  "gbp_per_mwh": -15.23,
+  "hit_rate": 0.219,
+  "sharpe_ann": -3.97,
+  "max_drawdown_gbp": -118784,
+  "worst_day_gbp": -12514,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ },
+ "shap_top": [
+  [
+   "w_baseline",
+   5.03,
+   0.92
+  ],
+  [
+   "w_p_same_sp7",
+   2.27,
+   -0.89
+  ],
+  [
+   "w_p_avg7",
+   1.14,
+   -0.68
+  ],
+  [
+   "w_p_avg30",
+   1.08,
+   -0.75
+  ],
+  [
+   "capout_plan",
+   1.08,
+   0.7
+  ],
+  [
+   "w_margin_fc",
+   1.07,
+   0.65
+  ],
+  [
+   "w_wind_fc",
+   0.8,
+   0.67
+  ],
+  [
+   "n_ev_24h",
+   0.7,
+   -0.78
+  ],
+  [
+   "capout_unpl",
+   0.6,
+   0.77
+  ],
+  [
+   "w_net_demand_fc",
+   0.52,
+   -0.71
+  ]
+ ]
+}

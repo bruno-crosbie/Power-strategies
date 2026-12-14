@@ -1,0 +1,6 @@
+{
+ "lost_mw": 500,
+ "tight": "m<5000&nd>22000",
+ "window": "peak|wkday",
+ "exclude_fuels": []
+}

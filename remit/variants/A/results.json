@@ -1,0 +1,60 @@
+{
+ "config": {
+  "H": 12.0,
+  "prompt": false,
+  "tdef": "nd",
+  "rel": true,
+  "thr": 4,
+  "slope": 2,
+  "n": 41,
+  "frac": 0.005977547747485056,
+  "proxy_s0": 3143.567799216027,
+  "proxy_s3": 1012.9939102075951,
+  "pnl23_s0": 3115,
+  "pnl23_s3": 985
+ },
+ "final_thr": 2.630197030338546,
+ "coefs": {
+  "lost_gw": 0.0041,
+  "tight": 0.0,
+  "lost_x_tight": 0.0051,
+  "peak": -0.0033,
+  "intercept": 0.0127
+ },
+ "results": {
+  "train_s0": {
+   "period": "train",
+   "trades": 1967,
+   "pnl_gbp": 14153,
+   "gbp_per_mwh": 0.13,
+   "hit_rate": 0.503,
+   "sharpe_ann": 0.06,
+   "max_drawdown_gbp": -105048,
+   "worst_day_gbp": -15751,
+   "cost_gbp_per_mwh": 2.0,
+   "slippage_gbp_per_mwh": 0.0
+  },
+  "train_s3": {
+   "period": "train",
+   "trades": 1908,
+   "pnl_gbp": -293621,
+   "gbp_per_mwh": -2.78,
+   "hit_rate": 0.465,
+   "sharpe_ann": -1.29,
+   "max_drawdown_gbp": -300285,
+   "worst_day_gbp": -16970,
+   "cost_gbp_per_mwh": 2.0,
+   "slippage_gbp_per_mwh": 3.0
+  },
+  "val_s0": {
+   "period": "val",
+   "trades": 0,
+   "pnl_gbp": 0.0
+  },
+  "val_s3": {
+   "period": "val",
+   "trades": 0,
+   "pnl_gbp": 0.0
+  }
+ }
+}
