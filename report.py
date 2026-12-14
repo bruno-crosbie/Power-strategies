@@ -90,7 +90,7 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);font
 <h1>Power Strategy Tracker</h1>
 <div class="sub" id="meta"></div>
 <div class="card" style="margin-top:12px"><b>Also here:</b> <a href="month-ahead.html"><b>Month-ahead weather fade, live</b></a> - our fair prices for next
-month and quarter (power and gas), trading against market prices you enter · <a href="weather-fade.html">Weather fade research</a> - the backtests behind it.</div>
+month and quarter (power and gas), trading against market prices you enter · <a href="weather-fade.html">Weather fade research</a> - the backtests behind it · <a href="weather-fade-day-ahead.html">Day-ahead weather fade</a> - fading the auction on extreme wind forecasts.</div>
 
 <h2>Live paper trading (10 days)</h2>
 <div class="tiles" id="tiles"></div>
