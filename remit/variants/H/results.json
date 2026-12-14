@@ -1,0 +1,98 @@
+{
+ "train_ssp_s0": {
+  "period": "train",
+  "trades": 2514,
+  "pnl_gbp": 927066,
+  "gbp_per_mwh": 9.07,
+  "hit_rate": 0.536,
+  "sharpe_ann": 1.25,
+  "max_drawdown_gbp": -198325,
+  "worst_day_gbp": -26519,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "train_ssp_s3": {
+  "period": "train",
+  "trades": 2495,
+  "pnl_gbp": 614246,
+  "gbp_per_mwh": 6.05,
+  "hit_rate": 0.516,
+  "sharpe_ann": 0.84,
+  "max_drawdown_gbp": -220484,
+  "worst_day_gbp": -26819,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ },
+ "train_mid_s0": {
+  "period": "train",
+  "trades": 2587,
+  "pnl_gbp": 33839,
+  "gbp_per_mwh": 0.32,
+  "hit_rate": 0.454,
+  "sharpe_ann": 0.18,
+  "max_drawdown_gbp": -112290,
+  "worst_day_gbp": -11084,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "train_mid_s3": {
+  "period": "train",
+  "trades": 2582,
+  "pnl_gbp": -277989,
+  "gbp_per_mwh": -2.64,
+  "hit_rate": 0.39,
+  "sharpe_ann": -1.5,
+  "max_drawdown_gbp": -284184,
+  "worst_day_gbp": -11984,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ },
+ "val_ssp_s0": {
+  "period": "val",
+  "trades": 823,
+  "pnl_gbp": -84361,
+  "gbp_per_mwh": -2.58,
+  "hit_rate": 0.473,
+  "sharpe_ann": -1.53,
+  "max_drawdown_gbp": -135042,
+  "worst_day_gbp": -11467,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "val_ssp_s3": {
+  "period": "val",
+  "trades": 822,
+  "pnl_gbp": -181195,
+  "gbp_per_mwh": -5.54,
+  "hit_rate": 0.434,
+  "sharpe_ann": -3.21,
+  "max_drawdown_gbp": -212451,
+  "worst_day_gbp": -12067,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ },
+ "val_mid_s0": {
+  "period": "val",
+  "trades": 827,
+  "pnl_gbp": -109603,
+  "gbp_per_mwh": -3.33,
+  "hit_rate": 0.389,
+  "sharpe_ann": -2.32,
+  "max_drawdown_gbp": -144795,
+  "worst_day_gbp": -9841,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "val_mid_s3": {
+  "period": "val",
+  "trades": 827,
+  "pnl_gbp": -208378,
+  "gbp_per_mwh": -6.33,
+  "hit_rate": 0.316,
+  "sharpe_ann": -4.25,
+  "max_drawdown_gbp": -224337,
+  "worst_day_gbp": -10666,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ }
+}

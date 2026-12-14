@@ -1,0 +1,36 @@
+{
+ "train_s0": {
+  "period": "train",
+  "trades": 48,
+  "pnl_gbp": -1654,
+  "gbp_per_mwh": -0.14,
+  "hit_rate": 0.458,
+  "sharpe_ann": -0.02,
+  "max_drawdown_gbp": -60638,
+  "worst_day_gbp": -22024,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 0.0
+ },
+ "train_s3": {
+  "period": "train",
+  "trades": 48,
+  "pnl_gbp": -37954,
+  "gbp_per_mwh": -3.14,
+  "hit_rate": 0.396,
+  "sharpe_ann": -0.39,
+  "max_drawdown_gbp": -79313,
+  "worst_day_gbp": -23449,
+  "cost_gbp_per_mwh": 2.0,
+  "slippage_gbp_per_mwh": 3.0
+ },
+ "val_s0": {
+  "period": "val",
+  "trades": 0,
+  "pnl_gbp": 0.0
+ },
+ "val_s3": {
+  "period": "val",
+  "trades": 0,
+  "pnl_gbp": 0.0
+ }
+}

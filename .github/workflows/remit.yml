@@ -1,0 +1,48 @@
+name: REMIT paper trade
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"    # every 3 hours: pull new REMIT messages, prices and forecasts; score E and I; rebuild docs/remit.html
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remit
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r remit/requirements.txt
+
+      - name: Restore downloaded Elexon data
+        uses: actions/cache@v4
+        with:
+          path: remit/data
+          key: remit-data-${{ github.run_id }}
+          restore-keys: remit-data-
+
+      - name: Pull data, score survivors, rebuild dashboard
+        working-directory: remit
+        run: python live.py
+
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add remit/results/live_trades_*.csv remit/results/live_summary_*.json remit/results/live_state.json docs/remit.html
+          git diff --cached --quiet && exit 0
+          git commit -m "REMIT paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

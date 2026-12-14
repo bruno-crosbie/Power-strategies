@@ -1,0 +1,7 @@
+{
+ "kind": "rule",
+ "horizon_h": 2,
+ "lost_mw": 100,
+ "tight": "nd>22000",
+ "window": "any"
+}

@@ -5,6 +5,8 @@ Three GB power trading strategies, backtested on 12 months of Elexon data and pa
 
 **Live dashboard:** https://bruno-crosbie.github.io/Power-strategies/
 
+**Interactive Trading Lab:** https://bruno-crosbie.github.io/Power-strategies/lab/ - watch the models train, price a single trade, and move every parameter yourself. All maths runs in the browser on exported real data (`lab/`).
+
 ## Weather fade research
 The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas prices lean too hard on the
 weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:
@@ -13,6 +15,11 @@ https://bruno-crosbie.github.io/Power-strategies/weather-fade.html
 ## Imbalance strategy (swarm)
 The [`imbalance/`](imbalance/) folder pits seven models against each other on 2024 to 2026 Elexon data, keeps the one that survives a locked
 2026 test, and paper-trades it live every 30 minutes. Dashboard: https://bruno-crosbie.github.io/Power-strategies/imbalance.html
+
+## REMIT outage strategy (swarm)
+The [`remit/`](remit/) folder trades GB power on REMIT outage messages. Nine variants built by competing agents were trained on
+2021 to 2023 Elexon data and ranked on 2024; two survivors paper-trade live, updated every 3 hours. Dashboard:
+https://bruno-crosbie.github.io/Power-strategies/remit.html
 
 ## How a trade works
 Each trade is 1 MW for one half-hour settlement period, entered at the Elexon market index price (MID) and settled at the
@@ -23,7 +30,7 @@ published before the period's gate closure (60 min before it starts).
 | Strategy | Idea | Data |
 |---|---|---|
 | Weather fade | Fade the price premium on unusually calm (low wind forecast) periods | Elexon WINDFOR, FUELHH |
-| REMIT outage | Go long after a sudden unplanned trip of a ≥800 MW non-weather unit | Elexon REMIT |
+| REMIT outage (simple, root) | Go long after a sudden unplanned trip of a ≥800 MW non-weather unit; the full swarm version is in `remit/` | Elexon REMIT |
 | Imbalance momentum | The system's imbalance direction persists; follow unusually large recent NIV | Elexon system prices |
 
 ## Files

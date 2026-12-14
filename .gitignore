@@ -2,3 +2,5 @@ data/
 __pycache__/
 *.pyc
 imbalance/data/
+remit/data/
+!docs/lab/data/
