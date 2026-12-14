@@ -269,6 +269,17 @@
     <div class="card"><div class="card-h"><span class="t">3D: fit window result against two weights</span><span class="s">0 to 3× in 0.25× steps · white dot = current weights</span></div><div class="chart" style="height:460px"><canvas id="pf-3d" style="cursor:grab;touch-action:none"></canvas></div></div>
   </div>
 
+  <div class="grid g-side" style="margin-top:14px">
+    <div class="card controls">
+      <div class="ctl"><label>Colour</label><div class="seg" id="pf-cube-m"><button data-v="sharpe" class="on">Sharpe</button><button data-v="pnl">P&amp;L</button><button data-v="dd">Drawdown</button></div></div>
+      <div class="ctl"><label>Show</label><div class="seg" id="pf-cube-show"><button data-v="all" class="on">All</button><button data-v="ok">Inside limit</button><button data-v="top">Top 10%</button></div><div class="hint">Top 10% keeps points within the top tenth of the colour range.</div></div>
+      <div class="btns"><button class="btn primary" id="pf-cube-play">▶ Animate search</button><button class="btn" id="pf-cube-use">Use optimum</button><button class="btn" id="pf-cube-spin">Rotate on/off</button></div>
+      <div class="hint">Each axis is one strategy's weight, 0 to 3× in 0.25× steps (2,196 points). REMIT and weather fade each contain two models. They are scaled together and keep their current slider mix, so setting REMIT E to 0 above removes it from the REMIT axis. The search uses the objective and drawdown limit set above. The dashed line joins each point that beat the best so far.</div>
+      <div class="hint" id="pf-cube-s"></div>
+    </div>
+    <div class="card"><div class="card-h"><span class="t">3D: all three strategies</span><span class="s">x = imbalance · y = REMIT · up = weather fade · colour = result</span></div><div class="chart" style="height:520px"><canvas id="pf-cube" style="cursor:grab;touch-action:none"></canvas></div></div>
+  </div>
+
   <div class="sec-head"><span class="step">4</span><h2>Out-of-sample check: walk-forward</h2></div>
   <p class="sec-sub">A weight search on the same data it is scored on overstates the result. In the walk-forward, each month is traded with weights chosen only on the preceding months (lookback below), using the current objective, limit, grid and ranges. The dashed line holds the current slider weights fixed for comparison.</p>
   <div class="grid g-side">
