@@ -27,8 +27,8 @@ def _row(name, s) -> str:
 HEAD = "<tr><th></th><th>P&amp;L</th><th>Trades (hours)</th><th>£/MWh</th><th>Hit rate</th><th>Sharpe</th><th>Max drawdown</th></tr>"
 
 
-def _leaderboard() -> str:
-    f = C.RESULTS / "leaderboard.json"
+def _leaderboard(fname="leaderboard.json", title="Swarm leaderboard (rounds 1-2)", intro="") -> str:
+    f = C.RESULTS / fname
     if not f.exists():
         return ""
     b = json.loads(f.read_text())
@@ -45,10 +45,19 @@ def _leaderboard() -> str:
                     f"{v['validation']['trades']} h</div></td>"
                     f"<td>{_money(ho['pnl_gbp']) if ho else '<span class=muted>not run</span>'}</td>"
                     f"<td><span class='badge {badge}'>{v['status']}</span></td><td>{v['reason']}</td></tr>")
-    return (f"<section><h2>Swarm leaderboard</h2><p>Competing versions of the strategy, built by separate agents and scored "
-            f"the same way (10 MW, £{C.COST_GBP_MWH:.0f}/MWh cost). Ranked by validation Sharpe. {b['rule']}</p>"
+    luck = (f" Luck bar: after {b['trials']} tries, a validation Sharpe below {b['luck_bar']:.2f} could be chance."
+            if "luck_bar" in b else "")
+    return (f"<section><h2>{title}</h2>{intro}<p>Competing versions of the strategy, built by separate agents and scored "
+            f"the same way (10 MW, £{C.COST_GBP_MWH:.0f}/MWh cost). Ranked by validation Sharpe. {b['rule']}{luck}</p>"
             "<table><tr><th>Variant</th><th>Train P&amp;L</th><th>Validation P&amp;L</th><th>Hold-out</th>"
             f"<th>Status</th><th>Why</th></tr>{''.join(rows)}</table></section>")
+
+
+R3_INTRO = ("<div class='finding'><b>Round 3</b> used what the market itself sees before the auction: Elexon's published "
+            "wind and demand forecasts (latest vintage by 09:00 UK on D-1, back to 2021), gas prices, yesterday's auction "
+            "prices and recent intraday spreads. Two ridge models passed validation (below the luck bar) and both made money on "
+            "the untouched Jul-Dec 2026 hold-out, mostly by selling day-ahead. <b>Caveat:</b> most hold-out profit came from a "
+            "handful of tight days in late 2026, so this needs live paper trading before anyone trusts it.</div>")
 
 
 def build(r: dict) -> str:
@@ -81,6 +90,7 @@ def build(r: dict) -> str:
 is in the extreme 10% and the weather models disagree, fade it: sell day-ahead on calm days, buy on windy days, and close the
 position in the intraday market. A swarm of competing variants then tried other weather signals. Paper trading only. Delivery days {cov['first_day']} to {cov['last_day']}.</p>
 
+{_leaderboard("leaderboard3.json", "Round 3: better inputs (current)", R3_INTRO)}
 {_leaderboard()}
 <h2 style="margin-top:28px">The original rule in detail</h2>
 <section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">{tiles}</div></section>
