@@ -35,7 +35,7 @@
     <canvas class="bg" id="hero-bg"></canvas>
     <div class="eyebrow">GB power · four strategies · six live models · one book</div>
     <h1>Portfolio of GB power trading strategies</h1>
-    <p class="lede">Four strategies for the GB power market, each built on public Elexon, NESO and ONS data, tested on several years of history and paper traded every day by scheduled jobs. Each card below gives the data used, the model, the trade, the result and the settings that can be changed. The animated strip shows the path from data to settlement. Each tab recomputes P&amp;L, Sharpe ratio and drawdown in the browser when a setting is changed. The test period stays locked until it is opened in the header.</p>
+    <p class="lede">Four strategies for the GB power market, each built on public Elexon, NESO and ONS data, tested on several years of history and paper traded every day by scheduled jobs. Each card below gives the data used, the model, the trade, the result and the settings that can be changed. The animated strip shows the path from data to settlement. Each strategy tab opens with an animation of the model running through real periods, from data arriving to settlement and the next refit, and recomputes P&amp;L, Sharpe ratio and drawdown in the browser when a setting is changed. The test period stays locked until it is opened in the header.</p>
     <div class="pill-row">
       <button class="btn primary" data-goto="weather">Weather fade pipeline →</button>
       <button class="btn" data-goto="portfolio">Combined book</button>
@@ -53,6 +53,29 @@
 <section class="tab" id="tab-imbalance">
   <h1>Imbalance: call the system's direction 90 minutes ahead</h1>
   <p class="lede">Every half-hour, any party out of balance in GB is settled at the system imbalance price (SIP). When the system is short, SIP is set above the traded market price (MID). When it is long, SIP is set below. A logistic regression estimates P(SIP &gt; MID) from data public 90 minutes before delivery. When the probability passes the entry threshold, the model buys or sells at MID and is settled at SIP.</p>
+
+  <div class="sec-head"><span class="step">▶</span><h2>How the model runs</h2></div>
+  <p class="sec-sub">The animation steps through real settlement periods. For each period: inputs published up to 90 minutes before delivery pass the cut-off; each input's contribution to the log-odds of a short system (SIP &gt; MID) is shown; the walk-forward logistic regression gives P(SIP &gt; MID); the position is bought or sold at MID if the probability is outside the no-trade band; at delivery the position settles at SIP; the outturn becomes an input for later periods and the model is refitted each month. The model, threshold, size and cost follow the settings further down this tab.</p>
+  <div class="card">
+    <div class="flow-bar">
+      <div class="btns"><button class="btn primary" id="imf-play">❚❚ Pause</button><button class="btn" id="imf-prev">‹ Prev</button><button class="btn" id="imf-next">Next ›</button></div>
+      <div class="seg" id="imf-speed"><button data-v="1" class="on">1×</button><button data-v="3">3×</button><button data-v="10">10×</button><button data-v="40">40×</button></div>
+      <div class="seg" id="imf-range"><button data-v="val" class="on">Validation</button><button data-v="test">Test</button><button data-v="live">Live</button></div>
+      <div class="seg" id="imf-only"><button data-v="traded" class="on">Traded periods</button><button data-v="all">All periods</button></div>
+      <span class="faint" id="imf-note" style="font-size:12px"></span>
+      <span class="flow-clock mono" id="imf-clock"></span>
+    </div>
+    <div class="flow-wrap"><canvas id="imf-canvas"></canvas></div>
+  </div>
+  <div class="kpis" id="imf-kpis" style="margin-top:14px"></div>
+  <div class="grid g-main-side" style="margin-top:14px">
+    <div class="grid" style="gap:14px">
+      <div class="card"><div class="card-h"><span class="t">SIP and MID through the day</span><span class="s" id="imf-day-t"></span></div><div class="chart"><canvas id="imf-day"></canvas></div>
+        <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>System price (SIP)</span><span><i class="ln" style="background:var(--s2)"></i>Market index (MID)</span><span>▲ buy ▼ sell at MID</span></div></div>
+      <div class="card"><div class="card-h"><span class="t">Model probability by half-hour</span><span class="s">dashed lines: no-trade band</span></div><div class="chart short"><canvas id="imf-prob"></canvas></div></div>
+    </div>
+    <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L over the range</span><span class="s">traded periods, 1×</span></div><div class="chart tall"><canvas id="imf-cum"></canvas></div></div>
+  </div>
 
   <div class="sec-head"><span class="step">1</span><h2>Model training</h2></div>
   <p class="sec-sub"><b>Train</b> runs the fit. Each frame is one gradient descent step on 18 months of half-hourly data (Jan 2024 – Jun 2025). The background shows the predicted probability that the system goes short across the two selected features, with all other features held at their mean. The dashed lines mark the entry threshold.</p>
@@ -132,6 +155,26 @@
 <section class="tab" id="tab-remit">
   <h1>REMIT: trading unplanned outages</h1>
   <p class="lede">When a GB unit fails, its owner must publish a REMIT message, usually within one hour. The loss of supply is expected to raise the price for the affected hours. The edge is measured against a fixed "fair price before the news" model (LightGBM on day-ahead information, trained on 2021–23). P&amp;L = MID − fair price − costs, with entry at the first half-hour starting at least 15 minutes after the message.</p>
+
+  <div class="sec-head"><span class="step">▶</span><h2>How the rule runs</h2></div>
+  <p class="sec-sub">The animation steps through real outage messages. For each message: the REMIT notice arrives with the unit, fuel and MW lost; NESO's day-ahead margin and demand forecasts for the hours that would be held are read; the five rule checks are applied; the 50 MW open-position cap and the £10k daily stop are checked; a passing signal buys at MID; during the hold each half-hour's MID is compared with the pre-news fair price; the position is closed and booked. The rule and sizes follow the sliders in step 2 of this tab.</p>
+  <div class="card">
+    <div class="flow-bar">
+      <div class="btns"><button class="btn primary" id="rmf-play">❚❚ Pause</button><button class="btn" id="rmf-prev">‹ Prev</button><button class="btn" id="rmf-next">Next ›</button></div>
+      <div class="seg" id="rmf-speed"><button data-v="1" class="on">1×</button><button data-v="3">3×</button><button data-v="10">10×</button><button data-v="40">40×</button></div>
+      <div class="seg" id="rmf-range"><button data-v="train">Train 2021–23</button><button data-v="val" class="on">Rank 2024</button><button data-v="test">Test</button><button data-v="live">Live</button></div>
+      <div class="seg" id="rmf-only"><button data-v="signal" class="on">Signals only</button><button data-v="all">All trips ≥ 500 MW</button></div>
+      <span class="faint" id="rmf-note" style="font-size:12px"></span>
+      <span class="flow-clock mono" id="rmf-clock"></span>
+    </div>
+    <div class="flow-wrap"><canvas id="rmf-canvas"></canvas></div>
+  </div>
+  <div class="kpis" id="rmf-kpis" style="margin-top:14px"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">MID against the pre-news fair price</span><span class="s" id="rmf-path-t"></span></div><div class="chart"><canvas id="rmf-path"></canvas></div>
+      <div class="note">Each bar is one half-hour after entry. Green bars clear the cost hurdle. Bars after the shaded hold are shown for reference only.</div></div>
+    <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L over the range</span><span class="s">variant E, 1×</span></div><div class="chart"><canvas id="rmf-cum"></canvas></div></div>
+  </div>
 
   <div class="sec-head"><span class="step">1</span><h2>Price response after a trip</h2></div>
   <p class="sec-sub">Mean price move relative to the pre-news fair value, per half-hour after entry, for the outages selected by the filters. It is compared with all other outages of 200 MW or more. The chart updates when the sliders in step 2 are moved.</p>
@@ -362,6 +405,24 @@
   </div>
 
   <!-- 1 -->
+  <div class="sec-head"><span class="step">▶</span><h2>How the strategy runs</h2></div>
+  <p class="sec-sub">The animation steps through real trading days. Each day the half-hourly data to D−1 is added to a store of daily sums. Eight candidate models differ only in training window length (30 days to all history); every other setting follows step 1 below. Each candidate is refitted weekly on its own trailing window. The adaptive layer scores every candidate by its Sharpe ratio over the trailing 180 days of settled P&amp;L and, once a month, switches to the leader if it beats the held window by more than 0.25 cross-sectional standard deviations. The chosen model trades day D at MID and settles at SIP, and the settled P&amp;L of every candidate updates the scores.</p>
+  <div class="card">
+    <div class="flow-bar">
+      <div class="btns"><button class="btn primary" id="rof-play">❚❚ Pause</button><button class="btn" id="rof-prev">‹ Prev</button><button class="btn" id="rof-next">Next ›</button></div>
+      <div class="seg" id="rof-speed"><button data-v="1" class="on">1×</button><button data-v="3">3×</button><button data-v="10">10×</button><button data-v="40">40×</button></div>
+      <div class="seg" id="rof-range"><button data-v="sel" class="on">Selection Sep 22 – Dec 23</button><button data-v="hold">Hold-out 2024 – 26</button></div>
+      <span class="faint" id="rof-note" style="font-size:12px"></span>
+      <span class="flow-clock mono" id="rof-clock"></span>
+    </div>
+    <div class="flow-wrap"><canvas id="rof-canvas"></canvas></div>
+  </div>
+  <div class="kpis" id="rof-kpis" style="margin-top:14px"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Trailing score of each window</span><span class="s">Sharpe ratio, 180 days; thick line = window held</span></div><div class="chart"><canvas id="rof-score"></canvas></div><div class="legend" id="rof-legend"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L in the range</span><span class="s">each window (faint) and the adaptive layer</span></div><div class="chart"><canvas id="rof-cum"></canvas></div></div>
+  </div>
+
   <div class="sec-head"><span class="step">1</span><h2>Walk-forward replay</h2></div>
   <p class="sec-sub"><b>Replay</b> steps through every refit. The top chart shows the training window (blue), the gap left out before trading (grey) and the block traded with that fit (orange). The model is fitted on standardised inputs, so the coefficient bars are comparable: each bar is the change in predicted SIP − MID, in £/MWh, for a one standard deviation move in that input. Selection period: Sep 2021 – Dec 2023. Hold-out: Jan 2024 – Dec 2026, hidden until the test period is unlocked in the header.</p>
   <div class="grid g-side">
@@ -545,8 +606,11 @@
 
 <script src="js/plot.js"></script>
 <script src="js/common.js"></script>
+<script src="js/flow.js"></script>
 <script src="js/imbalance.js"></script>
+<script src="js/imb-flow.js"></script>
 <script src="js/remit.js"></script>
+<script src="js/remit-flow.js"></script>
 <script src="js/weather.js"></script>
 <script src="js/weather-flow.js"></script>
 <script src="js/overview.js"></script>
@@ -554,5 +618,6 @@
 <script src="js/rolling-engine.js"></script>
 <script src="js/rolling-3d.js"></script>
 <script src="js/rolling.js"></script>
+<script src="js/roll-flow.js"></script>
 </body>
 </html>
