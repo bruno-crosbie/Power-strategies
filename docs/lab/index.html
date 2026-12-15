@@ -312,6 +312,21 @@
     <p><b>Live weights.</b> Imbalance 3×, REMIT E 0×, REMIT I 1×, weather spread 3×, weather limit 0.5×: the same search over the whole Jul 2025 – Nov 2026 history (£177k, Sharpe 2.20, drawdown £22k in that history). These weights were selected after the check window was seen, so the backtest figure is in-sample. The live paper book from 15 Dec 2026 is the only independent test.</p>
   </div>
 
+  <div class="sec-head"><span class="step">▶</span><h2>How the book runs</h2></div>
+  <p class="sec-sub">The animation steps through real days from 1 Jul 2025. Each model's ledger settles its day P&amp;L at standard size; each is multiplied by its weight; the weighted results sum to the book; the book's drawdown from its peak is compared with the limit; on the first day of each month the weights are re-chosen. In walk-forward mode the review runs the step 3 search on the previous months (the look-back from step 4); in fixed mode the step 2 slider weights are held.</p>
+  <div class="card">
+    <div class="flow-bar">
+      <div class="btns"><button class="btn primary" id="pff-play">❚❚ Pause</button><button class="btn" id="pff-prev">‹ Prev</button><button class="btn" id="pff-next">Next ›</button></div>
+      <div class="seg" id="pff-speed"><button data-v="1" class="on">1×</button><button data-v="3">3×</button><button data-v="10">10×</button><button data-v="40">40×</button></div>
+      <div class="seg" id="pff-mode"><button data-v="wf" class="on">Walk-forward weights</button><button data-v="fixed">Fixed slider weights</button></div>
+      <span class="faint" id="pff-note" style="font-size:12px"></span>
+      <span class="flow-clock mono" id="pff-clock"></span>
+    </div>
+    <div class="flow-wrap"><canvas id="pff-canvas"></canvas></div>
+  </div>
+  <div class="kpis" id="pff-kpis" style="margin-top:14px"></div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Book and drawdown so far</span><span class="s">£, after costs</span></div><div class="chart"><canvas id="pff-eq"></canvas></div></div>
+
   <div class="sec-head"><span class="step">1</span><h2>Inputs: daily P&amp;L of each model</h2></div>
   <p class="sec-sub">Daily P&amp;L in the fit window at 1× size, after each strategy's own trading cost. The ρ columns give the correlation of daily P&amp;L between models. Low correlation is the reason to run the models together: losses on one model are not expected on the same days as losses on another. Imbalance P&amp;L is available from Jul 2025, REMIT from Jan 2024 and weather fade from 2024 in this file.</p>
   <div class="card"><table class="t" id="pf-table"></table></div>
@@ -615,6 +630,7 @@
 <script src="js/weather-flow.js"></script>
 <script src="js/overview.js"></script>
 <script src="js/portfolio.js"></script>
+<script src="js/pf-flow.js"></script>
 <script src="js/rolling-engine.js"></script>
 <script src="js/rolling-3d.js"></script>
 <script src="js/rolling.js"></script>

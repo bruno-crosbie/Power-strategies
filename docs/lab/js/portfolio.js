@@ -474,5 +474,7 @@
     $("pf-pub").innerHTML = M.map((m) => `${D.models[M.indexOf(m)].label}: <b>${D.weights[m]}×</b>`).join(" · ");
     render(); renderWF(); renderLive(); init3d(); initCube();
     Lab.onLock.push(() => { render(); renderWF(); renderLive(); });
+    // shared with the pipeline animation (pf-flow.js)
+    Lab.pf = { D, M, st, net, COL, walkForward };
   };
 })();
