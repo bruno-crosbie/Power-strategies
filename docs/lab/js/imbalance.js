@@ -499,5 +499,7 @@
     gdInit(); renderBT();
     pickExtreme("rand");
     Lab.onLock.push(() => { if (lastBT) { renderBT(); drawGD(); renderPrice(); } });
+    // internals shared with the pipeline animation (imb-flow.js)
+    Lab.imb = { D, T, cols, st, idx, dayKey, dayList, SHORT, valid, featCols, walkForward, modelFor, prob, position, periodOf };
   };
 })();

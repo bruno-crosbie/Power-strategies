@@ -46,6 +46,7 @@
     Lab.load("rolling_zoo").then((z) => { Z = z; if (ready) { renderZoo(); summary(); if (st.ad.set === "zoo") renderAdaptive(); } }).catch(() => {});
     buildControls();
     ready = true;
+    Lab.roll = { cfg, adOpts, SHORT, LB, MG, st };   // shared with the pipeline animation (roll-flow.js)
     runMain();
     setTimeout(() => { monthly(); validation(); buildSurface(true); }, 30);
   };

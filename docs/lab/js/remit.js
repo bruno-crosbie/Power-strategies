@@ -199,5 +199,7 @@
     const firstTrade = last.trades.filter((e) => e.per === "val").sort((a, b) => b.trade.pnl - a.trade.pnl)[0];
     if (firstTrade) { sel = firstTrade; $("rm-pick").value = sel.i; renderEvent(sel); renderScatter(); }
     Lab.onLock.push(() => { render(); fillPicker(); });
+    // internals shared with the pipeline animation (remit-flow.js)
+    Lab.remit = { R, E, st, checks, signal, held, edgeOf, H, COST, MAX_OPEN, DAY_STOP, visible, score, get last() { return last; } };
   };
 })();
