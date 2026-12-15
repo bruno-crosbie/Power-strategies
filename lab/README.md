@@ -16,6 +16,9 @@ The data files in `docs/lab/data/` are snapshots made by the scripts here:
 python imbalance/data.py && python imbalance/features.py && python lab/export_imbalance.py
 REMIT_DATA=path/to/remit/data python lab/export_remit.py
 python lab/export_weather.py path/to/weather_features.parquet   # from weather-fade/day-ahead/features.build()
+python lab/export_weather_flow.py            # round-3 pipeline animation, full history (run after live.download())
+python lab/export_weather_flow.py --recent   # last 45 days; run by the weather-fade workflow after each paper trade
+python lab/export_overview.py               # variant leaderboards, including weather round 3
 python lab/export_overview.py path/to/weather-fade/day-ahead/results/leaderboard.json
 ```
 

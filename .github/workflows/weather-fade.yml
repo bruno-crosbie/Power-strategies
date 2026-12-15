@@ -30,12 +30,15 @@ jobs:
         working-directory: weather-fade/day-ahead
         run: python live.py
 
+      - name: Refresh the lab pipeline animation (last 45 days)
+        run: python lab/export_weather_flow.py --recent
+
       - name: Save results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weather-fade/day-ahead/results/live docs/weather-fade-day-ahead.html
+          git add weather-fade/day-ahead/results/live docs/weather-fade-day-ahead.html docs/lab/data/weather_flow_live.json
           git diff --cached --quiet && exit 0
           git commit -m "Weather fade paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
