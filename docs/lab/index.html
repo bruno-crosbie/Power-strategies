@@ -33,17 +33,18 @@
 <section class="tab on" id="tab-overview">
   <div class="hero">
     <canvas class="bg" id="hero-bg"></canvas>
-    <div class="eyebrow">GB power · three strategies · 24 variants</div>
-    <h1>All results on this page are computed in the browser.</h1>
-    <p class="lede">Three trading strategies for the GB power market, each tested on several years of Elexon, NESO and Open-Meteo data. Each tab shows the model fit, prices a single trade step by step and recomputes P&amp;L, Sharpe and drawdown when a parameter is changed. The test period remains locked until it is opened, which shows how easily a strategy can be overfitted to the data it is tuned on.</p>
+    <div class="eyebrow">GB power · four strategies · six live models · one book</div>
+    <h1>Portfolio of GB power trading strategies</h1>
+    <p class="lede">Four strategies for the GB power market, each built on public Elexon, NESO and ONS data, tested on several years of history and paper traded every day by scheduled jobs. Each card below gives the data used, the model, the trade, the result and the settings that can be changed. The animated strip shows the path from data to settlement. Each tab recomputes P&amp;L, Sharpe ratio and drawdown in the browser when a setting is changed. The test period stays locked until it is opened in the header.</p>
     <div class="pill-row">
-      <button class="btn primary" data-goto="imbalance">Imbalance model →</button>
+      <button class="btn primary" data-goto="weather">Weather fade pipeline →</button>
+      <button class="btn" data-goto="portfolio">Combined book</button>
       <button class="btn" data-goto="method">How it was tested</button>
     </div>
   </div>
-  <div class="strat-cards" id="strat-cards"></div>
+  <div class="port-grid" id="strat-cards"></div>
 
-  <div class="sec-head"><span class="step">◆</span><h2>Variant selection: 24 variants tested, 3 retained</h2></div>
+  <div class="sec-head"><span class="step">◆</span><h2>Variant selection: 30 variants tested, 5 retained</h2></div>
   <p class="sec-sub">For each strategy, several variants were built independently. Each was ranked once on a period not used for training, and any variant that lost money on that period was cut. Bars show P&amp;L in the ranking period. Hovering over a bar gives the reason it was kept or cut.</p>
   <div class="grid g-3" id="swarm-boards"></div>
 </section>
@@ -177,17 +178,62 @@
 
 <!-- =========================================================== WEATHER -->
 <section class="tab" id="tab-weather">
-  <h1>Weather fade: day-ahead response to the wind forecast</h1>
-  <p class="lede">Hypothesis: when the morning wind forecast is extreme and the weather models disagree, the day-ahead auction over-weights it. The rule sells day-ahead on calm days, buys on windy days and closes intraday. Eight variants were tested and all were cut. This tab shows the reason: the auction already prices in the forecast.</p>
+  <h1>Weather fade: forecast-driven fair price against the day-ahead auction</h1>
+  <p class="lede">Two ridge regression models read Elexon's wind and demand forecasts, the gas price and recent prices as published by 09:00 UK on D-1. One predicts the spread between the intraday index (MID) and the N2EX day-ahead price for each delivery hour. The other converts the same inputs into a fair day-ahead price and places buy and sell limit orders around it before the 09:50 auction. Positions are 10 MW per hour, bought or sold in the auction and closed at MID on the delivery day. Both models are refitted every month on all settled days and have been paper traded since 15 Dec 2026.</p>
 
-  <div class="sec-head"><span class="step">1</span><h2>Forecast already priced in</h2></div>
+  <div class="sec-head"><span class="step">1</span><h2>How the model runs</h2></div>
+  <p class="sec-sub">The animation steps through real delivery days. For each day: forecasts and prices arrive until the 09:00 cut-off; nothing published later is used. The inputs are converted to scale-free features and each feature's contribution to the predicted spread is shown for one hour. The ridge model sums the contributions. The limit model sets a fair price and the buy and sell limits. The auction clears, the day is delivered and each hour is settled at MID. Settled spreads and wind forecast errors return as inputs two days later, and at each month end the models are refitted on every settled day. The P&amp;L enters the portfolio book at the live weights.</p>
+  <div class="card">
+    <div class="flow-bar">
+      <div class="btns"><button class="btn primary" id="wfl-play">❚❚ Pause</button><button class="btn" id="wfl-next">Next day ›</button><button class="btn" id="wfl-latest">Latest day</button></div>
+      <div class="seg" id="wfl-speed"><button data-v="1" class="on">1×</button><button data-v="3">3×</button><button data-v="10">10×</button><button data-v="40">40×</button></div>
+      <div class="seg" id="wfl-range"><button data-v="recent" class="on">2026 + live</button><button data-v="all">Since Oct 2022</button><button data-v="live">Live only</button></div>
+      <select id="wfl-jump" style="width:auto"></select>
+      <span class="flow-clock mono" id="wfl-clock"></span>
+    </div>
+    <div class="flow-wrap"><canvas id="wfl-canvas"></canvas></div>
+  </div>
+  <div class="kpis" id="wfl-kpis" style="margin-top:14px"></div>
+  <div class="grid g-main-side" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Fair price, limits, auction and intraday</span><span class="s" id="wfl-day-t"></span></div><div class="chart tall"><canvas id="wfl-day"></canvas></div>
+      <div class="legend"><span><i style="background:var(--muted);opacity:.4"></i>No-trade zone of the limit model</span><span><i class="ln" style="background:var(--s4)"></i>Fair day-ahead</span><span><i style="background:var(--s1);border-radius:50%"></i>Auction clearing price</span><span><i class="ln" style="background:var(--s7)"></i>DA + predicted spread</span><span><i class="ln" style="background:var(--pos)"></i>Intraday MID</span><span>▲▼ limit order filled · ○ spread model position (orange buy, blue sell)</span></div></div>
+    <div class="grid" style="gap:14px">
+      <div class="card"><div class="card-h"><span class="t">Inputs for the day</span><span class="s">as published by 09:00 D-1</span></div><div class="chart short"><canvas id="wfl-inp"></canvas></div>
+        <div class="legend"><span><i class="ln" style="background:var(--s3)"></i>Wind forecast</span><span><i class="ln" style="background:var(--s7)"></i>Demand forecast</span><span><i class="ln" style="background:var(--text)"></i>Metered wind, after delivery</span></div></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L in the animation range</span><span class="s">10 MW per model</span></div><div class="chart short"><canvas id="wfl-cum"></canvas></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Adaptation: model weights at each monthly refit</span><span class="s" id="wfl-adapt-s"></span></div><div class="chart" style="height:250px"><canvas id="wfl-adapt"></canvas></div>
+    <div class="note">Each column is one refit, each row one input. Orange pushes the predicted spread up (buy day-ahead), blue pushes it down (sell). Weights are £/MWh per one standard deviation of the input, averaged over the four hour bands. The outlined column is the model in use for the day shown above. Wind share of demand and the residual demand rows carry most of the weight. Weights were larger in the first year of refits, when the training set was short, and have changed little since 2024.</div></div>
+
+  <div class="sec-head"><span class="step">2</span><h2>How the strategy can be varied</h2></div>
+  <p class="sec-sub">Both models are re-scored here from their walk-forward predictions, so the walk-forward refits are unchanged and only the trading rule varies. The threshold is the predicted spread, in £/MWh, needed to place an order; for the limit model it moves the buy and sell limits away from the fair price. Published settings: threshold £6, cost £3, both sides, all hours, fixed 10 MW.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Entry threshold <b id="wfv-th-v"></b></label><input type="range" id="wfv-th" min="0" max="20" step="0.5" value="6"><div class="hint">Low values trade more hours with a smaller predicted margin.</div></div>
+      <div class="ctl"><label>Round-trip cost <b id="wfv-cost-v"></b></label><input type="range" id="wfv-cost" min="0" max="8" step="0.25" value="3"></div>
+      <div class="ctl"><label>Side</label><div class="seg" id="wfv-side"><button data-v="both" class="on">Both</button><button data-v="long">Buy only</button><button data-v="short">Sell only</button></div></div>
+      <div class="ctl"><label>Hours</label><div class="seg" id="wfv-hrs"><button data-v="all" class="on">All</button><button data-v="peak">16–19h</button><button data-v="day">07–19h</button><button data-v="night">Night</button></div></div>
+      <div class="ctl"><label>Size (spread model)</label><div class="seg" id="wfv-size"><button data-v="fixed" class="on">Fixed 10 MW</button><button data-v="scaled">Scaled to signal</button></div><div class="hint">Scaled: 10 MW × predicted spread / threshold, capped at 30 MW.</div></div>
+      <div class="trials" id="wfv-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="card scroll"><table class="t" id="wfv-table"></table></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L with these settings</span><span class="s">walk-forward predictions from Oct 2022</span></div><div class="chart"><canvas id="wfv-eq"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="step">◆</span><h2>Earlier rounds: Open-Meteo fade rule (all variants cut)</h2></div>
+  <p class="sec-sub">Rounds 1 and 2 tested the original hypothesis: when the morning wind forecast is extreme and weather models disagree, the auction over-weights it. Eight variants were built on Open-Meteo ECMWF, GFS and ICON forecasts and all were cut. The two sections below show why. The result led to round 3, which uses residual demand and recent spreads rather than the wind forecast alone.</p>
+
+  <div class="sec-head"><span class="step">3</span><h2>Forecast already priced in</h2></div>
   <p class="sec-sub">Left: day-ahead price against the wind forecast public before the 09:50 auction, with a fitted regression line. Each additional 10% of wind capacity lowers the auction price by about £5–6/MWh, although gas sets most of the level. Right: the tradeable spread, intraday minus day-ahead, by wind forecast percentile. The spread is flat, so the forecast is already priced in.</p>
   <div class="grid g-2">
     <div class="card"><div class="card-h"><span class="t">Day-ahead price vs wind forecast</span><span class="s" id="wf-fit-s"></span></div><div class="chart tall"><canvas id="wf-fit"></canvas></div><div class="btns" style="margin-top:8px"><button class="btn small" id="wf-refit">↻ Refit</button></div></div>
     <div class="card"><div class="card-h"><span class="t">Tradeable spread: MID − day-ahead</span><span class="s">mean ± 95% CI, £/MWh</span></div><div class="chart tall"><canvas id="wf-dec"></canvas></div><div class="note">Calm (left) to windy (right), relative to the past 90 days. A genuine fade edge would show a slope here: negative on calm days and positive on windy days.</div></div>
   </div>
 
-  <div class="sec-head"><span class="step">2</span><h2>Fade rule backtest</h2></div>
+  <div class="sec-head"><span class="step">4</span><h2>Fade rule backtest</h2></div>
   <p class="sec-sub">Baseline rule from the plan: trade 10 MW in every hour whose forecast is in the extreme tails, optionally only when ECMWF, GFS and ICON disagree more than usual. Entry at the N2EX day-ahead price and exit at intraday MID or the system price.</p>
   <div class="grid g-side">
     <div class="card controls">
@@ -502,6 +548,7 @@
 <script src="js/imbalance.js"></script>
 <script src="js/remit.js"></script>
 <script src="js/weather.js"></script>
+<script src="js/weather-flow.js"></script>
 <script src="js/overview.js"></script>
 <script src="js/portfolio.js"></script>
 <script src="js/rolling-engine.js"></script>

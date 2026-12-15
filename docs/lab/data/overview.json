@@ -75,7 +75,7 @@
 {
 "strategy": "imbalance",
 "name": "persistence",
-"idea": "Assumes the SIP − MID gap of the last settled half-hour repeats.",
+"idea": "Assumes the SIP \u2212 MID gap of the last settled half-hour repeats.",
 "status": "cut",
 "why": "",
 "rank_pnl": 8816,
@@ -195,7 +195,7 @@
 {
 "strategy": "weather",
 "name": "gbm_spread",
-"idea": "Small quantile-boosted trees on the morning wind forecast, its momentum, model disagreement, temperature, solar, hour and recent spreads. Only hours where a conservative (lower-quantile) spread forecast exceeds costs are traded.",
+"idea": "[rounds 1-2] Small quantile-boosted trees on the morning wind forecast, its momentum, model disagreement, temperature, solar, hour and recent spreads. Only hours where a conservative (lower-quantile) spread forecast exceeds costs are traded.",
 "status": "cut",
 "why": "lost \u00a322,374 in training",
 "rank_pnl": 5189.0,
@@ -208,7 +208,7 @@
 {
 "strategy": "weather",
 "name": "peak_momentum_short",
-"idea": "When the evening-peak wind forecast is revised up overnight, day-ahead still prices in too much gas generation. The peak hours are sold day-ahead and bought back intraday.",
+"idea": "[rounds 1-2] When the evening-peak wind forecast is revised up overnight, day-ahead still prices in too much gas generation. The peak hours are sold day-ahead and bought back intraday.",
 "status": "cut",
 "why": "lost \u00a31,997 in training",
 "rank_pnl": 5364.0,
@@ -221,7 +221,7 @@
 {
 "strategy": "weather",
 "name": "ridge_spread",
-"idea": "Linear model of the morning wind forecast, its momentum, model disagreement, temperature, solar, hour and recent spreads predicts when day-ahead is mispriced relative to intraday. Trades only when the predicted margin exceeds costs.",
+"idea": "[rounds 1-2] Linear model of the morning wind forecast, its momentum, model disagreement, temperature, solar, hour and recent spreads predicts when day-ahead is mispriced relative to intraday. Trades only when the predicted margin exceeds costs.",
 "status": "cut",
 "why": "lost \u00a33,120 in validation; validation Sharpe -0.70 below 0.5",
 "rank_pnl": -3120.0,
@@ -234,7 +234,7 @@
 {
 "strategy": "weather",
 "name": "momentum_follow_short",
-"idea": "When the morning wind forecast is revised up strongly from the previous day, the auction under-reacts and intraday trades lower. Day-ahead is sold and bought back intraday.",
+"idea": "[rounds 1-2] When the morning wind forecast is revised up strongly from the previous day, the auction under-reacts and intraday trades lower. Day-ahead is sold and bought back intraday.",
 "status": "cut",
 "why": "lost \u00a330,903 in training; lost \u00a314,030 in validation; validation Sharpe -1.76 below 0.5",
 "rank_pnl": -14030.0,
@@ -247,7 +247,7 @@
 {
 "strategy": "weather",
 "name": "cold_calm_peak_short",
-"idea": "On cold evenings with below-normal wind the auction prices in scarcity that rarely appears intraday. The peak is sold day-ahead and bought back intraday.",
+"idea": "[rounds 1-2] On cold evenings with below-normal wind the auction prices in scarcity that rarely appears intraday. The peak is sold day-ahead and bought back intraday.",
 "status": "cut",
 "why": "lost \u00a33,178 in validation; validation Sharpe -1.94 below 0.5",
 "rank_pnl": -3178.0,
@@ -260,7 +260,7 @@
 {
 "strategy": "weather",
 "name": "revision_mid_to_sip",
-"idea": "Intraday over-reacts to wind forecast runs published after the auction. Trades at MID and settles at the imbalance price.",
+"idea": "[rounds 1-2] Intraday over-reacts to wind forecast runs published after the auction. Trades at MID and settles at the imbalance price.",
 "status": "cut",
 "why": "lost \u00a312,018 in training; lost \u00a36,562 in validation; validation Sharpe -2.82 below 0.5",
 "rank_pnl": -6562.0,
@@ -273,7 +273,7 @@
 {
 "strategy": "weather",
 "name": "baseline_fade",
-"idea": "Day-ahead over-prices extreme wind forecasts when the weather models disagree. The forecast is faded and the position closed intraday.",
+"idea": "[rounds 1-2] Day-ahead over-prices extreme wind forecasts when the weather models disagree. The forecast is faded and the position closed intraday.",
 "status": "cut",
 "why": "lost \u00a328,758 in training; lost \u00a39,076 in validation; validation Sharpe -3.01 below 0.5",
 "rank_pnl": -9076.0,
@@ -286,7 +286,7 @@
 {
 "strategy": "weather",
 "name": "nowcast_error_mid_to_sip",
-"idea": "The latest model run shows the wind forecast in error and intraday under-prices this. Trades MID against the imbalance price.",
+"idea": "[rounds 1-2] The latest model run shows the wind forecast in error and intraday under-prices this. Trades MID against the imbalance price.",
 "status": "cut",
 "why": "lost \u00a318,584 in training; lost \u00a312,229 in validation; validation Sharpe -3.36 below 0.5",
 "rank_pnl": -12229.0,
@@ -295,11 +295,89 @@
 "trades": 228,
 "train_pnl": -18584.0,
 "test_pnl": null
+},
+{
+"strategy": "weather",
+"name": "ridge_spread3",
+"idea": "[round 3] Heavily regularised ridge regression on scale-free pre-auction inputs (residual demand relative to its recent level, implied heat rate, D-2 spread) identifies hours where the intraday index settles clearly above or below the auction.",
+"status": "kept",
+"why": "passed the cut, but validation Sharpe is below the luck bar (2.48), so consistent with chance",
+"rank_pnl": 7750.0,
+"rank_pnl_stress": 4810.0,
+"rank_sharpe": 1.71,
+"trades": 147,
+"train_pnl": 121237.0,
+"test_pnl": 32033.0
+},
+{
+"strategy": "weather",
+"name": "ridge_limit3",
+"idea": "[round 3] Limit orders placed around a ridge fair spread. When the auction clears far from the level implied by pre-auction residual demand, heat rate and recent spreads, the intraday index partly reverts.",
+"status": "kept",
+"why": "passed the cut, but validation Sharpe is below the luck bar (2.48), so consistent with chance",
+"rank_pnl": 10004.0,
+"rank_pnl_stress": -1636.0,
+"rank_sharpe": 0.95,
+"trades": 582,
+"train_pnl": 229731.0,
+"test_pnl": 41199.0
+},
+{
+"strategy": "weather",
+"name": "intraday_fair_limit",
+"idea": "[round 3] Given known fundamentals, intraday returns the auction price towards fair. Sell/buy limits are placed where the expected intraday-minus-auction spread exceeds the \u00a33 cost by K.",
+"status": "cut",
+"why": "validation Sharpe +0.29 below 0.5",
+"rank_pnl": 2802.0,
+"rank_pnl_stress": 822.0,
+"rank_sharpe": 0.29,
+"trades": 99,
+"train_pnl": 189392.0,
+"test_pnl": null
+},
+{
+"strategy": "weather",
+"name": "steep_curve_fair_limit",
+"idea": "[round 3] Auction over-reaction relative to intraday fair value is larger on a tight, steep supply curve. The reversion slope depends on residual demand and peak hours, and limits are placed as in intraday_fair_limit.",
+"status": "cut",
+"why": "validation Sharpe +0.19 below 0.5",
+"rank_pnl": 1915.0,
+"rank_pnl_stress": -565.0,
+"rank_sharpe": 0.19,
+"trades": 124,
+"train_pnl": 200291.0,
+"test_pnl": null
+},
+{
+"strategy": "weather",
+"name": "tight_evening_short",
+"idea": "[round 3] When the Elexon demand-minus-wind forecast shows an evening as unusually tight relative to the last four weeks, the auction over-prices scarcity and intraday clears lower. The evening peak is sold.",
+"status": "cut",
+"why": "lost \u00a329 in validation; validation Sharpe -0.01 below 0.5",
+"rank_pnl": -29.0,
+"rank_pnl_stress": -2749.0,
+"rank_sharpe": -0.01,
+"trades": 136,
+"train_pnl": 184766.0,
+"test_pnl": null
+},
+{
+"strategy": "weather",
+"name": "supply_curve_limit",
+"idea": "[round 3] The auction departs from a fair value based on gas and residual demand and reverts intraday. Limit orders are placed against the departure.",
+"status": "cut",
+"why": "lost \u00a334,038 in validation; validation Sharpe -2.00 below 0.5",
+"rank_pnl": -34038.0,
+"rank_pnl_stress": -61038.0,
+"rank_sharpe": -2.0,
+"trades": 1350,
+"train_pnl": 433785.0,
+"test_pnl": null
 }
 ],
 "rules": {
 "imbalance": "Ranked on validation (Jul-Dec 2025) by P&L after an extra \u00a33/MWh slippage stress. Kept: positive stress P&L with at least 50 trades. Baselines always run on test as a reference. Test (Jan-Nov 2026) run once, after the cut.",
 "remit": "Trained 2021-23, ranked once on 2024; a variant had to make money in 2024 to survive. Test Jan 2025 - Nov 2026, then live paper from Dec 2026.",
-"weather": "Survive if train P&L > 0, validation P&L > 0, Sharpe >= 0.5, >= 30 hours; top 2 by validation Sharpe run once on the hold-out."
+"weather": "Survive if train P&L > 0, validation P&L > 0, validation Sharpe >= 0.5, >= 30 hours; top 2 run once on the hold-out."
 }
 }
