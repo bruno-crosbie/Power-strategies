@@ -1,0 +1,39 @@
+name: Rolling ML adaptive paper trading
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # every evening UTC: settle finished days, freeze the settings and model for tomorrow
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rolling-live
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install pandas numpy requests pyarrow
+
+      - name: Settle, choose and freeze tomorrow's model
+        run: python rolling/live.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A rolling/results docs/lab/data/rolling_live.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Rolling ML paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

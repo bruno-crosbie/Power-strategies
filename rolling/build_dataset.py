@@ -73,10 +73,11 @@ def load():
     return sp, md, wf, nd
 
 
-def build() -> pd.DataFrame:
-    sp, md, wf, nd = load()
-    end = sp.start.max().floor("D")                       # last complete UTC day of imbalance prices
-    grid = pd.DataFrame({"start": pd.date_range(START - pd.Timedelta(days=40), end, freq="30min", inclusive="left")})
+def build(frames=None, start=START, end=None) -> pd.DataFrame:
+    """frames = (sp, md, wf, nd) in the normalised form of load(); default reads the parquet files."""
+    sp, md, wf, nd = frames if frames is not None else load()
+    end = end if end is not None else sp.start.max().floor("D")   # last complete UTC day of imbalance prices
+    grid = pd.DataFrame({"start": pd.date_range(start - pd.Timedelta(days=40), end, freq="30min", inclusive="left")})
     df = grid.merge(sp, on="start", how="left").merge(md, on="start", how="left")
     df["spread"] = df.sip - df.mid
     df.loc[df.spread.abs() < 1e-6, "spread"] = 0.0        # SIP == MID exactly: remove float noise
@@ -106,7 +107,7 @@ def build() -> pd.DataFrame:
     F["shape_28d"] = pd.Series(list(zip(day, spl))).map(med.to_dict()).to_numpy()
 
     out = pd.concat([df[["start", "sip", "mid", "niv", "spread"]], F[[f for f, _, _ in FEATURES]]], axis=1)
-    out = out[out.start >= START].reset_index(drop=True)
+    out = out[out.start >= start].reset_index(drop=True)
     return out
 
 

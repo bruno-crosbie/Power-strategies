@@ -9,6 +9,7 @@ trade thresholds change the result of one model: a ridge regression that predict
 | `build_dataset.py` | 13 inputs known at decision time from Elexon system prices, APX MID, WINDFOR and NDF vintages → `data/dataset.parquet` (not committed) |
 | `engine.py` | Reference walk-forward engine on daily sufficient statistics (same algorithm as `docs/lab/js/rolling-engine.js`) |
 | `zoo.py` | Six model families × six windows under the same rolling scheme → `results/zoo.json` |
+| `live.py` | Daily paper trading of the adaptive layer (workflow `rolling.yml`, 20:30 UTC): settles finished days with the model frozen for them, then freezes the configuration and coefficients for the next day → `results/live_*`, `docs/lab/data/rolling_live.json` |
 | `../lab/export_rolling.py` | Browser data `docs/lab/data/rolling.json` (int16 + scale, base64) |
 
 Split: selection period Sep 2021 – Dec 2023; hold-out Jan 2024 – Dec 2026, locked in the page until revealed.
