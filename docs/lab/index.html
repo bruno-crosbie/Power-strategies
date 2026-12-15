@@ -18,6 +18,7 @@
     <button data-tab="remit">REMIT outages</button>
     <button data-tab="weather">Weather fade</button>
     <button data-tab="portfolio">Portfolio</button>
+    <button data-tab="rolling">Rolling ML</button>
     <button data-tab="method">Method</button>
   </nav>
   <div class="top-right">
@@ -299,6 +300,155 @@
 </section>
 
 <!-- =========================================================== METHOD -->
+<!-- =========================================================== ROLLING ML -->
+<section class="tab" id="tab-rolling">
+  <h1>Rolling ML: training window, retraining and validation design</h1>
+  <p class="lede">A ridge regression predicts the imbalance spread (SIP − MID) 90 minutes before each half-hour from 13 inputs public at that time. It is refitted on a trailing window at a fixed interval (walk-forward) and trades up to 50 MW at MID. The window length, decay, penalty, retraining interval, gap and trading thresholds are set below. Every backtest runs in this page from a table of daily sufficient statistics, so a refit on any window costs the same. An adaptive layer then switches between configurations as their recent results change. Data: Elexon system prices, APX MID, WINDFOR and NDF, Jul 2021 – Dec 2026, 95,616 half-hours.</p>
+  <div class="card" style="margin-top:6px"><h3>Summary</h3><div id="ro-summary" class="ro-summary"><p class="note">Computing…</p></div></div>
+
+  <!-- 1 -->
+  <div class="sec-head"><span class="step">1</span><h2>Walk-forward replay</h2></div>
+  <p class="sec-sub"><b>Replay</b> steps through every refit. The top chart shows the training window (blue), the gap left out before trading (grey) and the block traded with that fit (orange). The model is fitted on standardised inputs, so the coefficient bars are comparable: each bar is the change in predicted SIP − MID, in £/MWh, for a one standard deviation move in that input. Selection period: Sep 2021 – Dec 2023. Hold-out: Jan 2024 – Dec 2026, hidden until the test period is unlocked in the header.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="btns"><button class="btn primary" id="ro-play">▶ Replay</button><button class="btn" id="ro-step">Step</button><button class="btn" id="ro-end">End</button></div>
+      <div class="ctl"><label>Replay speed <b id="ro-speed-v"></b></label><input type="range" id="ro-speed" min="0" max="7" step="1" value="4"></div>
+      <div id="ro-sliders"></div>
+      <div class="ctl"><label>Inputs the model can use</label><div class="chips" id="ro-feats"></div><div class="hint">A change refits every model on the page.</div></div>
+      <div class="ctl"><label>Presets</label><div class="btns"><button class="btn small" data-preset="default">Default</button><button class="btn small" data-preset="short">30-day window</button><button class="btn small" data-preset="noclip">No input clip</button><button class="btn small" data-preset="decay">Decay only</button></div></div>
+      <div class="trials" id="ro-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="kpis" id="ro-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Training window and traded block</span><span class="s" id="ro-tl-s"></span></div><div class="chart short"><canvas id="ro-tl"></canvas></div>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Training window</span><span><i style="background:var(--faint)"></i>Gap</span><span><i style="background:var(--s2)"></i>Traded with this fit</span><span><i class="ln" style="background:var(--muted)"></i>Daily mean |SIP − MID|, £/MWh</span></div></div>
+      <div class="grid g-2">
+        <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L, net of £1/MWh</span><span class="seg ro-view" style="display:inline-flex"><button data-v="all" class="on">From Sep 21</button><button data-v="hold">Hold-out only</button></span></div><div class="note" id="ro-eq-s" style="margin:0 0 6px"></div><div class="chart"><canvas id="ro-eq"></canvas></div>
+          <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Selected settings</span><span><i class="ln" style="background:var(--muted)"></i>Same settings, all history</span></div></div>
+        <div class="card"><div class="card-h"><span class="t">Coefficients of the current fit</span><span class="s" id="ro-coef-s"></span></div><div class="chart"><canvas id="ro-coef"></canvas></div>
+          <div class="legend"><span><i style="background:var(--long)"></i>Pushes towards long</span><span><i style="background:var(--short)"></i>Pushes towards short</span></div></div>
+      </div>
+      <div class="card"><div class="card-h"><span class="t">Coefficient paths</span><span class="s">£/MWh per std. dev., every refit; five largest inputs coloured</span></div><div class="chart"><canvas id="ro-paths"></canvas></div><div class="legend" id="ro-paths-lg"></div></div>
+    </div>
+  </div>
+  <div class="grid g-3" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Drawdown</span><span class="s">£ below the running peak</span></div><div class="chart"><canvas id="ro-dd"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">P&amp;L by half-hour of day</span><span class="s" id="ro-hour-s">selection period</span></div><div class="chart"><canvas id="ro-hour"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Predicted vs realised spread</span><span class="s">x predicted, y realised, £/MWh</span></div><div class="chart"><canvas id="ro-calib"></canvas></div><div class="note">Mean realised SIP − MID in each £5 bucket of predicted spread. Dot area ∝ count. On the diagonal = unbiased.</div></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="sec-head"><span class="step">2</span><h2>Which training window was best each month</h2></div>
+  <p class="sec-sub">The same model is run with each training window and every other setting as in step 1. Each cell is the monthly P&amp;L of that window. The white dots mark the best window in each month. The best window moves from month to month, which is the reason for the adaptive layer in step 5.</p>
+  <div class="card"><div class="card-h"><span class="t">Monthly P&amp;L by training window</span><span class="s" id="ro-mw-s"></span></div><div class="chart tall"><canvas id="ro-mw"></canvas></div></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Rolling 90-day Sharpe ratio by window</span><span class="s">annualised</span></div><div class="chart"><canvas id="ro-rs"></canvas></div><div class="legend" id="ro-rs-lg"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Market regime: monthly mean |SIP − MID|</span><span class="s">£/MWh</span></div><div class="chart"><canvas id="ro-regime"></canvas></div><div class="note" id="ro-regime-n"></div></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="sec-head"><span class="step">3</span><h2>Parameter surface</h2></div>
+  <p class="sec-sub">Any two settings can be put on the axes. Every cell is a full walk-forward backtest with the other settings from step 1. <b>Compute</b> builds the surface cell by cell. Lines on the surface and on the floor are contours of equal value. Drag to rotate. A click on a cell copies its settings to step 1.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>X axis</label><select id="ro-sx"></select></div>
+      <div class="ctl"><label>Y axis</label><select id="ro-sy"></select></div>
+      <div class="ctl"><label>Height and colour</label><div class="seg" id="ro-sm"><button data-v="sharpe" class="on">Sharpe</button><button data-v="pnl">P&amp;L</button><button data-v="dd">Drawdown</button><button data-v="perMwh">£/MWh</button></div></div>
+      <div class="ctl"><label>Period</label><div class="seg" id="ro-sp"><button data-v="sel" class="on">Selection</button><button data-v="hold">Hold-out</button></div><div class="hint">Hold-out needs the test period unlocked.</div></div>
+      <div class="btns"><button class="btn primary" id="ro-sbuild">▶ Compute</button><button class="btn" id="ro-sspin">⟳ Rotate</button><button class="btn" id="ro-scont">Contours</button></div>
+      <div class="note" id="ro-s-note"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="card"><div class="card-h"><span class="t">Surface</span><span class="s" id="ro-s3d-s"></span></div><div class="chart" style="height:470px"><canvas id="ro-s3d"></canvas></div></div>
+    </div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Contour map</span><span class="s">click a cell to use it</span></div><div class="chart tall"><canvas id="ro-s2d"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Slices through the surface</span><span class="s" id="ro-slice-s"></span></div><div class="chart tall"><canvas id="ro-slice"></canvas></div><div class="legend" id="ro-slice-lg"></div></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="sec-head"><span class="step">4</span><h2>Search for the optimum</h2></div>
+  <p class="sec-sub">Four ways of searching the surface for the highest selection-period Sharpe ratio. Bayesian optimisation fits a Gaussian process to the backtests run so far (the coloured surface is its estimate, the grey wireframe is the true surface) and runs next the backtest with the largest expected improvement. Random search and hill climbing are shown for comparison. Each backtest is one trial, so every method also raises the Sharpe ratio expected from luck alone.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="btns"><button class="btn primary" id="ro-bo-run">▶ Run Bayesian search</button><button class="btn" id="ro-bo-step">Step</button><button class="btn" id="ro-bo-reset">Reset</button></div>
+      <div class="ctl"><label>Evaluation budget <b id="ro-bo-n-v"></b></label><input type="range" id="ro-bo-n" min="8" max="60" step="1" value="25"></div>
+      <div class="ctl"><label>Random seed <b id="ro-bo-seed-v"></b></label><input type="range" id="ro-bo-seed" min="1" max="20" step="1" value="3"></div>
+      <div class="note" id="ro-bo-s"></div>
+    </div>
+    <div class="grid g-main-side">
+      <div class="card"><div class="card-h"><span class="t">Gaussian-process estimate of the surface</span><span class="s" id="ro-bo3d-s"></span></div><div class="chart" style="height:420px"><canvas id="ro-bo3d"></canvas></div></div>
+      <div class="grid" style="gap:14px">
+        <div class="card"><div class="card-h"><span class="t">Expected improvement</span><span class="s">where the next backtest goes</span></div><div class="chart" style="height:190px"><canvas id="ro-bo-ei"></canvas></div></div>
+        <div class="card"><div class="card-h"><span class="t">Best Sharpe found vs backtests run</span><span class="s">mean of 30 seeds; BO is this run</span></div><div class="chart" style="height:190px"><canvas id="ro-bo-conv"></canvas></div><div class="legend" id="ro-bo-lg"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="sec-head"><span class="step">5</span><h2>Adaptive strategy: the model changes its own settings</h2></div>
+  <p class="sec-sub">Every cell of the step 3 surface is run as a shadow strategy. On each decision day the adaptive layer scores every candidate on its trailing results and trades the leader, switching only when a challenger beats the current choice by the margin (in cross-sectional standard deviations). The hedge rule instead spreads the position across candidates with weights ∝ exp(η × z-score). Scores use only P&amp;L settled before the decision. <b>Play</b> shows the trailing-score landscape moving through time and the configuration the strategy holds.</p>
+  <div class="grid g-side">
+    <div class="card controls">
+      <div class="ctl"><label>Rule</label><div class="seg" id="ro-ad-rule"><button data-v="leader" class="on">Follow the leader</button><button data-v="hedge">Hedge</button></div></div>
+      <div class="ctl"><label>Score</label><div class="seg" id="ro-ad-score"><button data-v="pnl">Mean P&amp;L</button><button data-v="sharpe" class="on">Sharpe</button></div></div>
+      <div class="ctl"><label>Score lookback <b id="ro-ad-lb-v"></b></label><input type="range" id="ro-ad-lb" min="0" max="7" step="1" value="5"></div>
+      <div class="ctl" id="ro-ad-margin-c"><label>Switch margin <b id="ro-ad-margin-v"></b></label><input type="range" id="ro-ad-margin" min="0" max="7" step="1" value="1"><div class="hint">0 switches to every new leader. Large values rarely switch.</div></div>
+      <div class="ctl" id="ro-ad-eta-c" style="display:none"><label>Selectivity η <b id="ro-ad-eta-v"></b></label><input type="range" id="ro-ad-eta" min="0" max="7" step="1" value="3"><div class="hint">0 = equal weights; large = all weight on the leader.</div></div>
+      <div class="ctl"><label>Decide every</label><div class="seg" id="ro-ad-every"><button data-v="1">Day</button><button data-v="7">Week</button><button data-v="30" class="on">Month</button></div><div class="hint">Defaults: the adaptive settings with the highest selection-period Sharpe ratio among 768 tried (rule, score, interval, lookback, margin). The hold-out was not used to rank them.</div></div>
+      <div class="ctl"><label>Candidates</label><div class="seg" id="ro-ad-set"><button data-v="grid" class="on">Step 3 surface</button><button data-v="zoo">Model families</button></div></div>
+      <div class="btns"><button class="btn primary" id="ro-ad-play">▶ Play landscape</button><button class="btn" id="ro-ad-end">End</button></div>
+      <div class="ctl"><label>Date <b id="ro-ad-t-v"></b></label><input type="range" id="ro-ad-t" min="0" max="100" step="1" value="100"></div>
+      <div class="trials" id="ro-ad-trials"></div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="kpis" id="ro-ad-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L: adaptive against fixed choices</span><span class="seg ro-view" style="display:inline-flex"><button data-v="all" class="on">From Sep 21</button><button data-v="hold">Hold-out only</button></span></div><div class="note" id="ro-ad-eq-s" style="margin:0 0 6px"></div><div class="chart tall"><canvas id="ro-ad-eq"></canvas></div><div class="legend" id="ro-ad-lg"></div></div>
+    </div>
+  </div>
+  <div class="grid g-main-side" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Trailing-score landscape</span><span class="s" id="ro-ad3d-s"></span></div><div class="chart" style="height:430px"><canvas id="ro-ad3d"></canvas></div></div>
+    <div class="grid" style="gap:14px">
+      <div class="card"><div class="card-h"><span class="t">Path of the held configuration</span><span class="s">last 26 decisions</span></div><div class="chart" style="height:230px"><canvas id="ro-ad2d"></canvas></div></div>
+      <div class="card"><div class="card-h"><span class="t">Recent switches</span><span class="s" id="ro-ad-log-s"></span></div><div style="max-height:150px;overflow:auto"><table class="t" id="ro-ad-log"></table></div></div>
+    </div>
+  </div>
+  <div class="grid g-3" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t" id="ro-ad-cx-t">Held setting over time</span><span class="s">step line</span></div><div class="chart short"><canvas id="ro-ad-cx"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t" id="ro-ad-cy-t">Held setting over time</span><span class="s">step line</span></div><div class="chart short"><canvas id="ro-ad-cy"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Settings of the adaptive layer</span><span class="s" id="ro-ad-meta-s">selection Sharpe</span></div><div class="chart short"><canvas id="ro-ad-meta"></canvas></div></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="sec-head"><span class="step">6</span><h2>Model families under the same rolling scheme</h2></div>
+  <p class="sec-sub">Six model families, each refitted on the 1st of every month on six training windows, with the same target clip, input clip, gap and position rule as the ridge (precomputed in <code>rolling/zoo.py</code>; tree, kNN and MLP fits use at most 30,000 sampled rows). The ridge here uses the same penalty as step 1 but refits monthly, so its results differ slightly from step 3. Bar height is the Sharpe ratio for the period selected. A click on a bar shows its cumulative P&amp;L by window.</p>
+  <div class="grid g-main-side">
+    <div class="card"><div class="card-h"><span class="t">Sharpe ratio by model and window</span><span class="s"><span class="seg" id="ro-zoo-p" style="display:inline-flex"><button data-v="sel" class="on">Selection</button><button data-v="hold">Hold-out</button></span></span></div><div class="chart" style="height:400px"><canvas id="ro-zoo3d"></canvas></div></div>
+    <div class="grid" style="gap:14px">
+      <div class="card" style="overflow-x:auto"><table class="t" id="ro-zoo-t"></table></div>
+      <div class="card"><div class="card-h"><span class="t" id="ro-zoo-eq-t">Cumulative P&amp;L</span><span class="seg ro-view" style="display:inline-flex"><button data-v="all" class="on">From Sep 21</button><button data-v="hold">Hold-out only</button></span></div><div class="chart" style="height:220px"><canvas id="ro-zoo-eq"></canvas></div><div class="legend" id="ro-zoo-lg"></div></div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="sec-head"><span class="step">7</span><h2>Validation design and backtest overfitting</h2></div>
+  <p class="sec-sub">Left: the same model and settings scored on the selection period by six validation designs. Designs that train on data from after the scored day report a higher Sharpe ratio than walk-forward. Centre: probability of backtest overfitting by combinatorially symmetric cross-validation (Bailey et al., 2017) over the step 3 candidates. The selection period is cut into 10 blocks; for each of the 252 ways to pick 5 blocks, the best candidate in those blocks is ranked on the other 5. Right: selection against hold-out Sharpe ratio for every candidate.</p>
+  <div class="grid g-3">
+    <div class="card"><div class="card-h"><span class="t">Sharpe ratio by validation design</span><span class="s">selection period</span></div><div class="chart"><canvas id="ro-val"></canvas></div><div class="note" id="ro-val-n"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Out-of-sample rank of the in-sample best</span><span class="s" id="ro-pbo-s"></span></div><div class="note" style="margin:-4px 0 4px">x: logit of the out-of-sample rank; y: number of splits</div><div class="chart"><canvas id="ro-pbo"></canvas></div><div class="note" id="ro-pbo-n"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Selection vs hold-out Sharpe</span><span class="s" id="ro-sh-s"></span></div><div class="chart"><canvas id="ro-sh"></canvas></div><div class="note" id="ro-sh-n"></div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px"><h3>Method notes and limitations</h3>
+    <p><b>Engine.</b> For each day d the page holds A<sub>d</sub> = Σ zzᵀ and b<sub>d</sub> = Σ z·y over that day's half-hours, with z = [1, x]. With decay λ = 0.5<sup>1/half-life</sup>, the cumulative sums E<sub>d</sub> = λE<sub>d−1</sub> + A<sub>d</sub> give any window [a, e) as E<sub>e−1</sub> − λ<sup>e−a</sup>E<sub>a−1</sub>. Means and standard deviations come from the same sums, so inputs are standardised on the training window only. A refit is one 13 × 13 Cholesky solve. The page engine matches the Python engine (<code>rolling/engine.py</code>) to within 1% of P&amp;L; the difference is the 16-bit storage of the inputs.</p>
+    <p><b>Timing.</b> Decisions are made 90 minutes before each half-hour. Outturn (SIP, NIV, MID) of a period is public 30 minutes after it ends, so the latest known period is five periods back. Forecasts are the latest WINDFOR and NDF vintages published before the decision. A gap of 1 day between the training window and the traded block keeps every training label settled before the first trade; gap 0 lets up to six unsettled half-hours into the fit.</p>
+    <p><b>Data vintage.</b> SIP and NIV are the settled values from the Elexon system-prices endpoint, so lagged inputs carry later revisions that were not always public at the decision time; P&amp;L settles at the final price, so the effect on P&amp;L is small. WINDFOR is hourly and applies to both half-hours. Half-hours with no MID volume (0.1%) have no tradeable price and are not traded.</p>
+    <p><b>Trading.</b> Position = 50 MW × min(1, |prediction| / full-size level) when |prediction| ≥ entry threshold, else zero. P&amp;L = position × 0.5 h × (SIP − MID) − £1/MWh × traded MWh. No market impact is modelled: 50 MW is small against GB imbalance volumes but not against MID liquidity overnight.</p>
+    <p><b>Limitations.</b> 2022 dominates selection-period P&amp;L because spreads were several times larger, so £ figures from that period overstate what the strategy earns now; Sharpe ratios are less affected. The adaptive layer, the candidate grid and its own settings are further choices: they add trials, and the luck bar in each counter accounts only for settings tried on this page. Hold-out results become in-sample once they have been used to choose settings.</p>
+  </div>
+</section>
+
 <section class="tab" id="tab-method">
   <h1>Test method</h1>
   <p class="lede">The following rules were applied to all three strategies. This page enforces the locked test period.</p>
@@ -345,5 +495,8 @@
 <script src="js/weather.js"></script>
 <script src="js/overview.js"></script>
 <script src="js/portfolio.js"></script>
+<script src="js/rolling-engine.js"></script>
+<script src="js/rolling-3d.js"></script>
+<script src="js/rolling.js"></script>
 </body>
 </html>

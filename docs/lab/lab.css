@@ -179,3 +179,8 @@ kbd { font: 11px var(--mono); background: var(--panel-2); border: 1px solid var(
 .ticket.two > div:nth-child(2) { border-right: 0; }
 .ticket.two > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
 @media (max-width: 700px) { .brand small { display: none; } h1 { font-size: 24px; } main { padding: 16px 12px 60px; } .sec-sub { margin-left: 0; } .hero { padding: 22px 18px; } }
+
+/* Rolling ML tab */
+#tab-rolling .controls .ctl { margin-bottom: 14px; }
+#tab-rolling .ro-summary p { margin: 0 0 10px; line-height: 1.55; }
+#tab-rolling canvas { touch-action: none; }
