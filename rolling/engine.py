@@ -90,7 +90,7 @@ def run(data: Data, c: Cfg):
         R = C / np.outer(sd, sd); rv = cy / sd
         bs = np.linalg.solve(R + c.alpha * np.eye(k), rv)
         beta = bs / sd; b0 = ybar - mu @ beta
-        fits.append((r, b0, bs))
+        fits.append((r, b0, bs, beta, mu, sd))
         a, e = data.row0[r], data.row0[min(data.D, r + c.every)]
         Xb = data.X[a:e][:, f]; ok = data.ok[a:e]
         Xb = np.nan_to_num(Xb)
@@ -102,6 +102,30 @@ def run(data: Data, c: Cfg):
         p = pos * 0.5 * np.nan_to_num(data.s[a:e]) - c.cost * np.abs(pos) * 0.5
         np.add.at(pnl, data.day[a:e] - 0, p)
     return pnl, pos_all, fits
+
+
+def adaptive(P, first, lookback=180, score="sharpe", rule="leader", margin=0.25, eta=2.0, every=30):
+    """Same rule as E.adaptive in docs/lab/js/rolling-engine.js. P: candidates x days daily P&L.
+    On decision days the score of each candidate uses days [d-1-lookback, d-1)."""
+    C, D = P.shape
+    c1 = np.concatenate([np.zeros((C, 1)), np.cumsum(P, 1)], 1); c2 = np.concatenate([np.zeros((C, 1)), np.cumsum(P * P, 1)], 1)
+    w = np.full(C, 1 / C); cur = -1; out = np.zeros(D); choice = np.full(D, -1); switches = []
+    for d in range(first, D):
+        e = d - 1; a = max(first, e - lookback)
+        if (d - first) % every == 0 and e - a >= min(lookback, 5):
+            n = e - a; s1 = c1[:, e] - c1[:, a]; s2 = c2[:, e] - c2[:, a]
+            if score == "sharpe":
+                m = s1 / n; v = np.maximum(0, (s2 - n * m * m) / max(1, n - 1)); sc = np.where(v > 0, m / np.sqrt(np.where(v > 0, v, 1)) * np.sqrt(365), 0)
+            else: sc = s1 / n
+            mean = sc.mean(); sd = sc.std() or 1.0; best = int(np.argmax(sc))
+            if rule == "hedge":
+                z = eta * (sc - mean) / sd; w = np.exp(z - z.max()); w /= w.sum()
+                if best != cur: switches.append((d, cur, best)); cur = best
+            elif cur < 0 or (sc[best] - sc[cur]) / sd > margin:
+                if best != cur: switches.append((d, cur, best))
+                cur = best; w = np.zeros(C); w[cur] = 1
+        out[d] = w @ P[:, d]; choice[d] = cur
+    return out, choice, switches
 
 
 def summary(pnl, a, e):

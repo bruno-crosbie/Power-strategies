@@ -306,6 +306,15 @@
   <p class="lede">A ridge regression predicts the imbalance spread (SIP − MID) 90 minutes before each half-hour from 13 inputs public at that time. It is refitted on a trailing window at a fixed interval (walk-forward) and trades up to 50 MW at MID. The window length, decay, penalty, retraining interval, gap and trading thresholds are set below. Every backtest runs in this page from a table of daily sufficient statistics, so a refit on any window costs the same. An adaptive layer then switches between configurations as their recent results change. Data: Elexon system prices, APX MID, WINDFOR and NDF, Jul 2021 – Dec 2026, 95,616 half-hours.</p>
   <div class="card" style="margin-top:6px"><h3>Summary</h3><div id="ro-summary" class="ro-summary"><p class="note">Computing…</p></div></div>
 
+  <div class="card" style="margin-top:14px" id="ro-live-card"><div class="card-h"><span class="t">Live paper trading: adaptive layer, step 5 defaults</span><span class="s" id="ro-live-s"></span></div>
+    <p class="note" style="margin-top:0">Every evening (20:30 UTC) a GitHub workflow re-downloads the last 50 days of Elexon data, settles every finished day with the model frozen for it, runs the 165 candidates and the adaptive layer, and freezes the configuration and coefficients for the next day before it starts. Each ledger row also gives the backtest P&amp;L of the same day recomputed on the latest data, as a check.</p>
+    <div class="kpis" id="ro-live-kpis"></div>
+    <div class="grid g-main-side" style="margin-top:12px">
+      <div><div class="chart" style="height:230px"><canvas id="ro-live-eq"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Live, frozen before delivery</span><span><i class="ln" style="background:var(--muted)"></i>Backtest of the same rule (shown when the test period is unlocked)</span></div></div>
+      <div style="max-height:260px;overflow:auto"><table class="t" id="ro-live-t"></table></div>
+    </div>
+  </div>
+
   <!-- 1 -->
   <div class="sec-head"><span class="step">1</span><h2>Walk-forward replay</h2></div>
   <p class="sec-sub"><b>Replay</b> steps through every refit. The top chart shows the training window (blue), the gap left out before trading (grey) and the block traded with that fit (orange). The model is fitted on standardised inputs, so the coefficient bars are comparable: each bar is the change in predicted SIP − MID, in £/MWh, for a one standard deviation move in that input. Selection period: Sep 2021 – Dec 2023. Hold-out: Jan 2024 – Dec 2026, hidden until the test period is unlocked in the header.</p>

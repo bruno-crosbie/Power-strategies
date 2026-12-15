@@ -42,13 +42,14 @@
     const J = await Lab.load("rolling");
     E.init(J); M.J = J;
     st.feats = [...Array(E.k).keys()];
+    Lab.load("rolling_live").then((L) => { M.live = L; renderLive(); }).catch(() => { $("ro-live-card").style.display = "none"; });
     Lab.load("rolling_zoo").then((z) => { Z = z; if (ready) { renderZoo(); summary(); if (st.ad.set === "zoo") renderAdaptive(); } }).catch(() => {});
     buildControls();
     ready = true;
     runMain();
     setTimeout(() => { monthly(); validation(); buildSurface(true); }, 30);
   };
-  Lab.onLock.push(() => { if (!ready) return; drawMain(); drawExtras(); monthly(); validation(); drawSurface(); renderAdaptive(); renderZoo(); renderOverfit(); drawBO(); summary(); });
+  Lab.onLock.push(() => { if (!ready) return; renderLive(); drawMain(); drawExtras(); monthly(); validation(); drawSurface(); renderAdaptive(); renderZoo(); renderOverfit(); drawBO(); summary(); });
 
   function buildControls() {
     $("ro-sliders").innerHTML = KEYS.map((k) => `<div class="ctl"><label>${PARAMS[k].label} <b id="ro-p-${k}-v"></b></label><input type="range" id="ro-p-${k}" min="0" max="${PARAMS[k].vals.length - 1}" step="1" value="${st.idx[k]}"><div class="hint">${PARAMS[k].hint}</div></div>`).join("");
@@ -142,6 +143,29 @@
   function changed() {
     cancelAnimationFrame(chT); chT = requestAnimationFrame(runMain);
     clearTimeout(chT2); chT2 = setTimeout(() => { monthly(); validation(); buildSurface(false); }, 450);
+  }
+
+  // ================================================================ live paper trading panel
+  function renderLive() {
+    const L = M.live; if (!L || !M.p) return;
+    const led = L.ledger || [], tot = led.reduce((a, r) => a + r.pnl, 0), bt = led.reduce((a, r) => a + r.backtest_pnl, 0);
+    const h = L.held, wl = (w) => (w ? w + " d" : "all");
+    Lab.kpis($("ro-live-kpis"), [
+      { l: "Started", v: L.started, d: `last run ${L.updated.replace("T", " ")}` },
+      { l: "Days settled", v: String(led.length), d: `last complete day ${L.last_complete}` },
+      { l: "Live P&L", v: gbp(tot), cls: Lab.cls(tot), d: `backtest of the same days ${gbp(bt)}` },
+      { l: "Held for " + h.for_day, v: `${wl(h.window)}, α ${h.alpha}`, d: `model refit ${h.refit}` },
+      { l: "Next adaptive decision", v: h.next_decision, d: "monthly, 180-day Sharpe score" },
+    ]);
+    $("ro-live-s").textContent = `trades only when |predicted SIP − MID| ≥ £5/MWh, so many days have no trades`;
+    const layers = [];
+    if (Lab.testOpen && L.backtest) { let s = 0; const x = L.backtest.days.map((d) => Date.parse(d)), y = L.backtest.pnl.map((v) => (s += v)); layers.push({ type: "line", x, y, color: c("--muted"), width: 1.5, name: "Backtest" }); }
+    if (led.length) { let s = 0, b0 = 0; if (Lab.testOpen && L.backtest) { const i = L.backtest.days.indexOf(led[0].date); b0 = i > 0 ? L.backtest.pnl.slice(0, i).reduce((a, v) => a + v, 0) : 0; } layers.push({ type: "line", x: led.map((r) => Date.parse(r.date)), y: led.map((r) => b0 + (s += r.pnl)), color: c("--s1"), width: 2.5, dots: 3, name: "Live" }); }
+    if (!layers.length) layers.push({ type: "custom", draw: (g, p) => { g.fillStyle = c("--muted"); g.font = "13px " + c("--sans"); g.textAlign = "center"; g.fillText(`First live day ${L.started}; it settles on the next evening run`, p.W / 2, p.H / 2); } });
+    if (!M.p.live) M.p.live = new P.Plot("ro-live-eq", { xType: "time", yFmt: gbpS });
+    M.p.live.set(layers, layers[0].type === "custom" ? { xDomain: [0, 1], yDomain: [0, 1], xType: "num", yFmt: () => "", xFmt: () => "" } : { xDomain: null, yDomain: null, xType: "time", yFmt: gbpS, xFmt: null });
+    $("ro-live-t").innerHTML = `<tr><th>Day</th><th>Window</th><th>Penalty</th><th>P&amp;L</th><th>MWh</th><th>Trades</th><th>Backtest</th></tr>` +
+      (led.length ? led.slice().reverse().map((r) => `<tr><td>${r.date}${r.switched ? " ⇄" : ""}</td><td>${wl(r.window)}</td><td>${r.alpha}</td><td class="${Lab.cls(r.pnl)}">${gbp(r.pnl)}</td><td>${r.mwh}</td><td>${r.trades}</td><td>${gbp(r.backtest_pnl)}</td></tr>`).join("") : `<tr><td class="txt" colspan="7" style="color:var(--muted)">No settled days yet. ${h.for_day}: ${wl(h.window)} window, α ${h.alpha}, frozen ${L.updated.replace("T", " ")}.</td></tr>`);
   }
 
   // ================================================================ step 1: main run and replay
