@@ -10,3 +10,5 @@ day,model,pnl_gbp,mwh,weight,weighted_pnl_gbp
 2026-12-17,ridge_limit3,118.9,10.0,0.5,59.45
 2026-12-17,ridge_spread3,118.9,10.0,3.0,356.7
 2026-12-18,imbalance,0.0,0.0,3.0,0.0
+2026-12-18,ridge_limit3,-278.3,20.0,0.5,-139.15
+2026-12-18,ridge_spread3,-231.7,10.0,3.0,-695.1
