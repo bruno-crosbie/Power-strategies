@@ -1,12 +1,12 @@
 {
  "live_start": "2026-12-15",
- "updated_utc": "2026-12-19 22:16",
+ "updated_utc": "2026-12-20 17:53",
  "models": {
   "ridge_spread3": {
-   "pnl_gbp": 99.0,
-   "hours_traded": 5,
-   "days_settled": 5,
-   "hit_rate": 0.8,
+   "pnl_gbp": 183.0,
+   "hours_traded": 6,
+   "days_settled": 6,
+   "hit_rate": 0.833,
    "equity": [
     [
      "2026-12-15",
@@ -26,22 +26,36 @@
     ],
     [
      "2026-12-19",
-     99
+     183
+    ],
+    [
+     "2026-12-20",
+     183
     ]
    ],
    "open_positions": [
     {
-     "hour_uk": "2026-12-19 22:00",
+     "hour_uk": "2026-12-21 15:00",
      "side": "buy",
-     "da": 144.79
+     "da": 180.0
+    },
+    {
+     "hour_uk": "2026-12-21 18:00",
+     "side": "sell",
+     "da": 165.8
+    },
+    {
+     "hour_uk": "2026-12-21 19:00",
+     "side": "sell",
+     "da": 158.2
     }
    ]
   },
   "ridge_limit3": {
-   "pnl_gbp": 19.0,
-   "hours_traded": 19,
-   "days_settled": 5,
-   "hit_rate": 0.579,
+   "pnl_gbp": 103.0,
+   "hours_traded": 20,
+   "days_settled": 6,
+   "hit_rate": 0.6,
    "equity": [
     [
      "2026-12-15",
@@ -61,19 +75,28 @@
     ],
     [
      "2026-12-19",
-     19
+     103
+    ],
+    [
+     "2026-12-20",
+     103
     ]
    ],
    "open_positions": [
     {
-     "hour_uk": "2026-12-19 22:00",
-     "side": "buy",
-     "da": 144.79
-    },
-    {
      "hour_uk": "2026-12-20 22:00",
      "side": "buy",
      "da": 149.5
+    },
+    {
+     "hour_uk": "2026-12-21 15:00",
+     "side": "buy",
+     "da": 180.0
+    },
+    {
+     "hour_uk": "2026-12-21 22:00",
+     "side": "buy",
+     "da": 135.45
     }
    ]
   }
