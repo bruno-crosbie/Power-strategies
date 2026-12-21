@@ -1,12 +1,12 @@
 {
  "live_start": "2026-12-15",
- "updated_utc": "2026-12-20 22:32",
+ "updated_utc": "2026-12-21 21:49",
  "models": {
   "ridge_spread3": {
-   "pnl_gbp": 183.0,
-   "hours_traded": 6,
-   "days_settled": 6,
-   "hit_rate": 0.833,
+   "pnl_gbp": 219.0,
+   "hours_traded": 9,
+   "days_settled": 7,
+   "hit_rate": 0.778,
    "equity": [
     [
      "2026-12-15",
@@ -31,31 +31,35 @@
     [
      "2026-12-20",
      183
+    ],
+    [
+     "2026-12-21",
+     219
     ]
    ],
    "open_positions": [
     {
-     "hour_uk": "2026-12-21 15:00",
-     "side": "buy",
-     "da": 180.0
+     "hour_uk": "2026-12-22 17:00",
+     "side": "sell",
+     "da": 182.9
     },
     {
-     "hour_uk": "2026-12-21 18:00",
+     "hour_uk": "2026-12-22 18:00",
      "side": "sell",
-     "da": 165.8
+     "da": 180.13
     },
     {
-     "hour_uk": "2026-12-21 19:00",
+     "hour_uk": "2026-12-22 19:00",
      "side": "sell",
-     "da": 158.2
+     "da": 168.56
     }
    ]
   },
   "ridge_limit3": {
-   "pnl_gbp": 103.0,
-   "hours_traded": 20,
-   "days_settled": 6,
-   "hit_rate": 0.6,
+   "pnl_gbp": -215.0,
+   "hours_traded": 22,
+   "days_settled": 7,
+   "hit_rate": 0.545,
    "equity": [
     [
      "2026-12-15",
@@ -79,24 +83,38 @@
     ],
     [
      "2026-12-20",
-     103
+     70
+    ],
+    [
+     "2026-12-21",
+     -215
     ]
    ],
    "open_positions": [
     {
-     "hour_uk": "2026-12-20 22:00",
-     "side": "buy",
-     "da": 149.5
-    },
-    {
-     "hour_uk": "2026-12-21 15:00",
-     "side": "buy",
-     "da": 180.0
-    },
-    {
      "hour_uk": "2026-12-21 22:00",
      "side": "buy",
      "da": 135.45
+    },
+    {
+     "hour_uk": "2026-12-22 06:00",
+     "side": "sell",
+     "da": 143.48
+    },
+    {
+     "hour_uk": "2026-12-22 15:00",
+     "side": "buy",
+     "da": 171.86
+    },
+    {
+     "hour_uk": "2026-12-22 20:00",
+     "side": "buy",
+     "da": 151.19
+    },
+    {
+     "hour_uk": "2026-12-22 22:00",
+     "side": "buy",
+     "da": 131.92
     }
    ]
   }
