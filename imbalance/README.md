@@ -45,6 +45,12 @@ ran on the locked Jan to Nov 2026 test.
 - Trading costs decide everything. Persistence makes £226k gross on test but trades 11,000 times, so £3/MWh of
   slippage turns it into a £612k loss.
 
+## Live timing
+Each half-hour is decided 90 to 60 minutes before it starts. GitHub's own schedule started the job only every few
+hours, so from 14 to 22 December 2026 most half-hours were never decided. Those gaps are left empty, not filled in
+afterwards. Each run now starts the next one about 14 minutes later, using a 12 minute wait timer on the
+`imbalance-timer` environment (Settings > Environments). GitHub's schedule only restarts the chain if it breaks.
+
 ## Files
 | File | What it does |
 |---|---|
@@ -54,5 +60,6 @@ ran on the locked Jan to Nov 2026 test.
 | `harness.py` | walk-forward scorer: `python harness.py valid`, then `python harness.py test NAME` |
 | `variants/` | the seven competing models |
 | `report.py`, `page_template.html` | build `docs/imbalance.html` |
-| `live.py` | one live step, run every 30 min by `.github/workflows/imbalance.yml` |
+| `live.py` | one live step: decide the open half-hour, settle old ones, rebuild the page |
+| `due.py` | tells the workflow whether a half-hour is waiting to be decided |
 | `results/` | leaderboards, swarm decisions, per-variant trades, live book |

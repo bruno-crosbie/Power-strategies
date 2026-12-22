@@ -1,32 +1,53 @@
 name: Imbalance paper trade
 
+# Each half-hour must be decided 90 to 60 minutes before it starts. GitHub's cron starts this only every few hours,
+# so each run starts the next one instead: decide, wait on the "imbalance-timer" environment, dispatch the next run.
+# The environment's wait timer (12 minutes, Settings > Environments) uses no runner while it waits. A cycle is about
+# 14 minutes, which gives every half-hour at least two chances. Cron stays only to restart the chain if it breaks.
+# To stop it, disable this workflow in the Actions tab.
+
 on:
   schedule:
-    - cron: "8,38 * * * *"    # every 30 min: decide the half-hour starting 60-90 min ahead, settle old ones
+    - cron: "8,38 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write      # to start the next run
 
-concurrency:
-  group: imbalance
+concurrency:          # one chain only: a cron run that arrives meanwhile queues, and is replaced by the next link
+  group: imbalance-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      started: ${{ steps.clock.outputs.started }}
     steps:
+      - id: clock
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # the latest ledger, not the one from when this run was queued
+
+      - name: Is there a half-hour to decide?
+        id: gate
+        run: python3 imbalance/due.py | tee -a "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.due == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r imbalance/requirements.txt
+      - if: steps.gate.outputs.due == 'true'
+        run: pip install -r imbalance/requirements.txt
 
       - name: Restore downloaded Elexon history
+        if: steps.gate.outputs.due == 'true'
         uses: actions/cache@v4
         with:
           path: imbalance/data
@@ -34,15 +55,38 @@ jobs:
           restore-keys: imbalance-data-
 
       - name: Decide, settle and rebuild dashboard
+        if: steps.gate.outputs.due == 'true'
         working-directory: imbalance
         run: python live.py
 
       - name: Save results
-        if: always()
+        if: always() && steps.gate.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add imbalance/results/live_trades.csv docs/imbalance.html
           git diff --cached --quiet && exit 0
           git commit -m "Imbalance paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done
+          echo "::error::could not save the ledger"; exit 1
+
+  next:
+    needs: run
+    if: ${{ !cancelled() }}      # keep going after a failed run: the next one retries
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: imbalance-timer
+      deployment: false
+    steps:
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ needs.run.outputs.started }}
+        run: |
+          waited=$(( $(date +%s) - ${STARTED:-$(date +%s)} ))
+          if [ "$waited" -lt 600 ]; then      # without the timer the chain would spin non-stop
+            echo "::warning::Only ${waited}s since this run started. Set a 12 minute wait timer on the imbalance-timer environment. Falling back to cron."
+            exit 0
+          fi
+          gh workflow run imbalance.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
