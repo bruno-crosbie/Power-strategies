@@ -23,6 +23,10 @@ The [`remit/`](remit/) folder trades GB power on REMIT outage messages. Nine var
 2021 to 2023 Elexon data and ranked on 2024; two survivors paper-trade live, updated every 3 hours. Dashboard:
 https://bruno-crosbie.github.io/Power-strategies/remit.html
 
+## Live solar check (cut)
+The [`solar-check/`](solar-check/) folder tests whether satellite sunlight by 11:00 improves on NESO's afternoon solar forecast.
+It did not on 2025, so no strategy was built from it.
+
 ## How a trade works
 Each trade is 1 MW for one half-hour settlement period, entered at the Elexon market index price (MID) and settled at the
 system imbalance price (SIP): P&L = position × (SIP − MID) × 0.5 MWh, less an assumed £2/MWh cost. Decisions use only data

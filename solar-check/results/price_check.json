@@ -1,0 +1,114 @@
+{
+ "regressions": [
+  {
+   "target": "afternoon within-day minus day-ahead",
+   "signal": "surprise",
+   "year": "2024",
+   "days": 346,
+   "gbp_per_gw": 0.14,
+   "t": 0.06
+  },
+  {
+   "target": "afternoon within-day minus day-ahead",
+   "signal": "surprise",
+   "year": "2025",
+   "days": 359,
+   "gbp_per_gw": 0.76,
+   "t": 0.35
+  },
+  {
+   "target": "afternoon within-day minus day-ahead",
+   "signal": "surprise",
+   "year": "both",
+   "days": 705,
+   "gbp_per_gw": 0.99,
+   "t": 0.62
+  },
+  {
+   "target": "afternoon within-day minus day-ahead",
+   "signal": "meter",
+   "year": "2024",
+   "days": 346,
+   "gbp_per_gw": -4.88,
+   "t": -2.12
+  },
+  {
+   "target": "afternoon within-day minus day-ahead",
+   "signal": "meter",
+   "year": "2025",
+   "days": 359,
+   "gbp_per_gw": -2.1,
+   "t": -0.85
+  },
+  {
+   "target": "afternoon within-day minus day-ahead",
+   "signal": "meter",
+   "year": "both",
+   "days": 705,
+   "gbp_per_gw": -2.71,
+   "t": -1.55
+  },
+  {
+   "target": "afternoon imbalance minus within-day",
+   "signal": "surprise",
+   "year": "2024",
+   "days": 346,
+   "gbp_per_gw": -0.69,
+   "t": -0.22
+  },
+  {
+   "target": "afternoon imbalance minus within-day",
+   "signal": "surprise",
+   "year": "2025",
+   "days": 359,
+   "gbp_per_gw": -0.64,
+   "t": -0.29
+  },
+  {
+   "target": "afternoon imbalance minus within-day",
+   "signal": "surprise",
+   "year": "both",
+   "days": 705,
+   "gbp_per_gw": -0.33,
+   "t": -0.19
+  },
+  {
+   "target": "afternoon imbalance minus within-day",
+   "signal": "meter",
+   "year": "2024",
+   "days": 346,
+   "gbp_per_gw": -7.36,
+   "t": -2.5
+  },
+  {
+   "target": "afternoon imbalance minus within-day",
+   "signal": "meter",
+   "year": "2025",
+   "days": 359,
+   "gbp_per_gw": -5.27,
+   "t": -1.99
+  },
+  {
+   "target": "afternoon imbalance minus within-day",
+   "signal": "meter",
+   "year": "both",
+   "days": 705,
+   "gbp_per_gw": -5.47,
+   "t": -2.94
+  }
+ ],
+ "trades_2025": {
+  "surprise": {
+   "trades": 138,
+   "gbp_per_mwh": -1.12,
+   "t": -0.82,
+   "hit": 0.49
+  },
+  "meter": {
+   "trades": 130,
+   "gbp_per_mwh": 0.8,
+   "t": 0.58,
+   "hit": 0.55
+  }
+ }
+}
