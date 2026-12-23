@@ -62,6 +62,20 @@
       return 0;
     }
   }
+  // act() of market-making/v2/entries/ensemble: weighs its view against the first quote of the hour and waits for a larger gain while many quotes are left
+  class PatientTrader {
+    constructor(p) { this.p = p; this.anchor = {}; }
+    act(q) {
+      if (!q.bids.length || !q.offers.length) return 0; const p = this.p, a = this.anchor[q.c]; if (!a || a[0] !== q.left) this.anchor[q.c] = [q.left, (q.bids[0][0] + q.offers[0][0]) / 2];
+      const t = q.kind ? p.option_trust : p.trust, view = t * q.forecast + (1 - t) * this.anchor[q.c][1], need = (q.kind ? p.option_theta : p.theta) + (p.patience * Math.min(q.left, 20)) / 20;
+      for (const [side, L] of [[1, q.offers], [-1, q.bids]]) {
+        const closing = side * q.position < 0, limit = closing ? p.close : need; let mw = 0; for (const [px, size] of L) { if ((side * (view - px)) / q.unc <= limit) break; mw += size; }
+        if (mw <= 0) continue; if (closing) return side * Math.min(mw, Math.abs(q.position)); return q.free >= (1 - p.share) * q.equity ? side * mw : 0;
+      }
+      return 0;
+    }
+  }
+  const trader = (p) => (p.patience == null ? new Trader(p) : new PatientTrader(p));
   const floorLot = (mw, lot) => Math.floor(mw / lot + 1e-9) * lot;
   // B: arrays of market-making/v2/book.py. Books are kept per contract in `book`: { bids, offers, mid, k }
   class Sim {
@@ -171,6 +185,6 @@
       const n = this.log ? this.log.length : 0, got = this._fill(b.k, side, ok, 2); return { mw: got, price: this.log ? this.log[n].price : null, why: ok < want ? "cut to free capital" : want < mw ? "cut to size shown" : "" };
     }
   }
-  const api = { Sim, Maker, Trader, u, price, greeks, expand };
+  const api = { Sim, Maker, Trader, PatientTrader, trader, u, price, greeks, expand };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Desk = api;
 })(typeof window !== "undefined" ? window : globalThis);
