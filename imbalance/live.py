@@ -1,4 +1,4 @@
-"""One live step of the imbalance paper trade (GitHub Actions runs this every 30 minutes).
+"""One live step of the imbalance paper trade (GitHub Actions runs this once per half-hour).
 
   1. refresh the last few days of Elexon data
   2. rebuild features
