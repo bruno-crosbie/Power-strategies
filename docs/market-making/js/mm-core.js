@@ -24,9 +24,10 @@
   M.replay = (D, R, K, T, d, seed = 1) => MM.replay({ ...D, slot0: D.slot0s[d] - D.start[d] }, R, K, T, seed, d);
   M.fmtDay = (s) => new Date(s + "T12:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   M.fillDays = (id, D, day) => { const el = Lab.$(id); el.innerHTML = D.days.map((d, i) => `<option value="${i}">${M.fmtDay(d)}: ${D.why[i]}</option>`).join(""); el.value = D.days.indexOf(day); return el; };
-  M.DEFAULT = "2022-04-11";
+  M.DEFAULT = "2024-10-14";
   M.px = (v) => (v < 0 ? "−£" : "£") + Math.abs(v).toFixed(Math.abs(v) >= 1000 ? 0 : 2);
   M.k = (v) => (v < 0 ? "−£" : "£") + (Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(2) + "m" : Math.abs(v) >= 1e3 ? Math.round(Math.abs(v) / 1e3) + "k" : Math.round(Math.abs(v)));
+  M.did = (v) => (v < 0 ? "lost " : "made ") + M.k(Math.abs(v));
   M.ahead = (L) => (L % 2 ? (L > 1 ? Math.floor(L / 2) + "½ h" : "30 min") : L / 2 + " h") + " ahead";
   M.tri = (g, x, y, up, col, r = 5) => { g.fillStyle = col; g.strokeStyle = Lab.c("--panel"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y + (up ? -r : r)); g.lineTo(x - r, y + (up ? r * 0.8 : -r * 0.8)); g.lineTo(x + r, y + (up ? r * 0.8 : -r * 0.8)); g.closePath(); g.stroke(); g.fill(); };
   // a slot with trades from both the trader and customers, for the first view of a day

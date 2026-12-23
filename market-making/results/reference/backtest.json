@@ -1,0 +1,26 @@
+{
+ "days": 730,
+ "first": "2022-01-01",
+ "last": "2023-12-31",
+ "maker": 1880806,
+ "trader": -458226,
+ "customers": -1422580,
+ "from_spread": 2603752,
+ "trades_per_day": 173.2,
+ "leader": "market maker",
+ "lead": 2339032,
+ "lead_sure": 1.0,
+ "maker_range": [
+  1785559,
+  1967655
+ ],
+ "trader_range": [
+  -482048,
+  -438635
+ ],
+ "maker_drawdown": -138311,
+ "trader_drawdown": -495078,
+ "maker_days_up": 0.652,
+ "trader_days_up": 0.484,
+ "clipped": 0
+}

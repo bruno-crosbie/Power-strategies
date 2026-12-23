@@ -10,9 +10,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from engine import RULES, play_day, uniforms  # noqa: E402
+from entries.challenger.trader import Challenger  # noqa: E402
+from entries.consensus.maker import ConsensusMaker  # noqa: E402
 from maker.quoting import ReferenceMaker  # noqa: E402
 from players import Maker, Trader  # noqa: E402
 from run import sessions  # noqa: E402
+from seal import fingerprint  # noqa: E402
 
 VIEWS = ROOT / "data/views.parquet"
 real = pytest.mark.skipif(not VIEWS.exists(), reason="needs data/views.parquet (python run.py forecasts)")
@@ -75,15 +78,28 @@ def test_profits_sum_to_zero():
         r = play_day(*s[1:], ReferenceMaker(), Rule(), 5); assert abs(r["maker"] + r["trader"] + r["customers"]) < 1e-6
 
 
+CONSENSUS = lambda p: dict(base=p["half"], width=0, react=p["first"], **{k: p[k] for k in ("more", "keep", "spill", "skew", "near")})
+CHALLENGER = lambda p: dict(trust=p["weight"], **{k: p[k] for k in ("theta", "step", "decay", "smooth")})
+PAIRS = [(ReferenceMaker, Rule, ReferenceMaker.PARAMS, dict(trust=.4, theta=1)),
+         (ConsensusMaker, Challenger, CONSENSUS(ConsensusMaker.PARAMS), CHALLENGER(Challenger.PARAMS))]
+
+
 @real
-def test_matches_browser_engine():
-    S = list(sessions(pd.read_parquet(VIEWS)))[::37]; P = ReferenceMaker.PARAMS; days = []
+@pytest.mark.parametrize("maker,trader,M,T", PAIRS, ids=["reference", "entries"])
+def test_matches_browser_engine(maker, trader, M, T):
+    S = list(sessions(pd.read_parquet(VIEWS)))[::37]; days = []
     for name, slot0, sip, unc, fm, ft, ref in S:
-        r = play_day(slot0, sip, unc, fm, ft, ref, ReferenceMaker(), Rule(), 7)
+        r = play_day(slot0, sip, unc, fm, ft, ref, maker(), trader(), 7); assert abs(r["maker"] + r["trader"] + r["customers"]) < 1e-6
         J = lambda a: [None if not np.isfinite(x) else float(x) for x in np.ravel(a)]
         days.append(dict(slot0=slot0, sip=J(sip), unc=J(unc), maker=J(fm), trader=J(ft), ref=J(ref), out=[r["maker"], r["trader"], r["customers"]]))
-    js = """const MM=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const {days,R,M}=JSON.parse(s);
+    js = """const MM=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const {days,R,M,T}=JSON.parse(s);
       const f=a=>Float64Array.from(a,x=>x==null?NaN:x);console.log(JSON.stringify(days.map(d=>{const r=MM.run({slot0:d.slot0,sip:f(d.sip),unc:f(d.unc),start:[0,d.sip.length],
-      maker:f(d.maker),trader:f(d.trader),ref:f(d.ref)},R,M,{trust:.4,theta:1},7);return [r.maker[0],r.trader[0],r.customers[0]]})))})"""
-    o = subprocess.run(["node", "-e", js, str(ROOT.parent / "docs/market-making/js/mm-engine.js")], input=json.dumps(dict(days=days, R=RULES, M=P)), text=True, capture_output=True, check=True)
+      maker:f(d.maker),trader:f(d.trader),ref:f(d.ref)},R,M,T,7);return [r.maker[0],r.trader[0],r.customers[0]]})))})"""
+    o = subprocess.run(["node", "-e", js, str(ROOT.parent / "docs/market-making/js/mm-engine.js")], input=json.dumps(dict(days=days, R=RULES, M=M, T=T)), text=True, capture_output=True, check=True)
     assert np.allclose(json.loads(o.stdout), [d["out"] for d in days], atol=1e-6)
+
+
+def test_revealed_code_matches_published_fingerprints():
+    rows = [r.split("`") for r in (ROOT / "entries/FINGERPRINTS.md").read_text().splitlines() if "`entries/" in r and "FINGERPRINT`" not in r]
+    assert len(rows) == 2
+    for r in rows: assert fingerprint(str(ROOT / r[1])) == r[3]

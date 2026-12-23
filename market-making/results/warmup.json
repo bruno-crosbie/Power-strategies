@@ -2,25 +2,25 @@
  "days": 1087,
  "first": "2024-01-01",
  "last": "2026-12-22",
- "maker": 1239452,
- "trader": 470179,
- "customers": -1709631,
- "from_spread": 2630030,
- "trades_per_day": 140.6,
+ "maker": 999170,
+ "trader": 837841,
+ "customers": -1837011,
+ "from_spread": 2333698,
+ "trades_per_day": 127.4,
  "leader": "market maker",
- "lead": 769273,
- "lead_sure": 0.977,
+ "lead": 161329,
+ "lead_sure": 0.705,
  "maker_range": [
-  1183053,
-  1309269
+  932430,
+  1055981
  ],
  "trader_range": [
-  457768,
-  487896
+  822271,
+  847016
  ],
- "maker_drawdown": -61268,
- "trader_drawdown": -189907,
- "maker_days_up": 0.671,
- "trader_days_up": 0.572,
+ "maker_drawdown": -105703,
+ "trader_drawdown": -77347,
+ "maker_days_up": 0.694,
+ "trader_days_up": 0.566,
  "clipped": 0
 }

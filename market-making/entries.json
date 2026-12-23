@@ -1,5 +1,5 @@
 {
-  "season_start": null,
-  "maker": [{"name": "Reference market maker", "spec": "maker.quoting:ReferenceMaker", "from": "2026-12-23", "sealed": false}],
-  "trader": [{"name": "Reference trader", "spec": "trader.reference:ReferenceTrader", "from": "2026-12-23", "sealed": false}]
+  "season_start": "2027-01-01",
+  "maker": [{"name": "Consensus market maker", "spec": "entries.consensus.maker:ConsensusMaker", "from": "2026-12-23", "sealed": true}],
+  "trader": [{"name": "Challenger", "spec": "entries.challenger.trader:Challenger", "from": "2026-12-23", "sealed": true}]
 }

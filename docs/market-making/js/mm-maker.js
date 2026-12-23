@@ -3,7 +3,7 @@
   const { Plot, gbp, gbpShort, fmtNum } = LabPlot, $ = Lab.$, M = Lab.mm;
   let D, S, H, F, P = {}, d, R, seq = [];
   const ST = [0.14, 0.34, 0.48, 0.62, 0.8];                // ends of: data, fair price, quote, trade, move; then settlement
-  const SHORT = { "Recent price": "Recent price", "Same time earlier": "Same time earlier", "Imbalance price gap": "Imbalance gap", "System short or long": "System balance", "Wind forecast": "Wind", "Demand forecast": "Demand", "Outage notices": "Outages", "Time of day": "Time of day" };
+  const SHORT = { "Recent price": "Recent price", "Same time earlier": "Same time earlier", "Imbalance price gap": "Imbalance gap", "System short or long": "System balance", "Wind forecast": "Wind", "Demand forecast": "Demand", "Outage notices": "Outages", "Time of day": "Time of day", "Two tree models": "Tree models" };
   const ix = (r) => (D.start[d] + r.s) * 12 + r.L - 1;
 
   function setDay(k) { d = k; R = M.replay(D, S.rules, S.maker, S.trader, d); seq = R.log.filter((r) => r.ev.length && r.s % 3 === 0).sort((a, b) => a.s - b.s || b.L - a.L).filter((r, i, a) => i === 0 || r.s !== a[i - 1].s || r.L <= a[i - 1].L - 3); if (F) F.go(Math.max(0, seq.findIndex((r) => r.s >= 33))); }
@@ -20,7 +20,7 @@
       move: { c: [0.755, 0.99], r: [0, 2.9], title: "Quote moves", color: "--s1", s: [ST[3], ST[4]] },
       book: { c: [0.755, 0.99], r: [2.9, 5], title: "Settlement at delivery", color: "--s3", s: [ST[4], 1] },
     };
-    const sub = { px: () => "Elexon, last public value", wd: () => "latest forecast", nv: () => "− means surplus", ot: () => "unplanned, in force", fair: () => "last price + contributions", quote: (k) => `${seq[k].h.toFixed(2)} either side, shifted by position`, trade: () => "sender not disclosed to the maker", move: () => "after all trades in this step", book: () => "real imbalance price" };
+    const sub = { px: () => "Elexon, last public value", wd: () => "latest forecast", nv: () => "− means surplus", ot: () => "unplanned, in force", fair: () => "last price + five-model average", quote: (k) => `${seq[k].h.toFixed(2)} either side, shifted by position`, trade: () => "sender not disclosed to the maker", move: () => "after all trades in this step", book: () => "real imbalance price" };
     for (const k in nodes) nodes[k].sub = sub[k];
     const E = (a, b, st, col, o = {}) => ({ a, b, s: st, col, burst: o.b, n: 4, trickle: o.t, kind: o.kind, ya: o.ya, yb: o.yb });
     F = Lab.flow({
@@ -69,16 +69,16 @@
 
   // ---------------------------------------------------------------- sandbox
   function sandbox() {
-    let inv, carry, h = 6, hist, c = {}, timer = 0;
+    let inv, carry, prev = 0, h = 6, hist, c = {}, timer = 0;
     const mid = () => c.fair.get() + carry - c.skew.get() * inv;
     const push = (kind, px) => { hist.push({ kind, px, bid: mid() - h, ask: mid() + h, fair: c.fair.get() }); draw(); };
     const say = (t) => ($("sb-note").innerHTML = t);
-    const reset = () => { clearInterval(timer); inv = 0; carry = 0; hist = []; push("start"); say("The position is zero, so the quote is centred on the fair price."); };
+    const reset = () => { clearInterval(timer); inv = 0; carry = 0; prev = 0; hist = []; push("start"); say("The position is zero, so the quote is centred on the fair price."); };
     function trade(side) {
-      const px = mid() + side * h, before = mid(); inv -= side * 5; carry += side * c.react.get(); push(side > 0 ? "buy" : "sell", px);
-      say(`A ${side > 0 ? "purchase" : "sale"} at ${M.px(px)} ${mid() >= before ? "raised" : "lowered"} both prices by £${Math.abs(mid() - before).toFixed(2)}: £${c.react.get().toFixed(2)} because the trade may carry information and £${(5 * c.skew.get()).toFixed(2)} because the position changed. The market maker now holds ${inv > 0 ? "+" : inv < 0 ? "−" : ""}${Math.abs(inv)} MW.`);
+      const px = mid() + side * h, before = mid(); inv -= side * 5; const mv = (side === prev ? c.more : c.react).get(), rep = side === prev; prev = side; carry += side * mv; push(side > 0 ? "buy" : "sell", px);
+      say(`A ${side > 0 ? "purchase" : "sale"} at ${M.px(px)} ${mid() >= before ? "raised" : "lowered"} both prices by £${Math.abs(mid() - before).toFixed(2)}: £${mv.toFixed(2)} because ${rep ? "a repeat trade in the same direction is likely to come from the trader" : "the trade may carry information"} and £${(5 * c.skew.get()).toFixed(2)} because the position changed. The market maker now holds ${inv > 0 ? "+" : inv < 0 ? "−" : ""}${Math.abs(inv)} MW.`);
     }
-    function wait() { const b = mid(); carry *= c.keep.get(); push("wait"); say(`A new half-hour starts. ${Math.round(c.keep.get() * 100)}% of the reaction is kept, so the quote moved by £${Math.abs(mid() - b).toFixed(2)}. The remaining shift from the fair price comes ${inv ? `mainly from the position of ${inv > 0 ? "+" : "−"}${Math.abs(inv)} MW` : "from the part that was kept"}.`); }
+    function wait() { const b = mid(); prev = 0; carry *= c.keep.get(); push("wait"); say(`A new half-hour starts. ${Math.round(c.keep.get() * 100)}% of the reaction is kept, so the quote moved by £${Math.abs(mid() - b).toFixed(2)}. The remaining shift from the fair price comes ${inv ? `mainly from the position of ${inv > 0 ? "+" : "−"}${Math.abs(inv)} MW` : "from the part that was kept"}.`); }
     function draw() {
       const x = hist.map((_, i) => i), n = Math.max(12, hist.length), m = mid();
       $("sb-ladder").innerHTML = `<div class="offer"><span>Offer, others buy here</span><b>${M.px(m + h)}</b></div><div class="bid"><span>Bid, others sell here</span><b>${M.px(m - h)}</b></div>`;
@@ -91,7 +91,7 @@
     }
     P.sb = new Plot("sb-chart", { crosshair: false });
     const money = (v) => "£" + v.toFixed(2); hist = [{ kind: "start", bid: 94, ask: 106, fair: 100 }]; inv = 0; carry = 0;
-    c.fair = Lab.slider("sb-fair", (v) => "£" + v, () => push("start")); c.react = Lab.slider("sb-react", money, () => {}); c.keep = Lab.slider("sb-keep", (v) => Math.round(v * 100) + "%", () => {}); c.skew = Lab.slider("sb-skew", money, () => draw());
+    c.fair = Lab.slider("sb-fair", (v) => "£" + v, () => push("start")); c.react = Lab.slider("sb-react", money, () => {}); c.more = Lab.slider("sb-more", money, () => {}); c.keep = Lab.slider("sb-keep", (v) => Math.round(v * 100) + "%", () => {}); c.skew = Lab.slider("sb-skew", money, () => draw());
     $("sb-buy").onclick = () => { clearInterval(timer); trade(1); }; $("sb-sell").onclick = () => { clearInterval(timer); trade(-1); }; $("sb-wait").onclick = () => { clearInterval(timer); wait(); }; $("sb-reset").onclick = reset;
     $("sb-demo").onclick = () => { reset(); const a = [1, 1, 1, 1, 0, 0, -1, -1, 0]; let i = 0; timer = setInterval(() => { const s = a[i++]; s ? trade(s) : wait(); if (i >= a.length) clearInterval(timer); }, 900); };
     reset(); Lab.onLock.push(draw);
@@ -118,12 +118,12 @@
   }
 
   function value() {
-    const f = Object.fromEntries(S.fairness.map((r) => [r.name, r])), k = ["fixed quotes", "position shift only", "trade reaction only", "active"], lab = ["Fixed", "Position only", "Reaction only", "Both"];
-    $("mk-act-sub").textContent = `Moving the quote after trades and shifting it with the position improved the two-year result from ${M.k(f["fixed quotes"].better_maker.maker)} to ${M.k(f.active.better_maker.maker)} when the market maker had the better forecast. When the trader had the better forecast, the loss fell from ${M.k(-f["fixed quotes"].better_trader.maker)} to ${M.k(-f.active.better_trader.maker)}. The reaction to trades gave most of the improvement.`;
+    const f = S.quoting, k = ["fixed", "position", "reaction", "both"], lab = ["Fixed", "Position only", "Reaction only", "Both"];
+    $("mk-act-sub").textContent = `Against this trader the market maker lost ${M.k(-f.both.entered[0])} in 2022–23. With quotes that never moved it would have lost ${M.k(-f.fixed.entered[0])}. The trader had the better forecast: with the two forecasts swapped and nothing else changed, the market maker would have made ${M.k(f.both.swapped[0])}. Quoting rules reduced the loss, but the forecast decided the winner.`;
     P.act = new Plot("mk-act"); P.lead = new Plot("mk-lead", { pad: { l: 50, r: 14, t: 12, b: 40 } });
     const draw = () => {
-      const x = [0, 1, 2, 3], tip = (w, n) => (i) => `<div class="tt-h">${lab[i]}, ${n}</div>${gbp(f[k[i]][w].maker)}`;
-      P.act.set([{ type: "bar", x, y: k.map((n) => f[n].better_maker.maker), offset: -0.2, frac: 0.38, color: Lab.c("--s1"), tip: tip("better_maker", "maker has the better forecast") }, { type: "bar", x, y: k.map((n) => f[n].better_trader.maker), offset: 0.2, frac: 0.38, color: Lab.c("--s2"), tip: tip("better_trader", "trader has the better forecast") }], { xDomain: [-0.6, 3.6], xTickVals: x, xFmt: (i) => lab[i], yFmt: gbpShort });
+      const x = [0, 1, 2, 3], tip = (w, n) => (i) => `<div class="tt-h">${lab[i]}, ${n}</div>${gbp(f[k[i]][w][0])}`;
+      P.act.set([{ type: "bar", x, y: k.map((n) => f[n].swapped[0]), offset: -0.2, frac: 0.38, color: Lab.c("--s1"), tip: tip("swapped", "forecasts swapped") }, { type: "bar", x, y: k.map((n) => f[n].entered[0]), offset: 0.2, frac: 0.38, color: Lab.c("--s2"), tip: tip("entered", "as entered") }], { xDomain: [-0.6, 3.6], xTickVals: x, xFmt: (i) => lab[i], yFmt: gbpShort });
       const L = [...Array(12).keys()].map((i) => -(12 - i) / 2);
       P.lead.set([{ type: "line", x: L, y: [...S.party_lead.customers].reverse(), color: Lab.c("--s7"), name: "Customers", dots: 3 }, { type: "line", x: L, y: [...S.party_lead.trader].reverse(), color: Lab.c("--s2"), name: "Trader", dots: 3 }], { yFmt: (v) => (v < 0 ? "−£" : "£") + Math.abs(v), padBottom: true, xFmt: (v) => -v + " h", xLabel: "before delivery", tipHead: (v) => -v + " h before delivery" });
     };
