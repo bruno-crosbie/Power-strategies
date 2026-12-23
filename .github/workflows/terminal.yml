@@ -1,15 +1,12 @@
 name: Terminal quotes
 
 # Adds the quotes of each hour from 07:00 to 17:00 UK to docs/terminal/data/live/. GitHub's cron starts jobs late, sometimes by
-# hours, so this also starts after every run of the half-hourly imbalance job. A run with nothing to add stops after a second.
+# hours, so every run of the half-hourly imbalance job also starts this one (last step of imbalance.yml). A run with nothing to add stops after a second.
 # Missed hours are filled by the next run from data that had been published by then.
 
 on:
   schedule:
     - cron: "12 6-18 * * *"
-  workflow_run:
-    workflows: ["Imbalance paper trade"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
