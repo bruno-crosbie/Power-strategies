@@ -1,0 +1,119 @@
+[
+ {
+  "name": "cap 2",
+  "better_maker": {
+   "maker": 1258204,
+   "trader": -435539
+  },
+  "better_trader": {
+   "maker": -2514617,
+   "trader": 2831413
+  },
+  "tilt": -1826144,
+  "customer_mw_per_slot": 11.11
+ },
+ {
+  "name": "cap 4",
+  "better_maker": {
+   "maker": 1561556,
+   "trader": -396578
+  },
+  "better_trader": {
+   "maker": -1476301,
+   "trader": 2114361
+  },
+  "tilt": -816264,
+  "customer_mw_per_slot": 10.35
+ },
+ {
+  "name": "cap 6",
+  "better_maker": {
+   "maker": 1896186,
+   "trader": -456407
+  },
+  "better_trader": {
+   "maker": -778459,
+   "trader": 1679615
+  },
+  "tilt": -52740,
+  "customer_mw_per_slot": 9.55
+ },
+ {
+  "name": "cap 8",
+  "better_maker": {
+   "maker": 2143576,
+   "trader": -502071
+  },
+  "better_trader": {
+   "maker": -271730,
+   "trader": 1364201
+  },
+  "tilt": 504858,
+  "customer_mw_per_slot": 8.75
+ },
+ {
+  "name": "cap 10",
+  "better_maker": {
+   "maker": 2302901,
+   "trader": -532174
+  },
+  "better_trader": {
+   "maker": 115671,
+   "trader": 1129321
+  },
+  "tilt": 910713,
+  "customer_mw_per_slot": 7.98
+ },
+ {
+  "name": "active",
+  "better_maker": {
+   "maker": 1896182,
+   "trader": -456404
+  },
+  "better_trader": {
+   "maker": -778459,
+   "trader": 1679614
+  },
+  "tilt": -52744,
+  "customer_mw_per_slot": 9.55
+ },
+ {
+  "name": "fixed quotes",
+  "better_maker": {
+   "maker": 1173042,
+   "trader": 78751
+  },
+  "better_trader": {
+   "maker": -2083963,
+   "trader": 2666717
+  },
+  "tilt": -1828194,
+  "customer_mw_per_slot": 9.58
+ },
+ {
+  "name": "position shift only",
+  "better_maker": {
+   "maker": 1462224,
+   "trader": -77534
+  },
+  "better_trader": {
+   "maker": -1607068,
+   "trader": 2378878
+  },
+  "tilt": -1223094,
+  "customer_mw_per_slot": 9.57
+ },
+ {
+  "name": "trade reaction only",
+  "better_maker": {
+   "maker": 1755966,
+   "trader": -400154
+  },
+  "better_trader": {
+   "maker": -1001692,
+   "trader": 1747967
+  },
+  "tilt": -296770,
+  "customer_mw_per_slot": 9.56
+ }
+]

@@ -9,6 +9,11 @@ Three GB power trading strategies, backtested on 12 months of Elexon data and pa
 
 **Portfolio:** https://bruno-crosbie.github.io/Power-strategies/lab/#portfolio - the five live models run as one book, with adjustable weights and date ranges, a weight search under a drawdown limit and a walk-forward check (`portfolio/`).
 
+## Market-making simulator
+The [`market-making/`](market-making/) folder has a market maker that quotes every half-hour of GB power against an informed
+trader and simulated customers, settled at the real imbalance price. Page:
+https://bruno-crosbie.github.io/Power-strategies/market-making/
+
 ## Weather fade research
 The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas prices lean too hard on the
 weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:
