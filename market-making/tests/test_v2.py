@@ -13,6 +13,7 @@ import state  # noqa: E402
 from book import book  # noqa: E402
 from contracts import day_hours, spec  # noqa: E402
 from engine2 import RULES, Maker, Trader, play  # noqa: E402
+from options import expand, greeks, price  # noqa: E402
 from reference import ReferenceMaker, ReferenceTrader  # noqa: E402
 
 FILE = ROOT / "v2/data/contracts.parquet"; real = pytest.mark.skipif(not FILE.exists(), reason="needs v2/data/contracts.parquet")
@@ -73,10 +74,52 @@ def test_future_data_never_changes_state():
     pd.testing.assert_frame_equal(a.loc[k, F], b.loc[k, F]); assert not a.loc[~k, F].equals(b.loc[~k, F])
 
 
+def option_week(F=100.0, sd=20.0, settle=130.0, n=3):
+    B = tiny(settle, n, price=F); sd = np.full(n + 1, sd); return expand({**B, "start": ["2023-01-09"], "end": ["2023-01-15"], "sdm": sd, "sdt": sd, "sdp": sd, "k0": np.array([F]), "kstep": np.array([10.0])})
+
+
+class OneOption(Maker):
+    """Quotes 7 / 9 for the call struck at 100 and nothing useful elsewhere."""
+    def quote(self, q): return ([(7, 2)], [(9, 2)]) if q.kind == 1 and q.strike == 100 else ([(-9, 1)], [(999, 1)])
+
+
+class BuyCall(Trader):
+    def __init__(self, x): self.x, self.seen = x, []
+    def act(self, q):
+        if q.kind != 1 or q.strike != 100: return 0
+        x, self.x = self.x, 0; self.seen.append(q); return x
+
+
+def test_hand_worked_option():
+    # the week settles at 130, so the 100 call pays 30. 2 MW at 9: 168 x 2 x (30 - 9) = 7,056. The gap 2 is inside the cap of 0.05 x 20 each side
+    B = option_week(); s = BuyCall(2); r = play(B, OneOption(), s, 1, QUIET); assert r["trader"].sum() == pytest.approx(7056) and r["maker"].sum() == pytest.approx(-7056)
+    v = price(100, 100, 20, 1)[0]; assert v == pytest.approx(20 / np.sqrt(2 * np.pi), abs=1e-5)                       # at the money: sd / sqrt(2 pi)
+    assert s.seen[1].free == pytest.approx(500000 - 168 * 2 * 9) and s.seen[1].equity == pytest.approx(500000 + 168 * 2 * (v - 9))      # a bought option ties up its value
+    s = BuyCall(-2); r = play(B, OneOption(), s, 1, QUIET); assert r["trader"].sum() == pytest.approx(168 * 2 * (7 - 30))
+    assert s.seen[1].equity - s.seen[1].free == pytest.approx(2 * 168 * RULES["deposit"] * 20)
+    assert play(option_week(settle=80.0), OneOption(), BuyCall(2), 1, QUIET)["trader"].sum() == pytest.approx(-168 * 2 * 9)
+
+
+def test_calls_puts_and_week_agree():
+    for F, K, sd in ((100, 90, 20), (80, 120, 15), (-5, 0, 30)):
+        assert price(F, K, sd, 1)[0] - price(F, K, sd, -1)[0] == pytest.approx(F - K); g = greeks(F, K, sd, 1); h = 0.01
+        assert g["delta"] == pytest.approx((price(F + h, K, sd, 1)[0] - price(F - h, K, sd, 1)[0]) / (2 * h), abs=1e-4) and g["vega"] == pytest.approx((price(F, K, sd + h, 1)[0] - price(F, K, sd - h, 1)[0]) / (2 * h), abs=1e-3)
+    log = []; play(option_week(), ReferenceMaker(), BuyCall(3), 1, QUIET, log=log); B = option_week(); mid, n = {}, 0
+    for e in log:                                                                    # inside one hour without trades in between, mids obey put-call parity
+        if e["kind"] != "quote": mid = {}; continue
+        if e["c"] == 0: mid = {}
+        if e["bids"] and e["offers"]: mid[e["c"]] = (e["bids"][0][0] + e["offers"][0][0]) / 2
+        c = e["c"]
+        if c and B["kind"][c] < 0 and 0 in mid and c - 5 in mid and c in mid: n += 1; assert mid[c - 5] - mid[c] == pytest.approx(mid[0] - B["strike"][c], abs=1e-3)
+    assert n > 3
+
+
 @real
 def test_money_adds_to_zero_and_browser_matches():
-    c = pd.read_parquet(FILE); B = book(c, "2022-01-01", "2022-07-01", list(RULES["products"])); r = play(B, ReferenceMaker(), ReferenceTrader(), 3)
+    c = pd.read_parquet(FILE); B = book(c, "2022-01-01", "2022-07-01", list(RULES["products"])); log = []; r = play(B, ReferenceMaker(), ReferenceTrader(), 3, log=log); X = expand(B)
     assert abs(sum(r[k].sum() for k in ("maker", "trader", "customers"))) < 1e-4 and r["trades"] > 200
+    traded = [e for e in log if e["kind"] == "trade"]; assert sum(X["kind"][e["c"]] != 0 for e in traded) > 50 and not any(RULES["products"][X["prod"][e["c"]]].get("display") for e in traded)
+    assert all(abs(e["inv"]) <= RULES["products"][X["prod"][e["c"]]]["limit"] for e in traded) and r["low"] > 0
     J = {k: ([None if isinstance(x, float) and x != x else x for x in v.tolist()] if isinstance(v, np.ndarray) else v) for k, v in B.items()}
     js = """const E=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const {B,R,M,T}=JSON.parse(s);
       const S=new E.Sim(B,R,new E.Maker(M),new E.Trader(T),3);while(S.step());console.log(JSON.stringify([S.total.maker,S.total.trader,S.total.customers,S.trades,S.low]))})"""

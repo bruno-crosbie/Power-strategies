@@ -3,7 +3,8 @@
 Clock: every hour from 07:00 to 17:00 UK time, every day. One row per clock and delivery day, 1 to 20 days ahead.
 
 Timing rules
-  N2EX day-ahead price of day D      known from 11:00 UK on D-1 (auction 09:50); day D is quoted until 09:00 on D-1
+  N2EX day-ahead price of day D      known from 11:00 UK on D-1 (auction 09:50); day D is quoted until 09:00 on D-1.
+                                     Day D runs from 23:00 on D-1 to 23:00 on D, as in the auction
   within-day and imbalance prices    30 min after the half-hour ends
   every forecast                     latest vintage with publish time at or before the clock
 
@@ -73,17 +74,22 @@ def pull_n2ex():
 
 
 # ------------------------------------------------------------------ daily settlement prices
+def delivery(t: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """Delivery day of UK local times: the hour from 23:00 belongs to the next day."""
+    return (t.tz_localize(None) + pd.Timedelta(hours=1)).normalize()
+
+
 def daily_prices(n2ex: pd.Series) -> pd.DataFrame:
-    """Base (all hours) and peak (07:00-19:00) average per UK delivery day; incomplete days are missing."""
-    x = n2ex.tz_convert(TZ); day = x.index.tz_localize(None).normalize(); h = x.index.hour
-    need = pd.Series(1, index=pd.date_range(day.min(), day.max() + pd.Timedelta(days=1), freq="h", tz=TZ)); need = need.groupby(need.index.tz_localize(None).normalize()).sum()
+    """Base (23:00 to 23:00) and peak (07:00-19:00) average per delivery day; incomplete days are missing. The auction covers 23:00-23:00 UK."""
+    x = n2ex.tz_convert(TZ); day = delivery(x.index); h = x.index.hour
+    need = pd.Series(1, index=pd.date_range(day.min() - pd.Timedelta(days=1), day.max() + pd.Timedelta(days=1), freq="h", tz=TZ)); need = need.groupby(delivery(need.index)).sum()
     g = x.groupby(day); base = g.mean().where(g.size() == need.reindex(g.size().index)); k = (h >= 7) & (h < 19)
     p = x[k].groupby(day[k]); return pd.DataFrame({"base": base, "peak": p.mean().where(p.size() == 12)})
 
 
 def proxy_prices(mid: pd.DataFrame) -> pd.DataFrame:
     """Daily means of the within-day index, used for training days before the N2EX file starts (20 Sep 2021)."""
-    s = mid.set_index("start").mid.tz_convert(TZ); day = s.index.tz_localize(None).normalize(); h = s.index.hour; k = (h >= 7) & (h < 19)
+    s = mid.set_index("start").mid.tz_convert(TZ); day = delivery(s.index); h = s.index.hour; k = (h >= 7) & (h < 19)
     return pd.DataFrame({"base": s.groupby(day).mean(), "peak": s[k].groupby(day[k]).mean()})
 
 

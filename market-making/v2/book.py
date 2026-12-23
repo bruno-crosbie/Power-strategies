@@ -18,4 +18,5 @@ def book(c: pd.DataFrame, first: str, last: str, products=None, complete=True) -
     f = lambda x: x.to_numpy(float)
     return {"days": [str(x.date()) for x in days], "prod": h["prod"].tolist(), "start": h.start.dt.strftime("%Y-%m-%d").tolist(), "end": h.end.dt.strftime("%Y-%m-%d").tolist(), "hours": f(h.hours), "settle": f(h.settle.round(2)),
             "clock": ((c.today - days[0]).dt.days * 11 + c.hour - 7).to_numpy(), "c": code, "open": c.open.to_numpy(), "final": c.final.to_numpy(), "left": left.to_numpy(),
-            **{k: np.round(f(c[k]), 2) for k in ("maker", "trader", "public", "unc")}}
+            **{k: np.round(f(c[k]), 2) for k in ("maker", "trader", "public", "unc")},
+            **{a: f(c[b]) for a, b in (("sdm", "sd_maker"), ("sdt", "sd_trader"), ("sdp", "sd_public"))}, "k0": f(h.k0), "kstep": f(h.kstep)}
