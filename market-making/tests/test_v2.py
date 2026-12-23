@@ -153,3 +153,19 @@ def test_own_prices_and_profit_breakdown():
         for(const e of S.log){for(const x of ex)x.event(e,S.clock);if(e.maker===2)mine++}for(const x of ex)x.hourEnd(S.now,S.clock);S.log=[]}
       if(mine<3)throw Error('only '+mine+' orders were taken');near(S.total.maker+S.total.trader+S.total.customers+S.total.you,0,1e-4);
       ex.forEach((x,i)=>{const w=i+1;let v=S.done[w];for(const c of S.live)if(S.pos[w][c]||S.cash[w][c]){const a=x.at[c];v+=S.cash[w][c]+S.pos[w][c]*B.hours[c]*X.worth(B,c,a.F,a.sd)}near(x.sum(0).total,v,1e-3)});""", B=J, R=RULES, M=ReferenceMaker.PARAMS, T=ReferenceTrader.PARAMS)
+
+
+def test_rules_are_locked():
+    import hashlib
+    L = json.loads((ROOT / "v2/locked.json").read_text()); assert RULES["locked"] and L == {f: hashlib.sha256((ROOT / "v2" / f).read_bytes()).hexdigest() for f in L}
+
+
+def test_predict_must_use_each_row_alone():
+    from contest import predict
+    d = pd.DataFrame({"x": np.arange(50.0), "base": 1.0, "peak": 1.0, "settled": False})
+    class Fair:
+        def predict(self, X): assert "base" not in X; return pd.DataFrame({"base": X.x, "peak": X.x})
+    class Peeks:
+        def predict(self, X): return pd.DataFrame({"base": X.x.mean() + X.x, "peak": X.x})
+    assert predict(Fair(), d).shape == (50, 2)
+    with pytest.raises(ValueError): predict(Peeks(), d)

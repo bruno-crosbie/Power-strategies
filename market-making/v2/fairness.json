@@ -1,0 +1,17 @@
+{
+ "as_given": {
+  "maker": 1364068.0,
+  "trader": -283570.0
+ },
+ "swapped": {
+  "maker": -70470.0,
+  "trader": 1567165.0
+ },
+ "tilt": 5002,
+ "better_forecast_ahead": [
+  1.0,
+  1.0
+ ],
+ "lowest_pot": 74301.0,
+ "seeds": 16
+}
