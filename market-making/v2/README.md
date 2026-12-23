@@ -6,8 +6,8 @@ found. Each contract settles at the mean N2EX day-ahead price of its hours. A de
 
 Page: https://bruno-crosbie.github.io/Power-strategies/terminal/
 
-**Status:** rules locked on 23 December 2026 (`rules.json`, `locked.json`). `BRIEF.md` tells both sides how to enter. The page still uses
-the reference players. The season counts from 1 January 2027.
+**Status:** rules locked on 23 December 2026 (`rules.json`, `locked.json`). `BRIEF.md` tells both sides how to enter. The page plays the
+two sealed entries. The season counts from 1 January 2027.
 
 ## Results of the two sealed entries
 
@@ -57,16 +57,18 @@ None of this is part of the contest or its rules.
   customer finds it better than the market maker's price. Without such orders the browser referee gives the same result as `engine2.py`.
 - **WHY:** splits the profit into price, volatility, time and bid-offer spread. The parts add up to the result at the market maker's prices.
 - **RISK:** revalues the open positions with past day-to-day moves (up to 250 weekdays before the replay date) and with the largest moves
-  between a last week-ahead quote and its settlement since 2022: +97% (28 Nov 2022) and -48% (16 Dec 2024). HEDGE trades the week ahead
+  between a last week-ahead quote and its settlement since 2022: +99% (28 Nov 2022) and -49% (16 Dec 2024). HEDGE trades the week ahead
   against the price risk of its options.
 - **LOG:** each trade with its reason and result.
 - **GAS:** day-ahead power against the gas cost of a 49% efficient plant, without carbon. The gas price is the daily System Average Price,
   published weekly by the ONS (`gas.py`), so it is shown but not traded.
+- **MATCH:** results of the two entries and, from 1 January 2027, the season score (`live.py` plays it again after every new hour; past days
+  do not change).
 - **DEMO:** four replays with notes (`docs/terminal/js/demos.js`). Prices come from this data; causes are linked to their source.
 
 ## Forecast error
 
-Mean absolute error of the market maker's forecast, £/MWh. Settings were chosen on 2022-23.
+Mean absolute error of the reference market maker's forecast, £/MWh. Settings were chosen on 2022-23.
 
 | | 2022 | 2023 |
 |---|---|---|
@@ -110,7 +112,7 @@ with a standard error of about £66,000 from the customer draws. The balance doe
 
 `live.py` adds each hour once and never changes it. It is started by `.github/workflows/terminal.yml`. A late run gives the same
 numbers because only data published before the hour is used. Hours from 11:00 wait for the auction price. For 22 and 23 December
-2026 the live forecasts differed from the backtest by £0.2 to £0.4/MWh on average, because the live fit uses two hours per day.
+2026 the reference forecasts made live differed from the backtest by £0.2 to £0.4/MWh on average, because the live fit uses two hours per day.
 
 ## Files
 
@@ -118,5 +120,5 @@ numbers because only data published before the hour is used. Hours from 11:00 wa
 `reference.py` reference players; `contest.py` plays two entries; `fairness.py` balance test; `export_terminal.py` page data; `live.py` today's quotes; `gas.py` gas price. `docs/terminal/js/tools.js` holds the breakdown and risk calculations. The browser referee is `docs/terminal/js/engine.js`, and
 `../tests/test_v2.py` checks that both give the same result.
 
-Run from `market-making/`: `python v2/state.py history DIR`, `python v2/curve.py`, `python v2/contracts.py`,
-`python v2/export_terminal.py DIR/remit_all_revisions.parquet`, where DIR holds the outage archive.
+Run from `market-making/`: `python v2/state.py history DIR`, `python v2/curve.py`, `python v2/contracts.py` (reference players),
+`python v2/contest.py forecasts`, `python v2/contest.py results`, `python v2/export_terminal.py DIR/remit_all_revisions.parquet`, where DIR holds the outage archive.

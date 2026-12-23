@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT / "v2")]
 import state  # noqa: E402
 from book import book  # noqa: E402
+from contest import MAKER, TRADER, load  # noqa: E402
 from contracts import day_hours, spec  # noqa: E402
 from engine2 import RULES, Maker, Trader, play  # noqa: E402
 from options import expand, greeks, price  # noqa: E402
@@ -119,15 +120,16 @@ def test_calls_puts_and_week_agree():
 
 
 @real
-def test_money_adds_to_zero_and_browser_matches():
-    c = pd.read_parquet(FILE); B = book(c, "2022-01-01", "2022-07-01", list(RULES["products"])); log = []; r = play(B, ReferenceMaker(), ReferenceTrader(), 3, log=log); X = expand(B)
+@pytest.mark.parametrize("M, T", [(ReferenceMaker, ReferenceTrader), (load(MAKER).__class__, load(TRADER).__class__)])
+def test_money_adds_to_zero_and_browser_matches(M, T):
+    c = pd.read_parquet(FILE); B = book(c, "2022-01-01", "2022-07-01", list(RULES["products"])); log = []; r = play(B, M(), T(), 3, log=log); X = expand(B)
     assert abs(sum(r[k].sum() for k in ("maker", "trader", "customers"))) < 1e-4 and r["trades"] > 200
     traded = [e for e in log if e["kind"] == "trade"]; assert sum(X["kind"][e["c"]] != 0 for e in traded) > 50 and not any(RULES["products"][X["prod"][e["c"]]].get("display") for e in traded)
     assert all(abs(e["inv"]) <= RULES["products"][X["prod"][e["c"]]]["limit"] for e in traded) and r["low"] > 0
     J = {k: ([None if isinstance(x, float) and x != x else x for x in v.tolist()] if isinstance(v, np.ndarray) else v) for k, v in B.items()}
     js = """const E=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const {B,R,M,T}=JSON.parse(s);
-      const S=new E.Sim(B,R,new E.Maker(M),new E.Trader(T),3);while(S.step());console.log(JSON.stringify([S.total.maker,S.total.trader,S.total.customers,S.trades,S.low]))})"""
-    o = subprocess.run(["node", "-e", js, str(ROOT.parent / "docs/terminal/js/engine.js")], input=json.dumps(dict(B=J, R=RULES, M=ReferenceMaker.PARAMS, T=ReferenceTrader.PARAMS)), text=True, capture_output=True, check=True)
+      const S=new E.Sim(B,R,new E.Maker(M),E.trader(T),3);while(S.step());console.log(JSON.stringify([S.total.maker,S.total.trader,S.total.customers,S.trades,S.low]))})"""
+    o = subprocess.run(["node", "-e", js, str(ROOT.parent / "docs/terminal/js/engine.js")], input=json.dumps(dict(B=J, R=RULES, M=M.PARAMS, T=T.PARAMS)), text=True, capture_output=True, check=True)
     assert np.allclose(json.loads(o.stdout), [r["maker"].sum(), r["trader"].sum(), r["customers"].sum(), r["trades"], r["low"]], atol=1e-3)
 
 

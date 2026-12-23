@@ -10,7 +10,7 @@ wait until NESO has published the next day's auction price. The curve is refitte
   docs/terminal/data/live.json, live/*.json    what the page adds to book.json; finished months are moved into book.json
 
   python v2/live.py                 normal run
-  python v2/live.py init [DAY]      start from data/state.parquet and data/views.parquet; first live day after DAY
+  python v2/live.py init [DAY]      start from data/state.parquet and data/match_views.parquet; first live day after DAY
 """
 from __future__ import annotations
 
@@ -25,12 +25,13 @@ import pandas as pd
 import gas
 import state as st
 from contracts import DATA, build
+from contest import MAKER, TRADER, load, match, predict
 from curve import PLAYERS, Curve
 from export_terminal import WEB, outages, pack, unpack
 
 ROOT = Path(__file__).resolve().parent; LIVE = ROOT / "live"; HIST, VIEWS, DAYS = LIVE / "history.parquet", LIVE / "views.parquet", LIVE / "days"
 INDEX, OUT = WEB / "live.json", WEB / "live"; TZ, D = st.TZ, pd.Timedelta
-COLS = ("maker", "trader", "public", "unc", "sd_maker", "sd_trader", "sd_public"); FROM = "2026-12-22"; WAIT = D(minutes=10)      # publication delay allowed for
+COLS = ("maker", "trader", "public", "unc", "sd_maker", "sd_trader", "sd_public"); FROM, SEASON = "2026-12-22", "2027-01-01"; WAIT = D(minutes=10)      # publication delay allowed for
 
 
 warnings.filterwarnings("ignore", "Mean of empty slice|Degrees of freedom", RuntimeWarning)      # inputs that do not exist one day ahead
@@ -46,7 +47,7 @@ def save(d, f): d.to_parquet(f, compression="zstd", compression_level=19, index=
 
 
 def init(until=None):
-    DAYS.mkdir(parents=True, exist_ok=True); s, v = pd.read_parquet(DATA / "state.parquet"), pd.read_parquet(DATA / "views.parquet")
+    DAYS.mkdir(parents=True, exist_ok=True); s, v = pd.read_parquet(DATA / "state.parquet"), pd.read_parquet(DATA / "match_views.parquet")
     if until: s, v = s[s.today <= until], v[v.today <= until]
     save(slim(s[s.hour.isin([8, 13]) & ~s.settled]), HIST); save(slim(v[v.today >= "2025-10-01"]), VIEWS); print("starts after", v.today.max().date())
 
@@ -113,6 +114,15 @@ def roll(today):
     for k, x in (("book", B), ("curve", C), ("news", N)): (WEB / f"{k}.json").write_text(json.dumps(x, separators=(",", ":")))
 
 
+def season(c, last):
+    """Score of the contest: all quotes since the start of the season, on contracts settled by now. Contracts still open stay
+    in the book, so the customers of past hours never change."""
+    if str(last)[:10] < SEASON: return
+    end = str((last.normalize() + D(days=1)).date())
+    s, day = match(c[c.today >= SEASON], SEASON, end, complete=False)
+    (WEB / "season.json").write_text(json.dumps({"to": str(last.date()), "score": s, "maker": day.maker.round().astype(int).tolist(), "trader": day.trader.round().astype(int).tolist()}, separators=(",", ":")))
+
+
 def main(now=None):
     now = now or pd.Timestamp.now(tz="UTC"); files = sorted(DAYS.glob("*.parquet")); old = pd.concat([pd.read_parquet(VIEWS), *[x[x.kind == "view"].drop(columns="kind").dropna(axis=1, how="all") for x in map(pd.read_parquet, files)]], ignore_index=True)
     last = (old.today + pd.to_timedelta(old.hour, "h")).max(); t = due(now, last)
@@ -124,14 +134,14 @@ def main(now=None):
     parts = []
     for m0, te in s[~s.settled].groupby(s.today.dt.to_period("M").dt.to_timestamp()):
         out = te[["clock", "today", "hour", "day", "ahead"]].copy(); fit = past[past.day <= m0 - D(days=1)]
-        for n, k in PLAYERS.items(): p = Curve(**k).fit(fit).predict(te.drop(columns=["base", "peak"])); out[f"{n}_base"], out[f"{n}_peak"] = p.base.round(2), p.peak.round(2)
+        for n, p in (("public", Curve(**PLAYERS["public"])), ("maker", load(MAKER)), ("trader", load(TRADER))): p.fit(fit.copy()); out[f"{n}_base"], out[f"{n}_peak"] = predict(p, te).T
         parts.append(out)
     v = pd.concat(parts); keep = s[s.hour.isin([8, 13]) & ~s.settled]
     for day in v.today.unique():
         f = DAYS / f"{day.date()}.parquet"; x = pd.concat([*([pd.read_parquet(f)] if f.exists() else []), slim(v[v.today == day]).assign(kind="view"), slim(keep[keep.today == day]).assign(kind="state")], ignore_index=True); save(x, f)
     allv = pd.concat([old, v], ignore_index=True); allv["day"] = allv.day.astype("datetime64[ns]"); allv["today"] = allv.today.astype("datetime64[ns]")
     for c in ("base", "peak"): allv[f"{c}_true"] = P[c].reindex(allv.day).to_numpy()
-    a = allv.today.min(); lv = level_history(P, allv); c = build(allv, lv); new = pd.DataFrame({"today": t.normalize(), "hour": t.hour}); roll(t[-1].date()); publish(c, new, v, raw, now, P[P.index >= a])
+    a = allv.today.min(); lv = level_history(P, allv); c = build(allv, lv); new = pd.DataFrame({"today": t.normalize(), "hour": t.hour}); season(c, t[-1]); roll(t[-1].date()); publish(c, new, v, raw, now, P[P.index >= a])
     INDEX.write_text(json.dumps({"from": FROM, "days": sorted(f.stem for f in OUT.glob("*.json")), "last": t[-1].strftime("%Y-%m-%d %H:%M"), "run": now.tz_convert(TZ).strftime("%Y-%m-%d %H:%M")})); 
     if 8 in t.hour:                                                                  # once a day; the ONS file changes weekly
         try: gas.main()
