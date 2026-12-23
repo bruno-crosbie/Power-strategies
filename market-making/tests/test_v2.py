@@ -17,7 +17,7 @@ from options import expand, greeks, price  # noqa: E402
 from reference import ReferenceMaker, ReferenceTrader  # noqa: E402
 
 FILE = ROOT / "v2/data/contracts.parquet"; real = pytest.mark.skipif(not FILE.exists(), reason="needs v2/data/contracts.parquet")
-QUIET = {**RULES, "lambda": 0.0}; T = pd.Timestamp
+QUIET = {**RULES, "lambda": 0.0, "cap": 0.05}; T = pd.Timestamp        # QUIET: hand-worked examples use a £1 distance from the mid-price
 
 
 def tiny(settle=120.0, n=3, prod="W1B", hours=168.0, price=100.0, unc=20.0):
@@ -37,6 +37,10 @@ class Script(Trader):
 def test_hand_worked_week():
     # buys 2 MW: 1 at 101 and 1 at 102. Settles at 120 over 168 h: 168 x (19 + 18) = 6,216
     r = play(tiny(), Fixed(), Script(2), 1, QUIET); assert r["trader"].sum() == pytest.approx(6216) and r["maker"].sum() == pytest.approx(-6216)
+
+
+def test_largest_distance_from_mid_price():
+    log = []; play(tiny(), Fixed(), Script(1), 1, {**RULES, "lambda": 0.0}, log=log); assert next(e["price"] for e in log if e["kind"] == "trade") == pytest.approx(100 + 0.03 * 20)
 
 
 def test_closing_early_fixes_the_loss_and_frees_the_deposit():
