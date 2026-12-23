@@ -125,3 +125,31 @@ def test_money_adds_to_zero_and_browser_matches():
       const S=new E.Sim(B,R,new E.Maker(M),new E.Trader(T),3);while(S.step());console.log(JSON.stringify([S.total.maker,S.total.trader,S.total.customers,S.trades,S.low]))})"""
     o = subprocess.run(["node", "-e", js, str(ROOT.parent / "docs/terminal/js/engine.js")], input=json.dumps(dict(B=J, R=RULES, M=ReferenceMaker.PARAMS, T=ReferenceTrader.PARAMS)), text=True, capture_output=True, check=True)
     assert np.allclose(json.loads(o.stdout), [r["maker"].sum(), r["trader"].sum(), r["customers"].sum(), r["trades"], r["low"]], atol=1e-3)
+
+
+JS = ROOT.parent / "docs/terminal/js"
+
+
+def node(code, **data):
+    pre = "const [E,X]=[process.argv[1],process.argv[2]].map(require);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const I=JSON.parse(s);const near=(a,b,e=1e-6)=>{if(!(Math.abs(a-b)<e))throw Error(a+' is not '+b)};"
+    subprocess.run(["node", "-e", pre + code + "})", str(JS / "engine.js"), str(JS / "tools.js")], input=json.dumps(data), text=True, capture_output=True, check=True)
+
+
+def test_risk_and_scores_by_hand():
+    node("""const B={kind:[0,1],strike:[NaN,100],hours:[168,168],prod:['W1B','OPT']};
+      near(X.change(B,[{c:0,n:2,F:100,sd:0,left:1}],-0.1),2*168*-10); near(X.change(B,[{c:0,n:2,F:100,sd:0,left:.5}],-0.1),2*168*-5);
+      const P=[{c:1,n:1,F:100,sd:20,left:1}];near(X.change(B,P,.3,1,true),168*(30-20*0.3989422804),1e-3);near(X.delta(B,P[0]),.5);
+      const Q=X.score([{c:0,side:1,mw:2,price:100,hours:168},{c:0,side:-1,mw:1,price:100,hours:168},{c:1,side:1,mw:1,price:5,hours:168}],c=>c?[6,false]:[110,true]);
+      near(Q.hit,.5);near(Q.settled,2);near(Q.win,3360);near(Q.lose,-1680);near(Q.rows[2].result,168);""")
+
+
+@real
+def test_own_prices_and_profit_breakdown():
+    c = pd.read_parquet(FILE); B = book(c, "2022-01-01", "2022-05-01", list(RULES["products"]))
+    J = {k: ([None if isinstance(x, float) and x != x else x for x in v.tolist()] if isinstance(v, np.ndarray) else v) for k, v in B.items()}
+    node("""for(const k in I.B)if(Array.isArray(I.B[k]))I.B[k]=I.B[k].map(x=>x===null?NaN:x);const B=E.expand(I.B),S=new E.Sim(B,I.R,new E.Maker(I.M),new E.Trader(I.T),3),ex=[1,2].map(w=>new X.Explain(B,w));
+      let r=1,mine=0;const rnd=()=>E.u(5,r++);S.log=[];
+      while(S.step()){for(const c in S.book){const b=S.book[c],R=I.R.products[B.prod[c]];if(R.display||rnd()>.05)continue;const s=rnd()<.5?1:-1;if(rnd()<.5)S.order(+c,s,R.lot);else S.place(+c,s,R.lot,b.mid-s*rnd()*.06*B.unc[b.k])}
+        for(const e of S.log){for(const x of ex)x.event(e,S.clock);if(e.maker===2)mine++}for(const x of ex)x.hourEnd(S.now,S.clock);S.log=[]}
+      if(mine<3)throw Error('only '+mine+' orders were taken');near(S.total.maker+S.total.trader+S.total.customers+S.total.you,0,1e-4);
+      ex.forEach((x,i)=>{const w=i+1;let v=S.done[w];for(const c of S.live)if(S.pos[w][c]||S.cash[w][c]){const a=x.at[c];v+=S.cash[w][c]+S.pos[w][c]*B.hours[c]*X.worth(B,c,a.F,a.sd)}near(x.sum(0).total,v,1e-3)});""", B=J, R=RULES, M=ReferenceMaker.PARAMS, T=ReferenceTrader.PARAMS)

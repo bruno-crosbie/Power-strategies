@@ -15,7 +15,6 @@ Page: https://bruno-crosbie.github.io/Power-strategies/terminal/
 | DA, DAP | Day-ahead base, peak (07:00-19:00 weekdays) | from 11:00 two days before delivery until 09:00 the day before | 5 MW | 50 MW |
 | WE | Weekend base | Monday to Friday 09:00 before | 2 MW | 20 MW |
 | W1, W1P | Week ahead base, peak | Monday to Friday of the week before | 1, 2 MW | 10, 20 MW |
-
 | OPT | Calls and puts on W1, five strikes | with W1 | 1 MW | 4 MW each |
 | W2, M1 | Two weeks ahead, month ahead | weekdays | shown, not traded | |
 
@@ -31,6 +30,21 @@ Two weeks ahead is not traded because its forecast does not reliably beat the me
   A bought option ties up its value instead.
 - Equity values open positions at a public forecast that neither side controls.
 - Positions can be closed early at the current quote. The rest settles at the auction price.
+
+## The person at the screen
+
+None of this is part of the contest or its rules.
+
+- **Own price:** an order can wait at a chosen price. It trades when the market maker's quote reaches it, or when the trader or a
+  customer finds it better than the market maker's price. Without such orders the browser referee gives the same result as `engine2.py`.
+- **WHY:** splits the profit into price, volatility, time and bid-offer spread. The parts add up to the result at the market maker's prices.
+- **RISK:** revalues the open positions with past day-to-day moves (up to 250 weekdays before the replay date) and with the largest moves
+  between a last week-ahead quote and its settlement since 2022: +97% (28 Nov 2022) and -48% (16 Dec 2024). HEDGE trades the week ahead
+  against the price risk of its options.
+- **LOG:** each trade with its reason and result.
+- **GAS:** day-ahead power against the gas cost of a 49% efficient plant, without carbon. The gas price is the daily System Average Price,
+  published weekly by the ONS (`gas.py`), so it is shown but not traded.
+- **DEMO:** four replays with notes (`docs/terminal/js/demos.js`). Prices come from this data; causes are linked to their source.
 
 ## Forecast error
 
@@ -75,7 +89,7 @@ numbers because only data published before the hour is used. Hours from 11:00 wa
 ## Files
 
 `state.py` what was known at each hour; `curve.py` 1-20 day price forecast; `contracts.py` products, uncertainty and volatility; `options.py` option prices; `engine2.py` referee;
-`reference.py` reference players; `export_terminal.py` page data; `live.py` today's quotes. The browser referee is `docs/terminal/js/engine.js`, and
+`reference.py` reference players; `export_terminal.py` page data; `live.py` today's quotes; `gas.py` gas price. `docs/terminal/js/tools.js` holds the breakdown and risk calculations. The browser referee is `docs/terminal/js/engine.js`, and
 `../tests/test_v2.py` checks that both give the same result.
 
 Run from `market-making/`: `python v2/state.py history DIR`, `python v2/curve.py`, `python v2/contracts.py`,
