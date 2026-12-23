@@ -3,11 +3,9 @@
   const { Plot, gbp, fmtNum } = LabPlot, $ = Lab.$, M = Lab.mm;
   let D, S, F, P = {}, d, R, seq = [];
   const ST = [0.16, 0.32, 0.46, 0.64, 0.82];
-  // the quote the trader meets is the one after a possible first customer
-  function met(r) { let b = r.bid, a = r.ask; for (const e of r.ev) { if (e.who) break; if (r.ev.indexOf(e) > 0) break; if (!r.ev.some((q) => q.who) && r.ev.length > 1) break; b = e.bid; a = e.ask; break; } return { b, a }; }
   const own = (r) => r.ev.filter((e) => e.who);
   const side = (r) => (own(r)[0] || {}).side || 0;
-  function calc(r, T) { const q = met(r), c = (q.b + q.a) / 2, blend = c + T.trust * (r.view - c), gain = Math.max(blend - q.a, q.b - blend); return { ...q, c, blend, gain }; }
+  function calc(r, T) { const q = { b: r.met.bid, a: r.met.ask }, c = (q.b + q.a) / 2, blend = T.trust * r.own + (1 - T.trust) * r.anchor, gain = Math.max(blend - q.a, q.b - blend); return { ...q, c, blend, gain }; }
 
   function setDay(k) { d = k; R = M.replay(D, S.rules, S.maker, S.trader, d); const by = R.log.filter((r) => r.s % 3 === 0).sort((a, b) => a.s - b.s || b.L - a.L); seq = by.filter((r, i) => own(r).length || i % 7 === 0); if (F) F.go(Math.max(0, seq.findIndex((r) => r.s >= 33))); }
 
@@ -20,7 +18,7 @@
       order: { c: [0.745, 0.99], r: [0, 2.6], title: "Order", color: (k) => (side(seq[k]) ? "--s2" : "--muted"), s: [ST[3], ST[4]] },
       book: { c: [0.745, 0.99], r: [2.6, 5], title: "Settlement at delivery", color: "--s3", s: [ST[4], 1] },
     };
-    const sub = { px: () => "same data as the market maker", wd: () => "latest forecast", ot: () => "unplanned outages / last balance", view: () => "boosted decision trees", quote: () => "set by the market maker", test: () => `own view weighted ${Math.round(S.trader.trust * 100)}%`, order: () => "5 MW each, new quote after each", book: () => "real imbalance price" };
+    const sub = { px: () => "same data as the market maker", wd: () => "latest forecast", ot: () => "unplanned outages / last balance", view: () => "three tree and three linear models", quote: () => "set by the market maker", test: () => `own view weighted ${Math.round(S.trader.trust * 100)}%`, order: () => "5 MW each, new quote after each", book: () => "real imbalance price" };
     for (const k in nodes) nodes[k].sub = sub[k];
     const E = (a, b, s, col, o = {}) => ({ a, b, s, col, burst: o.b, n: 4, trickle: o.t, kind: o.kind, ya: o.ya, yb: o.yb, when: o.when });
     F = Lab.flow({
@@ -55,7 +53,7 @@
   function slotView() {
     const sel = M.fillDays("td-day", D, M.DEFAULT); let c = {}; P.td = new Plot("td-chart");
     const draw = () => {
-      const k = +sel.value, T = { trust: c.trust.get(), theta: c.theta.get() }, r0 = M.replay(D, S.rules, S.maker, T, k), s = Math.min(c.slot.get(), D.len[k] - 1), L = r0.log.filter((r) => r.s === s), sip = D.sip[D.start[k] + s];
+      const k = +sel.value, T = { ...S.trader, trust: c.trust.get(), theta: c.theta.get() }, r0 = M.replay(D, S.rules, S.maker, T, k), s = Math.min(c.slot.get(), D.len[k] - 1), L = r0.log.filter((r) => r.s === s), sip = D.sip[D.start[k] + s];
       $("td-why").textContent = D.why[k]; $("td-slot-v").textContent = D.hm(k, s); $("td-title").textContent = `Delivery ${D.hm(k, s)}, ${M.fmtDay(D.days[k])}`;
       const z = L.map((r) => ({ r, ...calc(r, T) })), all = z.flatMap((q) => [q.a, q.b, q.r.view]), w = Math.max(...all) - Math.min(...all), lo = Math.min(...all) - w * 0.12, hi = Math.max(...all) + w * 0.12, lo2 = Math.min(lo, Math.max(sip - w * 0.1, lo - w)), hi2 = Math.max(hi, Math.min(sip + w * 0.1, hi + w));
       P.td.set([{ type: "custom", draw(g, X) { z.forEach((q) => { const x = X.X(-q.r.L / 2), x1 = X.X(-q.r.L / 2 + 0.44); g.fillStyle = Lab.alpha(Lab.c("--s1"), 0.3); g.fillRect(x, X.Y(q.a), x1 - x, X.Y(q.b) - X.Y(q.a)); for (const [v, col] of [[q.r.view, "--s2"], [q.blend, "--s4"]]) { g.strokeStyle = Lab.c(col); g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, X.Y(v)); g.lineTo(x1, X.Y(v)); g.stroke(); } own(q.r).forEach((e, j, a) => M.tri(g, x + ((x1 - x) * (j + 0.5)) / a.length, X.Y(e.px), e.side > 0, Lab.c("--s2"), 5.5)); });
@@ -69,7 +67,7 @@
 
   function calib() {
     const k = S.calibration.n.map((n, i) => i).filter((i) => S.calibration.n[i] >= 200), x = k.map((_, i) => i), C = S.calibration, e = S.error;
-    $("tr-cal-sub").textContent = `Trades are grouped by how far the trader's own view was from the price paid. In 2022–23 larger disagreement did not bring larger gains: where the trader expected about £${Math.round(C.edge[k[k.length - 1]])}/MWh it lost £${Math.round(-C.won[k[k.length - 1]])}/MWh. Its forecast was slightly worse than the market maker's in those years. From 2024 its forecast was slightly better (right), and it made a profit in the warm-up replay.`;
+    $("tr-cal-sub").textContent = `Trades are grouped by how far the trader's own view was from the price paid. In 2022–23 the actual gain was close to the expected one in most groups, and the largest disagreements gained most. Its mean forecast error was lower than the market maker's in every year (right). The difference was about £${(["2022", "2023", "2024", "2025", "2026"].reduce((q, y) => q + e.maker[y] - e.trader[y], 0) / 5).toFixed(1)}/MWh on average, and the trader deals only when the two views are far apart.`;
     P.cal = new Plot("tr-cal", { pad: { l: 56, r: 14, t: 12, b: 40 } }); P.err = new Plot("tr-err");
     const draw = () => {
       const tip = (i) => `<div class="tt-h">${fmtNum(C.n[k[i]])} trades</div>expected £${C.edge[k[i]].toFixed(1)}<br>actual ${M.px(C.won[k[i]])}`;

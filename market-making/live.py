@@ -3,7 +3,7 @@
 Each day is played once, with the player versions listed in entries.json for that day, on data as published, and is never
 recomputed. Monthly models are refitted on rows before the month, so a later run gives the same model.
 
-  live/history.parquet   market state from Nov 2025 to 22 Dec 2026 (training rows for the live months)
+  live/history.parquet   market state from Nov 2024 to 22 Dec 2026 (training rows for the live months; the trader uses two years)
   live/remit.parquet     outage messages that can still affect a later day
   live/days/*.parquet    one file per day played: market state and both price views
   live/ledger.csv        result per day, mean over all customer draws
@@ -40,7 +40,7 @@ def slim(d):
 
 def init(folder):
     LIVE.mkdir(exist_ok=True); d = pd.read_parquet(ROOT / "data/state.parquet"); end = d.start.max() + pd.Timedelta(minutes=30)
-    slim(d[d.start >= pd.Timestamp("2025-11-01", tz="UTC")][STATE]).to_parquet(HIST, compression="zstd", compression_level=19)
+    slim(d[d.start >= pd.Timestamp("2024-11-01", tz="UTC")][STATE]).to_parquet(HIST, compression="zstd", compression_level=19)
     raw = merge(raw_files(Path(folder)), raw_api(end - pd.Timedelta(days=11), end)); keep_open(raw["remit"], end); print("history to", end)
 
 
@@ -61,7 +61,7 @@ def publish(entries):
         if out["season"]: led = led[led.day >= s0]
         out["daily"] = {"day": led.day.tolist(), **{c: led[c].round(0).astype(int).tolist() for c in ("maker", "trader", "customers")}}
         out["score"] = score(led.assign(seed=0, clipped=0))
-        if len(led) < 14: out["score"]["lead_sure"] = None                 # too few days to judge
+        if out["score"]["days"] < 14: out["score"]["lead_sure"] = None                 # too few days to judge
     WEB.write_text(json.dumps(out, separators=(",", ":")))
 
 
@@ -80,7 +80,7 @@ def main():
         if have < n - 1: print(day, f"has {have} of {n} imbalance prices, waiting"); break
         rows = slim(rows.drop(columns="day")); old = pd.concat([old, rows], ignore_index=True); m0 = rows.start.min().normalize().replace(day=1)
         d = old.assign(clock=old.start - old.lead * pd.Timedelta(minutes=30)).sort_values(["start", "lead"], ascending=[True, False]).reset_index(drop=True)
-        d = add_public(d, m0); k = d.start >= rows.start.min(); v = d[k][[*STATE, "public", "unc"]].copy(); use = {}
+        d = add_public(d, m0 - pd.Timedelta(days=370)); k = d.start >= rows.start.min(); v = d[k][[*STATE, "public", "unc"]].copy(); use = {}       # public forecast also for training rows: the market maker uses it
         for side in ("maker", "trader"):
             use[side] = version(entries, side, day); v[side] = view(load(use[side]["spec"]), d, m0)[k]
         r = play(v[["start", "lead", "sip", "public", "unc", "maker", "trader"]], use["maker"]["spec"], use["trader"]["spec"]); a = r[["maker", "trader", "customers", "spread", "trades"]].mean()

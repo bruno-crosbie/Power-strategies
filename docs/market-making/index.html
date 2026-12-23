@@ -34,7 +34,7 @@
   <div class="hero">
     <div class="eyebrow">GB power · half-hourly quotes · settled at the real imbalance price</div>
     <h1>Market maker against informed trader</h1>
-    <p class="lede">A market maker estimates the fair price of each half-hour of GB power, quotes a bid and an offer around it, and moves both after every trade. A trader with its own forecast buys or sells when the quotes look wrong. Simulated customers trade at random. Every position left at delivery is settled at the real imbalance price. Prices, forecasts and outage notices are historical and are shown to both sides only from their publication time.</p>
+    <p class="lede">A market maker estimates the fair price of each half-hour of GB power, quotes a bid and an offer around it, and moves both after every trade. A trader with its own forecast buys or sells when the quotes look wrong. Simulated customers trade at random. Every position left at delivery is settled at the real imbalance price. Prices, forecasts and outage notices are historical and are shown to both sides only from their publication time. The two programs were written independently and sealed before either side saw the other's code.</p>
     <div class="pill-row">
       <button class="btn primary" data-goto="maker">How the market maker works →</button>
       <button class="btn" data-goto="trader">How the trader works</button>
@@ -65,26 +65,26 @@
     <div class="card pcard" style="--acc:var(--s1)">
       <div class="pcard-h"><div><div class="name">Market maker</div><div class="status">Earns the gap between bid and offer; loses to better forecasts</div></div><button class="btn small" data-goto="maker">Open →</button></div>
       <div class="strip"><canvas id="ov-maker"></canvas></div>
-      <dl class="pdl"><dt>Estimates</dt><dd>The imbalance price of each half-hour, every 30 minutes, with a linear model of 20 inputs.</dd>
-        <dt>Quotes</dt><dd>A bid and an offer up to £6/MWh either side, wider when recent forecasts have been poor.</dd>
-        <dt>Reacts</dt><dd>Raises both prices by £3/MWh after a 5 MW purchase and lowers them after a sale. Nearby half-hours move too.</dd>
-        <dt>Controls</dt><dd>Shifts its quotes by £0.20/MWh per MW held, so the next trade tends to reduce the position.</dd></dl>
+      <dl class="pdl"><dt>Estimates</dt><dd>The imbalance price of each half-hour, every 30 minutes, as the average of three linear and two tree models.</dd>
+        <dt>Quotes</dt><dd>A bid and an offer £6/MWh either side, the widest gap the rules allow.</dd>
+        <dt>Reacts</dt><dd>Moves both prices by £1/MWh after a first trade and by £4/MWh after each further trade in the same direction. Nearby half-hours move too.</dd>
+        <dt>Controls</dt><dd>Shifts its quotes by £0.15/MWh per MW held, so the next trade tends to reduce the position.</dd></dl>
     </div>
     <div class="card pcard" style="--acc:var(--s2)">
       <div class="pcard-h"><div><div class="name">Trader</div><div class="status">Earns when its forecast is better than the quote; may always pass</div></div><button class="btn small" data-goto="trader">Open →</button></div>
       <div class="strip"><canvas id="ov-trader"></canvas></div>
-      <dl class="pdl"><dt>Estimates</dt><dd>The same imbalance price from the same public data, with boosted decision trees.</dd>
-        <dt>Compares</dt><dd>Its view with the live quote, giving its own view 40% weight and the quote 60%.</dd>
-        <dt>Trades</dt><dd>5 MW at a time when the remaining gain is above £1/MWh, looking at the new quote after each trade.</dd>
+      <dl class="pdl"><dt>Estimates</dt><dd>The within-day market move with three tree models, and the imbalance premium with three linear models.</dd>
+        <dt>Compares</dt><dd>Its view with the live quote, giving its own view 70% weight and the quote 30%.</dd>
+        <dt>Trades</dt><dd>5 MW at a time when the remaining gain is above £2/MWh, and £1 more for each further trade in the same half-hour.</dd>
         <dt>Limits</dt><dd>20 MW per half-hour. A position can be closed early by trading back.</dd></dl>
     </div>
   </div>
 
-  <div class="sec-head"><span class="step">◆</span><h2>Results with the reference settings</h2></div>
+  <div class="sec-head"><span class="step">◆</span><h2>Results of the two entries</h2></div>
   <p class="sec-sub" id="ov-res-sub"></p>
   <div class="grid g-2">
-    <div class="card"><div class="card-h"><span class="t">Backtest, 2022–23</span><span class="s">cumulative P&amp;L, settings chosen on this period</span></div><div class="chart"><canvas id="ov-bt"></canvas></div></div>
-    <div class="card"><div class="card-h"><span class="t">Warm-up replay, 2024–26</span><span class="s">cumulative P&amp;L, settings fixed beforehand</span></div><div class="chart"><canvas id="ov-wu"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Backtest, 2022–23</span><span class="s">cumulative P&amp;L, both sides tuned on this period</span></div><div class="chart"><canvas id="ov-bt"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Warm-up replay, 2024–26</span><span class="s">cumulative P&amp;L, both programs sealed beforehand</span></div><div class="chart"><canvas id="ov-wu"></canvas></div></div>
   </div>
   <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Market maker</span><span><i class="ln" style="background:var(--s2)"></i>Trader</span><span><i class="ln" style="background:var(--s7)"></i>Customers</span></div>
 </section>
@@ -92,7 +92,7 @@
 <!-- =========================================================== MAKER -->
 <section class="tab" id="tab-maker">
   <h1>Market maker: estimate, quote, react</h1>
-  <p class="lede">The market maker does not know who it is trading with. A customer's trade carries no information, so the gap between bid and offer is income. A trader's trade suggests that the quote is wrong. Because both look the same when they arrive, every trade moves the quote.</p>
+  <p class="lede">The market maker does not know who it is trading with. A customer's trade carries no information, so the gap between bid and offer is income. A trader's trade suggests that the quote is wrong. Because both look the same when they arrive, every trade moves the quote. A second trade in the same direction is more likely to be the trader, so it moves the quote by more.</p>
 
   <div class="sec-head"><span class="step">▶</span><h2>How one quote is made</h2></div>
   <p class="sec-sub">Each cycle is one real quoting step in which a trade took place: published data, the fair price split by input, the quote, the trade, the move that follows and the final settlement.</p>
@@ -114,9 +114,10 @@
       <div class="btns"><button class="btn primary" id="sb-buy">Buy 5 MW</button><button class="btn" id="sb-sell">Sell 5 MW</button><button class="btn" id="sb-wait">Next half-hour</button></div>
       <div class="btns"><button class="btn small" id="sb-demo">Run example</button><button class="btn small" id="sb-reset">Reset</button></div>
       <div class="ctl"><label>Fair price <b id="sb-fair-v"></b></label><input type="range" id="sb-fair" min="40" max="200" step="1" value="100"><div class="hint">In the simulator this comes from the forecast model.</div></div>
-      <div class="ctl"><label>Move per 5 MW trade <b id="sb-react-v"></b></label><input type="range" id="sb-react" min="0" max="8" step="0.5" value="3"></div>
-      <div class="ctl"><label>Share of the move kept <b id="sb-keep-v"></b></label><input type="range" id="sb-keep" min="0" max="1" step="0.05" value="0.3"></div>
-      <div class="ctl"><label>Shift per MW held <b id="sb-skew-v"></b></label><input type="range" id="sb-skew" min="0" max="1" step="0.05" value="0.2"></div>
+      <div class="ctl"><label>Move after a first trade <b id="sb-react-v"></b></label><input type="range" id="sb-react" min="0" max="8" step="0.5" value="1"></div>
+      <div class="ctl"><label>Move after a repeat trade <b id="sb-more-v"></b></label><input type="range" id="sb-more" min="0" max="8" step="0.5" value="4"></div>
+      <div class="ctl"><label>Share of the move kept <b id="sb-keep-v"></b></label><input type="range" id="sb-keep" min="0" max="1" step="0.05" value="0.2"></div>
+      <div class="ctl"><label>Shift per MW held <b id="sb-skew-v"></b></label><input type="range" id="sb-skew" min="0" max="1" step="0.05" value="0.15"></div>
     </div>
     <div class="grid" style="gap:14px">
       <div class="card"><div class="card-h"><span class="t">Bid and offer after each action</span><span class="s">£/MWh</span></div><div class="chart tall"><canvas id="sb-chart"></canvas></div></div>
@@ -125,7 +126,7 @@
   </div>
 
   <div class="sec-head"><span class="step">2</span><h2>Fair price</h2></div>
-  <p class="sec-sub">The model is linear, so each fair price is the last published within-day price plus one contribution per input group. Twelve models are used, one per quoting time, refitted every month on the previous 365 days.</p>
+  <p class="sec-sub">The fair price is the average of five models, refitted every month. The three linear models split exactly into one contribution per input group. The two tree models cannot be split in this way and are shown as one bar. The average had a lower mean error than the reference model in both 2022 and 2023.</p>
   <div class="grid g-side">
     <div class="card controls">
       <div class="ctl"><label>Day</label><select id="fp-day"></select><div class="hint" id="fp-why"></div></div>
@@ -140,11 +141,11 @@
     </div>
   </div>
 
-  <div class="sec-head"><span class="step">3</span><h2>Value of an active quote</h2></div>
+  <div class="sec-head"><span class="step">3</span><h2>Value of an active quote against this trader</h2></div>
   <p class="sec-sub" id="mk-act-sub"></p>
   <div class="grid g-2">
     <div class="card"><div class="card-h"><span class="t">Market maker P&amp;L by quoting rule, 2022–23</span><span class="s">mean of 8 customer draws</span></div><div class="chart"><canvas id="mk-act"></canvas></div>
-      <div class="legend"><span><i style="background:var(--s1)"></i>Market maker has the better forecast</span><span><i style="background:var(--s2)"></i>Trader has the better forecast</span></div></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Forecasts swapped</span><span><i style="background:var(--s2)"></i>As entered (trader has the better forecast)</span></div></div>
     <div class="card"><div class="card-h"><span class="t">Result per MWh by time to delivery, 2022–23</span><span class="s">one customer draw</span></div><div class="chart"><canvas id="mk-lead"></canvas></div>
       <div class="legend"><span><i class="ln" style="background:var(--s7)"></i>Trades with customers</span><span><i class="ln" style="background:var(--s2)"></i>Trades with the trader</span></div></div>
   </div>
@@ -153,10 +154,10 @@
 <!-- =========================================================== TRADER -->
 <section class="tab" id="tab-trader">
   <h1>Trader: wait for a wrong price</h1>
-  <p class="lede">The trader has one advantage over the market maker: it may pass. It pays the gap on every trade, so it needs a forecast that differs from the quote by more than the gap and is right when it differs. The reference trader shown here is a starting point for the opposing entry in the competition.</p>
+  <p class="lede">The trader has one advantage over the market maker: it may pass. It pays the gap on every trade, so it needs a forecast that differs from the quote by more than the gap and is right when it differs. This program, named Challenger, was written in a separate chat without sight of the market maker's code.</p>
 
   <div class="sec-head"><span class="step">▶</span><h2>How one order is decided</h2></div>
-  <p class="sec-sub">Each cycle is one real quoting step. The trader's view is compared with the live quote; the order is sent if the gain that remains after the gap is above the threshold.</p>
+  <p class="sec-sub">Each cycle is one real quoting step. The trader's view is compared with the live quote after its own earlier effect on the price has been removed. The order is sent if the gain that remains after the gap is above the threshold.</p>
   <div class="card">
     <div class="flow-bar">
       <div class="btns"><button class="btn primary" id="tf-play">❚❚ Pause</button><button class="btn" id="tf-prev">‹ Prev</button><button class="btn" id="tf-next">Next ›</button></div>
@@ -173,18 +174,18 @@
     <div class="card controls">
       <div class="ctl"><label>Day</label><select id="td-day"></select><div class="hint" id="td-why"></div></div>
       <div class="ctl"><label>Delivery time <b id="td-slot-v"></b></label><input type="range" id="td-slot" min="0" max="47" step="1" value="36"></div>
-      <div class="ctl"><label>Weight on own view <b id="td-trust-v"></b></label><input type="range" id="td-trust" min="0.1" max="1" step="0.05" value="0.4"></div>
-      <div class="ctl"><label>Gain needed <b id="td-theta-v"></b></label><input type="range" id="td-theta" min="0" max="10" step="0.5" value="1"></div>
+      <div class="ctl"><label>Weight on own view <b id="td-trust-v"></b></label><input type="range" id="td-trust" min="0.1" max="1" step="0.05" value="0.7"></div>
+      <div class="ctl"><label>Gain needed <b id="td-theta-v"></b></label><input type="range" id="td-theta" min="0" max="10" step="0.5" value="2"></div>
       <div class="kpis" id="td-kpis"></div>
     </div>
     <div class="card"><div class="card-h"><span class="t" id="td-title"></span><span class="s">£/MWh</span></div><div class="chart tall"><canvas id="td-chart"></canvas></div>
       <div class="legend"><span><i style="background:var(--s1)"></i>Quote</span><span><i class="ln" style="background:var(--s2)"></i>Trader's own view</span><span><i class="ln" style="background:var(--s4)"></i>Blended view</span><span><b class="tri" style="color:var(--s2)">▲▼</b> buys, sells</span><span><i class="ln" style="background:var(--s3)"></i>Imbalance price</span></div></div>
   </div>
 
-  <div class="sec-head"><span class="step">2</span><h2>Disagreement is not the same as being right</h2></div>
+  <div class="sec-head"><span class="step">2</span><h2>Larger disagreement, larger gain</h2></div>
   <p class="sec-sub" id="tr-cal-sub"></p>
   <div class="grid g-2">
-    <div class="card"><div class="card-h"><span class="t">Expected and actual gain per MWh, 2022–23</span><span class="s">reference trader, one customer draw</span></div><div class="chart"><canvas id="tr-cal"></canvas></div>
+    <div class="card"><div class="card-h"><span class="t">Expected and actual gain per MWh, 2022–23</span><span class="s">one customer draw</span></div><div class="chart"><canvas id="tr-cal"></canvas></div>
       <div class="legend"><span><i style="background:var(--border-2)"></i>Expected from its own view</span><span><i style="background:var(--s2)"></i>Actual</span></div></div>
     <div class="card"><div class="card-h"><span class="t">Mean forecast error by year</span><span class="s">£/MWh, lower is better</span></div><div class="chart"><canvas id="tr-err"></canvas></div>
       <div class="legend"><span><i style="background:var(--s1)"></i>Market maker</span><span><i style="background:var(--s2)"></i>Trader</span></div></div>
@@ -197,19 +198,20 @@
   <p class="lede">All 730 days of 2022–23 are replayed in the browser when a slider is moved. The forecasts are fixed; the quoting rules, the trader's behaviour and the customers can be changed.</p>
   <div class="grid g-side">
     <div class="card controls">
-      <div class="ctl"><label>Better forecast belongs to</label><div class="seg" id="bt-swap"><button data-v="0" class="on">Market maker</button><button data-v="1">Trader</button></div><div class="hint">Swaps the two forecasts. All other rules stay the same.</div></div>
+      <div class="ctl"><label>Better forecast belongs to</label><div class="seg" id="bt-swap"><button data-v="0" class="on">Trader</button><button data-v="1">Market maker</button></div><div class="hint">As entered, the trader has the better forecast. The switch swaps the two; all other rules stay the same.</div></div>
       <h3>Market maker</h3>
       <div class="ctl"><label>Maximum distance from mid-price <b id="bt-cap-v"></b></label><input type="range" id="bt-cap" min="1" max="12" step="0.5" value="6"></div>
-      <div class="ctl"><label>Basic distance <b id="bt-base-v"></b></label><input type="range" id="bt-base" min="1" max="12" step="0.5" value="4"></div>
-      <div class="ctl"><label>Move per 5 MW trade <b id="bt-react-v"></b></label><input type="range" id="bt-react" min="0" max="8" step="0.5" value="3"></div>
-      <div class="ctl"><label>Share of the move kept <b id="bt-keep-v"></b></label><input type="range" id="bt-keep" min="0" max="1" step="0.05" value="0.3"></div>
-      <div class="ctl"><label>Shift per MW held <b id="bt-skew-v"></b></label><input type="range" id="bt-skew" min="0" max="1" step="0.05" value="0.2"></div>
+      <div class="ctl"><label>Basic distance <b id="bt-base-v"></b></label><input type="range" id="bt-base" min="1" max="12" step="0.5" value="6"></div>
+      <div class="ctl"><label>Move after a first trade <b id="bt-react-v"></b></label><input type="range" id="bt-react" min="0" max="8" step="0.5" value="1"></div>
+      <div class="ctl"><label>Move after a repeat trade <b id="bt-more-v"></b></label><input type="range" id="bt-more" min="0" max="8" step="0.5" value="4"></div>
+      <div class="ctl"><label>Share of the move kept <b id="bt-keep-v"></b></label><input type="range" id="bt-keep" min="0" max="1" step="0.05" value="0.2"></div>
+      <div class="ctl"><label>Shift per MW held <b id="bt-skew-v"></b></label><input type="range" id="bt-skew" min="0" max="1" step="0.05" value="0.15"></div>
       <h3>Trader</h3>
-      <div class="ctl"><label>Weight on own view <b id="bt-trust-v"></b></label><input type="range" id="bt-trust" min="0.1" max="1" step="0.05" value="0.4"></div>
-      <div class="ctl"><label>Gain needed <b id="bt-theta-v"></b></label><input type="range" id="bt-theta" min="0" max="10" step="0.5" value="1"></div>
+      <div class="ctl"><label>Weight on own view <b id="bt-trust-v"></b></label><input type="range" id="bt-trust" min="0.1" max="1" step="0.05" value="0.7"></div>
+      <div class="ctl"><label>Gain needed <b id="bt-theta-v"></b></label><input type="range" id="bt-theta" min="0" max="10" step="0.5" value="2"></div>
       <h3>Customers</h3>
       <div class="ctl"><label>Arrival rate <b id="bt-lambda-v"></b></label><input type="range" id="bt-lambda" min="0" max="0.4" step="0.02" value="0.16"><div class="hint">Chance that a customer trades at the public forecast price. Two may arrive per quote.</div></div>
-      <button class="btn small" id="bt-reset">Reference settings</button>
+      <button class="btn small" id="bt-reset">Settings as entered</button>
     </div>
     <div class="grid" style="gap:14px;align-content:start">
       <div class="kpis" id="bt-kpis"></div>
@@ -230,10 +232,16 @@
   <p class="lede">Two independently written programs compete under locked rules. The higher total profit wins, averaged over 20 random sets of customers. The live season decides the result, because prices for 2024–26 were already available when the programs were written.</p>
   <div class="flow" id="cp-stages"></div>
   <div class="sec-head"><span class="step">1</span><h2>Score</h2></div>
-  <p class="sec-sub">Reference players. They will be replaced by the sealed entries once both have been submitted.</p>
+  <p class="sec-sub" id="cp-sub"></p>
   <div class="card scroll"><table class="t" id="cp-score"></table></div>
   <div class="note">"Lead is more than luck" is the share of 4,000 resampled histories (7-day blocks) in which the same side leads.</div>
-  <div class="sec-head"><span class="step">2</span><h2>Live record</h2></div>
+  <div class="sec-head"><span class="step">2</span><h2>Sealed entries</h2></div>
+  <p class="sec-sub">Each side first published only a fingerprint of its code. The code was revealed after both fingerprints were public, and both folders match. A changed character would give a different fingerprint.</p>
+  <div class="card scroll"><table class="t"><tr><th>Side</th><th class="txt">Entry</th><th class="txt">SHA-256 fingerprint</th><th class="txt">Sealed</th></tr>
+    <tr><td class="txt">Market maker</td><td class="txt"><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/market-making/entries/consensus">Consensus</a></td><td class="txt mono">3989cc2e…0b62af</td><td class="txt">23 Dec 2026</td></tr>
+    <tr><td class="txt">Trader</td><td class="txt"><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/market-making/entries/challenger">Challenger</a></td><td class="txt mono">b6ab50c5…bb02234</td><td class="txt">23 Dec 2026</td></tr></table></div>
+  <div class="note"><a href="https://github.com/bruno-crosbie/Power-strategies/blob/main/market-making/entries/FINGERPRINTS.md">Full fingerprints</a> and the script that checks them are in the repository.</div>
+  <div class="sec-head"><span class="step">3</span><h2>Live record</h2></div>
   <p class="sec-sub" id="cp-live-sub"></p>
   <div class="grid g-2" id="cp-live-grid">
     <div class="card"><div class="card-h"><span class="t">Cumulative P&amp;L</span><span class="s">mean of 20 customer draws</span></div><div class="chart"><canvas id="cp-live"></canvas></div>
@@ -264,7 +272,7 @@
     <div class="card"><h3>Rules</h3><table class="t" id="me-rules"></table></div>
   </div>
   <div class="sec-head"><span class="step">1</span><h2>Balance between the two sides</h2></div>
-  <p class="sec-sub">The quote limit decides which side the game favours. Each limit was played twice on 2022–23 with the two forecasts swapped. A tilt of zero means that neither side of the table has a built-in advantage.</p>
+  <p class="sec-sub">The quote limit decides which side the game favours. Each limit was played twice on 2022–23 with the two reference players' forecasts swapped, before either entry was written. A tilt of zero means that neither side of the table has a built-in advantage.</p>
   <div class="grid g-2">
     <div class="card"><div class="card-h"><span class="t">Tilt by maximum distance from mid-price</span><span class="s">£ over two years, + favours the market maker</span></div><div class="chart"><canvas id="me-tilt"></canvas></div></div>
     <div class="card scroll"><div class="card-h"><span class="t">Results behind the chart</span><span class="s">£ thousand</span></div><table class="t" id="me-table"></table>

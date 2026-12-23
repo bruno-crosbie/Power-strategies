@@ -1,6 +1,7 @@
 """Backtest and warm-up replay.
 
-  python run.py forecasts                     fit both reference players month by month -> data/views.parquet
+  python run.py forecasts                     fit both players month by month -> data/views.parquet
+  python run.py reference                     the same for the two reference players -> data/views_reference.parquet (fairness.py)
   python run.py play [2022-01-01 2024-01-01]  play a period over all customer draws and print the score
   python run.py all                           both official periods -> results/*.json, results/daily_*.csv
   options: --maker module:Class  --trader module:Class  --seeds 20
@@ -24,7 +25,7 @@ from forecasts import EPOCH, add_public, view  # noqa: E402
 
 FIRST = pd.Timestamp("2022-01-01", tz="UTC")
 PERIODS = {"backtest": ("2022-01-01", "2024-01-01"), "warmup": ("2024-01-01", None)}
-MAKER, TRADER = "maker.quoting:ReferenceMaker", "trader.reference:ReferenceTrader"
+MAKER, TRADER = "entries.consensus.maker:ConsensusMaker", "entries.challenger.trader:Challenger"
 
 
 def load(spec):
@@ -35,11 +36,14 @@ def _view(spec, first):
     d = pd.read_parquet(ROOT / "data/public.parquet"); return view(load(spec), d, first)
 
 
-def forecasts(maker=MAKER, trader=TRADER):
+REFERENCE = "maker.quoting:ReferenceMaker", "trader.reference:ReferenceTrader"
+
+
+def forecasts(maker=MAKER, trader=TRADER, out="views"):
     d = add_public(pd.read_parquet(ROOT / "data/state.parquet"), FIRST); d.to_parquet(ROOT / "data/public.parquet")
     with ProcessPoolExecutor(2) as ex: fm, ft = ex.map(_view, (maker, trader), (FIRST, FIRST))
     v = d[["start", "lead", "sip", "public", "unc"]].assign(maker=fm, trader=ft)[d.start >= FIRST]
-    v.to_parquet(ROOT / "data/views.parquet"); return v
+    v.to_parquet(ROOT / f"data/{out}.parquet"); return v
 
 
 def sessions(v: pd.DataFrame):
@@ -89,6 +93,7 @@ def main():
     p.add_argument("--maker", default=MAKER); p.add_argument("--trader", default=TRADER); p.add_argument("--seeds", type=int, default=RULES["customer_seeds"])
     a = p.parse_args()
     if a.cmd == "forecasts": v = forecasts(a.maker, a.trader); print(v.describe().to_string()); return
+    if a.cmd == "reference": forecasts(*REFERENCE, out="views_reference"); return
     v = pd.read_parquet(ROOT / "data/views.parquet")
     if a.cmd == "play":
         lo, hi = (a.range + ["2022-01-01", "2024-01-01"])[:2] if len(a.range) != 1 else (a.range[0], "2100-01-01")
