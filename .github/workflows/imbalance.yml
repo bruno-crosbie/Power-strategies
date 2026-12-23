@@ -90,3 +90,5 @@ jobs:
             exit 0
           fi
           gh workflow run imbalance.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          # the terminal's hourly quotes use this chain as their clock; a failure here must not stop it
+          gh workflow run terminal.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
