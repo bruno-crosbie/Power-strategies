@@ -4,31 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GB Power Terminal</title>
-<meta name="description" content="Day-ahead and week-ahead GB power quoted by a simulated market maker and settled at real N2EX auction prices.">
+<meta name="description" content="Day-ahead, weekend and week-ahead GB power and weekly options quoted by a simulated market maker and settled at real N2EX auction prices.">
 <link rel="stylesheet" href="terminal.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23000%22/%3E%3Cpath d=%22M3 11V6M3 8h0M8 13V3M13 9V5%22 stroke=%22%23ff9f1c%22 stroke-width=%222.6%22/%3E%3C/svg%3E">
 </head>
 <body>
 <header>
   <a class="brand" href="../market-making/" title="Market-making simulator">GB POWER</a>
-  <form id="cmd-form"><span>&gt;</span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="W1  DA  CRV  PNL  BUY 5  HELP" aria-label="Command"><button>GO</button></form>
+  <form id="cmd-form"><span>&gt;</span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="W1  DA  OPT  CRV  BUY 5  HELP" aria-label="Command"><button>GO</button></form>
   <div class="mode">SIMULATED QUOTES · REAL SETTLEMENT</div>
   <div class="clock"><span id="state">REPLAY</span><b id="clock"></b></div>
 </header>
 <nav>
   <div id="tabs"></div>
   <div class="play">
-    <button id="play">❚❚</button>
+    <button id="live" class="seg">TODAY</button><button id="replay" class="seg">REPLAY</button>
+    <span id="rp"><button id="play">❚❚</button>
     <select id="speed" aria-label="Replay speed"><option value="0.35">1 hour / 3 s</option><option value="1" selected>1 hour / s</option><option value="4">4 hours / s</option><option value="11">1 day / s</option><option value="55">5 days / s</option></select>
     <button id="next">+1 DAY</button>
-    <label>FROM <input type="date" id="date"></label>
+    <label>FROM <input type="date" id="date"></label></span>
   </div>
 </nav>
 <main>
   <section id="p-watch"><h2>Watchlist<span>£/MWh</span></h2><table id="watch"></table></section>
   <section id="p-main"><h2><b id="main-t"></b><span id="main-s"></span></h2>
     <div class="tools" id="tools"><button data-tf="1">1H</button><button data-tf="11">1D</button><button id="views">MODEL VIEWS</button><span id="ohlc"></span></div>
-    <div class="cv"><canvas id="main"></canvas><div id="help" hidden></div></div>
+    <div class="cv"><canvas id="main"></canvas><div id="help" hidden></div><div id="opt" hidden><div class="ox"><table id="chain"></table></div><div class="ohead" id="ohead"></div><div class="cv"><canvas id="pay"></canvas></div></div></div>
     <div class="key" id="key"></div>
   </section>
   <section id="p-book"><h2>Order book<span id="book-s"></span></h2><table id="book"></table>

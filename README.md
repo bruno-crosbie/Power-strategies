@@ -14,7 +14,7 @@ The [`market-making/`](market-making/) folder has a market maker that quotes eve
 trader and simulated customers, settled at the real imbalance price. Page:
 https://bruno-crosbie.github.io/Power-strategies/market-making/
 
-The GB power terminal quotes day-ahead and week-ahead power with sizes, limits and deposits ([`market-making/v2/`](market-making/v2/)):
+The GB power terminal quotes day-ahead, weekend and week-ahead power and weekly options, with new quotes every hour ([`market-making/v2/`](market-making/v2/)):
 https://bruno-crosbie.github.io/Power-strategies/terminal/
 
 ## Weather fade research

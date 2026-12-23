@@ -6,7 +6,10 @@
     "DAP": {"lot": 5, "limit": 50},
     "WEB": {"lot": 2, "limit": 20},
     "W1B": {"lot": 1, "limit": 10},
-    "W1P": {"lot": 2, "limit": 20}
+    "W1P": {"lot": 2, "limit": 20},
+    "W2B": {"lot": 1, "limit": 10, "display": true},
+    "M1B": {"lot": 1, "limit": 10, "display": true},
+    "OPT": {"lot": 1, "limit": 4, "rate": 0.1}
   },
   "cap": 0.05,
   "hmin": 0.01,
