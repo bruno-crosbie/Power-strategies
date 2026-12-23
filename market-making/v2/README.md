@@ -6,8 +6,25 @@ found. Each contract settles at the mean N2EX day-ahead price of its hours. A de
 
 Page: https://bruno-crosbie.github.io/Power-strategies/terminal/
 
-**Status:** rules locked on 23 December 2026 (`rules.json`, `locked.json`). `BRIEF.md` tells both sides how to enter. Until the sealed
-entries arrive, the page uses the reference players. The season counts from 1 January 2027.
+**Status:** rules locked on 23 December 2026 (`rules.json`, `locked.json`). `BRIEF.md` tells both sides how to enter. The page still uses
+the reference players. The season counts from 1 January 2027.
+
+## Results of the two sealed entries
+
+Simulated £, mean of 20 random sets of customers. Market maker: `entries/compass`. Trader: `entries/ensemble`. Both were tuned on 2022-23 only and
+their fingerprints were published before either was revealed.
+
+| Period | Market maker | Trader | Customers |
+|---|---|---|---|
+| Backtest 2022-23 | -2,976,066 | 4,549,814 | -1,573,748 |
+| Warm-up 1 Jan 2024 - 23 Dec 2026 (played once) | -1,914,182 | 2,815,913 | -901,731 |
+| of which 2024 | -1,211,612 | 1,410,543 | -198,932 |
+| of which 2025 | 826,799 | -465,733 | -361,066 |
+| of which 2026 | -1,529,370 | 1,871,103 | -341,734 |
+
+The trader stays ahead in 97% of the resampled warm-ups (four-week blocks). The mean forecast errors of the two sides are close, for example 30.7
+against 30.5 £/MWh for the week ahead in 2022-23. The forecasts still decide the result: with them swapped on 2022-23, the market maker wins by
+£1.73m to -£0.50m (8 draws).
 
 ## Products
 

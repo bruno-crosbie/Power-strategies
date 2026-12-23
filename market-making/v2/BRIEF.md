@@ -50,7 +50,8 @@ From `market-making/`:
 python v2/contest.py forecasts --trader v2.entries.my_trader.trader:MyTrader     # about 2 minutes on 4 cores with the reference models
 python v2/contest.py play --trader v2.entries.my_trader.trader:MyTrader          # 2022-23
 ```
-For a market maker use `--maker`. With both reference players, 2022-23 gives the market maker £1,360,174 and the trader -£298,743.
+For a market maker use `--maker`. The side not named is the current entry; the reference players are `reference:ReferenceMaker` and
+`reference:ReferenceTrader`. With both reference players, 2022-23 gives the market maker £1,360,174 and the trader -£298,743.
 Those players do not have equal forecasts. With the forecasts swapped the trader wins, and the two leads are about equal (`fairness.py`).
 
 ## Submit
