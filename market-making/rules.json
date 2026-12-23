@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "locked": "2026-12-23",
+  "clip_mw": 5,
+  "slot_hours": 0.5,
+  "leads": 12,
+  "cap": 6.0,
+  "hmin": 1.0,
+  "limit": 20,
+  "lambda": 0.16,
+  "kappa": 6.0,
+  "customer_seeds": 20,
+  "settlement": "Elexon system price (SIP), first published value"
+}
