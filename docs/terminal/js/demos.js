@@ -22,7 +22,7 @@ window.Demos = [
     ["2025-01-10 11", "Tomorrow, a Saturday, clears at £107. Yesterday it was still quoted near £156, because the forecasts had followed the two expensive days up."]] },
   { title: "April 2024 windy weekend", from: "2024-04-02", sel: "W1B", about: "Strong wind takes prices below zero, and the week ahead loses more than a third of its value in four days.", notes: [
     ["2024-04-02 08", "The week of 8 April is quoted near £64."],
-    ["2024-04-05 09", "Last quotes for Saturday 6 April, near £34. The week ahead has slipped to about £54."],
+    ["2024-04-05 09", "Last quotes for Saturday 6 April, near £34. The week ahead has slipped to about £53."],
     ["2024-04-05 11", "Saturday clears at £6.26, with an average below zero in the peak hours. In 12 hours of the day generators pay to run. High wind causes 53 such hours this month.", "Modo Energy", "https://modoenergy.com/research/en/gb-benchmark-index-battery-energy-storage-april-2024-revenue"],
     ["2024-04-05 17", "The last week-ahead quote is near £40, down from £64 on Tuesday."],
     ["2024-04-13 11", "The week settles at £36.45, close to its last quote. This time the market maker had seen the fall coming."]] },

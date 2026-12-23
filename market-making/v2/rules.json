@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "locked": null,
+  "locked": "2026-12-23",
   "products": {
     "DAB": {"lot": 5, "limit": 50},
     "DAP": {"lot": 5, "limit": 50},
@@ -11,7 +11,7 @@
     "M1B": {"lot": 1, "limit": 10, "display": true},
     "OPT": {"lot": 1, "limit": 4, "rate": 0.1}
   },
-  "cap": 0.05,
+  "cap": 0.03,
   "hmin": 0.01,
   "levels": 3,
   "orders": 4,

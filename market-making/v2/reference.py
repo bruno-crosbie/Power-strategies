@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 
+from curve import PLAYERS, Curve
 from engine2 import Maker, Trader
 from options import price
 
@@ -14,6 +15,8 @@ class ReferenceMaker(Maker):
     PARAMS = dict(half=0.05, step=0.025, size=(1, 2, 3), react=0.02, keep=0.8, skew=0.01, vreact=0.01)
 
     def __init__(self, **p): self.p = {**self.PARAMS, **p}
+    def fit(self, past): self.curve = Curve(**PLAYERS["maker"]).fit(past)
+    def predict(self, X): return self.curve.predict(X)
     def reset(self): self.carry = {}; self.vol = {}; self.held = {}
 
     def new_hour(self):
@@ -49,6 +52,8 @@ class ReferenceTrader(Trader):
     PARAMS = dict(trust=0.6, theta=0.03, gain=12.0, share=0.4)
 
     def __init__(self, **p): self.p = {**self.PARAMS, **p}
+    def fit(self, past): self.curve = Curve(**PLAYERS["trader"]).fit(past)
+    def predict(self, X): return self.curve.predict(X)
 
     def act(self, q):
         if not q.bids or not q.offers: return 0

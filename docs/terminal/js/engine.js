@@ -121,7 +121,7 @@
     _customer(k, z) {
       const { B, R } = this, c = B.c[k], r = (q) => u(this.seed, k * 8 + z + q), side = (B.kind && B.kind[c] ? r(1) < R.flow : r(0) < 0.5 === r(1) < R.flow) ? 1 : -1, L = side > 0 ? this.book[c].offers : this.book[c].bids, o = this.rest.length ? this._mine(c, side) : null; if (!L.length && !o) return;
       const dist = Math.max(0, side * ((o ? o.px : L[0][0]) - B.public[k])) / B.unc[k];
-      if (r(2) < R.lambda * (R.products[B.prod[c]].rate || 1) * Math.exp(-dist / (R.kappa * R.cap))) (o && this._hit(k, side, R.products[B.prod[c]].lot, 0, o)) || !L.length || this._fill(k, side, Math.min(R.products[B.prod[c]].lot, L.reduce((a, x) => a + x[1], 0)), 0);
+      if (r(2) < R.lambda * (R.products[B.prod[c]].rate ?? 1) * Math.exp(-dist / (R.kappa * R.cap))) (o && this._hit(k, side, R.products[B.prod[c]].lot, 0, o)) || !L.length || this._fill(k, side, Math.min(R.products[B.prod[c]].lot, L.reduce((a, x) => a + x[1], 0)), 0);
     }
     step() {
       const { B, R } = this; if (this.i >= this.N) return false;

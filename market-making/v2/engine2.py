@@ -56,6 +56,8 @@ class Quote:
 
 class Maker:
     name = "unnamed"
+    def fit(self, past): raise NotImplementedError                     # past: rows of state.parquet whose delivery price was public
+    def predict(self, X): raise NotImplementedError                    # -> DataFrame, columns base and peak, £/MWh, one row per row of X
     def reset(self): ...
     def new_hour(self): ...
     def quote(self, q: Quote): raise NotImplementedError               # -> (bids, offers), each [(price, MW), ...] best first
@@ -64,6 +66,8 @@ class Maker:
 
 class Trader:
     name = "unnamed"
+    def fit(self, past): raise NotImplementedError                     # as for Maker
+    def predict(self, X): raise NotImplementedError
     def reset(self): ...
     def act(self, q: Quote) -> float: raise NotImplementedError        # MW: + buys, - sells, 0 passes
 

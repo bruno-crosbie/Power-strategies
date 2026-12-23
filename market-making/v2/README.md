@@ -6,7 +6,8 @@ found. Each contract settles at the mean N2EX day-ahead price of its hours. A de
 
 Page: https://bruno-crosbie.github.io/Power-strategies/terminal/
 
-**Status:** the rules in `rules.json` are provisional. They will be locked before the contest starts.
+**Status:** rules locked on 23 December 2026 (`rules.json`, `locked.json`). `BRIEF.md` tells both sides how to enter. Until the sealed
+entries arrive, the page uses the reference players. The season counts from 1 January 2027.
 
 ## Products
 
@@ -76,9 +77,17 @@ The market maker prices options from its own moved week-ahead price, so call min
 
 ## Fairness
 
-Two close forecasts were swapped between the sides on 2022-23 (8 draws). The side with the better forecast finished ahead both
-ways: market maker £1.51m against -£0.31m, and trader £1.30m against £0.42m. The average tilt is about £470,000 to the market
-maker over the two years. It was £142,000 before options were added, so sizes and gaps need another look before the lock.
+The two reference forecasts were swapped between the sides on 2022-23 (`fairness.py`, 16 draws of customers). The largest distance
+from mid-price to best price is 3% of the recent forecast error. It was 5% before, which gave the market maker a lead of about £470,000.
+
+| | Market maker | Trader |
+|---|---|---|
+| Forecasts as given | £1.36m | -£0.28m |
+| Forecasts swapped | -£0.07m | £1.57m |
+
+The side with the better forecast finished ahead in every draw, both ways. The mean lead of the market maker over both ways is £5,000,
+with a standard error of about £66,000 from the customer draws. The balance does not hold in each year alone: at 3% the market maker was
+£640,000 ahead of balance in 2022 and £320,000 behind in 2023 (8 draws).
 
 ## Today's quotes
 
@@ -89,7 +98,7 @@ numbers because only data published before the hour is used. Hours from 11:00 wa
 ## Files
 
 `state.py` what was known at each hour; `curve.py` 1-20 day price forecast; `contracts.py` products, uncertainty and volatility; `options.py` option prices; `engine2.py` referee;
-`reference.py` reference players; `export_terminal.py` page data; `live.py` today's quotes; `gas.py` gas price. `docs/terminal/js/tools.js` holds the breakdown and risk calculations. The browser referee is `docs/terminal/js/engine.js`, and
+`reference.py` reference players; `contest.py` plays two entries; `fairness.py` balance test; `export_terminal.py` page data; `live.py` today's quotes; `gas.py` gas price. `docs/terminal/js/tools.js` holds the breakdown and risk calculations. The browser referee is `docs/terminal/js/engine.js`, and
 `../tests/test_v2.py` checks that both give the same result.
 
 Run from `market-making/`: `python v2/state.py history DIR`, `python v2/curve.py`, `python v2/contracts.py`,
