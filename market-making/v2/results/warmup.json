@@ -1,0 +1,37 @@
+{
+ "first": "2024-01-01",
+ "last": "2026-12-23",
+ "maker": -1914182,
+ "trader": 2815913,
+ "customers": -901731,
+ "leader": "trader",
+ "lead": 4730095,
+ "sure": 0.974,
+ "maker_range": [
+  -2069945,
+  -1783755
+ ],
+ "trader_range": [
+  2659277,
+  2983470
+ ],
+ "lowest_pot": 390498,
+ "trades": 9188,
+ "by_year": {
+  "2024": {
+   "maker": -1211612,
+   "trader": 1410543,
+   "customers": -198932
+  },
+  "2025": {
+   "maker": 826799,
+   "trader": -465733,
+   "customers": -361066
+  },
+  "2026": {
+   "maker": -1529370,
+   "trader": 1871103,
+   "customers": -341734
+  }
+ }
+}

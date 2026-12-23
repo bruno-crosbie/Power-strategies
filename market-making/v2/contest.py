@@ -2,7 +2,8 @@
 
   python v2/contest.py forecasts [--maker M] [--trader T]      fit both month by month -> v2/data/match.parquet
   python v2/contest.py play [2022-01-01 2024-01-01] [...]      play the period over all customer draws and print the score
-  M, T: module:Class, e.g. v2.entries.my_trader.trader:MyTrader. Default: the reference players.   --seeds 20
+  python v2/contest.py results [...]                           both official periods -> v2/results/*.json, daily.csv
+  M, T: module:Class, e.g. v2.entries.my_trader.trader:MyTrader. Default: the sealed entries; reference:ReferenceMaker and reference:ReferenceTrader are the reference players.   --seeds 20
 
 `forecasts` is needed again only after fit or predict has changed. Changes to quote, on_trade or act need `play` alone.
 """
@@ -24,7 +25,8 @@ from contracts import DATA, build, levels  # noqa: E402
 from curve import PLAYERS, Curve  # noqa: E402
 from engine2 import RULES, play  # noqa: E402
 
-FIRST = "2021-11-01"; MAKER, TRADER = "reference:ReferenceMaker", "reference:ReferenceTrader"
+FIRST = "2021-11-01"; MAKER, TRADER = "v2.entries.compass.maker:CompassMaker", "v2.entries.ensemble.trader:EnsembleTrader"
+PERIODS = {"backtest": ("2022-01-01", "2024-01-01"), "warmup": ("2024-01-01", None)}
 
 
 def load(spec):
@@ -65,13 +67,18 @@ def score(R, days) -> dict:
 def match(c, first, last, maker=MAKER, trader=TRADER, seeds=RULES["customer_seeds"]):
     B = book(c, first, last, [k for k, v in RULES["products"].items() if not v.get("display")] )
     with ProcessPoolExecutor() as ex: R = list(ex.map(_play, [(B, maker, trader, k) for k in range(1, seeds + 1)]))
-    return score(R, B["days"])
+    s = score(R, B["days"]); day = pd.DataFrame({k: np.mean([r[k] for r in R], 0) for k in ("maker", "trader", "customers")}, index=pd.Index(B["days"], name="day"))
+    s["by_year"] = {y: {k: round(v) for k, v in x.sum().items()} for y, x in day.groupby(day.index.str[:4])}; return s, day
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("cmd", choices=["forecasts", "play"]); p.add_argument("range", nargs="*", default=["2022-01-01", "2024-01-01"])
+    p = argparse.ArgumentParser(); p.add_argument("cmd", choices=["forecasts", "play", "results"]); p.add_argument("range", nargs="*", default=["2022-01-01", "2024-01-01"])
     p.add_argument("--maker", default=MAKER); p.add_argument("--trader", default=TRADER); p.add_argument("--seeds", type=int, default=RULES["customer_seeds"]); a = p.parse_args()
-    if a.cmd == "play": print(json.dumps(match(pd.read_parquet(DATA / "match.parquet"), *a.range, a.maker, a.trader, a.seeds), indent=1)); return
+    if a.cmd == "play": print(json.dumps(match(pd.read_parquet(DATA / "match.parquet"), *a.range, a.maker, a.trader, a.seeds)[0], indent=1)); return
+    if a.cmd == "results":
+        c = pd.read_parquet(DATA / "match.parquet"); (ROOT / "results").mkdir(exist_ok=True); days = []
+        for n, (x, y) in PERIODS.items(): s, d = match(c, x, y or str((c.today.max() + pd.Timedelta(days=1)).date()), a.maker, a.trader, a.seeds); days.append(d); (ROOT / f"results/{n}.json").write_text(json.dumps(s, indent=1)); print(n, json.dumps(s))
+        pd.concat(days).round(0).astype(int).to_csv(ROOT / "results/daily.csv"); return
     d = pd.read_parquet(DATA / "state.parquet"); c = build(views(d, a.maker, a.trader), levels(d)); c.to_parquet(DATA / "match.parquet"); o = c[c.open & c.settle.notna() & (c.today >= "2022-01-01") & (c.today < "2024-01-01") & ~c["prod"].isin(["W2B", "M1B"])]
     print("Mean absolute error 2022-23, £/MWh"); print(pd.DataFrame({n: (o.settle - o[n]).abs().groupby(o["prod"]).mean() for n in ("public", "maker", "trader")}).round(2).to_string())
 
