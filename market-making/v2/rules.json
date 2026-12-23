@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "locked": null,
+  "products": {
+    "DAB": {"lot": 5, "limit": 50},
+    "DAP": {"lot": 5, "limit": 50},
+    "WEB": {"lot": 2, "limit": 20},
+    "W1B": {"lot": 1, "limit": 10},
+    "W1P": {"lot": 2, "limit": 20}
+  },
+  "cap": 0.05,
+  "hmin": 0.01,
+  "levels": 3,
+  "orders": 4,
+  "pot": 500000,
+  "deposit": 3.0,
+  "lambda": 0.06,
+  "kappa": 1.0,
+  "flow": 0.85,
+  "customer_seeds": 20,
+  "settlement": "N2EX day-ahead auction, mean over the delivery hours"
+}
