@@ -29,11 +29,12 @@
   <section id="p-watch"><h2>Watchlist<span>£/MWh</span></h2><table id="watch"></table></section>
   <section id="p-main"><h2><b id="main-t"></b><span id="main-s"></span></h2>
     <div class="tools" id="tools"><button data-tf="1">1H</button><button data-tf="11">1D</button><button id="views">MODEL VIEWS</button><span id="ohlc"></span></div>
-    <div class="cv"><canvas id="main"></canvas><div id="help" hidden></div><div id="opt" hidden><div class="ox"><table id="chain"></table></div><div class="ohead" id="ohead"></div><div class="cv"><canvas id="pay"></canvas></div></div></div>
+    <div class="cv"><canvas id="main"></canvas><div id="help" hidden></div><div id="pane" hidden><div id="pane-h"></div><div class="cv" id="pane-v"><canvas id="pane-c"></canvas></div></div><div id="opt" hidden><div class="ox"><table id="chain"></table></div><div class="ohead" id="ohead"></div><div class="cv"><canvas id="pay"></canvas></div></div></div>
+    <div id="note" hidden></div>
     <div class="key" id="key"></div>
   </section>
   <section id="p-book"><h2>Order book<span id="book-s"></span></h2><table id="book"></table>
-    <div class="ticket"><div class="sizes" id="sizes"></div><div class="bs"><button id="sell"></button><button id="buy"></button></div><div class="msg" id="msg" aria-live="polite"></div></div>
+    <div class="ticket"><div id="mine"></div><div class="row"><div class="sizes" id="sizes"></div><input id="lim" inputmode="decimal" autocomplete="off" placeholder="AT MARKET" aria-label="Your price, or empty to trade at the market" title="Your price. Empty: trade now"></div><input id="why" maxlength="120" autocomplete="off" placeholder="Why this trade? Saved in the journal" aria-label="Reason for the trade"><div class="bs"><button id="sell"></button><button id="buy"></button></div><div class="msg" id="msg" aria-live="polite"></div></div>
   </section>
   <section id="p-cap"><h2>Capital and limits</h2><table id="cap"></table></section>
   <section id="p-tape"><h2>Trades<span id="tape-s"></span></h2><table id="tape"></table></section>
@@ -43,6 +44,8 @@
 </main>
 <footer>Quotes and trades are simulated: no historical GB forward quotes were available. Settlement prices, forecasts and outage notices are real (NESO, Elexon). Not financial advice. <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/market-making/v2">Code</a></footer>
 <script src="js/engine.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/demos.js"></script>
 <script src="js/terminal.js"></script>
 </body>
 </html>

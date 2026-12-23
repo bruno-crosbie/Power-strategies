@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import gas
 import state as st
 from contracts import DATA, build
 from curve import PLAYERS, Curve
@@ -131,7 +132,11 @@ def main(now=None):
     allv = pd.concat([old, v], ignore_index=True); allv["day"] = allv.day.astype("datetime64[ns]"); allv["today"] = allv.today.astype("datetime64[ns]")
     for c in ("base", "peak"): allv[f"{c}_true"] = P[c].reindex(allv.day).to_numpy()
     a = allv.today.min(); lv = level_history(P, allv); c = build(allv, lv); new = pd.DataFrame({"today": t.normalize(), "hour": t.hour}); roll(t[-1].date()); publish(c, new, v, raw, now, P[P.index >= a])
-    INDEX.write_text(json.dumps({"from": FROM, "days": sorted(f.stem for f in OUT.glob("*.json")), "last": t[-1].strftime("%Y-%m-%d %H:%M"), "run": now.tz_convert(TZ).strftime("%Y-%m-%d %H:%M")})); print("added", len(t), "hours up to", t[-1])
+    INDEX.write_text(json.dumps({"from": FROM, "days": sorted(f.stem for f in OUT.glob("*.json")), "last": t[-1].strftime("%Y-%m-%d %H:%M"), "run": now.tz_convert(TZ).strftime("%Y-%m-%d %H:%M")})); 
+    if 8 in t.hour:                                                                  # once a day; the ONS file changes weekly
+        try: gas.main()
+        except Exception as x: print("gas price not updated:", x)
+    print("added", len(t), "hours up to", t[-1])
 
 
 def level_history(P, v):
