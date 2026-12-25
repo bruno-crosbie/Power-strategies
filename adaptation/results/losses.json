@@ -1,0 +1,272 @@
+{
+ "rules": [
+  {
+   "rule": "none",
+   "name": "Do nothing",
+   "early": {
+    "sharpe": 4.17,
+    "placebo_sharpe": 4.17,
+    "placebo_pct": 0,
+    "pnl": 1614621,
+    "placebo_pnl": 1614621,
+    "dd": 107256,
+    "size": 100,
+    "better": 0
+   },
+   "later": {
+    "sharpe": 0.8,
+    "placebo_sharpe": 0.8,
+    "placebo_pct": 0,
+    "pnl": 66557,
+    "placebo_pnl": 66557,
+    "dd": 100163,
+    "size": 100,
+    "better": 0
+   }
+  },
+  {
+   "rule": "stop30",
+   "name": "Stop for 30 days",
+   "early": {
+    "sharpe": 4.13,
+    "placebo_sharpe": 4.12,
+    "placebo_pct": 55,
+    "pnl": 1586266,
+    "placebo_pnl": 1581213,
+    "dd": 103103,
+    "size": 98,
+    "better": 1
+   },
+   "later": {
+    "sharpe": 0.71,
+    "placebo_sharpe": 0.81,
+    "placebo_pct": 2,
+    "pnl": 42088,
+    "placebo_pnl": 68384,
+    "dd": 97826,
+    "size": 90,
+    "better": 11
+   }
+  },
+  {
+   "rule": "paper",
+   "name": "Stop until paper trading recovers",
+   "early": {
+    "sharpe": 4.14,
+    "placebo_sharpe": 4.12,
+    "placebo_pct": 56,
+    "pnl": 1588736,
+    "placebo_pnl": 1581541,
+    "dd": 103181,
+    "size": 98,
+    "better": 1
+   },
+   "later": {
+    "sharpe": 0.76,
+    "placebo_sharpe": 0.81,
+    "placebo_pct": 22,
+    "pnl": 50174,
+    "placebo_pnl": 68118,
+    "dd": 85649,
+    "size": 91,
+    "better": 6
+   }
+  },
+  {
+   "rule": "halve",
+   "name": "Halve, then quarter",
+   "early": {
+    "sharpe": 4.17,
+    "placebo_sharpe": 4.16,
+    "placebo_pct": 74,
+    "pnl": 1614284,
+    "placebo_pnl": 1608992,
+    "dd": 105939,
+    "size": 100,
+    "better": 11
+   },
+   "later": {
+    "sharpe": 0.73,
+    "placebo_sharpe": 0.82,
+    "placebo_pct": 6,
+    "pnl": 58752,
+    "placebo_pnl": 84610,
+    "dd": 70760,
+    "size": 76,
+    "better": 7
+   }
+  },
+  {
+   "rule": "vol",
+   "name": "Constant risk",
+   "early": {
+    "sharpe": 4.16,
+    "placebo_sharpe": 3.94,
+    "placebo_pct": 72,
+    "pnl": 1761433,
+    "placebo_pnl": 2302135,
+    "dd": 120266,
+    "size": 141,
+    "better": 26
+   },
+   "later": {
+    "sharpe": 0.96,
+    "placebo_sharpe": 0.78,
+    "placebo_pct": 91,
+    "pnl": 82587,
+    "placebo_pnl": 94834,
+    "dd": 75689,
+    "size": 140,
+    "better": 28
+   }
+  },
+  {
+   "rule": "filter90",
+   "name": "Trade only if last 90 days made money",
+   "early": {
+    "sharpe": 4.01,
+    "placebo_sharpe": 4.02,
+    "placebo_pct": 48,
+    "pnl": 1505087,
+    "placebo_pnl": 1499349,
+    "dd": 102813,
+    "size": 93,
+    "better": 2
+   },
+   "later": {
+    "sharpe": 0.66,
+    "placebo_sharpe": 0.85,
+    "placebo_pct": 16,
+    "pnl": 43632,
+    "placebo_pnl": 66470,
+    "dd": 81836,
+    "size": 69,
+    "better": 7
+   }
+  },
+  {
+   "rule": "kill",
+   "name": "Stop for good",
+   "early": {
+    "sharpe": 3.62,
+    "placebo_sharpe": 3.83,
+    "placebo_pct": 0,
+    "pnl": 1348499,
+    "placebo_pnl": 1385644,
+    "dd": 104474,
+    "size": 84,
+    "better": 1
+   },
+   "later": {
+    "sharpe": 0.43,
+    "placebo_sharpe": 0.68,
+    "placebo_pct": 2,
+    "pnl": 63274,
+    "placebo_pnl": 77739,
+    "dd": 29329,
+    "size": 43,
+    "better": 8
+   }
+  }
+ ],
+ "single": [],
+ "month_autocorr": {
+  "early": 0.18,
+  "later": -0.07
+ },
+ "event_refit": {
+  "refits": 4,
+  "early": {
+   "pnl": 1923458,
+   "sharpe": 4.8,
+   "dd": 107051,
+   "per_mwh": 6.41,
+   "mwh": 299968,
+   "r2": -0.131
+  },
+  "later": {
+   "pnl": 30004,
+   "sharpe": 0.4,
+   "dd": 40078,
+   "per_mwh": 0.52,
+   "mwh": 57785,
+   "r2": -0.879
+  }
+ },
+ "normal": [
+  {
+   "sharpe": 1,
+   "lose": {
+    "30": 53.1,
+    "90": 39.1,
+    "180": 29.5,
+    "365": 16.9
+   },
+   "dd_med": 6.3,
+   "dd95": 11.8,
+   "under_med": 11.5
+  },
+  {
+   "sharpe": 1.5,
+   "lose": {
+    "30": 40.6,
+    "90": 25.0,
+    "180": 13.2,
+    "365": 5.5
+   },
+   "dd_med": 3.1,
+   "dd95": 5.7,
+   "under_med": 7.9
+  },
+  {
+   "sharpe": 2,
+   "lose": {
+    "30": 26.5,
+    "90": 11.6,
+    "180": 4.4,
+    "365": 0.4
+   },
+   "dd_med": 1.8,
+   "dd95": 3.4,
+   "under_med": 4.8
+  },
+  {
+   "sharpe": 3,
+   "lose": {
+    "30": 8.0,
+    "90": 1.1,
+    "180": 0.1,
+    "365": 0.0
+   },
+   "dd_med": 1.0,
+   "dd95": 1.8,
+   "under_med": 2.1
+  },
+  {
+   "sharpe": 5,
+   "lose": {
+    "30": 1.1,
+    "90": 0.0,
+    "180": 0.0,
+    "365": 0.0
+   },
+   "dd_med": 0.6,
+   "dd95": 1.0,
+   "under_med": 0.8
+  }
+ ],
+ "detect": [
+  {
+   "score": "Daily P&L",
+   "annual_sharpe": 1.74,
+   "median_months": 6.0,
+   "p90_months": 11.8
+  },
+  {
+   "score": "Forecast x outcome, every half-hour",
+   "annual_sharpe": 4.17,
+   "median_months": 2.9,
+   "p90_months": 5.7
+  }
+ ]
+}
