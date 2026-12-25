@@ -1,0 +1,42 @@
+name: California power paper trade
+
+on:
+  schedule:
+    - cron: "53 15 * * *"    # several attempts before the 10:00 Pacific close (17:00 UTC in summer, 18:00 in winter)
+    - cron: "23 16 * * *"    # offers are recorded once and never remade
+    - cron: "8 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-power
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: us-power/live/requirements.txt
+
+      - run: pip install -r us-power/live/requirements.txt
+
+      - name: Score finished days and record tomorrow's offers
+        run: python us-power/live/live.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add us-power/live/data us-power/live/results docs/us/data/live.json
+          git diff --cached --quiet && exit 0
+          git commit -m "California power paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

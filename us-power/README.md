@@ -74,3 +74,10 @@ The scripts read and write under `/tmp/us/`. Raw files are not stored here. Down
 - Missing inputs in 2020 and 2021 training rows are filled with the median of the whole sample. No test row needs this fill.
 - Operator day-ahead demand forecasts come from EIA grid monitor filings. Their publication time is not confirmed.
 - Prices to 23 June 2025 have now been seen. The second test used ERCOT and New England prices to 19 December 2026, so a further test there needs prices after that date.
+
+## Live paper trade
+
+`live/live.py` runs daily from `.github/workflows/us-power.yml` under the rules in `rules-live.md`. It scores finished days, then records the next day's offers in `live/results/offers.csv` before the market closes. `live/results/daily.csv` holds one row a day.
+`live/fit_inputs.py` and `live/fit_models.py` fitted the saved models once, from the files the backtest left in `/tmp/us/`. They are not part of the daily job.
+Rebuilding six past days with the daily job gave the same decision as the backtest in 286 of 288 hours, given the same demand, wind and solar forecasts. The other two were at prices next to the limit.
+`python us-power/live/live.py --dry-run` prints the offers and saves nothing.
