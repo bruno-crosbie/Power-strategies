@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Battery Optimiser</title>
+<meta name="description" content="Battery optimiser for Great Britain: price forecasts, day-ahead, intraday, ancillary auctions, balancing mechanism, capacity market and network charges by location, tested on 2026 and compared with real batteries.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="battery.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%2300a888%22/%3E%3Crect x=%223%22 y=%225%22 width=%229%22 height=%226%22 rx=%221%22 fill=%22white%22/%3E%3Crect x=%2212%22 y=%227%22 width=%221.5%22 height=%222%22 fill=%22white%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Battery Optimiser <small>· public data, paper operation</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="optimiser">Optimiser</button>
+    <button data-tab="locations">Locations</button>
+    <button data-tab="markets">Markets</button>
+    <button data-tab="benchmarks">Benchmarks</button>
+    <button data-tab="forecasts">Forecasts</button>
+    <button data-tab="live">Daily run</button>
+    <button data-tab="method">Method</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock"><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <div class="hero">
+    <div class="eyebrow">Great Britain · day-ahead · intraday · ancillary · balancing · capacity market</div>
+    <h1>Battery optimiser for Great Britain</h1>
+    <p class="lede" id="ov-lede"></p>
+    <div class="pill-row">
+      <button class="btn primary" data-goto="optimiser">Run the optimiser →</button>
+      <button class="btn" data-goto="locations">Compare locations</button>
+      <button class="btn" data-goto="benchmarks">Compare with real batteries</button>
+    </div>
+  </div>
+  <div class="kpis" id="ov-kpis" style="margin-top:14px"></div>
+
+  <div class="sec-head"><span class="step">▶</span><h2>How one day is decided</h2></div>
+  <p class="sec-sub">The animation steps through real days in 2026 for a 1 MW, 2 MWh battery. Prices are forecast at 09:00 the day before. A position is taken in the day-ahead auction at 09:50. Ancillary baskets are offered at 14:00, priced at the wholesale income given up. During delivery the rest of the day is planned again before every half-hour, and only the difference is traded.</p>
+  <div class="card">
+    <div class="flow-bar">
+      <div class="btns"><button class="btn primary" id="ovf-play">❚❚ Pause</button><button class="btn" id="ovf-prev">‹ Prev</button><button class="btn" id="ovf-next">Next ›</button></div>
+      <div class="seg" id="ovf-speed"><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="3">3×</button></div>
+      <span class="flow-clock mono" id="ovf-clock">loading</span>
+    </div>
+    <div class="flow-wrap"><canvas id="ovf-canvas"></canvas></div>
+  </div>
+
+  <div class="sec-head"><span class="step">1</span><h2>Income by market</h2></div>
+  <p class="sec-sub">Income per month at an annual rate, £ per MW per year, 1 MW / 2 MWh. Settings were fixed on data to December 2025. 2026 is the test year.</p>
+  <div class="card">
+    <div class="flow-bar"><div class="seg" id="ov-stack-v"><button data-v="monthly" class="on">All markets</button><button data-v="monthly_lean">Without reserve</button><button data-v="monthly_perfect">Perfect foresight</button></div></div>
+    <div class="chart tall"><canvas id="ov-stack"></canvas></div><div class="legend" id="ov-stack-l"></div>
+  </div>
+  <div class="sec-head"><span class="step">2</span><h2>Findings</h2></div>
+  <div class="grid g-3" id="ov-find"></div>
+</section>
+
+<section class="tab" id="tab-optimiser">
+  <h1>Run the optimiser</h1>
+  <p class="lede">The optimiser runs in the browser on the published prices and trained forecasts of any day from 1 January to 24 December 2026. Changing a setting solves the day again.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="ctl"><label>Delivery day</label><input type="date" id="op-day"><div class="btns" style="margin-top:6px"><button class="btn small" id="op-prev">‹</button><button class="btn small" id="op-next">›</button><button class="btn small" id="op-best">Highest income</button><button class="btn small" id="op-worst">Lowest</button></div></div>
+      <div class="ctl"><label>Location (balancing acceptances)</label><select id="op-region"></select></div>
+      <div class="ctl"><label>Power <b id="op-mw-v"></b></label><input type="range" id="op-mw" min="1" max="100" step="1" value="1"></div>
+      <div class="ctl"><label>Duration <b id="op-dur-v"></b></label><input type="range" id="op-dur" min="0.5" max="6" step="0.25" value="2"></div>
+      <div class="ctl"><label>Round-trip efficiency <b id="op-eff-v"></b></label><input type="range" id="op-eff" min="72" max="94" step="0.5" value="86.5"></div>
+      <div class="ctl"><label>Wear cost <b id="op-wear-v"></b></label><input type="range" id="op-wear" min="0" max="50" step="1" value="10"><div class="hint">Minimum gain per MWh discharged. Used in decisions, not deducted from income.</div></div>
+      <div class="ctl"><label>Intraday hurdle <b id="op-hur-v"></b></label><input type="range" id="op-hur" min="0" max="25" step="0.5" value="8"><div class="hint">Forecast gain needed before a position is changed.</div></div>
+      <div class="toggles">
+        <label class="tog"><input type="checkbox" id="op-response" checked>Response</label>
+        <label class="tog"><input type="checkbox" id="op-reserve" checked>Reserve</label>
+        <label class="tog"><input type="checkbox" id="op-intraday" checked>Intraday</label>
+        <label class="tog"><input type="checkbox" id="op-foresight">Perfect foresight</label>
+      </div>
+      <button class="btn small" id="op-reset">Reset settings</button>
+    </div></div>
+    <div class="grid">
+      <div class="kpis" id="op-kpis"></div>
+      <div class="card">
+        <div class="flow-bar"><button class="btn primary" id="op-play">▶ Play the day</button><div style="flex:1;min-width:160px"><input type="range" id="op-t" min="0" max="48" step="1" value="48" aria-label="Time of day"></div><span class="flow-clock mono" id="op-clock"></span></div>
+        <div class="card-h"><span class="t">Prices, £/MWh</span><span class="s" id="op-status"></span></div>
+        <div class="chart short"><canvas id="op-price"></canvas></div>
+        <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Day-ahead price</span><span><i class="ln" style="background:var(--muted)"></i>Forecast at 09:00</span><span><i class="ln" style="background:var(--s7)"></i>Intraday price (market index)</span></div>
+        <div class="card-h" style="margin-top:12px"><span class="t">Schedule, MW</span><span class="s">discharge above zero, charge below</span></div>
+        <div class="chart short"><canvas id="op-net"></canvas></div>
+        <div class="legend"><span><i style="background:var(--s3)"></i>Delivered</span><span><i style="background:color-mix(in srgb,var(--s3) 30%,transparent)"></i>Current plan for the rest of the day</span><span><i class="ln" style="background:var(--s1)"></i>Sold in the day-ahead auction</span></div>
+        <div class="card-h" style="margin-top:12px"><span class="t">State of charge, MWh</span><span class="s">shaded: range required by the ancillary contract</span></div>
+        <div class="chart short"><canvas id="op-soc"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-head"><span class="step">1</span><h2>Ancillary baskets</h2></div>
+  <p class="sec-sub">One basket is held in each four-hour block. Every basket is offered at its opportunity cost. The auction accepts the basket with the largest surplus of clearing price over offer. Hovering over a block lists the next best baskets.</p>
+  <div class="blocks" id="op-blocks"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Income of the day by market</span><span class="s" id="op-inc-s"></span></div><div class="chart"><canvas id="op-inc"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Cumulative income through the day</span></div><div class="chart"><canvas id="op-cum"></canvas></div><div class="legend" id="op-cum-l"></div></div>
+  </div>
+  <div class="sec-head"><span class="step">2</span><h2>Run a longer period</h2></div>
+  <p class="sec-sub">The settings above are applied to consecutive days. Charge carries over from one day to the next.</p>
+  <div class="card">
+    <div class="flow-bar"><div class="seg" id="op-span"><button data-v="30" class="on">30 days</button><button data-v="90">90 days</button><button data-v="400">All of 2026</button></div><button class="btn primary" id="op-run">Run</button><button class="btn" id="op-stop">Stop</button><span class="muted" id="op-run-s" style="font-size:12.5px"></span></div>
+    <div class="progress"><i id="op-bar"></i></div>
+    <div class="kpis" id="op-run-k" style="margin:12px 0"></div>
+    <div id="op-long-w" hidden><div class="chart"><canvas id="op-long"></canvas></div>
+    <div class="legend"><span><i class="ln" style="background:var(--s3)"></i>These settings</span><span><i class="ln" style="background:var(--muted)"></i>Reference battery (1 MW, 2 MWh, default settings), scaled to the same MW</span></div></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-locations">
+  <h1>Locations</h1>
+  <p class="lede" id="lo-lede"></p>
+  <div class="card" style="margin-bottom:14px"><div class="flow-bar" style="margin:0">
+    <div class="seg" id="lo-conn"><button data-v="t" class="on">Transmission connected</button><button data-v="d">Distribution connected</button></div>
+    <div class="seg" id="lo-dur"><button data-v="1.0">1 h</button><button data-v="2.0" class="on">2 h</button><button data-v="4.0">4 h</button></div>
+    <div class="seg" id="lo-res"><button data-v="lean" class="on">Without reserve</button><button data-v="full">With reserve</button></div>
+    <div class="seg" id="lo-fy"><button data-v="2026">Charges 2025/26</button><button data-v="2027" class="on">Charges 2026/27</button></div>
+    <select id="lo-cm" style="width:auto"></select>
+  </div></div>
+  <div class="grid g-map">
+    <div class="card"><div class="card-h"><span class="t" id="lo-map-t">Total income by charging zone</span><span class="s">£k/MW/yr</span></div>
+      <div class="flow-bar"><div class="seg" id="lo-layer"><button data-v="total" class="on">Total</button><button data-v="market">Market</button><button data-v="net">Network</button></div></div>
+      <div class="map-wrap"><canvas id="lo-map"></canvas></div><div class="note">Circles are operating batteries, sized by MW. A zone is selected by clicking.</div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card" id="lo-zone"></div>
+      <div class="card"><div class="card-h"><span class="t">Income stack by zone</span><span class="s">£k/MW/yr, highest first</span></div><div class="chart tall"><canvas id="lo-stack"></canvas></div><div class="legend"><span><i style="background:var(--s1)"></i>Markets, after losses</span><span><i style="background:var(--s4)"></i>Capacity market</span><span><i style="background:var(--s3)"></i>Network credit or charge</span></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">All zones</span><span class="s">£ per MW per year, 2026 test year</span></div><div class="scroll tallbox"><table class="t" id="lo-table"></table></div>
+  <div class="note">Transmission charge = peak + 8.05% annual load factor × (shared + not shared year-round) + residual. Distribution-connected batteries below 100 MW receive the embedded export tariff instead; capture of the three winter peaks is assumed at 33% for 1 h, 85% for 2 h and 100% for 4 h. In Scotland the size limit for this treatment is lower. Distribution use-of-system charges and connection cost are not included.</div></div>
+  <div class="sec-head"><span class="step">1</span><h2>Balancing mechanism by region</h2></div>
+  <p class="sec-sub">Acceptance rates come from the real batteries in each region. Bids pay the battery to charge or let it charge cheaply. Offers pay it to discharge.</p>
+  <div class="card scroll"><table class="t" id="lo-reg"></table></div>
+</section>
+
+<section class="tab" id="tab-markets">
+  <h1>Markets</h1>
+  <p class="lede">Prices in each market the battery can enter, and what the optimiser earned from each in 2026.</p>
+  <div class="sec-head"><span class="step">1</span><h2>Response and reserve prices</h2></div>
+  <p class="sec-sub">Average clearing price per month, £/MW/h. DC, DM and DR are Dynamic Containment, Moderation and Regulation. QR, BR and SR are Quick, Balancing and Slow Reserve. L and P discharge the battery, H and N charge it. Prices below zero mean the holder pays: dynamic services that charge the battery deliver free energy.</p>
+  <div class="card scroll"><table class="heat" id="mk-heat"></table></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Products in 2026</span><span class="s">1 MW / 2 MWh</span></div><div class="scroll"><table class="t" id="mk-prod"></table></div><div class="note">Prices and volumes are averages of 2026. Energy is the average share of contracted power, from 15-second system frequency.</div></div>
+    <div class="card"><div class="card-h"><span class="t">Average price by four-hour block, 2026</span><span class="s">£/MW/h</span></div><div class="scroll"><table class="heat" id="mk-block"></table></div></div>
+  </div>
+  <div class="sec-head"><span class="step">2</span><h2>Day-ahead price shape</h2></div>
+  <p class="sec-sub">Average N2EX price by hour of day, £/MWh. The last column is the average gap between the two highest and two lowest hours of each day.</p>
+  <div class="card scroll"><table class="heat" id="mk-shape"></table></div>
+  <div class="sec-head"><span class="step">3</span><h2>Capacity market</h2></div>
+  <p class="sec-sub">Payment = clearing price × de-rating factor. The factor is the share of capacity counted as reliable, and it falls for short batteries in later auctions.</p>
+  <div class="grid g-2"><div class="card"><div class="chart"><canvas id="mk-cm"></canvas></div><div class="legend"><span><i style="background:var(--s1)"></i>1 h</span><span><i style="background:var(--s2)"></i>2 h</span><span><i style="background:var(--s3)"></i>4 h</span></div></div><div class="card scroll"><table class="t" id="mk-cmt"></table></div></div>
+</section>
+
+<section class="tab" id="tab-benchmarks">
+  <h1>Benchmarks</h1>
+  <p class="lede" id="be-lede"></p>
+  <div class="sec-head"><span class="step">1</span><h2>Simple rules and perfect foresight</h2></div>
+  <p class="sec-sub">£ per MW per year, 1 MW / 2 MWh. Every row uses the same battery and costs. Capture is income divided by the perfect-foresight income of the same period.</p>
+  <div class="card scroll"><table class="t" id="be-pol"></table></div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Cumulative income since October 2024</span><span class="s">£ per MW</span></div><div class="chart tall"><canvas id="be-cum"></canvas></div><div class="legend" id="be-cum-l"></div></div>
+  <div class="sec-head"><span class="step">2</span><h2>Real batteries</h2></div>
+  <p class="sec-sub">Income of each operating battery in 2026, rebuilt from public records: physical schedule × day-ahead price + balancing cashflow + auction payments. Capacity market, intraday gains and imbalance are not public by unit and are missing. The comparison line excludes reserve, because reserve volumes are too small for the whole fleet.</p>
+  <div class="kpis" id="be-k"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Income and duration, 2026</span><span class="s">£k/MW/yr, one point per unit</span></div><div class="chart tall"><canvas id="be-sc"></canvas></div><div class="legend"><span><i style="background:var(--s1);border-radius:50%"></i>Operating battery</span><span><i class="ln" style="background:var(--s3)"></i>Optimiser without reserve</span><span><i class="ln" style="background:var(--s4)"></i>Optimiser with reserve</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Optimiser and fleet by month</span><span class="s">£k/MW/yr</span></div><div class="chart tall"><canvas id="be-mo"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s3)"></i>Optimiser, no reserve, Midlands balancing</span><span><i class="ln" style="background:var(--s1)"></i>Fleet average, rebuilt</span><span><i style="background:var(--s2);border-radius:50%"></i>Modo Energy index, includes capacity market</span></div></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">By registered party</span><span class="s">at least 50 MW, weighted by MW</span></div><div class="scroll tallbox"><table class="t" id="be-party"></table></div><div class="note">The registered party is the Elexon lead party. It is not always the company that sets the schedule.</div></div>
+    <div class="card"><div class="card-h"><span class="t">Highest units</span><span class="s">£k/MW/yr</span></div><div class="scroll tallbox"><table class="t" id="be-units"></table></div></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-forecasts">
+  <h1>Forecasts and training</h1>
+  <p class="lede">Models are fitted again at the start of each month on earlier data only. Every forecast on this page was made for a month the model had not seen.</p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Day-ahead forecast error by month</span><span class="s">mean absolute error, £/MWh</span></div><div class="chart"><canvas id="fo-mo"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s3)"></i>Model</span><span><i class="ln" style="background:var(--muted)"></i>Yesterday's price</span></div></div>
+    <div class="card scroll"><table class="t" id="fo-tab"></table><div class="note">Rank correlation measures whether the hours are placed in the right order. The schedule depends on the order more than on the level.</div></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Ancillary price forecasts, 2026</span><span class="s">mean absolute error, £/MW/h</span></div><div class="scroll"><table class="t" id="fo-an"></table></div></div>
+    <div class="card"><div class="card-h"><span class="t">Persistence of an intraday price surprise</span><span class="s">share remaining after n half-hours</span></div><div class="chart"><canvas id="fo-ca"></canvas></div><div class="note">The intraday forecast is moved by this share of the latest known surprise.</div></div>
+  </div>
+  <div class="sec-head"><span class="step">1</span><h2>Settings</h2></div>
+  <p class="sec-sub">Two settings were chosen on October 2024 to December 2025. Income changes little across the grid. The highest hurdle tested was selected, so the best value may lie outside the grid.</p>
+  <div class="card scroll"><table class="t" id="fo-tune"></table></div>
+</section>
+
+<section class="tab" id="tab-live">
+  <h1>Daily run</h1>
+  <p class="lede">A scheduled job fetches the latest public data every morning, plans the next delivery day before any of its prices are known and settles finished days at published prices. Nothing is traded.</p>
+  <div id="li-body"><div class="loading">Loading</div></div>
+</section>
+
+<section class="tab" id="tab-method"><div class="prose">
+  <h1>Method</h1>
+  <h2>Summary</h2>
+  <p>The battery is 1 MW with 2 MWh of storage and 86.5% round-trip efficiency unless stated. It is a price taker. Income is before fixed costs, optimiser fees, financing and tax.</p>
+  <h2>Data</h2>
+  <p>Day-ahead prices (N2EX), auction results, network charges and capacity market factors are from the NESO Data Portal. Market index and system prices, wind and demand forecasts, system frequency, physical notifications and balancing acceptances are from Elexon. Gas prices are from the ONS. Forecast vintages are the latest published by 09:00 on the day before delivery.</p>
+  <h2>Forecasts</h2>
+  <p><b>Day-ahead:</b> average of boosted trees and one ridge regression per hour, fitted to the price minus its seven-day mean. <b>Intraday:</b> four-term regression of the market index minus the day-ahead price, corrected during the day by the latest known surprise. <b>Ancillary:</b> boosted trees per product and block, run at 09:00 with forecast prices and at 14:00 with the day-ahead result.</p>
+  <h2>Optimiser</h2>
+  <p>Dynamic programming over 61 levels of charge and 48 half-hours. In each four-hour block the battery holds one of 145 baskets: a pair of response products at 50, 75 or 100% of power, one reserve product pair, or nothing. A basket limits charging and discharging, reserves energy at both ends of the battery and moves the charge by the energy the service is expected to deliver. The value of energy left at the end of the day is the average of the eight cheapest half-hours.</p>
+  <p>The browser version repeats the same calculation. An automated test compares it with the Python version on the same days.</p>
+  <h2>Order of decisions</h2>
+  <p>09:00 forecast and day-ahead position. 14:00 ancillary offers with the day-ahead result known. Before each half-hour: the intraday forecast is updated, the rest of the day is planned again, the difference is traded at the market index price plus £1.50/MWh, and balancing acceptances arrive at the rate of the region.</p>
+  <h2>Testing</h2>
+  <p>Training period: October 2024 to June 2025. Validation: July to December 2025. Test: 1 January to 23 December 2026, run once after the settings were fixed. Forecast models continue to be fitted each month on earlier data.</p>
+  <h2>Limitations</h2>
+  <ul>
+    <li>Prices do not react to the battery. This matters most for reserve and response, where volumes are small. Results without reserve are the ones to compare with real batteries.</li>
+    <li>The Elexon market index stands in for the intraday market. Real trades cross a spread that varies with time of day.</li>
+    <li>Payments for energy delivered when reserve is called are not modelled.</li>
+    <li>In a few half-hours per day the charge falls outside the range required by the response contract. Payment for those half-hours is removed. Further penalties are not modelled.</li>
+    <li>Energy delivered under response is treated as free or lost, as the settlement adjustment intends.</li>
+    <li>Balancing acceptance rates are regional averages. A site behind a constraint can be accepted far more often than its region.</li>
+    <li>Wear is a decision threshold of £10/MWh discharged. It is not deducted from income.</li>
+    <li>2026 prices had been seen in other work on this site before this test was run.</li>
+  </ul>
+  <h2>Sources</h2>
+  <p><a href="https://www.neso.energy/data-portal">NESO Data Portal</a> · <a href="https://bmrs.elexon.co.uk/">Elexon Insights</a> · <a href="https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/systemaveragepricesapofgas">ONS gas prices</a> · <a href="https://modoenergy.com/research">Modo Energy research</a> for the published fleet index · <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/battery">Code</a>. Contains BMRS data © Elexon Limited and NESO open data. Supported by National Energy SO Open Data.</p>
+</div></section>
+</main>
+<footer>Paper operation on public data. Not financial advice.</footer>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="../lab/js/flow.js"></script>
+<script src="js/app.js"></script>
+<script src="js/optimiser.js"></script>
+<script src="js/locations.js"></script>
+<script src="js/analytics.js"></script>
+</body></html>

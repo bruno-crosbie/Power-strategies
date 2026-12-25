@@ -1,0 +1,96 @@
+{
+ "grid": [
+  {
+   "hurdle": 1.5,
+   "shrink": 0.0,
+   "train": 114372,
+   "validation": 81567,
+   "cycles": 0.7
+  },
+  {
+   "hurdle": 1.5,
+   "shrink": 0.5,
+   "train": 114396,
+   "validation": 81499,
+   "cycles": 0.7
+  },
+  {
+   "hurdle": 1.5,
+   "shrink": 1.0,
+   "train": 114406,
+   "validation": 82236,
+   "cycles": 0.7
+  },
+  {
+   "hurdle": 3.0,
+   "shrink": 0.0,
+   "train": 113293,
+   "validation": 82720,
+   "cycles": 0.71
+  },
+  {
+   "hurdle": 3.0,
+   "shrink": 0.5,
+   "train": 113306,
+   "validation": 82791,
+   "cycles": 0.71
+  },
+  {
+   "hurdle": 3.0,
+   "shrink": 1.0,
+   "train": 113513,
+   "validation": 82323,
+   "cycles": 0.71
+  },
+  {
+   "hurdle": 5.0,
+   "shrink": 0.0,
+   "train": 114274,
+   "validation": 82726,
+   "cycles": 0.7
+  },
+  {
+   "hurdle": 5.0,
+   "shrink": 0.5,
+   "train": 113963,
+   "validation": 82915,
+   "cycles": 0.7
+  },
+  {
+   "hurdle": 5.0,
+   "shrink": 1.0,
+   "train": 113746,
+   "validation": 82598,
+   "cycles": 0.69
+  },
+  {
+   "hurdle": 8.0,
+   "shrink": 0.0,
+   "train": 114094,
+   "validation": 82969,
+   "cycles": 0.71
+  },
+  {
+   "hurdle": 8.0,
+   "shrink": 0.5,
+   "train": 114326,
+   "validation": 83279,
+   "cycles": 0.71
+  },
+  {
+   "hurdle": 8.0,
+   "shrink": 1.0,
+   "train": 114403,
+   "validation": 83447,
+   "cycles": 0.71
+  }
+ ],
+ "chosen": {
+  "hurdle": 8.0,
+  "shrink": 1.0,
+  "train": 114403,
+  "validation": 83447,
+  "cycles": 0.71
+ },
+ "rule": "highest worst-case rank across training and validation"
+}
