@@ -1,0 +1,12 @@
+{
+ "t": -1.19,
+ "auctions": 32,
+ "net_total_pct": -38.7,
+ "net_per_year_pct": -4.84,
+ "win_rate": 0.47,
+ "without_best2_pct": -54.8,
+ "first": "2019-02-20",
+ "last": "2026-11-18",
+ "net_double_cost_pct": -48.3,
+ "passed": false
+}
