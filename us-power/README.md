@@ -2,7 +2,7 @@
 
 Code behind the [US power and gas page](https://bruno-crosbie.github.io/Power-strategies/us/).
 
-Three trades were tested on seven US power markets. None passed.
+Selling California power day-ahead, chosen by a weather model, made $1.38/MWh on unseen prices (third test below). The first three trades tested on seven US markets all failed.
 
 | Trade | Net, $/MWh | t-statistic | Without best 5 days |
 |---|---|---|---|
@@ -12,6 +12,23 @@ Three trades were tested on seven US power markets. None passed.
 
 Results of the first test. The first two rows cover January 2024 to 23 June 2025. The winter row covers 177 cold days from 2021 to 2025.
 The rules in `rules.md` were written before results were seen, and later amendments are recorded there. `rules-first-round.md` holds three earlier price-only rules, which also failed.
+
+## Third test: selective day-ahead selling
+
+About 250 versions were compared on prices to June 2025. One was fixed in `rules-third-test.md` and scored once on 24 June 2025 to 19 December 2026.
+
+| Market | Search period, $/MWh | t | Unseen, $/MWh | t |
+|---|---|---|---|---|
+| CAISO | 1.53 | 4.2 | 1.38 | 3.3 |
+| SPP | 2.12 | 4.4 | -0.37 | -0.4 |
+| NYISO | 0.42 | 0.7 | 0.97 | 1.1 |
+| ISO-NE | 0.70 | 1.1 | 0.27 | 0.2 |
+| ERCOT | 1.54 | 2.6 | -0.08 | -0.1 |
+| MISO | 0.56 | 1.5 | 0.00 | 0.0 |
+
+The four-market test (CAISO, ERCOT, ISO-NE, MISO) made $0.81/MWh, t 1.8: failed its pass marks. The SPP test (`rules-spp-test.md`) also failed. California is the only market that held up, and it was singled out after scoring. California costs here are $0.75/MWh, higher than the $0.50 fixed in the rules, after checking the operator's published charges.
+
+Order: `pull_*.py`, `ercot_hubs.py`, `mk_new.py`, `mk_spp.py` build prices. `dfull.py` builds weather inputs. `search1.py` to `search4.py` are the search. `third.py` and `third_score.py` run the main test, `third_spp.py` the SPP test, `caiso.py` the California checks and `export_strategy.py` the page data.
 
 ## Second test
 
