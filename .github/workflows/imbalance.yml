@@ -59,12 +59,19 @@ jobs:
         working-directory: imbalance
         run: python live.py
 
+      - name: Same step for the solar version     # a failure here must not stop the current model
+        if: steps.gate.outputs.due == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        working-directory: imbalance
+        run: python solar_live.py
+
       - name: Save results
         if: always() && steps.gate.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add imbalance/results/live_trades.csv docs/imbalance.html
+          git add imbalance/results/live_trades.csv imbalance/results/live_trades_solar.csv docs/imbalance.html
           git diff --cached --quiet && exit 0
           git commit -m "Imbalance paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done

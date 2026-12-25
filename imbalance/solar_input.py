@@ -68,21 +68,31 @@ def download():
     pd.concat(keep).to_parquet(DATA / "solar_forecasts.parquet")
 
 
-def table():
-    df = features.load()
-    df["spread"] = df.spread.where(df.spread.abs() > 1e-6, 0.0)                    # SIP equal to MID leaves float noise
-    f = pd.read_parquet(DATA / "solar_forecasts.parquet"); p = pd.read_parquet(DATA / "pvlive.parquet")
-    T = df.start - DECISION_LEAD
-    day = df.start.dt.tz_convert("Europe/London").dt.normalize().dt.tz_convert("UTC") - pd.Timedelta(hours=14)
-    now = features._asof(f[["target", "publish", "value"]], df.start, T)
-    cap = features._asof(f[["target", "publish", "cap"]].rename(columns={"cap": "value"}), df.start, T)
-    da = features._asof(f[["target", "publish", "value"]], df.start, day)
-    x = df[["start"]].merge(p[["start", "pv", "pv_cap"]], on="start", how="left")
+def inputs(starts, f, p):
+    """The solar inputs for a run of consecutive half-hours, from forecasts `f` (target, publish, value, cap) and output `p`."""
+    starts = starts.reset_index(drop=True)
+    T = starts - DECISION_LEAD
+    day = starts.dt.tz_convert("Europe/London").dt.normalize().dt.tz_convert("UTC") - pd.Timedelta(hours=14)
+    now = features._asof(f[["target", "publish", "value"]], starts, T)
+    cap = features._asof(f[["target", "publish", "cap"]].rename(columns={"cap": "value"}), starts, T)
+    da = features._asof(f[["target", "publish", "value"]], starts, day)
+    x = pd.DataFrame({"start": starts}).merge(p[["start", "pv", "pv_cap"]], on="start", how="left")
     err = pd.Series(x.pv.to_numpy() / x.pv_cap.to_numpy() * cap - now)              # on the capacity NESO used that day
     k = features.KNOWN_LAG
-    df["solar_err_last"], df["solar_err_mean_2h"] = err.shift(k), err.shift(k).rolling(4, min_periods=2).mean()
-    df["solar_fc"], df["solar_rev"] = now, now - da
-    return df
+    return pd.DataFrame({"start": starts, "solar_err_last": err.shift(k), "solar_err_mean_2h": err.shift(k).rolling(4, min_periods=2).mean(),
+                         "solar_fc": now, "solar_rev": now - da})
+
+
+def clean(df):
+    """SIP equal to MID leaves float noise in the gap, which would otherwise be trained on as a real gap."""
+    return df.assign(spread=df.spread.where(df.spread.abs() > 1e-6, 0.0))
+
+
+def table():
+    df = clean(features.load())
+    f = pd.read_parquet(DATA / "solar_forecasts.parquet"); p = pd.read_parquet(DATA / "pvlive.parquet")
+    s = inputs(df.start, f, p)
+    return df.assign(**{c: s[c].to_numpy() for c in s.columns if c != "start"})
 
 
 EXTRA = {"unchanged": [], "+ solar forecast only": ["solar_fc"], "+ solar revision only": ["solar_rev"],

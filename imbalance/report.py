@@ -74,20 +74,39 @@ def coefficients():
     return sorted([[n, round(float(c), 3)] for n, c in zip(names, lr.coef_[0])], key=lambda x: -abs(x[1]))
 
 
-def live():
-    p = RESULTS / "live_trades.csv"
-    if not p.exists():
+def live(name="live_trades.csv"):
+    p = RESULTS / name
+    t = pd.read_csv(p, parse_dates=["start", "decided_at"]) if p.exists() else []
+    if not len(t):
         return None
-    t = pd.read_csv(p, parse_dates=["start", "decided_at"])
     s = t[t.pnl.notna()]
     return {"decisions": int(len(t)), "trades": int((t.pos != 0).sum()), "settled": int(((s.pos != 0)).sum()),
             "pnl": round(float(s.pnl.sum()), 1),
             "curve": [[r.start.strftime("%Y-%m-%d %H:%M"), round(float(v), 1)] for r, v in zip(s.itertuples(), s.pnl.cumsum())],
             "recent": [{"period": r.start.tz_convert("Europe/London").strftime("%a %d %b %H:%M"), "pos": round(float(r.pos), 1),
-                        "p": round(float(r.p_short), 2), "mid": None if pd.isna(r.mid) else r.mid,
-                        "sip": None if pd.isna(r.sip) else r.sip, "pnl": None if pd.isna(r.pnl) else round(float(r.pnl), 1)}
+                        "p": round(float(r.p_short), 2), "mid": None if pd.isna(r.mid) else round(float(r.mid), 2),
+                        "sip": None if pd.isna(r.sip) else round(float(r.sip), 2), "pnl": None if pd.isna(r.pnl) else round(float(r.pnl), 1)}
                        for r in t[t.pos != 0].tail(25).iloc[::-1].itertuples()],
             "last_run": t.decided_at.max().strftime("%a %d %b %H:%M UTC")}
+
+
+def live_solar():
+    """Current model against the solar version, only on half-hours that both decided and that have settled."""
+    a, b = RESULTS / "live_trades.csv", RESULTS / "live_trades_solar.csv"
+    if not a.exists() or not b.exists():
+        return None
+    s = pd.read_csv(b, parse_dates=["start"])
+    if not len(s):
+        return None
+    m = pd.read_csv(a, parse_dates=["start"]).merge(s, on="start", suffixes=("", "_solar")).dropna(subset=["pnl", "pnl_solar"])
+
+    def row(pos, pnl):
+        n = int((pos != 0).sum())
+        stress = pnl - pos.abs() * 0.5 * SLIPPAGE_STRESS
+        return {"pnl": round(float(pnl.sum())), "stress": round(float(stress.sum())), "trades": n,
+                "hit": round(100 * float((pnl[pos != 0] > 0).mean())) if n else None}
+    return {"since": s.start.min().tz_convert("Europe/London").strftime("%d %b %Y %H:%M"), "n": int(len(m)), "recent": live("live_trades_solar.csv")["recent"][:10],
+            "rows": [{"label": "Current model", **row(m.pos, m.pnl)}, {"label": "With solar inputs", **row(m.pos_solar, m.pnl_solar)}]}
 
 
 def build():
@@ -101,7 +120,7 @@ def build():
     D = {"updated": datetime.now(timezone.utc).strftime("%a %d %b %Y %H:%M UTC"), "board": board, "rule": dec["rule"],
          "chosen": CHOSEN, "chosen_label": LABEL[CHOSEN], "headline": test[CHOSEN], "labels": LABEL,
          "curves": daily_curve(SURVIVORS), "test_start": str(VALID_END.date()), "costs": cost_curve(SURVIVORS),
-         "where": where_value(CHOSEN), "coefs": coefficients(), "live": live(),
+         "where": where_value(CHOSEN), "coefs": coefficients(), "live": live(), "live_solar": live_solar(),
          "cost": COST_PER_MWH, "stress": SLIPPAGE_STRESS, "max_mw": MAX_MW}
     html = TEMPLATE.replace("__DATA__", json.dumps(D))
     PAGE.write_text(html)

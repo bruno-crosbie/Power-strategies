@@ -9,7 +9,8 @@ import csv
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BOOK = Path(__file__).resolve().parent / "results" / "live_trades.csv"
+RESULTS = Path(__file__).resolve().parent / "results"
+BOOKS = [RESULTS / "live_trades.csv", RESULTS / "live_trades_solar.csv"]   # either model still to decide makes a run due
 
 
 def open_period(now: datetime) -> datetime:
@@ -17,11 +18,15 @@ def open_period(now: datetime) -> datetime:
     return now.replace(minute=now.minute // 30 * 30, second=0, microsecond=0) + timedelta(minutes=90)
 
 
-def is_due(now: datetime, book: Path = BOOK) -> bool:
+def is_due(now: datetime, books: list[Path] = BOOKS) -> bool:
+    return any(not decided(now, b) for b in books)
+
+
+def decided(now: datetime, book: Path) -> bool:
     if not book.exists():
-        return True
+        return False
     with book.open(newline="") as f:
-        return open_period(now) not in {datetime.fromisoformat(r["start"]) for r in csv.DictReader(f)}
+        return open_period(now) in {datetime.fromisoformat(r["start"]) for r in csv.DictReader(f)}
 
 
 if __name__ == "__main__":
