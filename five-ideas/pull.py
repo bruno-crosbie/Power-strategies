@@ -38,6 +38,7 @@ def frequency(w):
     d = pd.DataFrame(d).drop_duplicates("measurementTime")
     d["t"] = pd.to_datetime(d.measurementTime, utc=True).dt.floor("30min")
     d["dev"] = d.frequency.astype(float) - 50
+    d = d[d.dev.abs() < 1]                    # the feed carries zero readings when a meter drops out
     return d.groupby("t").dev.agg(["mean", "count"]).reset_index()
 
 

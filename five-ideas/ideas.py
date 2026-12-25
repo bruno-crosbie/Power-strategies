@@ -18,7 +18,7 @@ COST = {"da": (3.0, 5.0), "sip": (1.0, 4.0)}
 def load(cache, fc):
     cache, fc = Path(cache), Path(fc)
     ts = lambda s: pd.to_datetime(s, utc=True, format="ISO8601")
-    idx = pd.date_range("2021-09-01", U1, freq="30min", inclusive="left")
+    idx = pd.date_range(pd.Timestamp("2021-09-01", tz="UTC"), U1, freq="30min", inclusive="left")
     m = pd.read_parquet(cache / "mid.parquet")
     m = m.assign(t=ts(m.startTime)).drop_duplicates("t").set_index("t")
     s = pd.read_parquet(cache / "sip.parquet")
@@ -122,6 +122,16 @@ def main():
                 r, _ = score(h, fn(h, rd, **par), kind, D0, D1)
                 rows.append({"params": par, **r})
                 print(name, par, {k: r[k] for k in ("profit", "t", "gross_per_mwh", "traded_days", "by_year")})
+            # opposite trade: tested only if it clears the bar set in the RULES.md addendum
+            rev = []
+            for r in rows:
+                q, _ = score(h, -fn(h, rd, **r["params"]), kind, D0, D1)
+                rev.append({"params": r["params"], **q})
+            best = max(rev, key=lambda r: r["t"])
+            if best["t"] >= 2 and best["stress_profit"] > 0:
+                allv[name + " (reversed)"] = rev
+                chosen[name + " (reversed)"] = best["params"]
+                print("  reversed:", {k: best[k] for k in ("params", "profit", "t", "stress_profit", "by_year")})
             allv[name] = rows
             chosen[name] = max(rows, key=lambda r: r["t"])["params"]
         (HERE / "design_results.json").write_text(json.dumps(allv, indent=1))
@@ -129,8 +139,9 @@ def main():
     else:
         chosen, out, curves = json.loads((HERE / "chosen.json").read_text()), {}, {}
         for name, par in chosen.items():
-            fn, kind, _ = IDEAS[name]
-            out[name], curves[name] = score(h, fn(h, rd, **par), kind, D1, U1)
+            fn, kind, _ = IDEAS[name.replace(" (reversed)", "")]
+            sign = -1 if name.endswith("(reversed)") else 1
+            out[name], curves[name] = score(h, sign * fn(h, rd, **par), kind, D1, U1)
             print(name, par, json.dumps(out[name]))
         (HERE / "unseen_results.json").write_text(json.dumps(out, indent=1))
         pd.DataFrame(curves).round(2).to_csv(HERE / "unseen_daily_profit.csv")

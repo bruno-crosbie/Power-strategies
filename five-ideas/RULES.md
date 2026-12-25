@@ -55,3 +55,10 @@ Versions (6): S = £20, £50, £100; yesterday's same half-hour alone, or its av
 ## Dropped before testing
 Reading tomorrow's power price from the Balancing Reserve auction. It used to run at 08:15, before the day-ahead power
 auction, but was moved to 14:00, after it (Ofgem decision, 1 October 2025), so the signal can no longer be traded.
+
+## Addendum, written after the design period and before the unseen period was scored
+- Ideas 2, 3 and 5 lost money in every design version, so they are already rejects. They are still scored once.
+- Ideas 3 and 5 lost so steadily that the opposite trade is worth a test of its own. A reversal is added only if its
+  best design version has t of at least 2 and still makes money at the stress cost. This is a hypothesis taken from the
+  data, not from reasoning, so it is held to a higher bar: t of at least 2.9 (22 tests instead of 20).
+- Data fixes made before any scoring: mains frequency readings of zero removed.
