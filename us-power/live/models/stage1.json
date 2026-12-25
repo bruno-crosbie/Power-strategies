@@ -1,0 +1,1 @@
+{"load": ["b", "dow", "doy", "hol", "t", "tx", "tn", "dp", "hdd", "cdd", "ws", "sr", "dT", "dW", "tday", "demand_l2r", "demand_l7r"], "wind": ["b", "dow", "doy", "hol", "t", "tx", "tn", "dp", "hdd", "cdd", "ws", "sr", "dT", "dW", "tday", "wind_l2r"], "solar": ["b", "dow", "doy", "hol", "t", "tx", "tn", "dp", "hdd", "cdd", "ws", "sr", "dT", "dW", "tday", "solar_l2r"]}

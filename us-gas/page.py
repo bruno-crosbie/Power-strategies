@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;white-space:nowrap}th{color:var(--muted);font-weight:500}
 a{color:var(--accent)}.chart{position:relative;height:300px}</style></head><body><main>
 <h1>US gas storage forecast log</h1>
-<div class="muted">Updated __UPDATED__ · <a href="index.html">dashboard</a> · <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/us-gas">code and log</a></div>
+<div class="muted">Updated __UPDATED__ · <a href="us/">US power and gas</a> · <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/us-gas">code and log</a></div>
 <div class="card"><h2>Current forecast</h2>__CURRENT__<p class="muted">Weekly change in Lower 48 working gas, as reported by the US Energy Information Administration (EIA). A negative value is a withdrawal from storage. Bcf is billion cubic feet.</p></div>
 <div class="card"><h2>Live record</h2>__RECORD__
 <p class="muted">For comparison, the same model replayed over __OLD_N__ weeks from January 2020 to December 2026 had a mean error of __OLD_MODEL__ Bcf, against __OLD_SIMPLE__ Bcf for the five-year average. The replay used observed weather, so the live error is expected to be slightly larger.</p></div>
