@@ -25,6 +25,10 @@ markets, compares 27 locations and checks the result against real batteries. Pag
 The [`us-gas/`](us-gas/) folder forecasts the weekly change in US gas storage from weather, before each EIA report, and scores it
 afterwards. Page: https://bruno-crosbie.github.io/Power-strategies/us-gas.html
 
+## Failed research
+The [`failed-research/`](failed-research/) folder holds the rules, code and results of 35 trading ideas that failed and two that are not settled, and
+the page lists each one with the step that failed. Page: https://bruno-crosbie.github.io/Power-strategies/failed-research/
+
 ## Weather fade research
 The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas prices lean too hard on the
 weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:

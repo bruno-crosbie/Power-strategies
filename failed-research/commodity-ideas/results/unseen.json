@@ -1,0 +1,62 @@
+{
+ "cattle": {
+  "t": -0.94,
+  "gross_t": -0.86,
+  "net_total_pct": -11.3,
+  "net_per_year_pct": -1.22,
+  "gross_total_pct": -10.3,
+  "sharpe": -0.37,
+  "without_best5_pct": -18.5,
+  "worst_drawdown_pct": -17.4,
+  "days_held": 1169,
+  "first": "2015-01-02",
+  "last": "2024-03-28",
+  "net_double_cost_pct": -12.3,
+  "passed": false
+ },
+ "corn": {
+  "t": 2.87,
+  "gross_t": 3.06,
+  "net_total_pct": 47.8,
+  "net_per_year_pct": 5.18,
+  "gross_total_pct": 51.0,
+  "sharpe": 0.82,
+  "without_best5_pct": 31.6,
+  "worst_drawdown_pct": -6.5,
+  "days_held": 2297,
+  "first": "2015-01-02",
+  "last": "2024-03-28",
+  "net_double_cost_pct": 44.6,
+  "passed": true
+ },
+ "sugar": {
+  "t": -0.08,
+  "gross_t": 0.08,
+  "net_total_pct": -0.8,
+  "net_per_year_pct": -0.09,
+  "gross_total_pct": 0.8,
+  "sharpe": -0.02,
+  "without_best5_pct": -7.4,
+  "worst_drawdown_pct": -10.9,
+  "days_held": 1520,
+  "first": "2015-01-02",
+  "last": "2024-03-28",
+  "net_double_cost_pct": -2.4,
+  "passed": false
+ },
+ "diesel": {
+  "t": -1.05,
+  "gross_t": 0.06,
+  "net_total_pct": -5.1,
+  "net_per_year_pct": -0.56,
+  "gross_total_pct": 0.3,
+  "sharpe": -0.28,
+  "without_best5_pct": -11.4,
+  "worst_drawdown_pct": -11.5,
+  "days_held": 602,
+  "first": "2015-01-02",
+  "last": "2024-03-28",
+  "net_double_cost_pct": -10.6,
+  "passed": false
+ }
+}

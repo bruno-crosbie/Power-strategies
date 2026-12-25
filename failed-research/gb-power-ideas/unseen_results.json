@@ -1,0 +1,86 @@
+{
+ "Subsidy cliff": {
+  "profit": -588,
+  "t": -0.24,
+  "stress_profit": -1988,
+  "gross_per_mwh": 2.16,
+  "traded_half_hours": 140,
+  "traded_days": 18,
+  "hit": 0.579,
+  "best_5_days": 3836,
+  "by_year": {
+   "2025": -12.0,
+   "2026": -577.0
+  }
+ },
+ "One-way valve": {
+  "profit": -7709,
+  "t": -1.16,
+  "stress_profit": -22664,
+  "gross_per_mwh": -0.55,
+  "traded_half_hours": 997,
+  "traded_days": 133,
+  "hit": 0.467,
+  "best_5_days": 5570,
+  "by_year": {
+   "2025": -1385.0,
+   "2026": -6324.0
+  }
+ },
+ "Cold fleet (reversed)": {
+  "profit": 9554,
+  "t": 0.24,
+  "stress_profit": -4046,
+  "gross_per_mwh": 4.4,
+  "traded_half_hours": 1360,
+  "traded_days": 170,
+  "hit": 0.602,
+  "best_5_days": 40992,
+  "by_year": {
+   "2025": -5484.0,
+   "2026": 15038.0
+  }
+ },
+ "Cold fleet": {
+  "profit": 2497,
+  "t": 0.09,
+  "stress_profit": -703,
+  "gross_per_mwh": 4.56,
+  "traded_half_hours": 320,
+  "traded_days": 40,
+  "hit": 0.412,
+  "best_5_days": 31139,
+  "by_year": {
+   "2025": 19197.0,
+   "2026": -16700.0
+  }
+ },
+ "Grid clock": {
+  "profit": -60059,
+  "t": -1.21,
+  "stress_profit": -219689,
+  "gross_per_mwh": -0.13,
+  "traded_half_hours": 10642,
+  "traded_days": 597,
+  "hit": 0.495,
+  "best_5_days": 19905,
+  "by_year": {
+   "2025": -63674.0,
+   "2026": 3615.0
+  }
+ },
+ "Once bitten": {
+  "profit": 159,
+  "t": 0.04,
+  "stress_profit": -1641,
+  "gross_per_mwh": 1.27,
+  "traded_half_hours": 120,
+  "traded_days": 26,
+  "hit": 0.508,
+  "best_5_days": 6125,
+  "by_year": {
+   "2025": 1711.0,
+   "2026": -1552.0
+  }
+ }
+}

@@ -1,0 +1,650 @@
+{
+ "Subsidy cliff": [
+  {
+   "params": {
+    "X": 10
+   },
+   "profit": 8057,
+   "t": 0.69,
+   "stress_profit": -5703,
+   "gross_per_mwh": 4.17,
+   "traded_half_hours": 1376,
+   "traded_days": 116,
+   "hit": 0.551,
+   "best_5_days": 14650,
+   "by_year": {
+    "2021": 2669.0,
+    "2022": 1679.0,
+    "2023": 3363.0,
+    "2024": 346.0
+   }
+  },
+  {
+   "params": {
+    "X": 0
+   },
+   "profit": 5009,
+   "t": 0.62,
+   "stress_profit": -1371,
+   "gross_per_mwh": 4.57,
+   "traded_half_hours": 638,
+   "traded_days": 63,
+   "hit": 0.611,
+   "best_5_days": 10584,
+   "by_year": {
+    "2021": 1972.0,
+    "2022": 270.0,
+    "2023": 2608.0,
+    "2024": 160.0
+   }
+  },
+  {
+   "params": {
+    "X": -5
+   },
+   "profit": 6200,
+   "t": 1.21,
+   "stress_profit": 4040,
+   "gross_per_mwh": 8.74,
+   "traded_half_hours": 216,
+   "traded_days": 27,
+   "hit": 0.667,
+   "best_5_days": 8595,
+   "by_year": {
+    "2021": 1608.0,
+    "2022": 807.0,
+    "2023": 1302.0,
+    "2024": 2482.0
+   }
+  },
+  {
+   "params": {
+    "X": -10
+   },
+   "profit": 4171,
+   "t": 1.16,
+   "stress_profit": 3171,
+   "gross_per_mwh": 11.34,
+   "traded_half_hours": 100,
+   "traded_days": 15,
+   "hit": 0.64,
+   "best_5_days": 6468,
+   "by_year": {
+    "2021": 1229.0,
+    "2022": 1234.0,
+    "2023": 661.0,
+    "2024": 1046.0
+   }
+  }
+ ],
+ "One-way valve": [
+  {
+   "params": {
+    "hi": 0.9,
+    "days": 7
+   },
+   "profit": -128113,
+   "t": -3.0,
+   "stress_profit": -256363,
+   "gross_per_mwh": -2.0,
+   "traded_half_hours": 8550,
+   "traded_days": 828,
+   "hit": 0.484,
+   "best_5_days": 37895,
+   "by_year": {
+    "2021": -26479.0,
+    "2022": -58171.0,
+    "2023": -6172.0,
+    "2024": -37291.0
+   }
+  },
+  {
+   "params": {
+    "hi": 0.9,
+    "days": 30
+   },
+   "profit": -75755,
+   "t": -2.32,
+   "stress_profit": -157190,
+   "gross_per_mwh": -1.79,
+   "traded_half_hours": 5429,
+   "traded_days": 568,
+   "hit": 0.491,
+   "best_5_days": 32597,
+   "by_year": {
+    "2021": -14484.0,
+    "2022": -24200.0,
+    "2023": -7573.0,
+    "2024": -29499.0
+   }
+  },
+  {
+   "params": {
+    "hi": 0.95,
+    "days": 7
+   },
+   "profit": -47978,
+   "t": -1.43,
+   "stress_profit": -111443,
+   "gross_per_mwh": -1.27,
+   "traded_half_hours": 4231,
+   "traded_days": 555,
+   "hit": 0.501,
+   "best_5_days": 32042,
+   "by_year": {
+    "2021": -17229.0,
+    "2022": -13860.0,
+    "2023": -1595.0,
+    "2024": -15294.0
+   }
+  },
+  {
+   "params": {
+    "hi": 0.95,
+    "days": 30
+   },
+   "profit": -9658,
+   "t": -0.41,
+   "stress_profit": -38488,
+   "gross_per_mwh": -0.01,
+   "traded_half_hours": 1922,
+   "traded_days": 292,
+   "hit": 0.514,
+   "best_5_days": 27297,
+   "by_year": {
+    "2021": -41.0,
+    "2022": 3383.0,
+    "2023": -1705.0,
+    "2024": -11295.0
+   }
+  }
+ ],
+ "Cold fleet (reversed)": [
+  {
+   "params": {
+    "H": 48,
+    "G": 0
+   },
+   "profit": 218484,
+   "t": 2.89,
+   "stress_profit": 190504,
+   "gross_per_mwh": 18.62,
+   "traded_half_hours": 2798,
+   "traded_days": 350,
+   "hit": 0.642,
+   "best_5_days": 90922,
+   "by_year": {
+    "2021": 92246.0,
+    "2022": 119496.0,
+    "2023": 3807.0,
+    "2024": 2935.0
+   }
+  },
+  {
+   "params": {
+    "H": 48,
+    "G": 2
+   },
+   "profit": 145520,
+   "t": 2.16,
+   "stress_profit": 128740,
+   "gross_per_mwh": 20.34,
+   "traded_half_hours": 1678,
+   "traded_days": 210,
+   "hit": 0.647,
+   "best_5_days": 85610,
+   "by_year": {
+    "2021": 70229.0,
+    "2022": 69062.0,
+    "2023": 8171.0,
+    "2024": -1942.0
+   }
+  },
+  {
+   "params": {
+    "H": 48,
+    "G": 4
+   },
+   "profit": 126681,
+   "t": 2.02,
+   "stress_profit": 116221,
+   "gross_per_mwh": 27.22,
+   "traded_half_hours": 1046,
+   "traded_days": 131,
+   "hit": 0.634,
+   "best_5_days": 85610,
+   "by_year": {
+    "2021": 65065.0,
+    "2022": 47941.0,
+    "2023": 5839.0,
+    "2024": 7836.0
+   }
+  },
+  {
+   "params": {
+    "H": 72,
+    "G": 0
+   },
+   "profit": 195787,
+   "t": 2.67,
+   "stress_profit": 173087,
+   "gross_per_mwh": 20.25,
+   "traded_half_hours": 2270,
+   "traded_days": 284,
+   "hit": 0.645,
+   "best_5_days": 90922,
+   "by_year": {
+    "2021": 83841.0,
+    "2022": 104017.0,
+    "2023": 5269.0,
+    "2024": 2661.0
+   }
+  },
+  {
+   "params": {
+    "H": 72,
+    "G": 2
+   },
+   "profit": 141049,
+   "t": 2.12,
+   "stress_profit": 128829,
+   "gross_per_mwh": 26.08,
+   "traded_half_hours": 1222,
+   "traded_days": 153,
+   "hit": 0.669,
+   "best_5_days": 85610,
+   "by_year": {
+    "2021": 66275.0,
+    "2022": 66217.0,
+    "2023": 10714.0,
+    "2024": -2156.0
+   }
+  },
+  {
+   "params": {
+    "H": 72,
+    "G": 4
+   },
+   "profit": 117973,
+   "t": 1.95,
+   "stress_profit": 111503,
+   "gross_per_mwh": 39.47,
+   "traded_half_hours": 647,
+   "traded_days": 81,
+   "hit": 0.699,
+   "best_5_days": 85610,
+   "by_year": {
+    "2021": 53472.0,
+    "2022": 52068.0,
+    "2023": 6666.0,
+    "2024": 5768.0
+   }
+  }
+ ],
+ "Cold fleet": [
+  {
+   "params": {
+    "H": 48,
+    "G": 0
+   },
+   "profit": -302424,
+   "t": -3.95,
+   "stress_profit": -330404,
+   "gross_per_mwh": -18.62,
+   "traded_half_hours": 2798,
+   "traded_days": 350,
+   "hit": 0.358,
+   "best_5_days": 53697,
+   "by_year": {
+    "2021": -99446.0,
+    "2022": -146346.0,
+    "2023": -30417.0,
+    "2024": -26215.0
+   }
+  },
+  {
+   "params": {
+    "H": 48,
+    "G": 2
+   },
+   "profit": -195860,
+   "t": -2.87,
+   "stress_profit": -212640,
+   "gross_per_mwh": -20.34,
+   "traded_half_hours": 1678,
+   "traded_days": 210,
+   "hit": 0.353,
+   "best_5_days": 51248,
+   "by_year": {
+    "2021": -74789.0,
+    "2022": -83912.0,
+    "2023": -23981.0,
+    "2024": -13178.0
+   }
+  },
+  {
+   "params": {
+    "H": 48,
+    "G": 4
+   },
+   "profit": -158061,
+   "t": -2.49,
+   "stress_profit": -168521,
+   "gross_per_mwh": -27.22,
+   "traded_half_hours": 1046,
+   "traded_days": 131,
+   "hit": 0.366,
+   "best_5_days": 43334,
+   "by_year": {
+    "2021": -67705.0,
+    "2022": -57751.0,
+    "2023": -15649.0,
+    "2024": -16956.0
+   }
+  },
+  {
+   "params": {
+    "H": 72,
+    "G": 0
+   },
+   "profit": -263887,
+   "t": -3.54,
+   "stress_profit": -286587,
+   "gross_per_mwh": -20.25,
+   "traded_half_hours": 2270,
+   "traded_days": 284,
+   "hit": 0.355,
+   "best_5_days": 53697,
+   "by_year": {
+    "2021": -89121.0,
+    "2022": -126547.0,
+    "2023": -27079.0,
+    "2024": -21141.0
+   }
+  },
+  {
+   "params": {
+    "H": 72,
+    "G": 2
+   },
+   "profit": -177709,
+   "t": -2.64,
+   "stress_profit": -189929,
+   "gross_per_mwh": -26.08,
+   "traded_half_hours": 1222,
+   "traded_days": 153,
+   "hit": 0.331,
+   "best_5_days": 51248,
+   "by_year": {
+    "2021": -69635.0,
+    "2022": -76987.0,
+    "2023": -22684.0,
+    "2024": -8404.0
+   }
+  },
+  {
+   "params": {
+    "H": 72,
+    "G": 4
+   },
+   "profit": -137383,
+   "t": -2.25,
+   "stress_profit": -143853,
+   "gross_per_mwh": -39.47,
+   "traded_half_hours": 647,
+   "traded_days": 81,
+   "hit": 0.301,
+   "best_5_days": 43030,
+   "by_year": {
+    "2021": -55152.0,
+    "2022": -58548.0,
+    "2023": -12636.0,
+    "2024": -11048.0
+   }
+  }
+ ],
+ "Grid clock": [
+  {
+   "params": {
+    "W": 6,
+    "k": 1
+   },
+   "profit": 133029,
+   "t": 1.97,
+   "stress_profit": -133116,
+   "gross_per_mwh": 2.5,
+   "traded_half_hours": 17743,
+   "traded_days": 1142,
+   "hit": 0.535,
+   "best_5_days": 76593,
+   "by_year": {
+    "2021": 45045.0,
+    "2022": 43206.0,
+    "2023": 29943.0,
+    "2024": 14836.0
+   }
+  },
+  {
+   "params": {
+    "W": 6,
+    "k": 2
+   },
+   "profit": 50393,
+   "t": 2.1,
+   "stress_profit": 9773,
+   "gross_per_mwh": 4.72,
+   "traded_half_hours": 2708,
+   "traded_days": 506,
+   "hit": 0.561,
+   "best_5_days": 28830,
+   "by_year": {
+    "2021": 13925.0,
+    "2022": 16114.0,
+    "2023": 10246.0,
+    "2024": 10109.0
+   }
+  },
+  {
+   "params": {
+    "W": 24,
+    "k": 1
+   },
+   "profit": 151295,
+   "t": 2.24,
+   "stress_profit": -109960,
+   "gross_per_mwh": 2.74,
+   "traded_half_hours": 17417,
+   "traded_days": 963,
+   "hit": 0.527,
+   "best_5_days": 90529,
+   "by_year": {
+    "2021": 35631.0,
+    "2022": 116454.0,
+    "2023": 625.0,
+    "2024": -1416.0
+   }
+  },
+  {
+   "params": {
+    "W": 24,
+    "k": 2
+   },
+   "profit": 47925,
+   "t": 2.06,
+   "stress_profit": 1665,
+   "gross_per_mwh": 4.11,
+   "traded_half_hours": 3084,
+   "traded_days": 314,
+   "hit": 0.544,
+   "best_5_days": 37307,
+   "by_year": {
+    "2021": 21049.0,
+    "2022": 16298.0,
+    "2023": 12853.0,
+    "2024": -2274.0
+   }
+  },
+  {
+   "params": {
+    "W": 72,
+    "k": 1
+   },
+   "profit": 11273,
+   "t": 0.17,
+   "stress_profit": -251137,
+   "gross_per_mwh": 1.13,
+   "traded_half_hours": 17494,
+   "traded_days": 860,
+   "hit": 0.516,
+   "best_5_days": 47929,
+   "by_year": {
+    "2021": -9975.0,
+    "2022": 21226.0,
+    "2023": -17095.0,
+    "2024": 17117.0
+   }
+  },
+  {
+   "params": {
+    "W": 72,
+    "k": 2
+   },
+   "profit": -33066,
+   "t": -0.83,
+   "stress_profit": -82701,
+   "gross_per_mwh": -1.0,
+   "traded_half_hours": 3309,
+   "traded_days": 224,
+   "hit": 0.532,
+   "best_5_days": 23116,
+   "by_year": {
+    "2021": 5293.0,
+    "2022": -25141.0,
+    "2023": -18011.0,
+    "2024": 4793.0
+   }
+  }
+ ],
+ "Once bitten": [
+  {
+   "params": {
+    "S": 20,
+    "wide": false
+   },
+   "profit": -564731,
+   "t": -6.53,
+   "stress_profit": -1107101,
+   "gross_per_mwh": -2.12,
+   "traded_half_hours": 36158,
+   "traded_days": 1197,
+   "hit": 0.459,
+   "best_5_days": 52233,
+   "by_year": {
+    "2021": -164031.0,
+    "2022": -203321.0,
+    "2023": -150929.0,
+    "2024": -46449.0
+   }
+  },
+  {
+   "params": {
+    "S": 20,
+    "wide": true
+   },
+   "profit": -539751,
+   "t": -5.57,
+   "stress_profit": -970776,
+   "gross_per_mwh": -2.76,
+   "traded_half_hours": 28735,
+   "traded_days": 1192,
+   "hit": 0.461,
+   "best_5_days": 45656,
+   "by_year": {
+    "2021": -196688.0,
+    "2022": -207601.0,
+    "2023": -115267.0,
+    "2024": -20194.0
+   }
+  },
+  {
+   "params": {
+    "S": 50,
+    "wide": false
+   },
+   "profit": -285144,
+   "t": -3.9,
+   "stress_profit": -493059,
+   "gross_per_mwh": -3.11,
+   "traded_half_hours": 13861,
+   "traded_days": 1042,
+   "hit": 0.478,
+   "best_5_days": 46729,
+   "by_year": {
+    "2021": -137123.0,
+    "2022": -134158.0,
+    "2023": -7520.0,
+    "2024": -6343.0
+   }
+  },
+  {
+   "params": {
+    "S": 50,
+    "wide": true
+   },
+   "profit": -235142,
+   "t": -3.53,
+   "stress_profit": -363962,
+   "gross_per_mwh": -4.48,
+   "traded_half_hours": 8588,
+   "traded_days": 815,
+   "hit": 0.469,
+   "best_5_days": 40556,
+   "by_year": {
+    "2021": -118246.0,
+    "2022": -103243.0,
+    "2023": -6910.0,
+    "2024": -6744.0
+   }
+  },
+  {
+   "params": {
+    "S": 100,
+    "wide": false
+   },
+   "profit": -125035,
+   "t": -3.0,
+   "stress_profit": -172945,
+   "gross_per_mwh": -6.83,
+   "traded_half_hours": 3194,
+   "traded_days": 520,
+   "hit": 0.485,
+   "best_5_days": 29668,
+   "by_year": {
+    "2021": -68835.0,
+    "2022": -68097.0,
+    "2023": 14331.0,
+    "2024": -2434.0
+   }
+  },
+  {
+   "params": {
+    "S": 100,
+    "wide": true
+   },
+   "profit": -103455,
+   "t": -2.75,
+   "stress_profit": -127170,
+   "gross_per_mwh": -12.09,
+   "traded_half_hours": 1581,
+   "traded_days": 308,
+   "hit": 0.469,
+   "best_5_days": 25962,
+   "by_year": {
+    "2021": -50590.0,
+    "2022": -56116.0,
+    "2023": 7255.0,
+    "2024": -4005.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+shift -30 MAE 676 corr 0.9653 14519
+shift 0 MAE 763 corr 0.955 14519
+shift 30 MAE 1047 corr 0.9161 14519
+lead hours {'count': 8714.0, 'mean': 28.2, 'std': 2.0, 'min': 24.8, '25%': 26.8, '50%': 28.3, '75%': 29.8, 'max': 47.3}
+           out      fc    bias  cap_out   cap_fc
+y    m                                          
+2024 1  3105.0  2931.0   174.0  16995.0  15907.0
+     2  6533.0  6053.0   480.0  17463.0  16000.0
+     3  6155.0  5764.0   392.0  18063.0  16513.0
+     4  2455.0  2370.0    85.0  18604.0  17197.0
+2025 1  4375.0  4032.0   343.0  19649.0  18366.0
+     2  9238.0  8185.0  1053.0  20502.0  19051.0
+     3  7703.0  7249.0   454.0  21263.0  20245.0
+     4  3032.0  2895.0   137.0  21810.0  21005.0
+ratio out/fc 1.0785562195087204 ratio caps 1.0696867077358174
+MAE raw 858.0 MAE capacity-scaled 758.0 bias scaled 26.0
+days 727
+all MID-DA per GW solar, wind surprise b [-4.39 -1.67] t [-6.7  -5.28] R2 0.082
+2024 MID-DA per GW solar, wind surprise b [-5.22 -0.96] t [-5.93 -2.37] R2 0.107
+2025 MID-DA per GW solar, wind surprise b [-4.13 -2.38] t [-4.68 -5.07] R2 0.081
+Mar-Sep MID-DA per GW solar, wind surprise b [-4.49 -1.94] t [-5.94 -4.08] R2 0.105
+SSP-DA per GW b [-10.23  -2.14] t [-8.35 -4.17] R2 0.113
+trailing bias predicts error corr 0.183
+MID-DA per GW of trailing bias b [2.86] t [1.63] R2 0.004
