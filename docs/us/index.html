@@ -27,6 +27,12 @@
 <li>A second model sets the lowest day-ahead price worth selling at. The offer clears only above it.</li>
 <li>It stands aside for the day when heating, cooling or demand is forecast in the top 10% of past days.</li></ul></div>
 <div><h3>Profit by period, $/MWh</h3><div class="chart" id="cayr" style="height:240px"></div></div></div>
+<h3 id="live">Live paper trade</h3>
+<p id="livesay"></p>
+<div class="chart" id="liveeq" style="height:240px" hidden></div>
+<div id="livebox" hidden><div class="bar"><label>Hub <select id="livehub"><option>SP-15</option><option>NP-15</option></select></label><b id="lived" class="num"></b></div>
+<div class="chart" id="livec" style="height:260px"></div></div>
+<p class="note">Offers are recorded in the repository before the market closes at 10:00 Pacific, and are never changed afterwards. The models were fixed on 25 December 2026. The <a href="https://github.com/bruno-crosbie/Power-strategies/blob/main/us-power/rules-live.md">rules and review date</a> were written before the first day.</p>
 <h3>The same rule in six markets</h3>
 <div class="chart" id="camk"></div>
 <p class="note">Profit after costs, $/MWh. Search period January 2022 to June 2025, unseen period 24 June 2025 to 19 December 2026 (SPP to 30 November). The main test covered CAISO, ERCOT, ISO-NE and MISO together. It made $0.96/MWh (t 3.2, pass mark 2), with a profit in all four. SPP was a separate test and failed. New York was reported for reference.</p>
