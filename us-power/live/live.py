@@ -167,6 +167,7 @@ def run(dry=False):
     if dry:
         print(new.to_string() if "new" in locals() else "no offers")
         return
+    OFFERS.parent.mkdir(exist_ok=True)
     prices.to_csv(PRICES, index=False)
     demand.to_csv(DEMAND, index=False)
     stress.sort_index().to_csv(STRESS, index_label="date")
