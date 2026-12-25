@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US gas storage forecast log</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>:root{--bg:#f6f7f9;--card:#fff;--text:#16191d;--muted:#5f6670;--border:#e3e6ea;--accent:#2563eb;--s2:#d9541e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--card:#171b21;--text:#e8eaed;--muted:#9aa3ad;--border:#2a313a;--accent:#60a5fa;--s2:#fb923c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 50px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 8px}p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.big{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}.muted{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;white-space:nowrap}th{color:var(--muted);font-weight:500}
+a{color:var(--accent)}.chart{position:relative;height:300px}</style></head><body><main>
+<h1>US gas storage forecast log</h1>
+<div class="muted">Updated Fri 25 Dec 2026 10:51 UTC · <a href="index.html">dashboard</a> · <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/us-gas">code and log</a></div>
+<div class="card"><h2>Current forecast</h2><div class="big">−98 Bcf</div><p>Week ending 25 Dec 2026. 80% range −123 to −73 Bcf. Five-year average −111 Bcf. Recorded 24 Dec 2026 14:14 UTC.</p><p class="muted">Weekly change in Lower 48 working gas, as reported by the US Energy Information Administration (EIA). A negative value is a withdrawal from storage. Bcf is billion cubic feet.</p></div>
+<div class="card"><h2>Live record</h2><p>No forecast has been scored yet.</p>
+<p class="muted">For comparison, the same model replayed over 364 weeks from January 2020 to December 2026 had a mean error of 13.3 Bcf, against 29.9 Bcf for the five-year average. The replay used observed weather, so the live error is expected to be slightly larger.</p></div>
+<div class="card"><h2>Forecast and reported change, last 26 weeks</h2><div class="chart"><canvas id="c" role="img" aria-label="Reported weekly storage change with replayed and live forecasts"></canvas></div>
+<p class="muted">Replayed forecasts were calculated after the event. Only live forecasts were recorded before the report.</p></div>
+<div class="card"><h2>Forecasts</h2><table><thead><tr><th>Week ending</th><th>Recorded (UTC)</th><th>Forecast</th><th>80% range</th><th>Five-year average</th><th>Reported</th><th>Error</th><th>Five-year error</th><th>Result</th></tr></thead><tbody><tr><td>25 Dec 2026</td><td>24 Dec 14:14</td><td>−98</td><td>−123 to −73</td><td>−111</td><td>waiting</td><td></td><td></td><td>open</td></tr></tbody></table>
+<p class="muted">All values in Bcf. Error is the reported change minus the forecast.<br>25 Dec 2026: Made before this log was set up, one day before the weather week was complete, with an earlier GFS correction. The log's own method gives -92.</p></div>
+<div class="card"><h2>Method</h2>
+<p>The weekly change is modelled from the time of year and from heating and cooling degree days at 15 cities, weighted by population. The base level and the weather sensitivities are updated after each report with a Kalman filter. The settings were chosen on 2016 to 2019 and are fixed.</p>
+<p>Weather is taken from NOAA station records where published. The most recent two to three weeks use the NOAA GFS forecast for the same day, corrected to the stations with coefficients fitted once on December 2024 to December 2026.</p>
+<p>Each forecast is recorded once, when the Friday-to-Thursday weather week is complete, and is not changed afterwards. The cut-off is noon Eastern on the following Wednesday, before the earliest holiday release. A week without a forecast by then is logged as missed. The 80% range is set from the last 60 errors in the same season. The outcome is the net change first published by EIA, so later revisions and reclassifications do not alter the score.</p>
+<p class="muted">The log measures forecast accuracy only. No trading result is claimed. Source: EIA Weekly Natural Gas Storage Report; NOAA GHCN-Daily and GFS. Not financial advice.</p></div>
+</main><script>
+const H = {"labels": ["26 Jun", "3 Jul", "10 Jul", "17 Jul", "24 Jul", "31 Jul", "7 Aug", "14 Aug", "21 Aug", "28 Aug", "4 Sep", "11 Sep", "18 Sep", "25 Sep", "2 Oct", "9 Oct", "16 Oct", "23 Oct", "30 Oct", "6 Nov", "13 Nov", "20 Nov", "27 Nov", "4 Dec", "11 Dec", "18 Dec", "25 Dec"], "actual": [87.0, 61.0, 41.0, 32.0, 28.0, 33.0, 36.0, 16.0, 15.0, 30.0, 40.0, 44.0, 53.0, 64.0, 85.0, 67.0, 77.0, 80.0, 77.0, 61.0, 20.0, -24.0, -24.0, -23.0, -55.0, -101.0, null], "replay": [84.3, 41.1, 50.1, 37.1, 43.3, 43.2, 31.4, 19.3, 33.6, 36.3, 29.3, 35.0, 58.0, 77.7, 87.0, 71.3, 85.0, 62.5, 82.9, 85.8, 47.0, -16.6, -18.1, -31.8, -29.5, -73.9, null], "live": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -98.3]}, css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const text = css('--muted'), grid = css('--border');
+new Chart(document.getElementById('c'), {data: {labels: H.labels, datasets: [
+  {type: 'line', label: 'Live forecast', data: H.live, borderColor: css('--s2'), backgroundColor: css('--s2'), pointRadius: 6, pointStyle: 'rectRot', showLine: false},
+  {type: 'line', label: 'Replayed forecast', data: H.replay, borderColor: css('--s2'), backgroundColor: css('--card'), pointRadius: 3, borderWidth: 1.5},
+  {type: 'bar', label: 'Reported change', data: H.actual, backgroundColor: css('--accent'), borderRadius: 3, maxBarThickness: 20}]},
+  options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+    plugins: {legend: {labels: {color: text, usePointStyle: true, boxWidth: 10}}},
+    scales: {x: {ticks: {color: text, maxRotation: 0, autoSkipPadding: 12}, grid: {display: false}},
+             y: {ticks: {color: text}, grid: {color: grid}, title: {display: true, text: 'Bcf per week', color: text}}}}});
+</script></body></html>
