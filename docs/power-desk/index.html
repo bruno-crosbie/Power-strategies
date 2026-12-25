@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power desk search</title>
+<meta name="claude:search" content="Results page for a search across six power trading desks. Each strategy was fixed on older data and scored once on locked prices. Shows a scoreboard, an hour-by-hour replay of New York zone orders, a GB auction trade, a combined book and interview questions with answers.">
+<meta name="description" content="Power trading strategies fixed on data to 2024 or 2025 and scored once on locked prices.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="desk.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Power desk search</div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#board-s">Results</a><a href="#ny">New York</a><a href="#gb">GB</a><a href="#book">Book</a><a href="#cut">Cut</a><a href="#qa">Questions</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" aria-label="Switch between light and dark">◐</button><a class="iconbtn" href="../">← Dashboards</a></div>
+</div></header>
+<main>
+  <h1>Power desk search</h1>
+  <p class="lede" id="lede"></p>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="sec-head" id="board-s"><h2>One score each on locked data</h2></div>
+  <p class="sec-sub">Every strategy was fixed before the locked prices were downloaded, then scored once. The bar is the t-statistic: average profit divided by its uncertainty. The pass mark of 3.2 was set beforehand to allow for about 70 tests. The hollow dot is the result in the search period.</p>
+  <div class="card"><div id="board"></div></div>
+
+  <div class="sec-head" id="ny"><h2>New York zone spreads</h2></div>
+  <p class="sec-sub">Virtual power is sold day-ahead in zones where that price tends to exceed real-time, and bought in zones where it falls short. Megawatts sold and bought match in every hour, so the overall price level cancels and only the gap between zones is traded. No plant is needed.</p>
+  <div class="card">
+    <div class="card-h"><span class="t">Orders by zone and hour, <span id="nyday"></span></span><span class="s">Profit that day at full size: <b id="nypnl" class="num"></b></span></div>
+    <div class="heat" id="heat" role="img" aria-label="Megawatts sold or bought in each New York zone and hour on the selected day"></div>
+    <div class="legend"><span><i style="background:var(--long)"></i>Sell day-ahead</span><span><i style="background:var(--short)"></i>Buy day-ahead</span><span>Stronger colour: more MW, up to 50</span></div>
+    <div class="play"><button class="btn" id="play">Play</button><input type="range" id="day" min="0" max="119" value="119" aria-label="Day"></div>
+  </div>
+  <div class="grid g-main-side gap">
+    <div class="card"><div class="card-h"><span class="t">Cumulative profit after costs, locked period</span></div><div class="ch" id="nych"></div>
+      <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>As scored, 50 MW cap</span><span><i class="ln" style="background:var(--s3)"></i>25 MW cap, with own price impact</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Size against profit</span></div>
+      <table class="t" id="nysize"></table>
+      <p class="note">Own orders are assumed to move the price by $0.50/MWh for each 50 MW. This is the middle case. New York's published bid curves give $0.18 to $0.41 for the whole state, and a single zone is thinner.</p></div>
+  </div>
+  <div class="card gap"><div class="card-h"><span class="t">Weak points</span></div><ul class="pts">
+    <li>Profit fell from $1.39m in 2025 to $0.35m in 2026. The first quarter of 2025 made 45% of the total.</li>
+    <li>The same rule, unchanged, lost money in Texas and was too small to matter in New England. The effect belongs to New York.</li>
+    <li>The 2025 and 2026 New York fee rates were not found. The test charged $0.17/MWh on buys and $0.30/MWh on sales. At $0.60 on sales the t-statistic is 3.15.</li></ul></div>
+
+  <div class="sec-head" id="gb"><h2>GB day-ahead auction to cash-out</h2></div>
+  <p class="sec-sub">Two limit orders are placed for each hour in the N2EX day-ahead auction. A fill is left open and settled at the imbalance price, known as the system price. The trade is a view that the auction has cleared too far from what the wind, solar and demand forecasts imply.</p>
+  <div class="card"><div class="card-h"><span class="t">Order for one hour, illustration</span></div><div id="order"></div></div>
+  <div class="grid g-main-side gap">
+    <div class="card"><div class="card-h"><span class="t">Cumulative profit after costs, 1 MW</span></div><div class="ch" id="gbch"></div><p class="note">Left of the line, the rule was being chosen. Right of it, prices were locked.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Profit per MWh by year</span></div><div id="gbyr"></div>
+      <div class="card-h gap"><span class="t">Size against 2026 profit</span></div><table class="t" id="gbsize"></table></div>
+  </div>
+  <div class="card gap"><div class="card-h"><span class="t">Weak points</span></div><ul class="pts">
+    <li>The t-statistic in 2026 was 2.3 against a mark of 3.2, so this is a lead and not a pass. Most of the profit came from October onwards.</li>
+    <li>Capacity is about 10 to 20 MW. Beyond that the position moves the system price against itself.</li>
+    <li>GB prices in 2026 had been used by earlier models in this project, although not by this rule.</li>
+    <li>Holding a deliberate imbalance position needs a compliance check before trading.</li></ul></div>
+
+  <div class="sec-head" id="book"><h2>All desks in one book</h2></div>
+  <p class="sec-sub" id="booktxt"></p>
+  <div class="card"><div class="card-h"><span class="t">Monthly profit by desk, in units of normal monthly risk</span></div><div class="ch tall" id="bookch"></div><div class="legend" id="bookleg"></div></div>
+  <p class="note">Each desk is scaled to the same monthly volatility, measured in its search period. Own price impact is not deducted. The rule for combining was written after the individual scores were known, so this describes the results and is not a further test.</p>
+
+  <div class="sec-head" id="cut"><h2>What was cut</h2></div>
+  <div class="grid g-2" id="cuts"></div>
+
+  <div class="sec-head" id="qa"><h2>Questions to expect</h2></div>
+  <div class="card" id="qas"></div>
+
+  <div class="sec-head"><h2>Method and limitations</h2></div>
+  <div class="card"><ul class="pts">
+    <li>US strategies were fixed on data to December 2024 and scored on January 2025 to December 2026. GB was fixed on data to December 2025 and scored on 2026.</li>
+    <li>A pass needed all of: t-statistic of 3.2 or more, profit at double costs, profit without the best five days (best month for auctions), profit in both halves, and orders that do not change when later data are removed.</li>
+    <li>About 1,400 versions were compared during the search. They are listed in the repository.</li>
+    <li>The locked period has now been used. Any changed rule needs new prices.</li>
+    <li>Collateral is not modelled for any desk. These are backtests; no order has been placed.</li></ul>
+    <p class="note">Rules, code, version logs and the risk audit: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/power-desk-search/power-desk-search">power-desk-search folder on GitHub</a>. Updated <span id="upd"></span>.</p></div>
+</main>
+<div class="tip" id="tip"></div>
+<footer>Backtests on public data. Not financial advice.</footer>
+<script src="app.js"></script>
+</body></html>
