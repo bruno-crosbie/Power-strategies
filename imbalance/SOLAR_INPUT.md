@@ -1,11 +1,11 @@
 # Solar input to the imbalance model
 
-Study only. The live paper model is unchanged.
+The current live paper model is unchanged. The solar version is paper traded next to it from 25 December 2026.
 
 ## Summary
 Three solar inputs were added to the retained model (`linear_niv`): NESO's latest solar forecast, its revision since the day
 before, and the recent error against Sheffield Solar's output estimate. On January to November 2026, paper profit
-rose from £19.7k to £77.9k. The gain held in 10 of 11 months. It has not been traded live.
+rose from £19.7k to £77.9k. The gain held in 10 of 11 months.
 
 ## Method
 - The original walk-forward, costs and position limits are unchanged. SIP equal to MID is treated as a zero gap.
@@ -31,6 +31,14 @@ price. The average gap was negative in 2024, 2025 and 2026 when forecast solar w
 - Without the output estimate, which is revised later, the gain was £49.4k (t = 2.4). The result does not depend on revised data.
 - With yesterday's solar forecast in place of today's, the gain was £31.4k. So about half comes from the season and time of day.
 
+## Live comparison
+`solar_live.py` runs straight after the current model's live step, with the same decision window, costs and limits. It writes to
+`results/live_trades_solar.csv`, including the solar values it used. The page scores both models only on half-hours that both decided.
+- If the solar forecast is missing, the half-hour is left blank.
+- The live version uses Sheffield Solar's figures as first published, so it also tests the effect of later revisions.
+- One other difference remains. The solar version treats SIP equal to MID as a zero gap, as in this study. The current live model
+  trains on small rounding errors in those half-hours. Correcting that changed its 2026 backtest profit by about £0.2k.
+
 ## Limitations
 - The validation gain was not distinguishable from zero (t = 1.5). The case rests mainly on 2026.
 - Five days made £42.1k of the £77.9k.
@@ -39,4 +47,4 @@ price. The average gap was negative in 2024, 2025 and 2026 when forecast solar w
 - More trades and a deeper drawdown: risk rose along with profit.
 
 ## Files
-`solar_input.py` downloads, versions and the 2026 run · `solar_checks.py` checks · `results/solar_input_*.json`
+`solar_input.py` downloads, versions and the 2026 run · `solar_checks.py` checks · `solar_live.py` live step · `results/solar_input_*.json`

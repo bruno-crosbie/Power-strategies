@@ -22,6 +22,18 @@ BOOK = RESULTS / "live_trades.csv"
 COLS = ["start", "decided_at", "p_short", "pos", "sip", "mid", "pnl"]
 
 
+def settle(book, df):
+    """Fill in SIP, MID and P&L, in place, for decisions whose prices are now published."""
+    px = df.set_index("start")[["sip", "mid"]]
+    open_ = book.pnl.isna()
+    s = book.loc[open_, "start"]
+    book.loc[open_, "sip"] = px.sip.reindex(s).to_numpy()
+    book.loc[open_, "mid"] = px.mid.reindex(s).to_numpy()
+    settled = open_ & book.sip.notna() & book.mid.notna()
+    b = book.loc[settled]
+    book.loc[settled, "pnl"] = (b.pos * 0.5 * (b.sip - b.mid) - b.pos.abs() * 0.5 * COST_PER_MWH).round(2)
+
+
 def main():
     data.refresh()
     df = features.build()
@@ -42,14 +54,7 @@ def main():
         book = pd.concat([book, new], ignore_index=True)
         print("decided", new.to_string(index=False))
 
-    px = df.set_index("start")[["sip", "mid"]]
-    open_ = book.pnl.isna()
-    s = book.loc[open_, "start"]
-    book.loc[open_, "sip"] = px.sip.reindex(s).to_numpy()
-    book.loc[open_, "mid"] = px.mid.reindex(s).to_numpy()
-    settled = open_ & book.sip.notna() & book.mid.notna()
-    b = book.loc[settled]
-    book.loc[settled, "pnl"] = (b.pos * 0.5 * (b.sip - b.mid) - b.pos.abs() * 0.5 * COST_PER_MWH).round(2)
+    settle(book, df)
     book.sort_values("start")[COLS].to_csv(BOOK, index=False)
     report.build()
 

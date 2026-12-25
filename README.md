@@ -43,9 +43,9 @@ https://bruno-crosbie.github.io/Power-strategies/remit.html
 The [`solar-check/`](solar-check/) folder tests whether satellite sunlight by 11:00 improves on NESO's afternoon solar forecast.
 It did not on 2025, so no strategy was built from it.
 
-## Solar input to the imbalance model (study)
-Adding NESO's solar forecast and Sheffield Solar's output estimate raised 2026 paper profit in the backtest. It is not in the live
-model. Write-up: [`imbalance/SOLAR_INPUT.md`](imbalance/SOLAR_INPUT.md)
+## Solar input to the imbalance model
+Adding NESO's solar forecast and Sheffield Solar's output estimate raised 2026 paper profit in the backtest. That
+version is now paper traded live next to the current model, with its own record. Write-up: [`imbalance/SOLAR_INPUT.md`](imbalance/SOLAR_INPUT.md)
 
 ## French nuclear and river heat (cut)
 The [`french-nuclear/`](french-nuclear/) folder tests whether river heat predicts French nuclear cuts and moves GB prices. The forecast
