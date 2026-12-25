@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US power and gas</title>
+<meta name="claude:search" content="Interactive report on US electricity and natural gas trading tests. An animated weather map replays real storms with hourly power prices in seven markets, followed by step-through animations of the day-ahead against real-time trade, congestion, winter stress and batteries, and adjustable backtests.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="us.css"></head><body>
+<header class="band top"><div class="in">
+<div class="crumb"><a href="https://bruno-crosbie.github.io/Power-strategies/">GB strategies</a> <span>·</span> <b>US power and gas</b> <span>·</span> <a href="https://bruno-crosbie.github.io/Power-strategies/us-gas.html">US gas storage log</a></div>
+<h1>Selling California power a day ahead made money on 18 months of unseen prices</h1>
+<p class="lead">The strategy offers power in the day-ahead auction only when a weather model says the price is too high, then buys it back in real time. It made $1.52/MWh after charges on prices the model had never seen. The same rule made much less in the other five markets tested, none of them convincing on its own.</p>
+</div></header>
+<nav class="scroll" id="nav"><a href="#strategy">Strategy</a><a href="#replay">Replay</a><a href="#results">Results</a><a href="#trade">How it works</a><a href="#day">A real day</a><a href="#backtest">Backtest</a><a href="#why">Why it failed</a><a href="#second">Second test</a><a href="#congestion">Congestion</a><a href="#winter">Winter</a><a href="#battery">Batteries</a><a href="#gas">Gas</a><a href="#method">Method</a></nav>
+
+<section class="band" id="strategy"><div class="in">
+<h2>The California strategy</h2>
+<p id="cakey"></p>
+<div class="chart" id="caeq"></div>
+<p class="note">Simulated profit with offers of up to 50 MW at each of two trading hubs, after $0.75/MWh of charges. The search used prices up to the shaded area. The rule was then fixed in the repository and scored once.</p>
+<h3>Replay: one day at a time</h3>
+<div class="bar"><button id="cap" class="pri">Pause</button><input type="range" id="cas" min="0" value="0" aria-label="Day of the replay"><b id="cad" class="num"></b></div>
+<div class="chart" id="caday" style="height:360px"></div>
+<p class="say" id="casay"></p>
+<p class="note">Southern California hub (SP-15), hours starting 0 to 23 Pacific. Shaded hours had an offer that cleared. Each one earns the day-ahead price less the real-time price.</p>
+<div class="two"><div><h3>How it works</h3><ul>
+<li>Buyers pay a little extra day-ahead to avoid real-time price spikes. The strategy collects that premium.</li>
+<li>One model forecasts how far apart the two prices usually are. Riskier hours get smaller offers.</li>
+<li>A second model sets the lowest day-ahead price worth selling at. The offer clears only above it.</li>
+<li>It stands aside for the day when heating, cooling or demand is forecast in the top 10% of past days.</li></ul></div>
+<div><h3>Profit by period, $/MWh</h3><div class="chart" id="cayr" style="height:240px"></div></div></div>
+<h3>The same rule in six markets</h3>
+<div class="chart" id="camk"></div>
+<p class="note">Profit after costs, $/MWh. Search period January 2022 to June 2025, unseen period 24 June 2025 to 19 December 2026 (SPP to 30 November). The main test covered CAISO, ERCOT, ISO-NE and MISO together. It made $0.96/MWh (t 3.2, pass mark 2), with a profit in all four. SPP was a separate test and failed. New York was reported for reference.</p>
+<p class="note"><b>Correction, 25 December 2026.</b> The first scoring read a file with no weather inputs after February 2026. It gave $0.81/MWh (t 1.8) for the four markets, a fail, and $1.38/MWh (t 3.3) for California. The rule is unchanged. Results before March 2026 barely moved, and the improvement is in the months that had been missing their weather. This is a second scoring of the same prices, so it is weaker evidence than a first one.</p>
+<h3>What could go wrong</h3><ul>
+<li>California was singled out after six markets were scored. Its unseen result is strong enough to survive that (t 4.4), but new live prices are the real check.</li>
+<li>California's day-ahead market was extended to other western areas in May 2026. The strategy made $1.32/MWh from May to December 2026 (t 2.1), which is too short to settle it. Its deepest fall is recent: it ran from late September to mid-November 2026, and most of it had not been recovered by 19 December.</li>
+<li>Large offers would lower the price they sell at. A $0.50/MWh loss from this would leave $1.02/MWh.</li>
+<li>Trading needs registration with the California grid operator, or a firm that has it, plus collateral.</li></ul>
+<p class="note">Charges: the operator's <a href="https://www.caiso.com/documents/2025-annual-report-on-market-issues-and-performance.pdf">2025 market monitoring report</a> shows sellers of this kind earned $92.7 million in 2025 and paid $22.0 million in cost recovery, about $0.42/MWh. The <a href="https://www.caiso.com/documents/2026-final-grid-management-charge-revenue-requirement-project-budget-and-rates-dec-18-2025.pdf">2026 fee schedule</a> adds $0.14/MWh. The rest of the $0.75 is a margin for error.</p>
+</div></section>
+
+<section class="band alt" id="replay"><div class="in">
+<h2>Replay: weather and power prices together</h2>
+<div class="bar"><label>Event <select id="ev"></select></label><button id="play" class="pri">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Hour of the replay"><b id="clock" class="num"></b></div>
+<div class="mapwrap"><canvas id="map" role="img" aria-label="Animated map of forecast temperature and wind with power prices at seven hubs"></canvas></div>
+<div class="keys"><span class="ramp"></span><span id="rampt">−30 to 40 °C at 2 m</span><span><i class="dot da"></i>day-ahead price</span><span><i class="dot rt"></i>real-time price</span><span>Moving lines show wind at 80 m</span></div>
+<div id="evchart" class="chart"></div>
+<p class="note">Weather is the NOAA GFS forecast issued the morning before each day, so it shows what a trader could have seen. Click a hub on the map to change the chart.</p>
+</div></section>
+
+<section class="band" id="results"><div class="in">
+<h2>First tests at a glance</h2>
+<p>Rules and pass marks were written before results were seen. Settings were chosen on July 2022 to December 2023, then scored once on January 2024 to 23 June 2025. The pass mark was a t-statistic above 2 after costs, most markets positive, and a profit without the best five days.</p>
+<table class="stack" id="rtab"><thead><tr><th>Trade</th><th>Setting chosen</th><th>Net, $/MWh</th><th>t-statistic</th><th>Without best 5 days</th><th>Result</th></tr></thead><tbody></tbody></table>
+<p class="note" id="rnote"></p>
+</div></section>
+
+<section class="band alt" id="trade"><div class="in">
+<h2>How the forecast-error trade works</h2>
+<div class="two"><div>
+<p>Power is sold twice. The day-ahead auction sets a price from the demand expected tomorrow. The real-time market sets a price from the demand that arrives. The trade buys one and sells the other.</p>
+<p>The curve is the average real-time price at each level of net demand (demand less wind and solar) in 2023 and 2024. It is nearly flat, then steep, so the same error costs far more on a tight day.</p>
+<div class="ctl"><label>Market <select id="scm"></select></label>
+<label>Expected net demand <output id="o1"></output><input type="range" id="s1" min="0" max="100" value="88"></label>
+<label>Demand above or below forecast <output id="o2"></output><input type="range" id="s2" min="-100" max="100" value="55"></label></div>
+<p class="say" id="scsay"></p></div>
+<div class="chart tall" id="sc"></div></div>
+</div></section>
+
+<section class="band" id="day"><div class="in">
+<h2>One real day, step by step</h2>
+<div class="bar"><label>Market <select id="dm"></select></label><button id="dplay" class="pri">Pause</button><button id="dprev">Previous day</button><button id="dnext">Next day</button><b id="ddate" class="num"></b></div>
+<ol class="steps" id="steps"><li>Forecast issued</li><li>Model scores each block</li><li>Trade placed day-ahead</li><li>Real-time arrives</li></ol>
+<div class="chart" id="dayc"></div>
+<div class="blocks" id="blocks"></div>
+<p class="note">Model A3 at the chosen setting, 1 MW for each hour of the block, after a $1/MWh cost. The model sees only the weather forecast from the previous morning and data to the end of two days before delivery.</p>
+</div></section>
+
+<section class="band alt" id="backtest"><div class="in">
+<h2>Backtest explorer</h2>
+<div class="ctl row"><label>Model <select id="bv"><option value="A3">A3 direction classifier</option><option value="A1">A1 ridge regression</option><option value="A2">A2 boosted trees</option><option value="A4">A4 average of A1 and A2</option><option value="S">Always sell day-ahead</option></select></label>
+<label>Minimum signal <output id="oth"></output><input type="range" id="bth" min="0" max="60" value="10"></label>
+<label>Cost, $/MWh <output id="oc"></output><input type="range" id="bc" min="0" max="30" value="10"></label>
+<button id="breset">Reset to chosen settings</button></div>
+<div class="pills" id="bm"></div>
+<div class="figs" id="bstat"></div>
+<div class="chart" id="beq"></div>
+<div class="chart" id="bbar"></div>
+<p class="note">The left part of the line is the validation period used to choose settings. The shaded part is the test period. Any setting changed here is explored after the result was known, so a better number is not evidence of an edge.</p>
+</div></section>
+
+<section class="band" id="why"><div class="in">
+<h2>Why it failed: the predictable error was mostly in the price</h2>
+<p>Each load error was split into the part the model predicted the day before and the part nobody predicted. Bars show how far real-time rose above day-ahead for a typical error (one standard deviation).</p>
+<div class="chart" id="spl"></div>
+<p>The unpredicted part moved prices in all seven markets. The predicted part had a clear effect only in ERCOT (t 3.1) and New England (t 2.7) in the test period. These two markets were taken into a second test, below. This comparison uses each operator's filed day-ahead forecast, whose publication time is not confirmed.</p>
+<h3>Forecast quality, January 2024 to June 2025</h3>
+<div class="scroll"><table id="s1t"><thead><tr><th class="name">Market</th><th>Operator load error, %</th><th>Model load error, %</th><th>Operator error predicted, %</th><th>Wind model fit, %</th></tr></thead><tbody></tbody></table></div>
+<p class="note">The model is less accurate than most operators on its own, but it does find repeat patterns in their errors. In CAISO, PJM and New England much of the predicted share is a steady bias.</p>
+</div></section>
+
+<section class="band alt" id="second"><div class="in">
+<h2>Second test: the rule failed on unseen prices</h2>
+<p id="setext"></p>
+<div class="chart" id="seq"></div>
+<p class="note">Load-error rule, 1 MW in each market after a $1/MWh cost. The rule was fixed and committed to the repository before the shaded prices were opened. The predicted error still moved New England prices (t 3.1) but no longer moved ERCOT prices (t 0.3).</p>
+<h3>New England day-ahead premium</h3>
+<p>Selling day-ahead and buying back in real time, with no model, would have made more than the rule in New England. The bars take off the uplift charge that ISO-NE bills to these trades, which was $0.63/MWh in 2025.</p>
+<div class="chart" id="prem"></div>
+<p class="note" id="prnote"></p>
+</div></section>
+
+<section class="band" id="congestion"><div class="in">
+<h2>Congestion: when the wires are full</h2>
+<div class="two"><div><p>West Texas has more wind than local demand. When the lines east are full, cheap power is trapped and Houston pays more. A path trade buys the price gap day-ahead and is paid the real-time gap.</p>
+<div class="ctl"><label>West Texas wind forecast <output id="ow"></output><input type="range" id="wind" min="0" max="9" value="7"></label></div>
+<p class="say" id="wsay"></p></div><canvas id="line" class="anim" role="img" aria-label="Animated power flow from West Texas to Houston"></canvas></div>
+<h3>Paths traded in the test period</h3>
+<div class="chart" id="pbar"></div>
+<div class="chart" id="peq"></div>
+<p class="note">Seventeen paths, 1 MW each. The model with a $4/MWh minimum signal passed validation (t 2.1) and then lost money in the test, which is what choosing the best of seven settings can produce. Financial transmission rights could not be priced, because auction results were not available from an accessible source.</p>
+</div></section>
+
+<section class="band alt" id="winter"><div class="in">
+<h2>Winter stress: two days made the case, the rest lost</h2>
+<p>The rule bought day-ahead and sold real-time whenever the forecast was in the coldest 5% of earlier days. Each bar is one cold day, all markets together.</p>
+<div class="chart" id="wbar"></div>
+<p id="wtext"></p>
+<h3>What happened inside the storm</h3>
+<div class="ctl row"><label>Market <select id="wm"></select></label></div>
+<div class="chart" id="wgas"></div>
+<p class="note">Winter storm Elliott, 21 to 26 December 2022. In PJM, gas output fell from about 48 to 38 GW on 23 December while demand stayed above 120 GW. In ERCOT, wind fell from about 24 to 3 GW and gas plants filled the gap.</p>
+</div></section>
+
+<section class="band" id="battery"><div class="in">
+<h2>Batteries: the evening gap is real but not growing</h2>
+<div class="two"><div><p>A battery buys the cheapest two hours and sells the dearest two. The schedule here is set from the price shape of earlier days, not from hindsight. It kept 84% of the perfect-foresight value.</p>
+<div class="ctl"><label>Market <select id="bam"></select></label></div><p class="say" id="basay"></p></div><canvas id="batt" class="anim" role="img" aria-label="Animated battery charging and discharging against the day-ahead price shape"></canvas></div>
+<div class="chart" id="bamon"></div>
+<p class="note">Day-ahead energy only, 1 MW and 2 MWh, one cycle a day, 86% round-trip efficiency. Capital cost, wear, grid fees and ancillary services are not included, so this is income and not profit.</p>
+</div></section>
+
+<section class="band alt" id="gas"><div class="in">
+<h2>US gas</h2>
+<div class="three"><div><b class="big">13.3 Bcf</b><p>Mean weekly storage error of the weather model over 364 weeks, against 29.9 Bcf for the five-year average.</p></div>
+<div><b class="big">Failed</b><p>The five-day weather trade on gas futures made 35.9%, but the t-statistic was 1.2 and the result was −0.3% without the best five days.</p></div>
+<div><b class="big">Live</b><p>Storage is forecast before each weekly report and scored afterwards. <a href="https://bruno-crosbie.github.io/Power-strategies/us-gas.html">Open the storage forecast log</a>.</p></div></div>
+</div></section>
+
+<section class="band" id="method"><div class="in">
+<h2>Data, method and limits</h2>
+<div class="two"><div><h3>Data</h3><ul>
+<li>Hourly day-ahead and real-time prices: US Energy Information Administration (EIA) copies of ERCOT, PJM, NYISO, ISO-NE, MISO, SPP and CAISO files, October 2020 to 23 June 2025. Later prices come from ERCOT and ISO-NE directly, to 19 December 2026.</li>
+<li>Demand, day-ahead demand forecasts and generation by fuel: EIA hourly grid monitor.</li>
+<li>Weather: NOAA GFS 06:00 UTC run of the previous day, one-degree grid, from January 2021.</li>
+<li>Gas: Henry Hub daily spot price from EIA, used only as a model input.</li></ul>
+<h3>Training</h3><ul>
+<li>Models are refitted each quarter on earlier data only. The load and wind models use 2021 as their first training year, so the price models have weather inputs from 2022.</li>
+<li>Inputs are temperature, wind, sunshine, the change since the previous forecast run, expected net demand and prices to the end of two days before delivery.</li>
+<li>Extreme prices are clipped at the 1st and 99th percentiles when fitting. They are never clipped when scoring.</li></ul></div>
+<div><h3>Limits</h3><ul>
+<li>Prices after 23 June 2025 were used only for the second test, in ERCOT and New England. ERCOT changed its real-time market in December 2025, so older results may not carry over.</li>
+<li>About three quarters of February 2024 is missing in most markets, and between a third and 70% of September 2023.</li>
+<li>Costs are assumed: $1/MWh for single trades and for PJM and ERCOT paths, $2/MWh for two-leg paths elsewhere.</li>
+<li>ERCOT hub prices were checked against ERCOT settlement prices and agree, scarcity adders included.</li>
+<li>All results are paper trades of 1 MW. Trading these markets needs registration and collateral.</li></ul>
+<p><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/us-power">Code and rules</a></p></div></div>
+<p class="note">Not financial advice.</p>
+</div></section>
+<div id="tip" role="status"></div>
+<script src="us.js"></script></body></html>
