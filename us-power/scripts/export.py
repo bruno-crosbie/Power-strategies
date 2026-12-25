@@ -41,5 +41,6 @@ A=json.load(open(R+'resA.json'));BB=json.load(open(R+'resB.json'))
 B['y']=B.date.dt.year;B['ym']=B.date.dt.strftime('%Y-%m');bm=B.groupby(['m','ym'])[['rule','best']].mean().round(1)
 sh={m:{str(y):[round(float(v),1) for v in P[m]['da'][HUB[m]].loc[f'{y}-04-01':f'{y}-06-23'].groupby(level=1).mean()] for y in range(2021,2026)} for m in M}
 cd=C.assign(k=C.p).groupby(['date','m']).k.sum().unstack();spl=json.load(open(R+'split.json'))
-W('results',dict(A=A['A'],stage1=A['stage1'],B={k:BB[k] for k in('val','best','test','corr1','corr12')},supply=sc,split=spl,battery={m:{'ym':list(bm.loc[m].index),'rule':list(bm.loc[m].rule),'best':list(bm.loc[m].best)} for m in M},batt_year={m:{str(y):round(float(v),1) for y,v in B[B.m==m].groupby('y').rule.mean().items()} for m in M},capture=round(float(B.rule.sum()/B.best.sum()),3),shape=sh,
+SE=json.load(open(R+'second.json'));SE.pop('others')
+W('results',dict(second=SE,premium=json.load(open(R+'premium.json')),A=A['A'],stage1=A['stage1'],B={k:BB[k] for k in('val','best','test','corr1','corr12')},supply=sc,split=spl,battery={m:{'ym':list(bm.loc[m].index),'rule':list(bm.loc[m].rule),'best':list(bm.loc[m].best)} for m in M},batt_year={m:{str(y):round(float(v),1) for y,v in B[B.m==m].groupby('y').rule.mean().items()} for m in M},capture=round(float(B.rule.sum()/B.best.sum()),3),shape=sh,
   winter=[dict(d=str(i.date()),p={m:round(float(v)) for m,v in r.items() if np.isfinite(v)},s=round(float(r.sum()))) for i,r in cd.iterrows()]))
