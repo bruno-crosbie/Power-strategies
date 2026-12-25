@@ -1,7 +1,7 @@
 # Power desk search
 
 Strategies for several power markets, each fixed on older data and scored once on prices kept locked until the end.
-Page: `docs/power-desk/`. Results so far: New York zone spreads passed and held up in the audit at small size. GB, New England and outright New York
+Page: `docs/power-desk/`. Result: New York zone spreads passed and held up in the audit at small size. GB, California, New England and outright New York
 trades made money but missed the pass mark. MISO passed as scored and was rejected by the audit.
 
 | File | Contents |

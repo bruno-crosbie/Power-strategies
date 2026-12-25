@@ -17,7 +17,7 @@ S = [
     ("New England rights, later months", "ne_ftr_forward_locked", "$", 1, "lead", "Part of the book above, so not a separate result."),
     ("MISO node spreads, blended", "miso_ridge_ml_live_locked", "$", 0, "fail", "Passed as scored (t 3.4). Fails once untradeable nodes are removed."),
     ("MISO node spreads, price history", "miso_ridge_ens_live_locked", "$", 0, "fail", "Same fault: t 3.1 as scored, lower on tradeable nodes."),
-    ("California transmission rights", "crr_follow_locked", "$", 1, None, None),
+    ("California transmission rights", "crr_follow_locked", "$", 1, "lead", "Closest of the auction trades. $0.29/MWh in both periods; most came in 2026."),
 ]
 SEARCH = {"ny_congestion_neutral_locked": 4.1, "ny_zone_hour_book_locked": 4.1, "auction_cashout_locked": 3.7, "auction_cashout_plus_locked": 5.4, "ne_ftr_book_locked": 6.0,
           "ne_ftr_forward_locked": 4.6, "miso_ridge_ml_live_locked": 6.2, "miso_ridge_ens_live_locked": 5.1, "crr_follow_locked": 3.4}
