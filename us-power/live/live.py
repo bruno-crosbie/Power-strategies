@@ -5,6 +5,7 @@ never changed. A day with no offers before the close is logged as missed.
 """
 import json
 import sys
+import time
 from pathlib import Path
 
 import lightgbm as lgb
@@ -124,6 +125,8 @@ def write_page(daily, offers, prices, now):
         num = lambda s: [None if pd.isna(v) else round(float(v), 2) for v in s]
         last = dict(d=str(x.date.iloc[0].date()), aside=bool(x.stand_aside.iloc[0]), made=str(x.made_at_utc.iloc[0]),
                     hubs={h: dict(h=g.h.astype(int).tolist(), mw=num(g.mw), limit=num(g["limit"]), da=num(g.da), rt=num(g.rt)) for h, g in x.groupby("hub")})
+    if PAGE.exists() and {k: v for k, v in json.loads(PAGE.read_text()).items() if k != "updated"} == dict(days=rows, last=last):
+        return    # nothing new, so no commit is needed
     PAGE.write_text(json.dumps(dict(updated=f"{now:%Y-%m-%dT%H:%MZ}", days=rows, last=last), separators=(",", ":")))
 
 
@@ -164,9 +167,10 @@ def run(dry=False):
     daily = log_missed(daily, now)
     if problem:
         print(f"{day.date()}: {problem}")
+    recorded = bool((daily.date == day).any())
     if dry:
         print(new.to_string() if "new" in locals() else "no offers")
-        return
+        return recorded
     OFFERS.parent.mkdir(exist_ok=True)
     prices.to_csv(PRICES, index=False)
     demand.to_csv(DEMAND, index=False)
@@ -174,7 +178,18 @@ def run(dry=False):
     offers.to_csv(OFFERS, index=False)
     daily.to_csv(DAILY, index=False)
     write_page(daily, offers, prices, now)
+    return recorded
+
+
+def time_left():
+    now = pd.Timestamp.now(tz="UTC")
+    return close(now.tz_convert("America/Los_Angeles").tz_localize(None).normalize() + I.DAY) - now
 
 
 if __name__ == "__main__":
-    run(dry="--dry-run" in sys.argv)
+    if "--dry-run" in sys.argv:
+        run(dry=True)
+    else:
+        # GitHub can start a job hours late, so a run that lands shortly before the close stays and retries
+        while not run() and pd.Timedelta(minutes=15) < time_left() < pd.Timedelta(hours=3):
+            time.sleep(600)

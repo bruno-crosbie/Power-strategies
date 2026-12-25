@@ -2,9 +2,7 @@ name: California power paper trade
 
 on:
   schedule:
-    - cron: "53 15 * * *"    # several attempts before the 10:00 Pacific close (17:00 UTC in summer, 18:00 in winter)
-    - cron: "23 16 * * *"    # offers are recorded once and never remade
-    - cron: "8 17 * * *"
+    - cron: "11 5-16 * * *"  # hourly, because GitHub starts jobs here 5 to 10 hours late and offers are due by 09:50 Pacific
   workflow_dispatch:
 
 permissions:
@@ -17,7 +15,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
 
