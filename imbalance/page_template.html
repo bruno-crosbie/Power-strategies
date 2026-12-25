@@ -33,6 +33,7 @@ th{color:var(--muted);font-weight:500;font-size:12px}td.n,th.n{text-align:right;
 <div class="tiles" id="tiles"></div>
 
 <div id="livewrap"></div>
+<div id="solarwrap"></div>
 
 <h2>Variant comparison: seven variants ranked on validation</h2>
 <p class="sub" id="rule"></p>
@@ -131,6 +132,17 @@ if (D.live) {
   <div class="card"><div class="label">Last run</div><div class="big" style="font-size:18px">${L.last_run}</div></div></div>
   <div class="card scroll" style="margin-top:12px"><table><thead><tr><th>Half-hour (UK)</th><th class="n">Position MW</th><th class="n">P(SIP&gt;MID)</th><th class="n">MID</th><th class="n">SIP</th><th class="n">Net £</th></tr></thead><tbody>
   ${L.recent.map(r => `<tr><td>${r.period}</td><td class="n">${r.pos}</td><td class="n">${r.p}</td><td class="n">${r.mid ?? '<span class="muted">pending</span>'}</td><td class="n">${r.sip ?? ''}</td><td class="n ${r.pnl == null ? '' : cls(r.pnl)}">${r.pnl == null ? '' : gbp(r.pnl)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No trades yet. The model probability has not passed the entry threshold.</td></tr>'}
+  </tbody></table></div>`;
+}
+if (D.live_solar) {
+ const S = D.live_solar;
+ document.getElementById('solarwrap').innerHTML = `<h2>Live comparison: with solar inputs</h2>
+  <p class="sub">A second version of the model adds NESO's solar forecast, its revision since the day before, and the recent error against Sheffield Solar's estimate. It is paper traded separately and has not replaced the current model. Both are scored here on the same ${S.n} settled half-hours since ${S.since}.</p>
+  <div class="card scroll"><table><thead><tr><th>Model</th><th class="n">Net P&amp;L</th><th class="n">After £${D.stress}/MWh extra slippage</th><th class="n">Trades</th><th class="n">Hit rate</th></tr></thead><tbody>
+  ${S.rows.map(r => `<tr><td>${r.label}</td><td class="n ${cls(r.pnl)}">${gbp(r.pnl)}</td><td class="n ${cls(r.stress)}">${gbp(r.stress)}</td><td class="n">${r.trades}</td><td class="n">${r.hit == null ? '' : r.hit + '%'}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="card scroll" style="margin-top:12px"><b>Latest trades, with solar inputs</b><table><thead><tr><th>Half-hour (UK)</th><th class="n">Position MW</th><th class="n">P(SIP&gt;MID)</th><th class="n">MID</th><th class="n">SIP</th><th class="n">Net £</th></tr></thead><tbody>
+  ${S.recent.map(r => `<tr><td>${r.period}</td><td class="n">${r.pos}</td><td class="n">${r.p}</td><td class="n">${r.mid ?? '<span class="muted">pending</span>'}</td><td class="n">${r.sip ?? ''}</td><td class="n ${r.pnl == null ? '' : cls(r.pnl)}">${r.pnl == null ? '' : gbp(r.pnl)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No trades yet.</td></tr>'}
   </tbody></table></div>`;
 }
 </script></body></html>
