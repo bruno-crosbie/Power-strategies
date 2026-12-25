@@ -1,0 +1,88 @@
+{
+ "cattle": {
+  "version": [
+   "cold",
+   60,
+   false
+  ],
+  "versions_tried": 12,
+  "training": {
+   "t": 1.23,
+   "gross_t": 1.54,
+   "net_total_pct": 16.0,
+   "net_per_year_pct": 0.64,
+   "gross_total_pct": 20.2,
+   "sharpe": 0.22,
+   "without_best5_pct": 6.0,
+   "worst_drawdown_pct": -11.7,
+   "days_held": 2769,
+   "first": "1990-01-02",
+   "last": "2014-12-31"
+  }
+ },
+ "corn": {
+  "version": [
+   [
+    "level",
+    500
+   ],
+   "SOYBEAN"
+  ],
+  "versions_tried": 12,
+  "training": {
+   "t": -0.42,
+   "gross_t": -0.29,
+   "net_total_pct": -7.1,
+   "net_per_year_pct": -0.79,
+   "gross_total_pct": -5.1,
+   "sharpe": -0.13,
+   "without_best5_pct": -19.9,
+   "worst_drawdown_pct": -26.6,
+   "days_held": 2243,
+   "first": "2006-01-03",
+   "last": "2014-12-31"
+  }
+ },
+ "sugar": {
+  "version": [
+   "oil",
+   "GASOILINE",
+   65
+  ],
+  "versions_tried": 12,
+  "training": {
+   "t": -0.14,
+   "gross_t": 0.03,
+   "net_total_pct": -1.9,
+   "net_per_year_pct": -0.16,
+   "gross_total_pct": 0.4,
+   "sharpe": -0.04,
+   "without_best5_pct": -11.8,
+   "worst_drawdown_pct": -20.9,
+   "days_held": 2026,
+   "first": "2003-01-02",
+   "last": "2014-12-31"
+  }
+ },
+ "diesel": {
+  "version": [
+   10,
+   0,
+   true
+  ],
+  "versions_tried": 12,
+  "training": {
+   "t": -1.66,
+   "gross_t": -0.15,
+   "net_total_pct": -12.0,
+   "net_per_year_pct": -0.48,
+   "gross_total_pct": -1.1,
+   "sharpe": -0.21,
+   "without_best5_pct": -20.9,
+   "worst_drawdown_pct": -12.7,
+   "days_held": 1684,
+   "first": "1990-01-02",
+   "last": "2014-12-31"
+  }
+ }
+}

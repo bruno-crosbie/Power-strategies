@@ -1,0 +1,25 @@
+{
+ "Subsidy cliff": {
+  "X": -5
+ },
+ "One-way valve": {
+  "hi": 0.95,
+  "days": 30
+ },
+ "Cold fleet (reversed)": {
+  "H": 48,
+  "G": 0
+ },
+ "Cold fleet": {
+  "H": 72,
+  "G": 4
+ },
+ "Grid clock": {
+  "W": 24,
+  "k": 1
+ },
+ "Once bitten": {
+  "S": 100,
+  "wide": true
+ }
+}

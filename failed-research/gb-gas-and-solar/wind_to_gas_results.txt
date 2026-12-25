@@ -1,0 +1,35 @@
+2022-01-01 00:00:00 2026-12-15 00:00:00 1810
+wind err GW mean/sd/mae [-0.98, 1.41] 1.28
+== all
+dCCGT ~ dfcst,derr n 1806 b [-0.73714 -0.61239] t [-36.85 -12.81] R2 0.549
+pm err ~ am err n 1807 b [0.62168] t [29.05] R2 0.397
+corr r,err -0.036 spearman -0.045
+SAP ret% ~ err GW, dfcst GW, weekend n 1807 b [-0.49036 -0.36071  0.33266] t [-2.17 -4.92  0.44] R2 0.016
+NEXT-day SAP ret% ~ err GW n 1807 b [-0.48841] t [-2.12] R2 0.004
+NEXT-day SAP ret% ~ morning err GW n 1807 b [-0.18613] t [-1.4] R2 0.001
+same-day SAP ret% ~ morning err GW n 1807 b [-0.44523] t [-1.87] R2 0.004
+mean SAP ret% low-wind-surprise decile 1.66 high -0.53
+MID/SAP corr 0.9 spark spread mean/sd 25.2 32.2
+MID-SAP corr low wind 0.94 high wind 0.82 spark low/high wind 41.5 7.0
+== 2022-24
+dCCGT ~ dfcst,derr n 1095 b [-0.77896 -0.60094] t [-31.67 -10.59] R2 0.571
+pm err ~ am err n 1096 b [0.58975] t [21.47] R2 0.35
+corr r,err -0.048 spearman -0.07
+SAP ret% ~ err GW, dfcst GW, weekend n 1096 b [-0.83774 -0.54428  0.41549] t [-1.98 -4.2   0.33] R2 0.021
+NEXT-day SAP ret% ~ err GW n 1096 b [-0.86058] t [-2.06] R2 0.007
+NEXT-day SAP ret% ~ morning err GW n 1096 b [-0.30483] t [-1.34] R2 0.001
+same-day SAP ret% ~ morning err GW n 1096 b [-0.75882] t [-1.72] R2 0.006
+mean SAP ret% low-wind-surprise decile 2.79 high -0.45
+MID/SAP corr 0.93 spark spread mean/sd 29.6 34.5
+MID-SAP corr low wind 0.96 high wind 0.87 spark low/high wind 47.5 11.0
+== 2025-26
+dCCGT ~ dfcst,derr n 710 b [-0.6878  -0.62844] t [-21.59  -7.44] R2 0.524
+pm err ~ am err n 711 b [0.61962] t [19.42] R2 0.416
+corr r,err -0.009 spearman 0.02
+SAP ret% ~ err GW, dfcst GW, weekend n 711 b [-0.09963 -0.14245  0.22334] t [-1.21 -3.62  0.93] R2 0.031
+NEXT-day SAP ret% ~ err GW n 711 b [-0.07061] t [-0.85] R2 0.001
+NEXT-day SAP ret% ~ morning err GW n 711 b [-0.05892] t [-0.81] R2 0.001
+same-day SAP ret% ~ morning err GW n 711 b [-0.0796] t [-1.01] R2 0.001
+mean SAP ret% low-wind-surprise decile 0.32 high -0.23
+MID/SAP corr 0.76 spark spread mean/sd 18.4 27.0
+MID-SAP corr low wind 0.84 high wind 0.7 spark low/high wind 31.3 2.9

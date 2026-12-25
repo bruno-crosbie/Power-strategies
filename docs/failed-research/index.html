@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failed research</title>
+<meta name="description" content="Trading ideas for power, gas and commodities that did not pass their tests: what each idea was, how it was tested, the step that failed and what was learnt.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="failed.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23eb6263%22/%3E%3Cpath d=%22M5 5l6 6M11 5l-6 6%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Failed research <small>· power, gas and commodities</small></div>
+  <nav class="tabs jump" aria-label="Sections">
+    <a href="#results">Results</a><a href="#reasons">Reasons</a><a href="#ideas">Ideas</a><a href="#versions">Cut versions</a><a href="#lessons">Lessons</a>
+  </nav>
+  <div class="top-right">
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Great Britain · Europe · United States · Commodities</div>
+    <h1>Failed research</h1>
+    <p class="lede" id="lede">Loading results.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="sec-head" id="results"><h2>Selection against unseen data</h2></div>
+  <p class="sec-sub">Each idea was tuned on one period and scored on another it had never seen. The hollow dot is the tuned result and the solid dot is the unseen one. The scale is the t-statistic: profit divided by its uncertainty. A value above 2 is unlikely to be luck for a single test. Select a row for the detail.</p>
+  <div class="card">
+    <div class="legend top-legend"><span><i class="d hollow"></i>Selection period</span><span><i class="d"></i>Unseen data</span><span><i class="d open"></i>Unseen data, not settled</span><span><i class="zone"></i>Above 2</span></div>
+    <div id="board"></div>
+  </div>
+
+  <div class="sec-head" id="reasons"><h2>Why the ideas failed</h2></div>
+  <p class="sec-sub">Each square is one idea, placed under the main reason it was rejected. Select a square for the detail, or a reason to filter the ideas below.</p>
+  <div class="card"><div class="legend top-legend" id="mk-legend"></div><div id="why"></div></div>
+
+  <div class="sec-head" id="ideas"><h2>Ideas</h2></div>
+  <p class="sec-sub">The diagram shows how each idea was meant to make money. The mark on the arrow shows what the test found.</p>
+  <div class="key" id="key"></div>
+  <div class="filters"><div class="chips" id="f-market" role="group" aria-label="Market"></div><div class="chips" id="f-reason" role="group" aria-label="Reason"></div></div>
+  <div class="cards" id="cards"></div>
+
+  <div class="sec-head" id="versions"><h2>Versions cut from the main strategies</h2></div>
+  <p class="sec-sub">The imbalance, outage and weather strategies were each built as several competing versions. These are the versions that were cut. Left bars are the first period and right bars the second, each on its own scale. Select a row for the reason.</p>
+  <div id="fams"></div>
+
+  <div class="sec-head" id="lessons"><h2>Lessons</h2></div>
+  <div class="grid g-2 lessons" id="less"></div>
+
+  <div class="sec-head"><h2>Method and limitations</h2></div>
+  <div class="card prose">
+    <ul>
+      <li><b>Order of work.</b> For the 20 ideas of December 2026 and the United States tests, the rule, costs and pass mark were written down before the unseen data was scored. Pass marks differ between studies and are shown on each idea.</li>
+      <li><b>t-statistic.</b> Average daily profit after costs divided by its standard error, usually with a Newey-West correction. For ideas tested without a trade, it measures the forecast gain or the price move. The sign is set so that a positive value supports the idea.</li>
+      <li><b>Many tests.</b> Across 36 ideas, about one would be expected to pass a mark of 2 by luck alone. This is why results between 2 and 3 are treated as unsettled.</li>
+      <li><b>Costs.</b> Costs are assumptions, listed with each study's rules. Trades are assumed too small to move the price.</li>
+      <li><b>Used data.</b> The unseen periods have now been seen. A repeat test of any idea needs new prices.</li>
+      <li><b>Still open.</b> A fifth commodity idea, on California carbon auctions, has not been scored and is not counted here. The unseen commodity results are quoted from the study summary; daily paths have not been added yet.</li>
+      <li><b>Prices.</b> Raw market prices are not published here because reuse rights are unclear for several sources. Only results are shown.</li>
+    </ul>
+    <p>Code, rules and stored results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/failed-research">failed-research folder on GitHub</a>. Updated <span id="upd"></span>.</p>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-t"><div id="dlg-in"></div></dialog>
+<footer>Backtests on public data. Not financial advice.</footer>
+<script src="js/icons.js"></script>
+<script src="js/app.js"></script>
+</body></html>

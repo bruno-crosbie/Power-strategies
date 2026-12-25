@@ -1,0 +1,19 @@
+{
+ "note": "Unseen results, 2015 to March 2024, quoted from the study summary. Yearly profit was only stated for corn. commodity-ideas/results/unseen.json is used instead when it exists.",
+ "cattle": {
+  "t": -0.94,
+  "net_per_year_pct": null
+ },
+ "corn": {
+  "t": 2.87,
+  "net_per_year_pct": 5.2
+ },
+ "sugar": {
+  "t": -0.08,
+  "net_per_year_pct": null
+ },
+ "diesel": {
+  "t": -1.05,
+  "net_per_year_pct": null
+ }
+}
