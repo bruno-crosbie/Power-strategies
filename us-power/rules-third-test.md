@@ -14,3 +14,5 @@ Idea: day-ahead power usually costs a little more than real-time power, because 
 - Cost: $0.50/MWh in ERCOT, MISO and CAISO and $1.00/MWh in ISO-NE. Each market has equal weight and each hub in a market has equal weight.
 - Pass marks: t above 2 on daily profit (Newey-West, 5 lags), profit in at least three of the four markets, and profit without the best five days.
 - Also reported, not pass marks: $1/MWh cost everywhere, no stand-aside rule, selling every hour with the same sizes, NYISO.
+
+Note added after scoring, 25 December 2026: the first scoring used a file with no weather inputs after 27 February 2026. It was corrected and rescored the same day with the rule unchanged. Both results are in `README.md`.
