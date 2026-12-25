@@ -1,0 +1,19 @@
+{
+ "version": [
+  "pre",
+  20
+ ],
+ "versions_tried": 9,
+ "training": {
+  "legs": "pre",
+  "days": 20,
+  "t": 1.32,
+  "auctions": 24,
+  "net_total_pct": 9.6,
+  "net_per_year_pct": 1.61,
+  "win_rate": 0.58,
+  "without_best2_pct": 2.5,
+  "first": "2013-02-19",
+  "last": "2018-11-14"
+ }
+}

@@ -40,11 +40,15 @@
   <p class="sec-sub">Each square is one idea, placed under the main reason it was rejected. Select a square for the detail, or a reason to filter the ideas below.</p>
   <div class="card"><div class="legend top-legend" id="mk-legend"></div><div id="why"></div></div>
 
-  <div class="sec-head" id="ideas"><h2>Ideas</h2></div>
+  <div class="sec-head" id="ideas"><h2>Failed ideas</h2></div>
   <p class="sec-sub">The diagram shows how each idea was meant to make money. The mark on the arrow shows what the test found.</p>
   <div class="key" id="key"></div>
   <div class="filters"><div class="chips" id="f-market" role="group" aria-label="Market"></div><div class="chips" id="f-reason" role="group" aria-label="Reason"></div></div>
   <div class="cards" id="cards"></div>
+
+  <div class="sec-head" id="open"><h2>Not settled</h2></div>
+  <p class="sec-sub">These two ideas are not failures. One narrowly missed its pass mark, and the other passed on unseen data after losing in training. Both need new prices before a decision.</p>
+  <div class="cards two" id="open-cards"></div>
 
   <div class="sec-head" id="versions"><h2>Versions cut from the main strategies</h2></div>
   <p class="sec-sub">The imbalance, outage and weather strategies were each built as several competing versions. These are the versions that were cut. Left bars are the first period and right bars the second, each on its own scale. Select a row for the reason.</p>
@@ -58,10 +62,10 @@
     <ul>
       <li><b>Order of work.</b> For the 20 ideas of December 2026 and the United States tests, the rule, costs and pass mark were written down before the unseen data was scored. Pass marks differ between studies and are shown on each idea.</li>
       <li><b>t-statistic.</b> Average daily profit after costs divided by its standard error, usually with a Newey-West correction. For ideas tested without a trade, it measures the forecast gain or the price move. The sign is set so that a positive value supports the idea.</li>
-      <li><b>Many tests.</b> Across 36 ideas, about one would be expected to pass a mark of 2 by luck alone. This is why results between 2 and 3 are treated as unsettled.</li>
+      <li><b>Many tests.</b> Across 37 ideas, about one would be expected to pass a mark of 2 by luck alone. This is why results between 2 and 3 are treated as unsettled.</li>
       <li><b>Costs.</b> Costs are assumptions, listed with each study's rules. Trades are assumed too small to move the price.</li>
       <li><b>Used data.</b> The unseen periods have now been seen. A repeat test of any idea needs new prices.</li>
-      <li><b>Still open.</b> A fifth commodity idea, on California carbon auctions, has not been scored and is not counted here. The unseen commodity results are quoted from the study summary; daily paths have not been added yet.</li>
+      <li><b>Commodity profit.</b> The first four commodity ideas are scaled to a yearly volatility of 10%. The carbon auction result is not scaled, so only the t-statistics can be compared.</li>
       <li><b>Prices.</b> Raw market prices are not published here because reuse rights are unclear for several sources. Only results are shown.</li>
     </ul>
     <p>Code, rules and stored results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/failed-research">failed-research folder on GitHub</a>. Updated <span id="upd"></span>.</p>

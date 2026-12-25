@@ -271,31 +271,55 @@ eu("5", "cornered-grid", "Cornered grid",
 
 # ------------------------------------------------------------------ other commodities
 CF = load("failed-research/commodity-ideas/results/frozen.json")
-CU_FILE = "commodity-ideas/results/unseen.json"
-CU = load("failed-research/" + (CU_FILE if (HERE / CU_FILE).exists() else "inputs/commodity-unseen.json"))
+CU = load("failed-research/commodity-ideas/results/unseen.json")
+CD = list(csv.DictReader(open(HERE / "commodity-ideas/results/unseen_daily.csv")))
 CT = list(csv.DictReader(open(HERE / "commodity-ideas/results/training.csv")))
+
+
+def cumulative(rows, step):
+    """Running sum in %, one point every `step` rows, and the sum for each year. rows: (date, return)."""
+    pts, years, c = [], {}, 0.0
+    for k, (d, v) in enumerate(rows):
+        c += 100 * v
+        years[d[:4]] = years.get(d[:4], 0) + 100 * v
+        if k % step == 0 or k == len(rows) - 1: pts.append([d, round(c, 2)])
+    return pts, {y: round(v, 2) for y, v in years.items()}
 
 
 def com(key, id, name, claim, chain, links, reason, status, result, learnt, start):
     v = str(tuple(tuple(x) if isinstance(x, list) else x for x in CF[key]["version"])); vs = [r for r in CT if r["idea"] == key]
-    pct = lambda x: "Loss, size not recorded" if x is None else ("−" if x < 0 else "+") + f"{abs(x):.1f}% a year"
-    add(id, "Commodities", name, claim, chain, links, reason, status, result, learnt, [start + " to 2014", "2015 to Mar 2024"], "t of 2, profit at double cost",
+    pts, years = cumulative([(r["DATETIME"], float(r[key] or 0)) for r in CD], 10)
+    pct = lambda x: ("−" if x < 0 else "+") + f"{abs(x):.1f}% a year"
+    add(id, "Commodities", name, claim, chain, links, reason, status, result, learnt, [start + " to 2014", "2015 to Mar 2024"], "t of 2, profit at double cost, profit without best five days",
         TREE + "failed-research/commodity-ideas", CF[key]["training"]["t"], CU[key]["t"], [pct(CF[key]["training"]["net_per_year_pct"]), pct(CU[key]["net_per_year_pct"])],
-        [float(r["t"]) for r in vs], [r["version"] for r in vs].index(v))
+        [float(r["t"]) for r in vs], [r["version"] for r in vs].index(v),
+        path=dict(label="Profit on unseen data, sum of daily returns", unit="%", points=pts), years=dict(unit="%", label="Unseen profit by year, after costs", values=years))
 
 
 com("cattle", "feedlot-storms", "Feedlot storms", "Cattle fed outdoors gain weight slowly in severe cold, so less beef arrives over the following weeks.",
     [["snow", "Harsh winter on the plains"], ["cow", "Cattle gain weight slowly"], ["trade", "Buy live cattle futures"]], ["na", "fail"], "noise", "failed",
-    "The best version made 0.6% a year in training and lost money on unseen data, with a t-statistic of −0.9.", "Eleven of the 12 versions had a training t-statistic below 0.6, so the chosen one was already an outlier.", "1990")
+    "The best version made 0.6% a year in training and lost 1.2% a year on unseen data.", "Eleven of the 12 versions had a training t-statistic below 0.6, so the chosen one was already an outlier.", "1990")
 com("corn", "petrol-pulls-corn", "Petrol pulls corn", "Over a third of US corn becomes ethanol, whose value follows petrol. When petrol is dear against corn, ethanol plants use more corn.",
     [["pump", "Petrol dear against corn"], ["corn", "Ethanol plants use more corn"], ["trade", "Buy corn, sell soybeans"]], ["na", "open"], "open", "open",
-    "The rule lost in training, then made 5.2% a year on unseen data, with a profit in every year. It also lost on 1990 to 2005 prices, so it is promising and not proven.", "All 12 versions lost in training, so the unseen profit was not expected and may be luck.", "2006")
+    "The rule passed all three marks on unseen data and made a profit in every year. It lost money in training, so it is promising and not proven.", "All 12 versions lost in training, and against wheat instead of soybeans the unseen t-statistic is below 1. A second test needs prices from April 2024.", "2006")
 com("sugar", "sugar-or-fuel", "Sugar or fuel", "Brazilian mills turn cane into sugar or ethanol. When oil is dear in Brazilian reais, more cane goes to fuel and sugar should catch up.",
     [["pump", "Oil dear in Brazil"], ["cane", "More cane turned into fuel"], ["trade", "Buy sugar futures"]], ["na", "fail"], "both", "failed",
-    "The best version lost 0.2% a year in training and lost slightly on unseen data.", "All 12 versions lost in training, so the idea was unlikely to pass.", "2003")
+    "The best version lost 0.2% a year in training and 0.1% a year on unseen data.", "All 12 versions lost in training, so the idea was unlikely to pass.", "2003")
 com("diesel", "atlantic-diesel", "Cold on one side of the Atlantic", "A cold spell in the US Northeast lifts New York heating oil against European gasoil. Tankers take about two weeks to close the gap.",
     [["snow", "Cold in the US Northeast"], ["ship", "Tankers cross in two weeks"], ["trade", "Sell heating oil, buy gasoil"]], ["na", "fail"], "both", "failed",
-    "The best version lost 0.5% a year in training and lost again on unseen data.", "Eleven of the 12 versions lost in training even before costs.", "1990")
+    "The best version lost 0.5% a year in training and 0.6% a year on unseen data.", "Eleven of the 12 versions lost in training even before costs.", "1990")
+
+KF, KU = load("failed-research/commodity-ideas/results/frozen_carbon.json"), load("failed-research/commodity-ideas/results/unseen_carbon.json")
+KV = list(csv.DictReader(open(HERE / "commodity-ideas/results/training_carbon.csv")))
+kpts, kyears = cumulative([(r[""], float(r["net"])) for r in csv.DictReader(open(HERE / "commodity-ideas/results/unseen_carbon_trades.csv"))], 1)
+each = lambda r: ("−" if r["net_total_pct"] < 0 else "+") + f"{abs(r['net_total_pct'] / r['auctions']):.1f}% an auction"
+add("carbon-auctions", "Commodities", "Carbon auctions", "California sells a large block of carbon allowances each quarter. Buyers may hold back before the sale, which would push the price down.",
+    [["gavel", "Large sale each quarter"], ["carbon", "Buyers hold back"], ["trade", "Sell 20 days before the auction"]], ["na", "fail"], "noise", "failed",
+    f"The best version made {KF['training']['net_total_pct'] / KF['training']['auctions']:.1f}% an auction in training, then lost {-KU['net_total_pct'] / KU['auctions']:.1f}% an auction over {KU['auctions']} unseen auctions.",
+    "The four 2021 auctions gave 33 of the 39 points lost, as the price rose into them. A rule that sells a rising market needs a loss limit.", ["2013 to 2018", "Feb 2019 to Nov 2026"], "t of 2, profit at double cost, profit without best two auctions",
+    TREE + "failed-research/commodity-ideas", KF["training"]["t"], KU["t"], [each(KF["training"]), each(KU)],
+    [float(r["t"]) for r in KV], [[r["legs"], int(r["days"])] for r in KV].index(KF["version"]),
+    path=dict(label="Profit on unseen auctions, sum of trade returns", unit="%", points=kpts), years=dict(unit="%", label="Unseen profit by year, after costs", values=kyears))
 
 # ------------------------------------------------------------------ versions cut inside the live strategies
 fams = []

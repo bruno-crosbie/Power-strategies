@@ -26,7 +26,7 @@ The [`us-gas/`](us-gas/) folder forecasts the weekly change in US gas storage fr
 afterwards. Page: https://bruno-crosbie.github.io/Power-strategies/us-gas.html
 
 ## Failed research
-The [`failed-research/`](failed-research/) folder holds the rules, code and results of 36 trading ideas that did not become strategies, and
+The [`failed-research/`](failed-research/) folder holds the rules, code and results of 35 trading ideas that failed and two that are not settled, and
 the page lists each one with the step that failed. Page: https://bruno-crosbie.github.io/Power-strategies/failed-research/
 
 ## Weather fade research

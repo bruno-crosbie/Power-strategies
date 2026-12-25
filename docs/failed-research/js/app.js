@@ -8,7 +8,7 @@
   const LONG = { GB: "Great Britain", US: "United States", Europe: "Europe", Commodities: "Commodities" };
   const STATUS = { failed: ["Failed", "cut"], near: ["Near miss", "lock"], open: ["Unproven", "lock"] };
   const MARK = { ok: "✓", fail: "✕", open: "?" }, SAY = { ok: "measured and held", fail: "failed", open: "not settled", na: "not measured on its own" };
-  let R, by = {}, fM = "all", fR = "all", shown = [];
+  let R, F, U, by = {}, fM = "all", fR = "all", shown = [];
 
   $("theme").addEventListener("click", () => {
     const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -28,16 +28,18 @@
   const axis = () => `<div class="axis">${[-4, -2, 0, 2, 4].map((v) => `<span style="left:${X(v)}%">${T(v).replace(".0", "")}</span>`).join("")}</div>`;
   const tag = (i) => `<span class="tag ${STATUS[i.status][1]}">${STATUS[i.status][0]}</span>`;
 
+  const REASONS = () => R.reasons.filter((r) => r.id !== "open"); // the two unsettled ideas have their own section
+
   function board() {
-    $("board").innerHTML = MARKETS.map((m) => {
-      const L = R.ideas.filter((i) => i.market === m && i.uns != null).sort((a, b) => b.uns - a.uns);
-      return L.length ? `<div class="b-h">${LONG[m]}</div>` + L.map((i) => `<button class="row" data-id="${i.id}" aria-label="${esc(i.name)}: t ${T(i.sel)} in selection, ${T(i.uns)} on unseen data"><span class="nm">${esc(i.name)}</span>${track(i)}<span class="vals">${T(i.sel)} → <b>${T(i.uns)}</b></span></button>`).join("") : "";
+    $("board").innerHTML = [...MARKETS, "open"].map((m) => {
+      const L = R.ideas.filter((i) => (m === "open" ? i.status !== "failed" : i.market === m && i.status === "failed") && i.uns != null).sort((a, b) => b.uns - a.uns);
+      return L.length ? `<div class="b-h">${m === "open" ? "Not settled" : LONG[m]}</div>` + L.map((i) => `<button class="row" data-id="${i.id}" aria-label="${esc(i.name)}: t ${T(i.sel)} in selection, ${T(i.uns)} on unseen data"><span class="nm">${esc(i.name)}</span>${track(i)}<span class="vals">${T(i.sel)} → <b>${T(i.uns)}</b></span></button>`).join("") : "";
     }).join("") + `<div class="ax"><span></span>${axis()}<span>t-statistic</span></div>`;
   }
 
   function why() {
     $("mk-legend").innerHTML = MARKETS.map((m) => `<span class="m-${m}"><i style="background:var(--mk)"></i>${LONG[m]}</span>`).join("");
-    $("why").innerHTML = R.reasons.map((r) => {
+    $("why").innerHTML = REASONS().map((r) => {
       const L = R.ideas.filter((i) => i.reason === r.id).sort((a, b) => MARKETS.indexOf(a.market) - MARKETS.indexOf(b.market));
       return `<div class="why"><div><button class="linkbtn n" data-reason="${r.id}">${r.name}</button><div class="x">${r.text}</div></div><div class="sqs">${L.map((i) => `<button class="sq m-${i.market}" data-id="${i.id}" data-tip="${esc(i.name)}" aria-label="${esc(i.name)}"></button>`).join("")}</div><div class="c">${L.length}</div></div>`;
     }).join("");
@@ -45,13 +47,14 @@
 
   function filters() {
     const chip = (k, v, name, n) => `<button class="chip ${(k === "m" ? fM : fR) === v ? "on" : ""}" aria-pressed="${(k === "m" ? fM : fR) === v}" data-${k}="${v}">${name}<b>${n}</b></button>`;
-    const nM = (m) => R.ideas.filter((i) => (m === "all" || i.market === m) && (fR === "all" || i.reason === fR)).length;
-    const nR = (r) => R.ideas.filter((i) => (r === "all" || i.reason === r) && (fM === "all" || i.market === fM)).length;
+    const nM = (m) => F.filter((i) => (m === "all" || i.market === m) && (fR === "all" || i.reason === fR)).length;
+    const nR = (r) => F.filter((i) => (r === "all" || i.reason === r) && (fM === "all" || i.market === fM)).length;
     $("f-market").innerHTML = chip("m", "all", "All markets", nM("all")) + MARKETS.map((m) => chip("m", m, LONG[m], nM(m))).join("");
-    $("f-reason").innerHTML = chip("r", "all", "All reasons", nR("all")) + R.reasons.map((r) => chip("r", r.id, r.name, nR(r.id))).join("");
-    shown = R.ideas.filter((i) => (fM === "all" || i.market === fM) && (fR === "all" || i.reason === fR));
-    $("cards").innerHTML = shown.map((i) => `<button class="idea m-${i.market}" data-id="${i.id}"><span class="h"><span><span class="name">${esc(i.name)}</span><span class="mkt">${LONG[i.market]}</span></span>${tag(i)}</span>${chain(i)}<span class="res">${esc(i.result)}</span><span class="foot"><span class="cap"><span>Selection to unseen, t</span><b>${T(i.sel)} → ${T(i.uns)}</b></span>${track(i)}</span></button>`).join("") || `<p class="muted">No idea matches both filters.</p>`;
+    $("f-reason").innerHTML = chip("r", "all", "All reasons", nR("all")) + REASONS().map((r) => chip("r", r.id, r.name, nR(r.id))).join("");
+    shown = F.filter((i) => (fM === "all" || i.market === fM) && (fR === "all" || i.reason === fR));
+    $("cards").innerHTML = shown.map(card).join("") || `<p class="muted">No idea matches both filters.</p>`;
   }
+  const card = (i) => `<button class="idea m-${i.market}" data-id="${i.id}"><span class="h"><span><span class="name">${esc(i.name)}</span><span class="mkt">${LONG[i.market]}</span></span>${tag(i)}</span>${chain(i)}<span class="res">${esc(i.result)}</span><span class="foot"><span class="cap"><span>Selection to unseen, t</span><b>${T(i.sel)} → ${T(i.uns)}</b></span>${track(i)}</span></button>`;
 
   // ------------------------------------------------------------ cut versions
   const gbp = (v) => (v < 0 ? "−£" : "£") + (Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(1) + "m" : Math.abs(v) >= 1000 ? Math.round(Math.abs(v) / 1000) + "k" : Math.round(Math.abs(v)));
@@ -106,7 +109,7 @@
   function open(id, push) {
     const i = by[id]; if (!i) return;
     W = innerWidth < 700 ? 340 : 760;
-    const L = shown.some((q) => q.id === id) ? shown : R.ideas, k = L.findIndex((q) => q.id === id), rs = R.reasons.find((r) => r.id === i.reason);
+    const L = i.status !== "failed" ? U : shown.some((q) => q.id === id) ? shown : F, k = L.findIndex((q) => q.id === id), rs = R.reasons.find((r) => r.id === i.reason);
     $("dlg-in").innerHTML = `<div class="dh m-${i.market}"><div><h2 id="dlg-t">${esc(i.name)}</h2><div class="mkt">${LONG[i.market]} · ${rs.name}</div></div><div class="btns">${tag(i)}<button class="iconbtn" data-close aria-label="Close">✕</button></div></div><p class="claim">${esc(i.claim)}</p>${chain(i, true)}
       <h3>Result</h3><p>${esc(i.result)}</p><div class="scroll" style="margin-top:10px"><table class="cmp"><thead><tr><th></th><th>Selection period</th><th>Unseen data</th></tr></thead><tbody><tr><th>Period</th><td>${esc(i.periods[0])}</td><td>${esc(i.periods[1])}</td></tr><tr><th>Result</th><td class="num">${esc(i.profit[0] || "–")}</td><td class="num">${esc(i.profit[1] || "–")}</td></tr><tr><th>t-statistic</th><td class="num">${T(i.sel)}</td><td class="num"><b>${T(i.uns)}</b></td></tr><tr><th>Pass mark</th><td colspan="2">${esc(i.passmark)}</td></tr></tbody></table></div>
       ${i.path ? pathChart(i.path) : ""}${i.years ? barsChart(i.years) : ""}${i.versions && i.versions.length > 1 ? versionChart(i) : ""}<h3>Learnt</h3><p>${esc(i.learnt)}</p>
@@ -145,14 +148,14 @@
   });
 
   fetch("data/research.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-    R = d; d.ideas.forEach((i) => (by[i.id] = i));
+    R = d; F = d.ideas.filter((i) => i.status === "failed"); U = d.ideas.filter((i) => i.status !== "failed"); d.ideas.forEach((i) => (by[i.id] = i));
     const s = d.stats;
-    $("lede").textContent = `${s.ideas} trading ideas that did not become strategies, with the reason for each. ${s.ideas - s.unsettled} failed and ${s.unsettled} are not settled. A further ${s.cut} versions were cut while the main strategies were being built.`;
+    $("lede").textContent = `${s.ideas - s.unsettled} trading ideas that failed, with the reason for each. Another ${s.unsettled} are not settled and are shown separately. A further ${s.cut} versions were cut while the main strategies were being built.`;
     $("kpis").innerHTML = [["Ideas tested", s.ideas, "four market groups"], ["Failed", s.ideas - s.unsettled, "rejected"], ["Not settled", s.unsettled, "need new prices"], ["Strong in selection", s.strong, "t of 1.5 or more"], ["Still above 2", `${s.strong_held} of ${s.strong}`, "on unseen data"]].map(([l, v, x]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${x}</div></div>`).join("");
     $("key").innerHTML = [["ok", "Measured and held"], ["fail", "Step that failed"], ["open", "Not settled"], ["na", "Not measured on its own"]].map(([k, t]) => `<span>${link(k)}${t}</span>`).join("");
     $("less").innerHTML = d.lessons.map(([a, b]) => `<div class="card"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join("");
     $("upd").textContent = d.updated;
-    board(); why(); filters(); fams();
+    board(); why(); filters(); fams(); $("open-cards").innerHTML = U.map(card).join("");
     if (location.hash.startsWith("#idea-")) open(location.hash.slice(6));
     else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }).catch((e) => { $("lede").textContent = "The results file could not be loaded."; console.error(e); });

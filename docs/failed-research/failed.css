@@ -66,6 +66,7 @@ button.sq:hover { transform: scale(1.14); }
 .filters { display: grid; gap: 8px; margin-bottom: 14px; }
 .chip b { font: 600 11px var(--mono); margin-left: 4px; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 button.idea { display: flex; flex-direction: column; gap: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; transition: border-color .15s; }
 button.idea:hover { border-color: var(--mk); }
 .idea .h { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
@@ -116,7 +117,7 @@ svg.ch text.v { fill: var(--text); }
 
 @media (max-width: 1080px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards, .cards.two { grid-template-columns: minmax(0, 1fr); }
   .top-inner { padding: 10px 12px; gap: 8px; } nav.jump { order: 3; width: 100%; } nav.jump a { padding: 6px 10px; }
   .sec-head { scroll-margin-top: 108px; }
   #board .row { grid-template-columns: 1fr auto; gap: 0 8px; padding: 7px 2px; } #board .row .trk { grid-column: 1 / -1; grid-row: 2; }
