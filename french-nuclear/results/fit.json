@@ -1,0 +1,79 @@
+{
+ "forecast_mw": [
+  {
+   "days_ahead": 1,
+   "n": 832,
+   "no change": 648,
+   "recent output": 639,
+   "+ heat and flow": 629,
+   "+ actual weather to D+3": 629,
+   "heat_gain_mw": 9.9,
+   "t": 1.19,
+   "hot_days": 202,
+   "hot_gain_mw": 41.2
+  },
+  {
+   "days_ahead": 2,
+   "n": 832,
+   "no change": 769,
+   "recent output": 724,
+   "+ heat and flow": 707,
+   "+ actual weather to D+3": 703,
+   "heat_gain_mw": 17.4,
+   "t": 1.64,
+   "hot_days": 202,
+   "hot_gain_mw": 34.0
+  },
+  {
+   "days_ahead": 3,
+   "n": 832,
+   "no change": 865,
+   "recent output": 780,
+   "+ heat and flow": 757,
+   "+ actual weather to D+3": 745,
+   "heat_gain_mw": 23.3,
+   "t": 1.94,
+   "hot_days": 202,
+   "hot_gain_mw": 44.2
+  },
+  {
+   "days_ahead": 5,
+   "n": 832,
+   "no change": 930,
+   "recent output": 841,
+   "+ heat and flow": 818,
+   "+ actual weather to D+3": 791,
+   "heat_gain_mw": 22.5,
+   "t": 1.78,
+   "hot_days": 202,
+   "hot_gain_mw": 67.4
+  }
+ ],
+ "prices": {
+  "tomorrow's within-day minus day-ahead, per GW predicted": {
+   "days": 108,
+   "gbp": -9.71,
+   "t": -0.83
+  },
+  "tomorrow's within-day minus day-ahead, per GW actual change": {
+   "days": 108,
+   "gbp": -1.03,
+   "t": -0.15
+  },
+  "day-ahead price move over 3 days, per GW predicted": {
+   "days": 108,
+   "gbp": 23.8,
+   "t": 1.26
+  },
+  "tomorrow's within-day minus day-ahead, per degree of heat": {
+   "days": 108,
+   "gbp": -0.05,
+   "t": -0.04
+  },
+  "buy when a cut of 0.3 GW or more is predicted": {
+   "days": 20,
+   "gbp": -7.25,
+   "t": -0.7
+  }
+ }
+}

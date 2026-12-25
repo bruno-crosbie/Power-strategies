@@ -1,0 +1,49 @@
+{
+ "unchanged": {
+  "pnl_gbp": 19733,
+  "pnl_stress_gbp": -4062,
+  "pnl_ex_top1pct_gbp": 20765,
+  "mwh_traded": 7932,
+  "gbp_per_mwh": 2.49,
+  "trades": 816,
+  "share_of_periods_traded": 0.051,
+  "hit_rate": 0.666,
+  "sharpe": 1.51,
+  "max_drawdown_gbp": -10309,
+  "worst_month_gbp": -4328,
+  "avg_month_gbp": 1794,
+  "positive_months": "6/11"
+ },
+ "+ solar error and forecast": {
+  "pnl_gbp": 77929,
+  "pnl_stress_gbp": 14564,
+  "pnl_ex_top1pct_gbp": 77671,
+  "mwh_traded": 21122,
+  "gbp_per_mwh": 3.69,
+  "trades": 1951,
+  "share_of_periods_traded": 0.122,
+  "hit_rate": 0.678,
+  "sharpe": 2.76,
+  "max_drawdown_gbp": -16869,
+  "worst_month_gbp": -2407,
+  "avg_month_gbp": 7084,
+  "positive_months": "9/11"
+ },
+ "gain": {
+  "gbp": 58196,
+  "t": 2.58,
+  "by_month": {
+   "2026-01": 1836.0,
+   "2026-02": -1653.0,
+   "2026-03": 2549.0,
+   "2026-04": 5798.0,
+   "2026-05": 9944.0,
+   "2026-06": 9427.0,
+   "2026-07": 8180.0,
+   "2026-08": 4845.0,
+   "2026-09": 6431.0,
+   "2026-10": 1409.0,
+   "2026-11": 9432.0
+  }
+ }
+}

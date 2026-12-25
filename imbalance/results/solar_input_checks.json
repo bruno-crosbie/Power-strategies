@@ -1,0 +1,50 @@
+{
+ "valid: chosen version": {
+  "pnl_gbp": 14972,
+  "after_extra_slippage_gbp": -7666,
+  "gain_gbp": 9871,
+  "t": 1.48
+ },
+ "valid: all solar data arrives 1 hour later": {
+  "pnl_gbp": 13104,
+  "after_extra_slippage_gbp": -9611,
+  "gain_gbp": 8003,
+  "t": 1.25
+ },
+ "valid: forecast and revision only (no output estimate)": {
+  "pnl_gbp": 10881,
+  "after_extra_slippage_gbp": -11935,
+  "gain_gbp": 5780,
+  "t": 0.9
+ },
+ "valid: yesterday's solar forecast instead": {
+  "pnl_gbp": 8581,
+  "after_extra_slippage_gbp": -7396,
+  "gain_gbp": 3480,
+  "t": 0.83
+ },
+ "test: chosen version": {
+  "pnl_gbp": 77929,
+  "after_extra_slippage_gbp": 14564,
+  "gain_gbp": 58196,
+  "t": 2.58
+ },
+ "test: all solar data arrives 1 hour later": {
+  "pnl_gbp": 69904,
+  "after_extra_slippage_gbp": 9475,
+  "gain_gbp": 50170,
+  "t": 2.39
+ },
+ "test: forecast and revision only (no output estimate)": {
+  "pnl_gbp": 69141,
+  "after_extra_slippage_gbp": 9124,
+  "gain_gbp": 49408,
+  "t": 2.43
+ },
+ "test: yesterday's solar forecast instead": {
+  "pnl_gbp": 51171,
+  "after_extra_slippage_gbp": 10094,
+  "gain_gbp": 31438,
+  "t": 2.61
+ }
+}

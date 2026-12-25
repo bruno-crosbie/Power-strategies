@@ -1,0 +1,50 @@
+[
+ {
+  "river": "river",
+  "inputs": "heat alone",
+  "without_heat": 784,
+  "with_heat": 815,
+  "gain_mw": -30.4,
+  "t": -1.51
+ },
+ {
+  "river": "river",
+  "inputs": "heat + recent level",
+  "without_heat": 917,
+  "with_heat": 931,
+  "gain_mw": -13.9,
+  "t": -0.7
+ },
+ {
+  "river": "rhone",
+  "inputs": "heat alone",
+  "without_heat": 651,
+  "with_heat": 664,
+  "gain_mw": -12.9,
+  "t": -0.89
+ },
+ {
+  "river": "rhone",
+  "inputs": "heat + recent level",
+  "without_heat": 790,
+  "with_heat": 788,
+  "gain_mw": 1.6,
+  "t": 0.12
+ },
+ {
+  "river": "garonne",
+  "inputs": "heat alone",
+  "without_heat": 216,
+  "with_heat": 224,
+  "gain_mw": -7.5,
+  "t": -3.87
+ },
+ {
+  "river": "garonne",
+  "inputs": "heat + recent level",
+  "without_heat": 214,
+  "with_heat": 225,
+  "gain_mw": -10.8,
+  "t": -3.63
+ }
+]
