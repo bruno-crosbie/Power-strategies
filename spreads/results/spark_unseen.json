@@ -1,0 +1,48 @@
+{
+ "G": {
+  "days": 337,
+  "start": "2025-06-24",
+  "end": "2026-12-17",
+  "gross": 143.1602,
+  "net": -3.8398,
+  "t": -0.018,
+  "double_cost": -150.8398,
+  "without_best_5": -402.5834,
+  "half_1": 78.1553,
+  "half_2": -81.9952,
+  "by_year": {
+   "2025": -64.9535,
+   "2026": 61.1136
+  },
+  "passed": false,
+  "version": "0% sell only",
+  "train_t": 0.713,
+  "contracts_or_mwh": 294,
+  "net_per_mwh": -0.01,
+  "by_hub_per_mwh": {
+   "Nepool MH DA LMP Peak": 0.7,
+   "SP15 EZ Gen DA LMP Peak": -0.79
+  }
+ },
+ "H": {
+  "days": 713,
+  "start": "2025-01-01",
+  "end": "2026-12-14",
+  "gross": 11450.25,
+  "net": 9229.25,
+  "t": 1.4233,
+  "double_cost": 7008.25,
+  "without_best_5": -491.285,
+  "half_1": 3796.96,
+  "half_2": 5432.29,
+  "by_year": {
+   "2025": 3796.96,
+   "2026": 5432.29
+  },
+  "passed": false,
+  "version": "GBP40 two-way",
+  "train_t": 1.863,
+  "contracts_or_mwh": 2221,
+  "net_per_mwh": 4.16
+ }
+}
