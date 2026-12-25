@@ -17,6 +17,10 @@ https://bruno-crosbie.github.io/Power-strategies/market-making/
 The GB power terminal quotes day-ahead, weekend and week-ahead power and weekly options, with new quotes every hour ([`market-making/v2/`](market-making/v2/)):
 https://bruno-crosbie.github.io/Power-strategies/terminal/
 
+## US gas storage forecast log
+The [`us-gas/`](us-gas/) folder forecasts the weekly change in US gas storage from weather, before each EIA report, and scores it
+afterwards. Page: https://bruno-crosbie.github.io/Power-strategies/us-gas.html
+
 ## Weather fade research
 The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas prices lean too hard on the
 weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:

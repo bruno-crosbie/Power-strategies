@@ -1,0 +1,2 @@
+week_ending,status,made_at_utc,hdd,cdd,forecast,half_width,five_year_average,actual,implied_flow,error,five_year_error,inside_range,scored_at_utc,note
+2026-12-25,open,2026-12-24T14:14Z,70.1,0.0,-98.3,24.9,-111.4,,,,,,,"Made before this log was set up, one day before the weather week was complete, with an earlier GFS correction. The log's own method gives -92."
