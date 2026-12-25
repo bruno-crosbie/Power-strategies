@@ -8,7 +8,7 @@ Idea: day-ahead power usually costs a little more than real-time power, because 
 - Inputs known when bids close: the 06:00 UTC weather forecast of the day before, load, wind and solar forecasts built from it, day-ahead prices to the day before delivery, and real-time prices and demand to two days before.
 - Model 1 forecasts the size of the usual gap between the two prices (sigma) without using the auction price.
 - Model 2 forecasts the gap for each possible auction price. It is constrained to rise with that price, so the rule can be sent as an ordinary limit offer.
-- Trade: offer 1 / max(sigma, 15) MW at the lowest price where the forecast gap exceeds the cost by $1/MWh. No buying. Hours are independent.
+- Trade: offer 1 / max(sigma, 15) MW at the lowest price where the forecast gap exceeds the cost by $0.50/MWh. (Corrected before scoring: the first draft said $1, but the version tested on seen prices used $0.50.) No buying. Hours are independent.
 - Stand aside for the day in a market when forecast heating need, cooling need or peak net demand is in the top 10% of all earlier days.
 - Training: LightGBM, pooled over markets, two seeds averaged, refitted at the start of each half-year on earlier data only (seven markets to June 2025, five after). First fit for this test uses data to 21 June 2025.
 - Cost: $0.50/MWh in ERCOT, MISO and CAISO and $1.00/MWh in ISO-NE. Each market has equal weight and each hub in a market has equal weight.
