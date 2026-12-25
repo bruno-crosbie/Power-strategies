@@ -22,3 +22,11 @@ A t between 2 and 3.2 is reported as a lead, not a pass. Every version compared 
 - Inputs must have been published before the order deadline, with a source for the time.
 - Offers must be sendable: a price-taking quantity or a price-quantity curve fixed before the auction. Sizing on the auction's own result is a leak.
 - Costs use published market charges, with a source.
+
+## Combined book (written after the individual scores, before the book was computed)
+Every strategy scored is included, so no winner is picked. Desks: New York, MISO, New England, GB and California.
+- Within a desk, each strategy is scaled to the same daily (monthly for auctions) profit volatility, measured on the last two search years, then averaged.
+- Desks are scaled to equal monthly volatility on the same years and added. The scale is fixed for the locked period.
+- MISO uses live nodes only, because orders at dead nodes cannot fill. GB joins in January 2026, when its locked period starts.
+- Costs are as scored. Own price impact is excluded and is reported separately.
+- The book is a description of what was found, not a new test. It has no pass mark.
