@@ -39,6 +39,14 @@ https://bruno-crosbie.github.io/Power-strategies/remit.html
 The [`solar-check/`](solar-check/) folder tests whether satellite sunlight by 11:00 improves on NESO's afternoon solar forecast.
 It did not on 2025, so no strategy was built from it.
 
+## Solar input to the imbalance model (study)
+Adding NESO's solar forecast and Sheffield Solar's output estimate raised 2026 paper profit in the backtest. It is not in the live
+model. Write-up: [`imbalance/SOLAR_INPUT.md`](imbalance/SOLAR_INPUT.md)
+
+## French nuclear and river heat (cut)
+The [`french-nuclear/`](french-nuclear/) folder tests whether river heat predicts French nuclear cuts and moves GB prices. The forecast
+failed on 2023 and 2024, so no strategy was built from it.
+
 ## How a trade works
 Each trade is 1 MW for one half-hour settlement period, entered at the Elexon market index price (MID) and settled at the
 system imbalance price (SIP): P&L = position × (SIP − MID) × 0.5 MWh, less an assumed £2/MWh cost. Decisions use only data
