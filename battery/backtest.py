@@ -90,6 +90,19 @@ def _drift(u, eta):
     return full @ C.MENU.T
 
 
+def choose(pick, price, q, blk, drift, cost, b: Battery, lam, s):
+    """Basket per block, read from the plan while following the state of charge forward."""
+    mt = (C.M_LOW, C.M_HIGH, *C.bounds(b.P, b.E, b.eta))
+    sel = np.zeros(6, np.int64)
+    for k in range(6):
+        sel[k] = pick[k, min(int(round(s / b.E * (C.NS - 1))), C.NS - 1)]
+        tmp = sel.copy()
+        tmp[k + 1:] = sel[k]
+        _, soc = C.follow(price, q, blk, 6, tmp, drift, cost, b.P, b.E, b.eta, b.wear, lam, *mt, s)
+        s = soc[np.where(blk == k)[0][-1] + 1]
+    return sel
+
+
 def day_plan(D, b: Battery, pol: Policy, s0: float, s_am: float, s_pm: float):
     """Run the three decision stages for one delivery day. Returns a dict of half-hourly results."""
     days, daily, cube, carry, acc = inputs()
@@ -127,15 +140,7 @@ def day_plan(D, b: Battery, pol: Policy, s0: float, s_am: float, s_pm: float):
     # stage 1: day-ahead
     pda = {"model": g.da_fc.values, "yesterday": g.da_l1.values, "perfect": da}.get(pol.da, g.da_fc.values)
     lam = float(np.sort(pda)[:8].mean())
-    def path(pick, price, q, cost, s):
-        sel = np.zeros(nb, np.int64)
-        for k in range(nb):                                  # follow the plan forward block by block
-            sel[k] = pick[k, min(int(round(s / b.E * (C.NS - 1))), C.NS - 1)]
-            tmp = sel.copy()
-            tmp[k + 1:] = sel[k]
-            _, soc = C.follow(price, q, blk, nb, tmp, dr_exp, cost, *par, lam, *mt, s)
-            s = soc[np.where(blk == k)[0][-1] + 1]
-        return sel
+    path = lambda pick, price, q, cost, s: choose(pick, price, q, blk, dr_exp, cost, b, lam, s)
     if pol.da in ("none", "fixed"):
         q = z.copy()
         if pol.da == "fixed":                                # charge 02:00-04:30, discharge 17:00-19:00 UK time

@@ -75,12 +75,11 @@ DA_X = ["resid", "wind_fc", "demand_fc", "resid_dm", "resid_dev", "wind_fc_dm", 
         "da_l1", "da_l2", "da_l7", "resid_l1", "resid_l7", "da_m7", "dm_l1", "dm_m7", "resid_m7", "gas", "h", "dow", "month"]
 
 
-def months(df, first=FIRST):
-    last = df.day.max()
-    return pd.date_range(first, last, freq="MS")
+def months(df, first=None):
+    return pd.date_range(first or FIRST, df.day.max(), freq="MS")
 
 
-def day_ahead(df) -> pd.DataFrame:
+def day_ahead(df, first=None) -> pd.DataFrame:
     """Target is the price relative to the trailing 7-day mean level, so that a gas-driven change of level carries over.
     Average of gradient-boosted trees and a ridge regression per hour of day."""
     x = df.dropna(subset=["resid", "dm_m7", "da_l1", "da_m7"]).copy()
@@ -106,7 +105,7 @@ def day_ahead(df) -> pd.DataFrame:
         te["da_fc"] = te.dm_m7 + .5 * te.gb + .5 * te.ri
         te["da_gb"], te["da_ri"] = te.dm_m7 + te.gb, te.dm_m7 + te.ri
         return te[["t", "day", "h", "da", "da_fc", "da_gb", "da_ri", "da_l1", "da_l7", "da_m7"]]
-    return pd.concat(Parallel(4)(delayed(one)(m) for m in months(x)))
+    return pd.concat(Parallel(4)(delayed(one)(m) for m in months(x, first)))
 
 
 ID_X = ["shape", "dev", "conv", "const"]
@@ -171,7 +170,7 @@ def eac_blocks() -> pd.DataFrame:
 AN_X = ["l1", "l2", "l7", "m7", "m28", "blk", "dow", "month", "da_b", "da_hi", "da_lo", "da_dm", "wind_b", "resid_b", "sp_day"]
 
 
-def ancillary(df, pred_da) -> pd.DataFrame:
+def ancillary(df, pred_da, first=None) -> pd.DataFrame:
     b = eac_blocks()
     hr = df[["t", "day", "h", "da", "wind_fc", "resid"]].merge(pred_da[["t", "da_fc"]], on="t", how="left")
     hr["blk"] = ((hr.h + 1) % 24) // 4
@@ -201,7 +200,7 @@ def ancillary(df, pred_da) -> pd.DataFrame:
             z = x.merge(feats[tag], on=["day", "blk"], how="left")
             z["y"] = z.price - z.m7
             z["fc"] = np.nan
-            for m in months(z):
+            for m in months(z, first):
                 tr = z[(z.day < m) & z.y.notna() & z.da_b.notna()]
                 k = (z.day >= m) & (z.day < m + pd.offsets.MonthBegin(1))
                 if not k.any():
@@ -213,7 +212,7 @@ def ancillary(df, pred_da) -> pd.DataFrame:
                 q = tr.y.quantile([.01, .99])
                 gb = LGBMRegressor(objective="l2", **{**LGB, "n_estimators": 150, "min_child_samples": 30}).fit(tr[AN_X], tr.y.clip(*q), sample_weight=w)
                 z.loc[k, "fc"] = z.loc[k, "m7"] + gb.predict(z.loc[k, AN_X])
-            z = z[z.day >= FIRST]
+            z = z[z.day >= (first or FIRST)]
             out.append(z[["product", "day", "blk", "price", "fc", "l1", "m7"]].assign(stage=tag))
         return pd.concat(out)
     return pd.concat(Parallel(4)(delayed(one)(p) for p in PRODUCTS))
@@ -238,18 +237,21 @@ def scores(da, idp, an):
     return s
 
 
-def run():
+def run(first=None):
+    """first: refit only from this month (daily run); the published scores are then left unchanged."""
     df = hourly()
-    da = day_ahead(df)
+    da = day_ahead(df, first)
     idp = intraday(df)
     if (DATA / "pred_an.parquet").exists() and "--keep-ancillary" in sys.argv:
         an = pd.read_parquet(DATA / "pred_an.parquet")
     else:
-        an = ancillary(df, da)
+        an = ancillary(df, da, first)
     da.to_parquet(DATA / "pred_da.parquet", index=False)
     idp.to_parquet(DATA / "pred_id.parquet", index=False)
     an.to_parquet(DATA / "pred_an.parquet", index=False)
     (DATA / "carry.json").write_text(json.dumps(carry(idp)))
+    if first:
+        return None
     s = scores(da, idp, an)
     (RES / "forecast_scores.json").write_text(json.dumps(s, indent=1))
     return s
