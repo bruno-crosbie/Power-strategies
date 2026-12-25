@@ -72,6 +72,8 @@ def neighbour(D, anchor='rt', win=60, band=.1, side='both', cost=1.):
     s = (W['da'] > fair + b).astype(float) - (W['da'] < fair - b).astype(float)
     if side == 'sell':
         s = s.clip(lower=0)
+    if side == 'always':  # benchmark: sell every hour the rule could have traded
+        s = W['da'].notna().astype(float)
     s = s.where(fair.notna() & W['late'].eq(False), 0)
     p = s * (W['da'] - W['rt']) - s.abs() * cost
     k = W['da'].notna().any(axis=1)
