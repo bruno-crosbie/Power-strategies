@@ -1,0 +1,263 @@
+{
+ "versions": {
+  "1|limit 10": {
+   "days": 322,
+   "net_eur": -21511.2,
+   "volume": 1890.0,
+   "net_per_unit": -11.382,
+   "t": -1.97
+  },
+  "1|limit 0": {
+   "days": 223,
+   "net_eur": -23303.4,
+   "volume": 1109.0,
+   "net_per_unit": -21.013,
+   "t": -2.53
+  },
+  "1|limit -10": {
+   "days": 104,
+   "net_eur": -12607.2,
+   "volume": 409.0,
+   "net_per_unit": -30.824,
+   "t": -1.96
+  },
+  "1|limit -30": {
+   "days": 58,
+   "net_eur": -4973.9,
+   "volume": 194.0,
+   "net_per_unit": -25.639,
+   "t": -0.97
+  },
+  "2|X 5 buy": {
+   "days": 1360,
+   "net_eur": -81613.3,
+   "volume": 16724.2,
+   "net_per_unit": -4.88,
+   "t": -3.2
+  },
+  "2|X 5 sell": {
+   "days": 976,
+   "net_eur": 3433.7,
+   "volume": 6197.0,
+   "net_per_unit": 0.554,
+   "t": 0.19
+  },
+  "2|X 5 both": {
+   "days": 1451,
+   "net_eur": -78179.6,
+   "volume": 22921.2,
+   "net_per_unit": -3.411,
+   "t": -2.82
+  },
+  "2|X 10 buy": {
+   "days": 1224,
+   "net_eur": -35063.0,
+   "volume": 12747.2,
+   "net_per_unit": -2.751,
+   "t": -1.66
+  },
+  "2|X 10 sell": {
+   "days": 696,
+   "net_eur": 8877.3,
+   "volume": 3734.0,
+   "net_per_unit": 2.377,
+   "t": 0.55
+  },
+  "2|X 10 both": {
+   "days": 1348,
+   "net_eur": -26185.7,
+   "volume": 16481.2,
+   "net_per_unit": -1.589,
+   "t": -1.07
+  },
+  "2|X 20 buy": {
+   "days": 936,
+   "net_eur": 7667.1,
+   "volume": 8272.8,
+   "net_per_unit": 0.927,
+   "t": 0.45
+  },
+  "2|X 20 sell": {
+   "days": 379,
+   "net_eur": 10341.1,
+   "volume": 1870.0,
+   "net_per_unit": 5.53,
+   "t": 0.76
+  },
+  "2|X 20 both": {
+   "days": 1082,
+   "net_eur": 18008.1,
+   "volume": 10142.8,
+   "net_per_unit": 1.775,
+   "t": 0.87
+  },
+  "2|X 40 buy": {
+   "days": 562,
+   "net_eur": 18819.0,
+   "volume": 4123.8,
+   "net_per_unit": 4.564,
+   "t": 1.69
+  },
+  "2|X 40 sell": {
+   "days": 187,
+   "net_eur": 12925.6,
+   "volume": 746.0,
+   "net_per_unit": 17.326,
+   "t": 1.33
+  },
+  "2|X 40 both": {
+   "days": 693,
+   "net_eur": 31744.6,
+   "volume": 4869.8,
+   "net_per_unit": 6.519,
+   "t": 2.28
+  },
+  "4|quantile 0.7 18-21h": {
+   "days": 530,
+   "net_eur": -7869.3,
+   "volume": 1590.0,
+   "net_per_unit": -4.949,
+   "t": -1.36
+  },
+  "4|quantile 0.7 19-23h": {
+   "days": 530,
+   "net_eur": -7010.0,
+   "volume": 2120.0,
+   "net_per_unit": -3.307,
+   "t": -1.17
+  },
+  "4|quantile 0.85 18-21h": {
+   "days": 293,
+   "net_eur": 3124.3,
+   "volume": 879.0,
+   "net_per_unit": 3.554,
+   "t": 0.62
+  },
+  "4|quantile 0.85 19-23h": {
+   "days": 293,
+   "net_eur": 2867.6,
+   "volume": 1172.0,
+   "net_per_unit": 2.447,
+   "t": 0.56
+  },
+  "4|quantile 0.95 18-21h": {
+   "days": 118,
+   "net_eur": 2081.7,
+   "volume": 354.0,
+   "net_per_unit": 5.881,
+   "t": 0.76
+  },
+  "4|quantile 0.95 19-23h": {
+   "days": 118,
+   "net_eur": 1831.8,
+   "volume": 472.0,
+   "net_per_unit": 3.881,
+   "t": 0.64
+  },
+  "5|X 2 1d": {
+   "days": 1360,
+   "net_eur": -241307.3,
+   "volume": 14971.0,
+   "net_per_unit": -16.118,
+   "t": -7.26
+  },
+  "5|X 10 1d": {
+   "days": 1119,
+   "net_eur": -136446.5,
+   "volume": 8519.0,
+   "net_per_unit": -16.017,
+   "t": -5.21
+  },
+  "5|X 25 1d": {
+   "days": 766,
+   "net_eur": -69397.0,
+   "volume": 4743.0,
+   "net_per_unit": -14.631,
+   "t": -3.42
+  },
+  "5|X 2 3d": {
+   "days": 1421,
+   "net_eur": -311994.5,
+   "volume": 20446.0,
+   "net_per_unit": -15.259,
+   "t": -8.46
+  },
+  "5|X 10 3d": {
+   "days": 1144,
+   "net_eur": -172390.8,
+   "volume": 9937.0,
+   "net_per_unit": -17.348,
+   "t": -6.25
+  },
+  "5|X 25 3d": {
+   "days": 634,
+   "net_eur": -75054.6,
+   "volume": 4298.0,
+   "net_per_unit": -17.463,
+   "t": -4.0
+  },
+  "3|k 2.0 q 0.5 hold 1d": {
+   "days": 890,
+   "net_eur": 307.2,
+   "volume": 775.0,
+   "net_per_unit": 0.396,
+   "t": 2.2
+  },
+  "3|k 2.0 q 0.5 hold 5d": {
+   "days": 1154,
+   "net_eur": 92.7,
+   "volume": 734.4,
+   "net_per_unit": 0.126,
+   "t": 0.77
+  },
+  "3|k 2.0 q 1.0 hold 1d": {
+   "days": 509,
+   "net_eur": 110.2,
+   "volume": 434.0,
+   "net_per_unit": 0.254,
+   "t": 1.25
+  },
+  "3|k 2.0 q 1.0 hold 5d": {
+   "days": 747,
+   "net_eur": 33.9,
+   "volume": 422.2,
+   "net_per_unit": 0.08,
+   "t": 0.44
+  },
+  "3|k 2.5 q 0.5 hold 1d": {
+   "days": 930,
+   "net_eur": 326.1,
+   "volume": 826.0,
+   "net_per_unit": 0.395,
+   "t": 2.03
+  },
+  "3|k 2.5 q 0.5 hold 5d": {
+   "days": 1180,
+   "net_eur": 51.7,
+   "volume": 783.2,
+   "net_per_unit": 0.066,
+   "t": 0.52
+  },
+  "3|k 2.5 q 1.0 hold 1d": {
+   "days": 518,
+   "net_eur": 53.2,
+   "volume": 438.0,
+   "net_per_unit": 0.122,
+   "t": 0.62
+  },
+  "3|k 2.5 q 1.0 hold 5d": {
+   "days": 767,
+   "net_eur": -21.2,
+   "volume": 429.0,
+   "net_per_unit": -0.049,
+   "t": -0.3
+  }
+ },
+ "chosen": {
+  "1": "1|limit -30",
+  "2": "2|X 40 both",
+  "3": "3|k 2.0 q 0.5 hold 1d",
+  "4": "4|quantile 0.95 18-21h",
+  "5": "5|X 25 1d"
+ }
+}
