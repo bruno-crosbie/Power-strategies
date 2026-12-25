@@ -34,6 +34,11 @@ The spark spread is the power price minus the cost of the gas needed to make it.
 - Versions: threshold £10, £20 or £40/MWh; two-way or buy only. Cost £1/MWh.
 - Training: January 2022 to December 2024. Unseen: January 2025 to December 2026.
 
+## Changes made after the first training runs, before any unseen score
+1. **Price data.** The first training runs used snapped prices from the pysystemtrade files. Two faults were found: the crude series rolled only twice a year before 2015, and from about 2009 (petrol) and 2012 (diesel) prices were not taken at the settlement time, so product and crude moves were out of step. All crack prices were rebuilt from EIA's NYMEX settlement prices for contracts 1 to 4. The pysystemtrade file is kept only to fill petrol before October 2005 and diesel gaps before 2008. The unseen period uses EIA prices alone and ends 5 April 2024.
+2. **Contract held.** Delivery two calendar months ahead for all three legs, rolled at the first close of each month.
+3. **Rule I added: always long the 3-2-1 crack.** One version. The training data showed that holding the crack paid, so it is scored as a rule and used as the benchmark for the others.
+
 ## Pass marks on unseen data (all needed)
 1. t-statistic after costs of at least 2.0 (Newey-West, 10 lags, daily profit).
 2. Profitable with costs doubled.
@@ -41,7 +46,7 @@ The spark spread is the power price minus the cost of the gas needed to make it.
 4. Profitable in both halves.
 5. Training t-statistic above zero.
 
-Eight rules are scored, so luck alone gives a best t-statistic of about 2.5 one time in twenty. A pass between 2.0 and 2.5 is reported as promising, not proven.
+Nine rules are scored, so luck alone gives a best t-statistic of about 2.5 one time in twenty. A pass between 2.0 and 2.5 is reported as promising, not proven.
 
 ## Not a test: value of a gas plant
 A GB gas plant is a strip of options on the clean spark spread. Its 2022 to 2026 day-ahead income, and the extra from re-deciding against the intraday price, are measured with the same costs. This is income from owning or renting plant, not a trading edge.
