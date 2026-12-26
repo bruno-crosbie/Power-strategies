@@ -1,0 +1,58 @@
+name: Weather engine
+
+on:
+  schedule:
+    - cron: "52 6 * * *"     # US ensemble is out: the forecast before the 09:50 UK day-ahead auction
+    - cron: "37 7 * * *"
+    - cron: "12 8 * * *"     # second and third attempts, because scheduled jobs can start late
+    - cron: "57 8 * * *"     # ECMWF ensemble is out: the noon forecast
+    - cron: "27 11 * * *"
+    - cron: "27 14 * * *"    # within-day corrections
+    - cron: "27 17 * * *"
+    - cron: "27 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120        # the first run downloads 600 days of forecasts, later runs only the newest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: weather-engine/requirements.txt
+
+      - run: pip install -r weather-engine/requirements.txt
+
+      - id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore downloaded forecasts
+        uses: actions/cache@v4      # saved once a day, so that it does not push out the caches of the other jobs
+        with:
+          path: weather-engine/data
+          key: weather-${{ steps.day.outputs.day }}
+          restore-keys: weather-
+
+      - name: Refit and forecast
+        working-directory: weather-engine
+        run: python live.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/weather/data/latest.json weather-engine/results/live
+          git diff --cached --quiet && exit 0
+          git commit -m "Weather engine $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

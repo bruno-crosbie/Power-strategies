@@ -1,0 +1,10 @@
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+pyarrow==27.0.0
+requests==2.34.2
+icechunk==2.6.0
+zarr==3.5.0
+xarray==2026.12.0

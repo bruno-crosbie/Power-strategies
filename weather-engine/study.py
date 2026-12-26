@@ -163,4 +163,5 @@ def _now_score(x, t, a, b):
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
-    main(sys.argv[1] if len(sys.argv) > 1 else "2024-12-31")
+    import study                                                                 # so that saved objects belong to `study`, not to __main__
+    study.main(sys.argv[1] if len(sys.argv) > 1 else "2024-12-31")

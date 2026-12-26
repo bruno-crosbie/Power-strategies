@@ -115,6 +115,24 @@ def _curtailed(t0):
     return pd.DataFrame({"t": v.index, "v": v.values})
 
 
+def _stack(t0):
+    """The same from the live settlement stack, about 15 minutes after each half-hour. It equals the NESO file, which arrives a day later."""
+    t0 = max(t0, pd.Timestamp.now(tz="UTC").floor("D") - 2 * D)
+    u = pd.DataFrame(get(f"{ELEXON}/reference/bmunits/all").json())
+    ids = set(u[u.fuelType == "WIND"].elexonBmUnit)
+
+    def one(t):
+        loc = t.tz_convert(UK)
+        sp = int((t - loc.normalize().tz_convert("UTC")) / pd.Timedelta(minutes=30)) + 1
+        try:
+            rows = get(f"{ELEXON}/balancing/settlement/stack/all/bid/{loc:%F}/{sp}", retries=2).json()["data"]
+        except RuntimeError:
+            rows = []
+        return (t, -2 * sum(r["volume"] for r in rows if r["id"] in ids)) if rows else None                  # MWh per half-hour to MW
+    got = [x for x in _pmap(one, pd.date_range(t0, pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=30), freq="30min")) if x]
+    return pd.DataFrame(got, columns=["t", "v"]).assign(t=lambda d: _utc(d.t))
+
+
 def _capacity(t0):
     r = {x["name"]: x["id"] for x in _package("day-ahead-wind-forecast")}
     df = pd.concat([pd.read_csv(io.StringIO(get(f"{NESO}/datastore/dump/{r[k]}").text)) for k in ("Historic Day Ahead Wind Forecasts", "Day Ahead Wind Forecast")])
@@ -175,7 +193,7 @@ TABLES = {"wind": (["t"], _elexon("FUELHH", "generation", 7, "settlement", {"fue
           "windfor": (["issued", "t"], _elexon("WINDFOR", "generation", 1, PUB)),
           "ndf": (["issued", "t"], _elexon("NDF", "demand", 1, PUB, {"boundary": "N"})),
           "mid": (["t"], _elexon("MID", "price", 7, FT, {"dataProviders": "APXMIDP"})),
-          "system": (["t"], _system), "curtailed": (["t"], _curtailed), "capacity": (["t"], _capacity),
+          "system": (["t"], _system), "curtailed": (["t"], _curtailed), "stack": (["t"], _stack), "capacity": (["t"], _capacity),
           "solar": (["t"], _solar_out), "solarfc": (["issued", "t"], _solar_fc), "da": (["t"], _day_ahead)}
 
 
@@ -204,6 +222,8 @@ def assemble():
     hh["curtailed"] = load("curtailed").set_index("t").v.reindex(hh.index)
     last = load("curtailed").t.max()
     hh.loc[hh.index <= last, "curtailed"] = hh.curtailed.fillna(0)
+    if (POW / "stack.parquet").exists():
+        hh["curtailed"] = hh.curtailed.fillna(load("stack").set_index("t").v)
     hh["wind"] = hh.metered + hh.curtailed                                  # what the farms could have delivered
     hh["demand"] = load("demand").set_index("t").v
     s = load("solar").set_index("t")

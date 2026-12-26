@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Weather Engine</title>
+<meta name="description" content="Corrected forecasts of GB wind, solar, demand and residual demand with calibrated ranges and a confidence score, refitted every day and tested on 2025 and 2026.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="weather.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23338ced%22/%3E%3Cpath d=%22M3 6h6a2 2 0 1 0-2-2M3 9h8a2 2 0 1 1-2 2%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221.4%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Weather Engine <small>· public data</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">Forecast</button>
+    <button data-tab="record">Track record</button>
+    <button data-tab="wrong">When it goes wrong</button>
+    <button data-tab="replay">Replay a day</button>
+    <button data-tab="trading">Trading use</button>
+    <button data-tab="how">How it works</button>
+    <button data-tab="method">Method</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock" hidden><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <h1>Weather forecast for power, with confidence</h1>
+  <p class="lede" id="fc-lede"></p>
+  <div class="flow-bar"><div class="seg" id="fc-target"><button data-v="residual" class="on">Residual demand</button><button data-v="wind">Wind</button><button data-v="solar">Solar</button><button data-v="demand">Demand</button></div></div>
+  <div class="kpis" id="fc-kpis"></div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-h"><span class="t" id="fc-title"></span><span class="s">UK time</span></div>
+    <div class="chart tall"><canvas id="fc-chart"></canvas></div>
+    <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Engine</span><span><i class="ln" style="background:var(--s2)"></i>Operator forecast</span><span><i class="ln" style="background:var(--text)"></i>Outturn</span><span><i style="background:color-mix(in srgb,var(--s1) 22%,transparent)"></i>80% range</span><span><i style="background:color-mix(in srgb,var(--s1) 45%,transparent)"></i>50% range</span></div>
+    <div class="card-h" style="margin-top:14px"><span class="t">Confidence, 0 to 100</span><span class="s">100 = smallest expected miss of the last year</span></div>
+    <div class="chart mini"><canvas id="fc-conf"></canvas></div>
+  </div>
+  <div class="grid g-map" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Wind by area</span><span class="s" id="mp-time"></span></div>
+      <div class="map-wrap"><canvas id="mp"></canvas><div class="plot-tip" id="mp-tip"></div></div>
+      <div class="flow-bar"><button class="btn small" id="mp-play">▶ Play</button><input type="range" id="mp-t" min="0" max="47" value="0" aria-label="Hour"></div>
+      <p class="note">Circle area is the weight the engine gives the site now. Fill is expected output as a share of full output. A dashed ring marks a wide ECMWF ensemble spread.</p></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><div class="card-h"><span class="t">Hours when the operator forecast is most likely to be wrong</span></div><div class="scroll"><table class="t" id="fc-flags"></table></div></div>
+      <div class="card"><div class="card-h"><span class="t">Wind, next days, MW</span><span class="s">median and 80% range from the two ensembles</span></div><div class="chart short"><canvas id="fc-week"></canvas></div></div>
+      <div class="card"><div class="card-h"><span class="t">Last 30 days</span><span class="s">mean absolute miss, MW, forecasts from noon the day before</span></div><div class="scroll"><table class="t" id="fc-recent"></table></div><div class="scroll" id="fc-live"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-record">
+  <h1>Track record</h1><p class="lede" id="rc-lede"></p>
+  <div class="scroll card"><table class="t" id="rc-table"></table></div>
+  <div class="sec-head"><span class="step">1</span><h2>Miss by month</h2></div>
+  <p class="sec-sub">Mean absolute miss per month, MW. Forecasts made at noon the day before. Settings were fixed on data to December 2024; everything to the right of the line is unseen.</p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="rc-target"><button data-v="wind" class="on">Wind</button><button data-v="solar">Solar</button><button data-v="demand">Demand</button><button data-v="residual">Residual demand</button></div></div>
+    <div class="chart"><canvas id="rc-month"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Engine</span><span><i class="ln" style="background:var(--s2)"></i>Operator forecast</span></div></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Miss by hours ahead, wind</span><span class="s">MW, 2025 and 2026</span></div><div class="chart"><canvas id="rc-lead"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Engine</span><span><i class="ln" style="background:var(--s2)"></i>Operator, newest at the time</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Miss by days ahead, wind</span><span class="s">MW, 2025 and 2026, engine</span></div><div class="chart"><canvas id="rc-days"></canvas></div></div>
+  </div>
+  <div class="sec-head"><span class="step">2</span><h2>Does the confidence score hold</h2></div>
+  <p class="sec-sub">Hours of 2025 and 2026 sorted by the confidence stated in advance. A useful score gives a small miss on the left and a large miss on the right.</p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t" id="rc-cf-t">Miss by confidence</span><span class="s">MW</span></div><div class="chart"><canvas id="rc-conf"></canvas></div><div class="legend"><span><i style="background:var(--s1)"></i>Engine</span><span><i style="background:var(--s2)"></i>Operator forecast</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Stated against actual share</span><span class="s">2025 and 2026</span></div><div class="chart"><canvas id="rc-cal"></canvas></div><p class="note">The line shows how often outturn fell below each quantile. On the dashed line the stated chances are exact.</p></div>
+  </div>
+  <div class="sec-head"><span class="step">3</span><h2>Value of updating</h2></div>
+  <p class="sec-sub" id="rc-stop-s"></p>
+  <div class="card scroll"><table class="t" id="rc-stop"></table></div>
+</section>
+
+<section class="tab" id="tab-wrong">
+  <h1>When the forecast goes wrong</h1><p class="lede" id="wr-lede"></p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="wr-v"><button data-v="miss" class="on">Operator miss</button><button data-v="bias">Operator bias</button><button data-v="engine">Engine miss</button></div></div>
+    <div class="scroll"><table class="heat" id="wr-map"></table></div><p class="note" id="wr-note"></p></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Warning signs</span><span class="s">operator wind miss, MW, when each sign is low and high</span></div><div class="scroll"><table class="t" id="wr-signs"></table></div><p class="note">Low and high are the lowest and highest fifth of hours, 2022 to 2026. All signs are known at noon the day before.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Operator miss by month of year</span><span class="s">MW</span></div><div class="chart"><canvas id="wr-season"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Wind</span><span><i class="ln" style="background:var(--s4)"></i>Solar</span><span><i class="ln" style="background:var(--s3)"></i>Demand</span></div></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-replay">
+  <h1>Replay a day</h1><p class="lede">Any day of the unseen test, 1 January 2025 to 24 December 2026, as it was forecast at noon the day before.</p>
+  <div class="card"><div class="flow-bar"><div style="width:160px"><input type="date" id="rp-day" aria-label="Delivery day"></div><button class="btn small" id="rp-prev">‹</button><button class="btn small" id="rp-next">›</button><button class="btn small" id="rp-best">Largest gain on the operator</button><button class="btn small" id="rp-worst">Largest engine miss</button><button class="btn small" id="rp-rand">Random</button>
+    <div class="seg" id="rp-target"><button data-v="wind" class="on">Wind</button><button data-v="residual">Residual demand</button><button data-v="solar">Solar</button><button data-v="demand">Demand</button></div></div>
+    <div class="chart tall"><canvas id="rp-chart"></canvas></div>
+    <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Engine</span><span><i class="ln" style="background:var(--s2)"></i>Operator forecast</span><span><i class="ln" style="background:var(--text)"></i>Outturn</span><span><i style="background:color-mix(in srgb,var(--s1) 22%,transparent)"></i>80% range</span></div></div>
+  <div class="kpis" id="rp-kpis" style="margin-top:14px"></div>
+</section>
+
+<section class="tab" id="tab-trading">
+  <h1>Use in the power models</h1><p class="lede" id="tr-lede"></p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Price after a forecast miss</span><span class="s">£/MWh, 2022 to 2026</span></div><div class="chart"><canvas id="tr-gap"></canvas></div><p class="note" id="tr-gap-n"></p></div>
+    <div class="card"><div class="card-h"><span class="t">Price swing by confidence</span><span class="s">mean gap between market index and day-ahead price, £/MWh, 2025 and 2026</span></div><div class="chart"><canvas id="tr-conf"></canvas></div></div>
+  </div>
+  <div class="sec-head"><span class="step">1</span><h2>Tests on the models</h2></div>
+  <div class="card scroll"><table class="t" id="tr-table"></table></div>
+  <div class="sec-head"><span class="step">2</span><h2>Reading it from another model</h2></div>
+  <div class="card"><pre class="code">from engine import history, latest
+
+past = history("noon")          # forecasts as they would have been made, 2021 on: columns such as
+                                # wind_op, wind_p, wind_miss, wind_conf, wind_q10, residual_p
+now  = latest()                 # the live forecast, one row per hour and target
+
+expected_miss = now.xs("residual")["op"] - now.xs("residual")["p"]   # MW the operator is expected to be too high
+size = 50 * (now.xs("residual")["conf"] / 100).clip(.3, 1)           # smaller positions when confidence is low</pre>
+  <p class="note">Files: <span class="mono">weather-engine/results/history_auction.parquet</span> (09:00 inputs, before the auction), <span class="mono">history_noon.parquet</span> (12:00 inputs), <span class="mono">history_2h.parquet</span> (2 hours ahead) and <span class="mono">docs/weather/data/latest.json</span>.</p></div>
+</section>
+
+<section class="tab" id="tab-how">
+  <h1>How it works</h1><p class="lede">One real day at a time, as seen at noon the day before.</p>
+  <div class="card">
+    <div class="flow-bar"><div class="btns"><button class="btn primary" id="hw-play">❚❚ Pause</button><button class="btn" id="hw-prev">‹ Step</button><button class="btn" id="hw-next">Step ›</button><button class="btn" id="hw-day">Next day</button></div><span class="flow-clock mono" id="hw-clock"></span></div>
+    <ol class="steps" id="hw-steps"></ol>
+    <div class="grid g-main-side"><div class="chart tall"><canvas id="hw-chart"></canvas></div><div id="hw-side"></div></div>
+  </div>
+  <div class="sec-head"><span class="step">1</span><h2>Weights through time</h2></div>
+  <p class="sec-sub">Share of each forecast in the blend, refitted daily on past misses. ECMWF's AI model had no usable wind before 2025. It was given weight only once its record had been seen.</p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="hw-w"><button data-v="wind" class="on">Wind</button><button data-v="solar">Solar</button></div></div><div class="chart"><canvas id="hw-weights"></canvas></div><div class="legend" id="hw-wl"></div></div>
+</section>
+
+<section class="tab" id="tab-method"><div class="prose" id="method"></div></section>
+</main>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

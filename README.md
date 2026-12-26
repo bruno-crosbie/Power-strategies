@@ -17,6 +17,10 @@ https://bruno-crosbie.github.io/Power-strategies/market-making/
 The GB power terminal quotes day-ahead, weekend and week-ahead power and weekly options, with new quotes every hour ([`market-making/v2/`](market-making/v2/)):
 https://bruno-crosbie.github.io/Power-strategies/terminal/
 
+## GB weather engine
+The [`weather-engine/`](weather-engine/) folder corrects GB wind, solar and demand forecasts daily, and gives each hour a range and a confidence
+score that other models can read. Page: https://bruno-crosbie.github.io/Power-strategies/weather/
+
 ## GB battery optimiser
 The [`battery/`](battery/) folder forecasts prices and schedules a battery across the day-ahead, intraday, ancillary and balancing
 markets, compares 27 locations and checks the result against real batteries. Page: https://bruno-crosbie.github.io/Power-strategies/battery/

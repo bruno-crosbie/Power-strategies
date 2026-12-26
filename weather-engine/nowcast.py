@@ -17,7 +17,7 @@ H = pd.Timedelta(hours=1)
 
 def series(o, key, idx, ok):
     """A day x slot array as an hourly series, local-day hours only."""
-    x = o[key] if isinstance(o, dict) else o
+    x = o[key] if key else o
     return pd.Series(np.asarray(x)[ok], index=idx[ok.ravel()]).groupby(level=0).last()
 
 
