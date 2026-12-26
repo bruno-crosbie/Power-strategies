@@ -1,0 +1,36 @@
+family,date,where,sign,event,checked,source
+A,2021-09-30,France,-1,Tariff shield: gas prices frozen and electricity rise capped at 4%,yes,https://selectra.info/energie/guides/comprendre/bouclier-tarifaire
+A,2022-02-03,UK,1,GBP 200 bill loan and GBP 150 council tax rebate,yes,https://www.nea.org.uk/about-us/energy-crisis/energy-crisis-timeline/
+A,2022-03-24,Germany,-1,Second relief package,no,
+A,2022-05-26,UK,1,GBP 400 bill grant and targeted payments,yes,https://www.nea.org.uk/about-us/energy-crisis/energy-crisis-timeline/
+A,2022-09-08,UK,1,Energy Price Guarantee at GBP 2500,yes,https://www.nea.org.uk/about-us/energy-crisis/energy-crisis-timeline/
+A,2022-09-29,Germany,-1,EUR 200bn shield and gas price brake,yes,https://www.cleanenergywire.org/news/germany-agrees-200-billion-euro-defence-shield-against-soaring-energy-prices
+A,2022-10-17,UK,-1,Price guarantee cut from two years to six months,no,
+A,2023-03-15,UK,1,Price guarantee held at GBP 2500,yes,https://www.nea.org.uk/about-us/energy-crisis/energy-crisis-timeline/
+A,2023-11-24,Germany,1,Price brakes to end at the year end,yes,https://www.cleanenergywire.org/news/german-finance-minister-announces-end-energy-price-caps-causing-disapproval-among-coalition-partners
+A,2024-01-22,France,1,Electricity tax raised as the shield is withdrawn (announced 21 January),no,
+A,2024-07-29,UK,-1,Winter Fuel Payment means-tested,yes,https://www.nea.org.uk/about-us/energy-crisis/energy-crisis-timeline/
+A,2025-06-09,UK,1,Winter Fuel Payment restored for most pensioners,no,
+A,2025-11-26,UK,1,Budget takes about GBP 150 off bills,month only,https://www.instituteforgovernment.org.uk/explainer/domestic-energy-bills
+A,2026-03-20,Spain,-1,EUR 5bn plan with energy tax cuts,yes,https://www.globalbankingandfinance.com/eu-urges-members-cut-gas-storage-targets-due-iran-war-ft/
+A,2026-07-21,UK,1,Electricity VAT cut to zero from October,yes,https://www.gov.uk/government/news/new-pm-cuts-tax-on-household-electricity-bills-to-give-breathing-space-on-cost-of-living
+A,2026-09-29,Spain,-1,Regulated gas tariff rise capped and VAT cut,yes,https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/cb1fa0cd-a1cc-432d-9c7d-0369f9c2d07f/download
+A,2026-10-28,UK,1,Budget: GBP 2.6bn household payment and VAT cut to July 2027,yes,https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html
+A,2026-11-18,Germany,-1,Electricity tax cut worth EUR 5.4bn for 2027,yes,https://www.lanacion.com.ar/usa/german-government-to-cut-electricity-bills-after-standoff-that-tested-merzs-credibility-nid18112026/
+B,2017-03-16,Netherlands,-1,Wilders falls short,no,
+B,2017-04-24,France,-1,Macron leads the first round,no,
+B,2017-09-25,Germany,1,AfD enters the Bundestag,no,
+B,2018-03-05,Italy,1,Populist parties win,no,
+B,2019-11-11,Spain,1,Vox doubles its seats,no,
+B,2022-04-25,France,-1,Macron beats Le Pen,no,
+B,2022-06-20,France,1,National Rally wins 89 seats,no,
+B,2022-09-26,Italy,1,Meloni wins,no,
+B,2023-07-24,Spain,-1,Vox falls short,no,
+B,2023-11-23,Netherlands,1,Wilders wins,no,
+B,2024-06-10,EU/France,1,European election and French snap vote,no,
+B,2024-07-08,France,-1,National Rally comes third,no,
+B,2024-09-30,Austria,1,Freedom Party wins,no,
+B,2025-02-24,Germany,1,AfD doubles to second place,no,
+B,2025-10-30,Netherlands,-1,Wilders loses the lead,no,
+B,2026-09-07,Germany,1,AfD wins Saxony-Anhalt,yes,https://www.osw.waw.pl/en/publikacje/analyses/2026-09-07/germany-afd-scores-landslide-victory-saxony-anhalt
+B,2026-09-21,Germany,1,AfD first in Mecklenburg-Western Pomerania,yes,https://www.inkl.com/news/how-europes-energy-shock-is-fuelling-the-far-right-ahead-of-elections
