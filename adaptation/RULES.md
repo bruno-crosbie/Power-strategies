@@ -74,3 +74,6 @@ Every setting below is fixed in advance; nothing is tuned. One change at a time.
 Pass, forecast methods: lower squared error than the baseline with a paired daily t above 2 in both periods.
 Pass, trade methods (scaled, risk, threshold, combined): higher Sharpe ratio in both periods, and a paired t above 2 on
 risk-equalised daily P&L over the whole span. All are reported.
+
+Added after the first results of Test 5: the forecast methods were repeated on the market price itself, because the published
+gains come from prices and demand, not from price gaps. Same settings; Kalman drift scaled to the size of the target.

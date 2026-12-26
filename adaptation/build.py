@@ -16,6 +16,6 @@ for T in (30, 90):
     for (P, lam), p in zip(Z["keys"], Z["pred"]):
         if lam in LAMS: pred[f"{T}_{lam:g}_{int(P)}"] = [round(float(v), 1) for v in np.nan_to_num(p[a:e])]
 for m in M: m["lam"] = float(m["lam"])
-out = dict(income=income, ageing=r("ageing"), grid=r("update_grid"), losses=r("losses"), overfit=M, ridge=of["ridge"], tests=of["tests"], price=[m for m in of["price"]["models"] if m["lam"] in (0.0, 0.001)], price_linear=of["price"]["linear"],
+out = dict(income=income, ageing=r("ageing"), ways=r("ways"), ways_price=r("ways_price"), grid=r("update_grid"), losses=r("losses"), overfit=M, ridge=of["ridge"], tests=of["tests"], price=[m for m in of["price"]["models"] if m["lam"] in (0.0, 0.001)], price_linear=of["price"]["linear"],
            sample=dict(days=[f"{t.day} {t:%b %Y}" for t in D.days[d0:d0 + 4]], actual=[round(float(v), 1) for v in np.nan_to_num(y[a:e])], pred=pred))
 p = ROOT.parent / "docs/strategy-adaptation/data/study.json"; p.write_text(json.dumps(out).replace("NaN", "null")); print(p.stat().st_size)

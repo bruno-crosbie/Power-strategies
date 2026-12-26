@@ -58,6 +58,18 @@
     document.querySelectorAll("#per button").forEach((b) => { b.classList.toggle("on", b.dataset.v === per); b.setAttribute("aria-pressed", b.dataset.v === per); });
   }
 
+  // ---------------------------------------------------------------- ways of adapting
+  const WAYS = [["Memory", "What the model remembers", [["all", "Keep all history", "Never forget anything"], ["fade", "Fade old data", "Each day counts less as it ages, by half every 90 days"], ["average", "Mix short and long memories", "Average six models trained on 2 to 24 months"], ["similar", "Similar days", "Learn from the 180 past days most like today"]]],
+    ["Model", "How the model moves", [["kalman", "Drifting weights", "Nudge every weight a little each day (Kalman filter)"], ["bias", "Correct recent bias", "Shift and rescale forecasts using the last 28 days"], ["alarm", "Alarm, then forget", "Drop old data when errors jump"]]],
+    ["Choice", "Which model is trusted", [["vote", "Weighted vote", "Models that were recently accurate count for more"], ["leader", "Follow the leader", "Use only the model that was recently best"]]],
+    ["Trade", "How a forecast becomes a position", [["scaled", "Scale to price swings", "Learn in units of recent volatility"], ["risk", "Constant risk", "Trade less when results swing more"], ["threshold", "Moving entry point", "Change how large a gap must be before trading"]]],
+    ["All", "One from each group", [["combined", "Combined", "Mixed memories, bias correction, scaling and constant risk"]]]];
+  function ways() {
+    const b = S.ways.base, sg = (v, d) => { const t = v.toFixed(d); return +t === 0 ? (0).toFixed(d) : (v > 0 ? "+" : "") + neg(t); };
+    const cell = (r) => { if (!r) return `<td class="muted">not a forecast change</td>`; const ok = r.early.t > 2 && r.later.t > 2, bad = r.early.t < -2 && r.later.t < -2; return `<td data-tip="t ${sg(r.early.t, 1)} in 2022–23 and ${sg(r.later.t, 1)} in 2024–26">${sg(r.early.err, 1)}% / ${sg(r.later.err, 1)}% ${ok ? '<span class="tag kept">better</span>' : bad ? '<span class="tag cut">worse</span>' : '<span class="tag no">unclear</span>'}</td>`; };
+    $("ways").innerHTML = `<table class="t"><thead><tr><th>Way of adapting</th><th>Price gap error</th><th>Market price error</th><th>Trade's Sharpe ratio</th></tr></thead><tbody>` + WAYS.map((g) => `<tr class="grp"><td colspan="4">${g[0]}: ${g[1].toLowerCase()}</td></tr>` + g[2].map((m) => { const w = S.ways[m[0]]; return `<tr><td class="txt"><b>${m[1]}</b><br><span class="muted">${m[2]}</span></td>${cell(w.early.err == null ? null : w)}${cell(S.ways_price[m[0]])}<td>${w.early.sharpe.toFixed(1)} / ${neg(w.later.sharpe.toFixed(1))}</td></tr>`; }).join("")).join("") + `<tr class="grp"><td colspan="4">For comparison</td></tr><tr><td class="txt"><b>Baseline</b><br><span class="muted">Last 365 days, refitted weekly</span></td><td>0</td><td>0</td><td>${b.early.sharpe.toFixed(1)} / ${b.later.sharpe.toFixed(1)}</td></tr></tbody></table>`;
+  }
+
   // ---------------------------------------------------------------- losses
   function losses() {
     const H = [[30, "1 month"], [90, "3 months"], [180, "6 months"], [365, "1 year"]];
@@ -104,6 +116,6 @@
   function say(h, e) { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.max(4, Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12)) + "px"; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 10) + "px"; }
   document.addEventListener("mousemove", (e) => { const t = e.target.closest("[data-tip]"); if (t) say(esc(t.dataset.tip), e); else if (!e.target.closest(".hit")) hide(); });
 
-  const draw = () => { income(); ageing(); heat(); losses(); overfit(); price(); };
+  const draw = () => { income(); ageing(); heat(); ways(); losses(); overfit(); price(); };
   fetch("data/study.json").then((r) => r.json()).then((d) => { S = d; pi = models().findIndex((m) => m.P === T * 48); draw(); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); });
 })();

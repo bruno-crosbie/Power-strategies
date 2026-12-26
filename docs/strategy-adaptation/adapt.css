@@ -41,7 +41,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--s1) !important;
 .card .kpi { background: var(--panel-2); }
 table.t td.txt, table.t th.txt { text-align: left; vertical-align: top; min-width: 150px; } table.t.w td { white-space: normal; }
 details summary { cursor: pointer; font-weight: 600; } .qa details { padding: 11px 0; border-bottom: 1px solid var(--border); } .qa details:last-child { border: 0; } .qa p { margin: 8px 0 0; color: var(--muted); max-width: 860px; }
+.tag.no { background: var(--panel-2); color: var(--muted); }
+#ways td { vertical-align: middle; } #ways .grp td { font: 600 12px var(--sans); color: var(--muted); padding-top: 16px; } #ways td.txt { min-width: 210px; }
 @media (max-width: 760px) {
+  #ways td.txt { min-width: 128px; } #ways td, #ways th { padding: 6px 4px; } #ways th { white-space: normal; } #ways td .tag { display: table; margin: 3px 0 0 auto; } #ways td { font-size: 11px; } #ways td.muted { white-space: normal; }
   main { padding: 14px 12px 60px; } .hero { padding: 20px 16px; } h1 { font-size: 25px; }
   .mbs { grid-template-columns: 1fr 1fr; gap: 20px 14px; } .rl { grid-template-columns: 1fr 46px 50px; } .rl .nm { grid-column: 1 / -1; margin-bottom: -6px; } .db { grid-template-columns: 1fr 84px; } .db > :first-child { grid-column: 1 / -1; }
   .top-right { margin-left: 0; } nav.jump { order: 3; width: 100%; }

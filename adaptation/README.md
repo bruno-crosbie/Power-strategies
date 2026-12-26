@@ -7,6 +7,7 @@ Page: `docs/strategy-adaptation/`. Rules, fixed before results: [RULES.md](RULES
 | File | Purpose |
 |---|---|
 | `update.py` | Income by year, ageing of a frozen model, window by refit grid |
+| `ways.py` | Thirteen ways of adapting against one baseline; `ways.py price` repeats them on the market price |
 | `losses.py` | Loss rules against random-date versions, normal losing spells, time to detect a dead edge |
 | `overfit.py` | Random-neuron models from 10 to 1,000,000 parameters and the infinite limit |
 | `limit365.py` | Infinite limit with one year of training data |
