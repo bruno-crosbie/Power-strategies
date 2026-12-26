@@ -26,3 +26,14 @@ Every fitted quantity is refitted on past days only, in both periods. Outturn is
 **Price pass marks (test).** A trading use is only claimed if profit after 1 GBP/MWh cost has t above 2 on the test and both years are positive.
 Price rules are chosen on data to 31 Dec 2024. 2025 and 2026 prices have been seen by other studies in this repository, so a pass is
 weaker evidence than for the forecast itself. The live models are not changed by this study.
+
+## Settings fixed after tuning on 2022-2024, before the test
+
+- Weather engine: settings in `model.SET`, power curve in `weather.py`, within-day half-life 120 days, leads 2, 3, 4, 6, 8 and 12 hours.
+  AIFS has no 100 m wind before 2025, so it was never tuned. It joins the blend by the same rule as any other model.
+- Price check A (day-ahead price forecast, engine inputs against operator inputs): no gain in tuning (17.45 against 17.41 GBP/MWh), so none is expected.
+- Price check B (imbalance, decided 90 minutes ahead): the version with the engine's expected wind and demand misses, threshold 0.15.
+  Tuning gain t 1.7. Three versions and three thresholds were tried.
+- Price check C (day-ahead against market index when engine and operator differ by more than 1 GW): lost money in tuning (-1.1 GBP/MWh). Scored for the record only.
+- Price check D (range of market index minus day-ahead price, 12:00 inputs): engine inputs cut the range loss by 0.7% in tuning, t 2.8.
+- Ablation: the same engine with all learning stopped at 31 Dec 2024 is scored next to the updating one.
