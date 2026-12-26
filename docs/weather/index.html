@@ -70,7 +70,7 @@
   <p class="sec-sub">Hours of 2025 and 2026 sorted by the confidence stated in advance. A useful score gives a small miss on the left and a large miss on the right.</p>
   <div class="grid g-2">
     <div class="card"><div class="card-h"><span class="t" id="rc-cf-t">Miss by confidence</span><span class="s">MW</span></div><div class="chart"><canvas id="rc-conf"></canvas></div><div class="legend"><span><i style="background:var(--s1)"></i>Engine</span><span><i style="background:var(--s2)"></i>Operator forecast</span></div></div>
-    <div class="card"><div class="card-h"><span class="t">Stated against actual share</span><span class="s">2025 and 2026</span></div><div class="chart"><canvas id="rc-cal"></canvas></div><p class="note">The line shows how often outturn fell below each quantile. On the dashed line the stated chances are exact.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Stated against actual share</span><span class="s">2025 and 2026</span></div><div class="chart"><canvas id="rc-cal"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Wind</span><span><i class="ln" style="background:var(--s4)"></i>Solar</span><span><i class="ln" style="background:var(--s3)"></i>Demand</span><span><i class="ln" style="background:var(--s7)"></i>Residual demand</span></div><p class="note">The lines show how often outturn fell below each quantile. On the dashed line the stated chances are exact.</p></div>
   </div>
   <div class="sec-head"><span class="step">3</span><h2>Value of updating</h2></div>
   <p class="sec-sub" id="rc-stop-s"></p>
@@ -103,7 +103,7 @@
     <div class="card"><div class="card-h"><span class="t">Price swing by confidence</span><span class="s">mean gap between market index and day-ahead price, £/MWh, 2025 and 2026</span></div><div class="chart"><canvas id="tr-conf"></canvas></div></div>
   </div>
   <div class="sec-head"><span class="step">1</span><h2>Tests on the models</h2></div>
-  <div class="card scroll"><table class="t" id="tr-table"></table></div>
+  <div class="card scroll"><table class="t" id="tr-table"></table></div><p class="note">A use passes only if t is above 2 and both years are positive. The price range test had t 1.7 when first scored and 2.1 after the first and last hours of each day were added, so it is counted as not passed. The imbalance test uses the market index as the entry price, which a real order may not get.</p>
   <div class="sec-head"><span class="step">2</span><h2>Reading it from another model</h2></div>
   <div class="card"><pre class="code">from engine import history, latest
 

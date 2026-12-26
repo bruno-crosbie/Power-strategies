@@ -37,3 +37,9 @@ weaker evidence than for the forecast itself. The live models are not changed by
 - Price check C (day-ahead against market index when engine and operator differ by more than 1 GW): lost money in tuning (-1.1 GBP/MWh). Scored for the record only.
 - Price check D (range of market index minus day-ahead price, 12:00 inputs): engine inputs cut the range loss by 0.7% in tuning, t 2.8.
 - Ablation: the same engine with all learning stopped at 31 Dec 2024 is scored next to the updating one.
+
+## Correction after the test was first scored
+
+The first scoring left out the first and last hour of most days for wind and residual demand, because one warning sign (the hourly change) had no
+neighbour there. Those hours had a forecast but no range. The sign is now one-sided in those hours. No setting was changed.
+The test was scored again to cover all hours. Both versions are in the history of `results/backtest.json`.

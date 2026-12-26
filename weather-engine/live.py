@@ -95,13 +95,13 @@ def main():
     parts, runs = [], {}
     fresh = have("ens", run_day)
     am_feats, noon_feats = study.features(fr, 9, cache=False), study.features(fr, 12, cache=False)
+    runs[9] = model.run(fr.days, fr.ok, fr.col, am_feats, 9)                    # before this morning's runs are out it still has yesterday's ECMWF run
     if have("gefs", run_day):
-        runs[9] = model.run(fr.days, fr.ok, fr.col, am_feats, 9)
         am = pd.concat([rows(fr, runs[9], n, tomorrow) for n in TARGETS])
         if now.tz_convert(UK).hour * 60 + now.tz_convert(UK).minute < 9 * 60 + 50:          # only a forecast made before the auction closed counts
             keep(am, "auction")
     noon = runs[12] = model.run(fr.days, fr.ok, fr.col, noon_feats, 12)
-    best = 12 if fresh or 9 not in runs else 9
+    best = 12 if fresh else 9
     if fresh:
         keep(pd.concat([rows(fr, noon, n, tomorrow) for n in TARGETS]), "noon")
     out["day_ahead_from"] = "12:00 inputs" if best == 12 else "09:00 inputs"
@@ -177,7 +177,7 @@ def main():
                                 "conf": round(float(np.nanmean(o["conf"][-1][ok]))), "cap": int(f2.col("wind_cap")[-1, 0])})
 
     # how the blend is weighted now, and scores of the last 30 finished days on the same as-issued basis
-    out["weights"] = {n: {m: None if not np.isfinite(w) else round(float(w), 3) for m, w in zip([*noon[n]["names"], "constant"], noon[n]["weights"][np.isfinite(noon[n]["weights"][:, :-1]).any(1)][-1])} for n in ("wind", "solar")}
+    out["weights"] = {n: {m: None if not np.isfinite(w) else round(float(w), 3) for m, w in zip([*noon[n]["names"], "constant"], noon[n]["weights"][np.isfinite(noon[n]["weights"][:, 1:-1]).any(1)][-1])} for n in ("wind", "solar")}
     out["stretch"] = {n: round(float(noon[n]["stretch"][-1]), 3) for n in TARGETS}
     last30 = fr.ok & ((fr.days >= today - pd.Timedelta(days=31)) & (fr.days < today - pd.Timedelta(days=0)))[:, None]
     out["recent"] = {}

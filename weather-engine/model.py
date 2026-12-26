@@ -139,6 +139,14 @@ def trees(p, y, ok, X, days, start=300):
     return np.where(np.isfinite(out), out, p)
 
 
+def ramp(p):
+    """Size of the hourly change. One-sided in the first and last hour of the day, where a neighbour is missing."""
+    d = np.abs(np.diff(p, axis=1))
+    gap = np.full((len(p), 1), np.nan)
+    before, after = np.concatenate([gap, d], 1), np.concatenate([d, gap], 1)
+    return np.where(np.isfinite(g := np.abs(np.gradient(p, axis=1))), g, np.fmax(before, after))
+
+
 def expected_miss(F, miss, ok, hl, start=120):
     """Expected absolute error as a mix, with weights >= 0, of warning signs. F: day x slot x sign."""
     n, h, k = F.shape
@@ -248,7 +256,7 @@ def run(days, ok, col, feats, issue, s=SET, full=True):
         p = trees(p, y, ok, [p, *np.moveaxis(E, 2, 0), day_miss(y - p), slot, season, np.gradient(p, axis=1), *np.moveaxis(far, 2, 0)], days)
     p = np.clip(p, 0, 1)
     gap = np.nanstd(E, 2)
-    signs = [np.nanmean(np.stack(spread, 2), 2), gap, np.abs(np.gradient(p, axis=1)), np.clip(p * (1 - p), 0, None), recent(y - p, ok)]
+    signs = [np.nanmean(np.stack(spread, 2), 2), gap, ramp(p), np.clip(p * (1 - p), 0, None), recent(y - p, ok)]
     out["wind"] = dict(y=y * cap, op=op * cap, p=p * cap, unit=cap, signs=signs, level=np.digitize(p, [.15, .35, .6]), experts=E * cap[..., None],
                        names=["operator", *feats], weights=w, sites=W, floor=0., linear=linear * cap)
     if full:
@@ -284,7 +292,7 @@ def run(days, ok, col, feats, issue, s=SET, full=True):
                                  col(f"wind_op_{k}"), back(op, 1) - op, scap - col(f"solar_op_cap_{k}")], days)
         su = out["solar"]
         out["demand"] = dict(y=y, op=op, p=p, unit=30000., floor=0., level=np.digitize(np.nan_to_num(su["p"] / scap), [.02, .2]),
-                             signs=[su["signs"][0] * scap / 30000, su["signs"][1] * scap / 30000, np.abs(np.gradient(p, axis=1)) / 30000, recent((y - p) / 30000, ok)])
+                             signs=[su["signs"][0] * scap / 30000, su["signs"][1] * scap / 30000, ramp(p) / 30000, recent((y - p) / 30000, ok)])
         # residual demand: what other plant must supply
         a, b = out["demand"], out["wind"]
         out["residual"] = dict(y=a["y"] - b["y"], op=a["op"] - b["op"], p=a["p"] - b["p"], unit=30000., floor=None, level=b["level"],

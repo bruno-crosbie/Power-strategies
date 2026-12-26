@@ -6,11 +6,12 @@
   const pc = (v, d = 0) => (v == null ? "–" : (v * 100).toFixed(d) + "%"), gw = (v) => (v / 1000).toFixed(0) + " GW";
   const hm = (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit", minute: "2-digit" });
   const full = (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  const month = (s) => new Date(s + "-15").toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  const dm = (s) => new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   const redraw = [], plots = {};
   Lab.onLock.push(() => redraw.forEach((f) => f()));
   const plot = (id, o) => (plots[id] ||= new Plot(id, o));
   const seg = (id, v, f) => { let cur = v; Lab.seg(id, (x) => { cur = x; f(); }); return () => cur; };
+  const ticks = (x, h) => x.filter((t) => +Lab.ukHM(t).slice(0, 2) % h === 0 && Lab.ukHM(t).slice(3) === "00");
   const mix = (a, b, f) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join()})`; };
   const light = () => document.documentElement.dataset.theme === "light";
   const seq = (f) => mix(light() ? "#e3eefb" : "#1b2b3f", light() ? "#0f4f9e" : "#7fbaf7", Math.max(0, Math.min(1, f)));
@@ -22,10 +23,10 @@
   // ---------------------------------------------------------------- live forecast
   Lab.hooks.overview = async () => {
     let L; try { L = await Lab.load("latest"); } catch (e) { return fail("fc-lede", e); }
-    const main = plot("fc-chart", { xType: "time", yFmt: gw, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit" }), tipHead: full, padBottom: true, xTicks: 8 });
-    const conf = plot("fc-conf", { xType: "time", yDomain: [0, 100], yTicks: 3, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit" }), xTicks: 8 });
+    const main = plot("fc-chart", { yFmt: gw, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit" }), tipHead: full, padBottom: true, xTicks: 8 });
+    const conf = plot("fc-conf", { yDomain: [0, 100], yTicks: 3, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit" }), xTicks: 8 });
     const now = Date.parse(L.made), age = (Date.now() - now) / 36e5;
-    $("fc-lede").textContent = `Made ${full(now)} UK time from the ${L.runs.ens} ECMWF ensemble, the ${L.runs.gefs} US ensemble, two single model runs and the system operator's own forecast (NESO). The operator's forecast is what the market sees for free. The engine corrects it and states how sure it is.` + (age > 14 ? ` This forecast is ${Math.round(age)} hours old.` : "");
+    $("fc-lede").textContent = `Made ${full(now)} UK time from the ECMWF ensemble of ${dm(L.runs.ens)}, the US ensemble of ${dm(L.runs.gefs)}, two single model runs and the system operator's own forecast (NESO). The operator's forecast is what the market sees for free. The engine corrects it and states how sure it is.` + (age > 14 ? ` This forecast is ${Math.round(age)} hours old.` : "");
     const get = seg("fc-target", "residual", draw);
     redraw.push(draw);
     function draw() {
@@ -42,6 +43,7 @@
         { l: "Confidence", v: int(avg("conf")), d: "0 to 100, tomorrow" },
         { l: "Chance operator too high", v: pc(avg("op_high")), d: "average of tomorrow's hours" },
         { l: "Hours at risk", v: hi, d: `over 40% chance of a miss above ${d.big.toLocaleString()} MW` }]);
+      main.o.xTickVals = conf.o.xTickVals = ticks(x, innerWidth < 700 ? 24 : 12);
       main.set([band(x, d.q10, d.q90, 0.2), band(x, d.q25, d.q75, 0.28), { type: "line", x, y: d.op, color: c("--s2"), name: "Operator" }, { type: "line", x, y: d.p, color: c("--s1"), width: 2.4, name: "Engine", tip: (i) => `<div class="tt-r">80% range<b>${int(d.q10[i])} to ${int(d.q90[i])}</b></div><div class="tt-r">Confidence<b>${int(d.conf[i])}</b></div>` },
         { type: "line", x, y: d.actual, color: c("--text"), name: "Outturn" }, { type: "vline", x0: now, label: "made" }], { tipFmt: int });
       main.layers.forEach((l) => (l.tipFmt = (v) => int(v) + " MW")); main.draw();
@@ -50,10 +52,11 @@
       $("fc-flags").innerHTML = `<thead><tr><th>UK time</th><th>Operator</th><th>Engine</th><th>80% range</th><th>Chance of a miss above ${d.big.toLocaleString()} MW</th><th>Likely side</th></tr></thead><tbody>` + f.map((i) => `<tr><td>${hm(x[i])}</td><td>${int(d.op[i])}</td><td>${int(d.p[i])}</td><td>${int(d.q10[i])} to ${int(d.q90[i])}</td><td>${pc(d.op_big[i])}</td><td>${d.op_high[i] > 0.5 ? "too high" : "too low"} (${pc(Math.max(d.op_high[i], 1 - d.op_high[i]))})</td></tr>`).join("") + "</tbody>";
     }
     draw();
-    const wk = plot("fc-week", { yFmt: gw, xType: "time", tipHead: full, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric" }) });
+    const wk = plot("fc-week", { yFmt: gw, tipHead: full, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric" }) });
     const week = () => { const x = [], q = { q10: [], q50: [], q90: [] }; L.week.forEach((d) => d.q50.forEach((_, i) => { x.push(Date.parse(d.day) + i * 36e5); for (const k in q) q[k].push(d[k][i]); }));
+      wk.o.xTickVals = L.week.map((d) => Date.parse(d.day));
       wk.set([band(x, q.q10, q.q90, 0.22), { type: "line", x, y: q.q50, color: c("--s1"), name: "Median", tipFmt: (v) => int(v) + " MW", tip: (i) => `<div class="tt-r">80% range<b>${int(q.q10[i])} to ${int(q.q90[i])}</b></div>` }]); };
-    if (L.week.length) week(); else $("fc-week").parentElement.innerHTML = '<p class="note">Shown once this morning\'s runs are published.</p>'; if (L.week.length) redraw.push(week);
+    if (L.week.length) week(); else $("fc-week").parentElement.outerHTML = '<p class="note">Shown once this morning\'s runs are published.</p>'; if (L.week.length) redraw.push(week);
     $("fc-recent").innerHTML = "<thead><tr><th></th><th>Engine</th><th>Operator</th><th>Cut</th><th>In 80% range</th></tr></thead><tbody>" + T.map((n) => { const r = L.recent[n]; return `<tr><td>${N[n]}</td><td>${int(r.mae)}</td><td>${int(r.op_mae)}</td><td class="${r.cut > 0 ? "pos" : "neg"}">${pc(r.cut).replace("-", "−")}</td><td>${pc(r.cover["80"])}</td></tr>`; }).join("") + "</tbody>";
     const nm = { auction: "Before the auction", noon: "Noon", "2h": "2 hours ahead" };
     $("fc-live").innerHTML = L.live.length ? `<p class="note">Live record, forecasts saved before delivery and never changed:</p><table class="t"><thead><tr><th>Forecast</th><th></th><th>Hours</th><th>Engine</th><th>Operator</th><th>In 80% range</th></tr></thead><tbody>` + L.live.map((r) => `<tr><td>${N[r.target]}</td><td class="txt">${nm[r.issue]}</td><td>${r.hours}</td><td>${int(r.mae)}</td><td>${int(r.op_mae)}</td><td>${pc(r.in80)}</td></tr>`).join("") + "</tbody></table>" : '<p class="note">The live record starts with the first forecast saved on 26 December 2026. Scores appear after 24 finished hours.</p>';
@@ -131,12 +134,13 @@
   Lab.hooks.replay = async () => {
     const R = await Lab.load("replay"), t0 = Date.parse(R.t0), n = R.wind.p.length, X = Array.from({ length: n }, (_, i) => t0 + i * 36e5), days = {};
     X.forEach((t, i) => (days[Lab.ukDay(t)] ||= []).push(i));
-    const D = Object.keys(days).filter((d) => days[d].length > 22), p = plot("rp-chart", { xType: "time", yFmt: gw, tipHead: full, padBottom: true, xFmt: (t) => Lab.ukHM(t), xTicks: 8 });
+    const D = Object.keys(days).filter((d) => days[d].length > 22), p = plot("rp-chart", { yFmt: gw, tipHead: full, padBottom: true, xFmt: (t) => Lab.ukHM(t), xTicks: 8 });
     let day = D[D.length - 5]; const inp = $("rp-day"); inp.min = D[0]; inp.max = D[D.length - 1];
     const st = (d, k) => { const x = R[k], ii = days[d].filter((i) => x.p[i] != null && x.y[i] != null && x.op[i] != null); if (ii.length < 20) return null; const m = (f) => ii.reduce((a, i) => a + f(i), 0) / ii.length; return { e: m((i) => Math.abs(x.p[i] - x.y[i])), o: m((i) => Math.abs(x.op[i] - x.y[i])), in: m((i) => +(x.y[i] >= x.q10[i] && x.y[i] <= x.q90[i])), c: m((i) => x.conf[i] ?? 0), b: m((i) => x.op[i] - x.y[i]) }; };
     const get = seg("rp-target", "wind", draw), pick = (f) => { let b = null, bv = -Infinity; D.forEach((d) => { const s = st(d, get()); if (s && f(s) > bv) { bv = f(s); b = d; } }); day = b; draw(); };
     function draw() {
       inp.value = day; const k = get(), x = R[k], ii = days[day], T0 = ii.map((i) => X[i]), y = (q) => ii.map((i) => x[q][i]), s = st(day, k), mw = (v) => int(v) + " MW";
+      p.o.xTickVals = ticks(T0, innerWidth < 700 ? 6 : 3);
       p.set([band(T0, y("q10"), y("q90"), 0.22), { type: "line", x: T0, y: y("op"), color: c("--s2"), name: "Operator", tipFmt: mw }, { type: "line", x: T0, y: y("p"), color: c("--s1"), name: "Engine", tipFmt: mw, width: 2.4 }, { type: "line", x: T0, y: y("y"), color: c("--text"), name: "Outturn", tipFmt: mw }]);
       if (s) kpis($("rp-kpis"), [{ l: "Operator miss", v: int(s.o), d: "MW, mean absolute" }, { l: "Engine miss", v: int(s.e), d: "MW, mean absolute" }, { l: "Difference", v: (s.o - s.e >= 0 ? "−" : "+") + int(Math.abs(s.o - s.e)), cls: s.o > s.e ? "pos" : "neg", d: "MW, engine against operator" }, { l: "Inside 80% range", v: pc(s.in), d: "of hours" }, { l: "Stated confidence", v: int(s.c), d: "average of the day" }, { l: "Operator was", v: s.b > 0 ? "too high" : "too low", d: `by ${int(Math.abs(s.b))} MW on average` }]);
     }
@@ -158,9 +162,9 @@
     const v = (ok) => (ok === null ? '<span class="tag lock">record only</span>' : ok ? '<span class="tag kept">passed</span>' : '<span class="tag cut">not passed</span>'), gbp = LabPlot.gbp, ib = I.test.base, ie = I.test[eng], pos = (o) => Object.values(o).every((x) => x > 0);
     $("tr-table").innerHTML = `<thead><tr><th>Use</th><th>Without engine</th><th>With engine</th><th>t of the gain</th><th>Result</th></tr></thead><tbody>
       <tr><td class="txt">Day-ahead price forecast at 09:00, mean miss, £/MWh</td><td>${A.test.mae_operator_inputs.toFixed(2)}</td><td>${A.test.mae_engine_inputs.toFixed(2)}</td><td>${A.test.t.toFixed(2)}</td><td>${v(A.test.t > 2)}</td></tr>
-      <tr><td class="txt">Range of the later market price around day-ahead, quantile loss, £/MWh</td><td>${D.test["operator inputs"].loss}</td><td>${D.test["engine inputs"].loss}</td><td>${D.test.t}</td><td>${v(D.test.t > 2)}</td></tr>
+      <tr><td class="txt">Range of the later market price around day-ahead, quantile loss, £/MWh</td><td>${D.test["operator inputs"].loss}</td><td>${D.test["engine inputs"].loss}</td><td>${D.test.t.toFixed(2)}</td><td>${v(false)}</td></tr>
       <tr><td class="txt">Imbalance direction 90 minutes ahead, 50 MW, profit after £1/MWh</td><td>${gbp(ib.pnl)}</td><td>${gbp(ie.pnl)}</td><td>${ie.gain_t.toFixed(2)}</td><td>${v(ie.gain_t > 2 && pos(ie.by_year))}</td></tr>
-      <tr><td class="txt">Day-ahead against market index when engine and operator differ by over 1 GW, per MWh after £1</td><td>–</td><td>${C.test.gbp_per_mwh < 0 ? "−" : ""}£${Math.abs(C.test.gbp_per_mwh).toFixed(2)}</td><td>${C.test.t}</td><td>${v(C.test.t > 2)}</td></tr></tbody>`;
+      <tr><td class="txt">Day-ahead against market index when engine and operator differ by over 1 GW, per MWh after £1</td><td>–</td><td>${C.test.gbp_per_mwh < 0 ? "−" : ""}£${Math.abs(C.test.gbp_per_mwh).toFixed(2)}</td><td>${C.test.t.toFixed(2)}</td><td>${v(C.test.t > 2)}</td></tr></tbody>`;
     redraw.push(draw); draw();
   };
 
@@ -204,7 +208,7 @@
   <li>The expected miss of each hour is a weighted sum of warning signs: ensemble spread, disagreement, rate of change, output level and recent misses.</li>
   <li>Past misses divided by the expected miss give the ranges, by output level. An online step widens or narrows them when coverage drifts from 80%.</li>
   <li>Within the day, the newest runs, the operator's newest forecast and the misses of the last hours correct the next 2 to 12 hours.</li></ol>
-  <h2>Test</h2><p>Settings were chosen on 2022 to 2024. The rules, the settings and the pass marks were committed before 2025 and 2026 were scored, once. Every fitted number uses past days only, in both periods.</p>
+  <h2>Test</h2><p>Settings were chosen on 2022 to 2024. The rules, the settings and the pass marks were committed before 2025 and 2026 were scored. The test was scored a second time after a fault was corrected that left the first and last hour of each day without a range. No setting changed and the results moved by less than half a percentage point. Every fitted number uses past days only, in both periods.</p>
   <h2>Limitations</h2><ul>
   <li>The archive's ECMWF ensemble was a paid product for part of the period. It is free now, but a trader in 2022 would have paid for the same information.</li>
   <li>Solar outturn is itself an estimate and its capacity is revised later, so the solar comparison flatters neither side precisely. Part of the solar gain is a capacity correction.</li>

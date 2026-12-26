@@ -71,7 +71,7 @@ def score(o, m):
     return {"hours": int(m.sum()), "mae": round(float(e[m].mean()), 1), "op_mae": round(float(eo[m].mean()), 1), "cut": round(float(1 - e[m].mean() / eo[m].mean()), 3),
             "rmse": round(float(np.sqrt((e[m] ** 2).mean())), 1), "op_rmse": round(float(np.sqrt((eo[m] ** 2).mean())), 1), "t": round(t_stat(gain), 1), "pinball": round(float(pinball(o["y"], q)[m].mean()), 1), "cover": cov,
             "width80": round(float((q[..., i(.9)] - q[..., i(.1)])[m].mean())),
-            "by_conf": [[round(float(e[m][c == j].mean())), round(float(eo[m][c == j].mean()))] for j in range(4, -1, -1)]}
+            "by_conf": [[round(float(e[m][c == j].mean())), round(float(eo[m][c == j].mean()))] if (c == j).any() else None for j in range(4, -1, -1)]}
 
 
 # ---------------------------------------------------------------- the full backtest
