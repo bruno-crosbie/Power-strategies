@@ -2,11 +2,12 @@ name: California power paper trade
 
 on:
   schedule:
-    - cron: "11 5-16 * * *"  # hourly, because GitHub starts jobs here 5 to 10 hours late and offers are due by 09:50 Pacific
+    - cron: "11 * * * *"    # GitHub starts only a few of these a day, hours late. A run waits for the market deadline itself.
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write      # to start the next run when one has waited five hours
 
 concurrency:
   group: us-power
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +29,8 @@ jobs:
       - run: pip install -r us-power/live/requirements.txt
 
       - name: Score finished days and record tomorrow's offers
-        run: python us-power/live/live.py
+        id: trade
+        run: python -u us-power/live/live.py
 
       - name: Save results
         run: |
@@ -38,3 +40,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "California power paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: Start the next run
+        if: steps.trade.outputs.again == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run us-power.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

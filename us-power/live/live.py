@@ -4,6 +4,7 @@ Each run scores finished days, then records tomorrow's limit offers if the marke
 never changed. A day with no offers before the close is logged as missed.
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -190,6 +191,14 @@ if __name__ == "__main__":
     if "--dry-run" in sys.argv:
         run(dry=True)
     else:
-        # GitHub can start a job hours late, so a run that lands shortly before the close stays and retries
-        while not run() and pd.Timedelta(minutes=15) < time_left() < pd.Timedelta(hours=3):
-            time.sleep(600)
+        # GitHub may start only one or two of the scheduled runs a day, hours late. A run that finds the market open
+        # therefore stays, for up to five hours, until the offers are recorded. The workflow then starts another if needed.
+        end = time.monotonic() + 5 * 3600
+        recorded = run()
+        while not recorded and time_left() > pd.Timedelta(minutes=10) and time.monotonic() < end:
+            time.sleep(1800 if time_left() > pd.Timedelta(minutes=110) else 600)
+            recorded = run()
+        if "GITHUB_OUTPUT" in os.environ:
+            again = not recorded and time_left() > pd.Timedelta(minutes=10)
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"again={str(again).lower()}\n")
