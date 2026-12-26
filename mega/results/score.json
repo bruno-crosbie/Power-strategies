@@ -1,0 +1,533 @@
+{
+ "period": [
+  "2025-01-01",
+  "2026-12-23"
+ ],
+ "lines": {
+  "auction": {
+   "net": 171116,
+   "per_year": 86565,
+   "per_mwh": 2.77,
+   "t": 2.88,
+   "sharpe": 2.16,
+   "drawdown": -24762,
+   "worst": -17361,
+   "double_cost": 140198,
+   "no_best5": 104616,
+   "half1": 67042,
+   "half2": 104073,
+   "mwh": 61836,
+   "up_days": 0.515,
+   "by_year": {
+    "2025": 67009,
+    "2026": 104107
+   }
+  },
+  "within": {
+   "net": 6202,
+   "per_year": 3138,
+   "per_mwh": 0.16,
+   "t": 0.28,
+   "sharpe": 0.19,
+   "drawdown": -17873,
+   "worst": -15105,
+   "double_cost": -32457,
+   "no_best5": -12429,
+   "half1": -12001,
+   "half2": 18203,
+   "mwh": 38659,
+   "up_days": 0.516,
+   "by_year": {
+    "2025": -11734,
+    "2026": 17936
+   }
+  },
+  "both": {
+   "net": 166503,
+   "per_year": 84232,
+   "per_mwh": 1.42,
+   "t": 3.09,
+   "sharpe": 2.26,
+   "drawdown": -25675,
+   "worst": -15984,
+   "double_cost": 80119,
+   "no_best5": 109483,
+   "half1": 55417,
+   "half2": 111086,
+   "mwh": 117302,
+   "up_days": 0.543,
+   "by_year": {
+    "2025": 55627,
+    "2026": 110876
+   }
+  },
+  "late": {
+   "net": 163235,
+   "per_year": 82578,
+   "per_mwh": 1.36,
+   "t": 3.02,
+   "sharpe": 2.21,
+   "drawdown": -26263,
+   "worst": -15977,
+   "double_cost": 74458,
+   "no_best5": 105618,
+   "half1": 54318,
+   "half2": 108917,
+   "mwh": 119695,
+   "up_days": 0.544,
+   "by_year": {
+    "2025": 54563,
+    "2026": 108672
+   }
+  }
+ },
+ "two_over_one": {
+  "gain": -4613,
+  "t": -0.19
+ },
+ "late_over_two": {
+  "gain": -3268,
+  "t": -2.48
+ },
+ "choice_period": {
+  "auction": {
+   "net": 138166,
+   "per_year": 61318,
+   "per_mwh": 1.63,
+   "t": 1.73,
+   "sharpe": 1.21,
+   "drawdown": -70072,
+   "worst": -18255,
+   "double_cost": 95828,
+   "no_best5": 76064,
+   "half1": 63555,
+   "half2": 74610,
+   "mwh": 84676,
+   "up_days": 0.537,
+   "by_year": {
+    "2022": -34916,
+    "2023": 102611,
+    "2024": 70471
+   }
+  },
+  "within": {
+   "net": 179492,
+   "per_year": 79659,
+   "per_mwh": 2.56,
+   "t": 3.93,
+   "sharpe": 2.62,
+   "drawdown": -21347,
+   "worst": -14491,
+   "double_cost": 109455,
+   "no_best5": 132404,
+   "half1": 147692,
+   "half2": 31800,
+   "mwh": 70037,
+   "up_days": 0.559,
+   "by_year": {
+    "2022": 49900,
+    "2023": 111324,
+    "2024": 18268
+   }
+  },
+  "both": {
+   "net": 353356,
+   "per_year": 156821,
+   "per_mwh": 2.09,
+   "t": 4.74,
+   "sharpe": 3.37,
+   "drawdown": -26234,
+   "worst": -14491,
+   "double_cost": 226924,
+   "no_best5": 290270,
+   "half1": 273847,
+   "half2": 79509,
+   "mwh": 168770,
+   "up_days": 0.571,
+   "by_year": {
+    "2022": 81626,
+    "2023": 195569,
+    "2024": 76161
+   }
+  },
+  "late": {
+   "net": 353037,
+   "per_year": 156679,
+   "per_mwh": 2.06,
+   "t": 4.74,
+   "sharpe": 3.37,
+   "drawdown": -25689,
+   "worst": -13899,
+   "double_cost": 223634,
+   "no_best5": 289888,
+   "half1": 275705,
+   "half2": 77332,
+   "mwh": 171742,
+   "up_days": 0.57,
+   "by_year": {
+    "2022": 85358,
+    "2023": 193470,
+    "2024": 74209
+   }
+  }
+ },
+ "choice_gain": {
+  "gain": 215191,
+  "t": 3.43
+ },
+ "book": {
+  "present": 2.2,
+  "combined": 2.14,
+  "present_net": 177012,
+  "combined_net": 107922,
+  "corr": 0.41,
+  "auction_only": 1.76
+ },
+ "size": [
+  {
+   "mw": 1,
+   "period": "choice",
+   "net": 39919,
+   "per_year": 17716,
+   "per_mwh": 2.37,
+   "t": 5.31,
+   "sharpe": 3.79,
+   "drawdown": -2383,
+   "worst": -1445,
+   "double_cost": 27276,
+   "no_best5": 33553,
+   "half1": 30353,
+   "half2": 9566,
+   "mwh": 16877,
+   "up_days": 0.583,
+   "by_year": {
+    "2022": 8952,
+    "2023": 22086,
+    "2024": 8881
+   }
+  },
+  {
+   "mw": 1,
+   "period": "test",
+   "net": 19316,
+   "per_year": 9772,
+   "per_mwh": 1.65,
+   "t": 3.57,
+   "sharpe": 2.62,
+   "drawdown": -2440,
+   "worst": -1598,
+   "double_cost": 10678,
+   "no_best5": 13584,
+   "half1": 6895,
+   "half2": 12421,
+   "mwh": 11730,
+   "up_days": 0.553,
+   "by_year": {
+    "2025": 6919,
+    "2026": 12397
+   }
+  },
+  {
+   "mw": 5,
+   "period": "choice",
+   "net": 187937,
+   "per_year": 83407,
+   "per_mwh": 2.23,
+   "t": 5.02,
+   "sharpe": 3.58,
+   "drawdown": -12501,
+   "worst": -7234,
+   "double_cost": 124721,
+   "no_best5": 156263,
+   "half1": 144279,
+   "half2": 43658,
+   "mwh": 84385,
+   "up_days": 0.577,
+   "by_year": {
+    "2022": 42682,
+    "2023": 104076,
+    "2024": 41179
+   }
+  },
+  {
+   "mw": 5,
+   "period": "test",
+   "net": 89959,
+   "per_year": 45509,
+   "per_mwh": 1.53,
+   "t": 3.33,
+   "sharpe": 2.44,
+   "drawdown": -12539,
+   "worst": -7990,
+   "double_cost": 46767,
+   "no_best5": 61370,
+   "half1": 31102,
+   "half2": 58858,
+   "mwh": 58651,
+   "up_days": 0.547,
+   "by_year": {
+    "2025": 31214,
+    "2026": 58745
+   }
+  },
+  {
+   "mw": 10,
+   "period": "choice",
+   "net": 353356,
+   "per_year": 156821,
+   "per_mwh": 2.09,
+   "t": 4.74,
+   "sharpe": 3.37,
+   "drawdown": -26234,
+   "worst": -14491,
+   "double_cost": 226924,
+   "no_best5": 290270,
+   "half1": 273847,
+   "half2": 79509,
+   "mwh": 168770,
+   "up_days": 0.571,
+   "by_year": {
+    "2022": 81626,
+    "2023": 195569,
+    "2024": 76161
+   }
+  },
+  {
+   "mw": 10,
+   "period": "test",
+   "net": 166503,
+   "per_year": 84232,
+   "per_mwh": 1.42,
+   "t": 3.09,
+   "sharpe": 2.26,
+   "drawdown": -25675,
+   "worst": -15984,
+   "double_cost": 80119,
+   "no_best5": 109483,
+   "half1": 55417,
+   "half2": 111086,
+   "mwh": 117302,
+   "up_days": 0.543,
+   "by_year": {
+    "2025": 55627,
+    "2026": 110876
+   }
+  },
+  {
+   "mw": 15,
+   "period": "choice",
+   "net": 494394,
+   "per_year": 219414,
+   "per_mwh": 1.95,
+   "t": 4.44,
+   "sharpe": 3.15,
+   "drawdown": -41208,
+   "worst": -21769,
+   "double_cost": 304746,
+   "no_best5": 400276,
+   "half1": 387576,
+   "half2": 106818,
+   "mwh": 253156,
+   "up_days": 0.567,
+   "by_year": {
+    "2022": 116002,
+    "2023": 273794,
+    "2024": 104598
+   }
+  },
+  {
+   "mw": 15,
+   "period": "test",
+   "net": 229346,
+   "per_year": 116023,
+   "per_mwh": 1.3,
+   "t": 2.84,
+   "sharpe": 2.08,
+   "drawdown": -39514,
+   "worst": -23982,
+   "double_cost": 99770,
+   "no_best5": 144032,
+   "half1": 72679,
+   "half2": 156667,
+   "mwh": 175953,
+   "up_days": 0.537,
+   "by_year": {
+    "2025": 72976,
+    "2026": 156370
+   }
+  },
+  {
+   "mw": 20,
+   "period": "choice",
+   "net": 610537,
+   "per_year": 270958,
+   "per_mwh": 1.81,
+   "t": 4.13,
+   "sharpe": 2.93,
+   "drawdown": -57487,
+   "worst": -29073,
+   "double_cost": 357672,
+   "no_best5": 485736,
+   "half1": 485209,
+   "half2": 125327,
+   "mwh": 337541,
+   "up_days": 0.563,
+   "by_year": {
+    "2022": 145945,
+    "2023": 338338,
+    "2024": 126253
+   }
+  },
+  {
+   "mw": 20,
+   "period": "test",
+   "net": 278036,
+   "per_year": 140654,
+   "per_mwh": 1.19,
+   "t": 2.59,
+   "sharpe": 1.89,
+   "drawdown": -54193,
+   "worst": -31984,
+   "double_cost": 105267,
+   "no_best5": 164583,
+   "half1": 82746,
+   "half2": 195289,
+   "mwh": 234604,
+   "up_days": 0.531,
+   "by_year": {
+    "2025": 83119,
+    "2026": 194917
+   }
+  },
+  {
+   "mw": 30,
+   "period": "choice",
+   "net": 783001,
+   "per_year": 347498,
+   "per_mwh": 1.55,
+   "t": 3.56,
+   "sharpe": 2.51,
+   "drawdown": -92915,
+   "worst": -43760,
+   "double_cost": 403704,
+   "no_best5": 597600,
+   "half1": 643829,
+   "half2": 139172,
+   "mwh": 506311,
+   "up_days": 0.553,
+   "by_year": {
+    "2022": 195305,
+    "2023": 436515,
+    "2024": 151180
+   }
+  },
+  {
+   "mw": 30,
+   "period": "test",
+   "net": 340962,
+   "per_year": 172488,
+   "per_mwh": 0.97,
+   "t": 2.12,
+   "sharpe": 1.55,
+   "drawdown": -85859,
+   "worst": -47995,
+   "double_cost": 81809,
+   "no_best5": 171577,
+   "half1": 85156,
+   "half2": 255805,
+   "mwh": 351907,
+   "up_days": 0.518,
+   "by_year": {
+    "2025": 85639,
+    "2026": 255323
+   }
+  },
+  {
+   "mw": 40,
+   "period": "choice",
+   "net": 879737,
+   "per_year": 390430,
+   "per_mwh": 1.3,
+   "t": 3.02,
+   "sharpe": 2.12,
+   "drawdown": -131561,
+   "worst": -58524,
+   "double_cost": 374009,
+   "no_best5": 634822,
+   "half1": 755145,
+   "half2": 124592,
+   "mwh": 675082,
+   "up_days": 0.541,
+   "by_year": {
+    "2022": 230241,
+    "2023": 495244,
+    "2024": 154252
+   }
+  },
+  {
+   "mw": 40,
+   "period": "test",
+   "net": 362957,
+   "per_year": 183615,
+   "per_mwh": 0.77,
+   "t": 1.69,
+   "sharpe": 1.24,
+   "drawdown": -120147,
+   "worst": -64018,
+   "double_cost": 17420,
+   "no_best5": 138122,
+   "half1": 67093,
+   "half2": 295864,
+   "mwh": 469209,
+   "up_days": 0.507,
+   "by_year": {
+    "2025": 67622,
+    "2026": 295335
+   }
+  },
+  {
+   "mw": 50,
+   "period": "choice",
+   "net": 901090,
+   "per_year": 399907,
+   "per_mwh": 1.07,
+   "t": 2.49,
+   "sharpe": 1.75,
+   "drawdown": -173528,
+   "worst": -73350,
+   "double_cost": 268929,
+   "no_best5": 597774,
+   "half1": 818246,
+   "half2": 82844,
+   "mwh": 843852,
+   "up_days": 0.526,
+   "by_year": {
+    "2022": 250660,
+    "2023": 513893,
+    "2024": 136536
+   }
+  },
+  {
+   "mw": 50,
+   "period": "test",
+   "net": 343842,
+   "per_year": 173945,
+   "per_mwh": 0.59,
+   "t": 1.29,
+   "sharpe": 0.94,
+   "drawdown": -157086,
+   "worst": -80057,
+   "double_cost": -88080,
+   "no_best5": 64064,
+   "half1": 28340,
+   "half2": 315502,
+   "mwh": 586511,
+   "up_days": 0.499,
+   "by_year": {
+    "2025": 28866,
+    "2026": 314976
+   }
+  }
+ ],
+ "triple_cost": -6265
+}
