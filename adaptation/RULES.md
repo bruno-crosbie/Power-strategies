@@ -42,3 +42,11 @@ Also: how likely a losing spell is for a strategy that still works, and how long
 - "Recovery" (a weaker claim) requires only that it beats the model at P = T.
 - Placebo: training targets shuffled by day.
 Every number is reported, including those that fail.
+
+## Added after the first results (labelled as such wherever they are reported)
+- Test 3: "refit only when it hurts", a frozen 365-day model refitted when the drawdown trigger is hit.
+- Test 4: the price-level comparison (`overfit.py ... price`). Same models and split, but the target is MID itself.
+  Reason: the first results were poor for a target that is almost all noise, and the theory says noise is what decides it.
+- Test 4: correlation between forecast and outcome, because a forecast of the wrong size can still have the right direction.
+- Changes of scope for run time: the 90-day window stops at 100,000 neurons plus the infinite limit; the 365-day window
+  runs only the infinite limit with penalties 0, 0.001 and 0.1.

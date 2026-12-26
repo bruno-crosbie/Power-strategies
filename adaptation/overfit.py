@@ -4,12 +4,15 @@ Model: P random ReLU neurons, output weights by least squares. Solved in the T x
 an extra neuron is only the cost of adding it to the kernel; one pass over the neurons gives every P on the way.
 The infinite-P limit is the order-1 arc-cosine kernel, evaluated exactly.
 
-Run: python adaptation/overfit.py T_DAYS MAX_P SEED      (MAX_P = 0 -> infinite limit only)
+Run: python adaptation/overfit.py T_DAYS MAX_P SEED [price]     (MAX_P = 0 -> infinite limit only)
+"price" is a comparison added after the first results: the same models forecast the market price itself (MID), which is
+far easier to forecast than the gap. Two inputs are added: the last known MID and MID at the same time yesterday.
 Writes adaptation/data/pred_T{T}_s{SEED}.npz: walk-forward predictions, not committed.
 """
 import sys, time
 from pathlib import Path
 import numpy as np
+from scipy.linalg import cho_factor, cho_solve
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "rolling"))
@@ -30,7 +33,7 @@ def arccos_kernel(A, B):
 
 
 def solve_dual(K, Kt, Y, rank):
-    """Centred kernel regression for every penalty from one eigendecomposition.
+    """Centred kernel regression for every penalty.
     K: T x T, Kt: N x T, Y: T x m (centred). Penalties are relative to the mean kernel diagonal.
     rank = number of neurons when that is below T: no penalty is then ordinary least squares."""
     T = len(K)
@@ -38,6 +41,13 @@ def solve_dual(K, Kt, Y, rank):
     Kc = K - r[None] - r[:, None] + g
     Ktc = Kt - Kt.mean(1, keepdims=True) - r[None] + g
     kap = np.trace(Kc) / T
+    if rank > T:                                  # full rank: one Cholesky per penalty is about ten times faster
+        for lam in LAMS:
+            M = Kc + kap                          # adds the constant direction back so M is invertible
+            M[np.diag_indices(T)] += lam * T * kap
+            a = cho_solve(cho_factor(M, lower=True, overwrite_a=True, check_finite=False), Y, check_finite=False)
+            yield lam, Ktc @ a, Kc @ a
+        return
     w, V = np.linalg.eigh((Kc + Kc.T) / 2)
     keep = np.zeros(T, bool); keep[T - min(rank, T - 1):] = True; keep &= w > 1e-11 * w[-1]
     w, V = w[keep], V[:, keep]
@@ -47,13 +57,22 @@ def solve_dual(K, Kt, Y, rank):
         yield lam, KV @ q, V @ (w[:, None] * q)
 
 
-PS_90 = [10, 100, 1000, 3000, 4320, 6000, 10_000, 30_000, 100_000]      # thinner list: each step costs 27x more
+PS_90 = [10, 100, 1000, 4320, 10_000, 30_000, 100_000]      # thinner list: each step costs 27x more
 
 
-def main(tdays, maxp, seed):
-    global PS
+def price_data(D):
+    """Swap the target to MID. The spread series D.s is no longer used for anything in this mode."""
+    mid = pd.read_parquet(ROOT.parent / "rolling/data/dataset.parquet").mid.ffill()
+    D.X = np.column_stack([D.X, mid.shift(5), mid.shift(48)]); D.s = mid.to_numpy()
+    D.ok = np.isfinite(D.X).all(1) & np.isfinite(D.s)
+    return D
+
+
+def main(tdays, maxp, seed, price=False):
+    global PS, CLIP
+    if price: CLIP = 500.0
     if tdays >= 90: PS = PS_90
-    D = Data(); rng = np.random.default_rng(1000 + seed)
+    D = price_data(Data()) if price else Data()
     first = int((START - D.days[0]) / pd.Timedelta(days=1))
     refits = list(range(first, D.D, EVERY))
     keys = [(P, l) for P in PS if P <= maxp for l in LAMS] + [(-1, l) for l in LAMS]   # -1 = infinite
@@ -95,11 +114,11 @@ def main(tdays, maxp, seed):
                 done += m
             for lam, pe, ptr in solve_dual(K[:T] / P, K[T:] / P, Y, P): store(P, lam, pe, ptr)
         Kinf = arccos_kernel(X, Xa)
-        for lam, pe, ptr in solve_dual(Kinf[:T], Kinf[T:], Y, T): store(-1, lam, pe, ptr)
+        for lam, pe, ptr in solve_dual(Kinf[:T], Kinf[T:], Y, T + 1): store(-1, lam, pe, ptr)
         if ri % 10 == 0: print(tdays, seed, ri, len(refits), round(time.time() - t0), flush=True)
     out = ROOT / "data"; out.mkdir(exist_ok=True)
-    np.savez(out / f"pred_T{tdays}_s{seed}.npz", keys=np.array(keys), pred=pred, plac=plac, fitr2=fitr2, base=base)
+    np.savez(out / f"{'price' if price else 'pred'}_T{tdays}_s{seed}.npz", keys=np.array(keys), pred=pred, plac=plac, fitr2=fitr2, base=base)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]))
+    main(int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), len(sys.argv) > 4)
