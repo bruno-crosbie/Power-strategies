@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Power Market Model</title>
+<meta name="description" content="A supply stack of the GB power market built from public data: gas stations by cost, wind, nuclear, cables and storage. Prices for each hour, what-if changes, and a 2025-26 test.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="market.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23338ced%22/%3E%3Cpath d=%22M3 12h3V9h3V6h4%22 stroke=%22%23fff%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Power Market Model</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">What if</button>
+    <button data-tab="method">How it works</button>
+    <button data-tab="test">Test results</button>
+    <button data-tab="stations">Gas stations</button>
+    <button data-tab="limits">Limits and sources</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock" hidden><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <h1>What sets the GB power price</h1>
+  <p class="lede">Every hour, power stations, cables and storage are switched on from cheapest to dearest until demand is met. The last one needed sets the price. The sliders change one day and the model solves it again.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="ctl"><label for="wi-day">Delivery day</label><select id="wi-day"></select><div class="hint" id="wi-src"></div></div>
+      <div class="presets" id="wi-presets"></div>
+      <div class="ctl"><label for="wi-wind">Wind <b id="wi-wind-v"></b></label><input type="range" id="wi-wind" min="-8" max="8" step="0.5" value="-3"></div>
+      <div class="ctl"><label for="wi-demand">Demand <b id="wi-demand-v"></b></label><input type="range" id="wi-demand" min="-6" max="8" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-nuclear">Nuclear <b id="wi-nuclear-v"></b></label><input type="range" id="wi-nuclear" min="-4" max="2" step="0.1" value="0"></div>
+      <div class="ctl"><label for="wi-gas">Gas price <b id="wi-gas-v"></b></label><input type="range" id="wi-gas" min="-50" max="150" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-nb">Prices abroad <b id="wi-nb-v"></b></label><input type="range" id="wi-nb" min="-60" max="100" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-out">Station outage</label><select id="wi-out"></select></div>
+      <label class="tog"><input type="checkbox" id="wi-fr"> France cables out</label>
+      <button class="btn small" id="wi-reset">Reset changes</button>
+    </div></div>
+    <div class="grid" style="align-content:start">
+      <div class="kpis" id="wi-kpis"></div>
+      <div class="card">
+        <div class="card-h"><span class="t">Price by hour, £/MWh</span><span class="s">select an hour for the detail below</span></div>
+        <div class="chart"><canvas id="wi-price" aria-label="Price by hour, base and changed"></canvas></div>
+        <div class="legend" id="wi-price-l"></div>
+      </div>
+      <div class="flow-bar" style="margin:0"><button class="btn primary" id="wi-play">▶ Play the day</button><input type="range" id="wi-hour" min="0" max="23" step="1" value="17" aria-label="Hour of the day" style="flex:1;min-width:140px"><span class="flow-clock mono" id="wi-clock"></span></div>
+      <div class="grid g-2">
+        <div class="card"><div class="card-h"><span class="t">Supply curve in this hour</span><span class="s">£/MWh against GW</span></div>
+          <div class="chart"><canvas id="wi-curve" aria-label="Supply curve and demand"></canvas></div><div class="legend" id="wi-curve-l"></div></div>
+        <div class="card"><div class="card-h"><span class="t">What fills the change</span><span class="s">GW in this hour</span></div><div id="wi-fill"></div></div>
+      </div>
+      <div class="card"><div class="card-h"><span class="t">Supply by source, changed day</span><span class="s">GW</span></div>
+        <div class="chart"><canvas id="wi-mix" aria-label="Supply by source and hour"></canvas></div><div class="legend" id="wi-mix-l"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-method">
+  <h1>How it works</h1>
+  <p class="lede">The model has 26 parameters. Each has a physical meaning, starts from an engineering value and is fitted to two years of prices and volumes.</p>
+  <div class="grid g-3" id="me-steps"></div>
+  <div class="sec-head"><h2>Who fills a change in demand minus wind</h2></div>
+  <p class="sec-sub flat">Average response to 1 GW from one hour to the next, 2025 and 2026, with prices abroad held constant. The stack was not fitted to these changes. The remainder is mostly wind farms being turned down and unmetered plant.</p>
+  <div class="card"><div class="scroll"><table class="t" id="me-fill"></table></div></div>
+  <div class="sec-head"><h2>Does the price move by the right amount?</h2></div>
+  <p class="sec-sub flat">Demand minus wind often differs from the forecast made at 09:00 the day before. The auction cannot include that surprise, but the later market index can. The chart compares the move in the index with the move the stack gives for the same surprise.</p>
+  <div class="card"><div class="chart"><canvas id="me-sur" aria-label="Price move by size of surprise"></canvas></div><div class="legend" id="me-sur-l"></div><p class="note" id="me-sur-n"></p></div>
+</section>
+
+<section class="tab" id="tab-test">
+  <h1>Test on 2025 and 2026</h1>
+  <p class="lede" id="te-lede"></p>
+  <div class="card"><div class="scroll"><table class="t marks" id="te-marks"></table></div></div>
+  <div class="sec-head"><h2>Model price and real price</h2></div>
+  <p class="sec-sub flat">Known demand, wind and prices abroad. This tests the description of the market. It is not a forecast.</p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="te-view"><button data-v="d" class="on">Daily, two years</button><button data-v="0">Week of 6 January 2025</button><button data-v="1">Week of 16 November 2026</button></div></div>
+    <div class="chart tall"><canvas id="te-price" aria-label="Model and real price"></canvas></div><div class="legend" id="te-price-l"></div></div>
+  <div class="sec-head"><h2>Forecast made at 09:00 the day before</h2></div>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Average error against the day-ahead auction, £/MWh</span></div><div class="scroll"><table class="t" id="te-fc"></table></div></div>
+    <div class="card"><div class="card-h"><span class="t">Average error by hour of day, £/MWh</span></div><div class="chart"><canvas id="te-hour" aria-label="Error by hour"></canvas></div><div class="legend" id="te-hour-l"></div></div>
+  </div>
+  <div class="sec-head"><h2>Trading the gap</h2></div>
+  <p class="sec-sub flat" id="te-trade-p"></p>
+  <div class="grid g-main-side">
+    <div class="card"><div class="card-h"><span class="t">Cumulative result, 1 MW, after £1/MWh cost</span></div><div class="chart"><canvas id="te-trade" aria-label="Cumulative trading result"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Effect of trading cost</span></div><div class="scroll"><table class="t" id="te-cost"></table></div></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-stations">
+  <h1>What each gas station costs to run</h1>
+  <p class="lede">Companies do not publish running costs. They are inferred from when each unit chose to run between January 2022 and September 2026: a unit that runs on days with low prices must be cheap. The cost is shown at the gas and carbon price selected below.</p>
+  <div class="card"><div class="controls row"><div class="ctl"><label for="st-gas">Gas <b id="st-gas-v"></b></label><input type="range" id="st-gas" min="10" max="200" step="1" value="50"></div>
+    <div class="ctl"><label for="st-co2">UK carbon <b id="st-co2-v"></b></label><input type="range" id="st-co2" min="0" max="150" step="1" value="60"></div></div>
+    <div class="scroll tallbox"><table class="t" id="st-table"></table></div></div>
+</section>
+
+<section class="tab" id="tab-limits">
+  <h1>Limits and sources</h1>
+  <div class="grid g-2">
+    <div class="card prose"><h3>Limits</h3><ul id="li-limits"></ul></div>
+    <div class="card prose"><h3>Sources</h3><ul>
+      <li>Elexon Insights: generation by fuel, demand, unit availability, unit schedules, wind and demand forecasts, market index and system prices. Contains BMRS data © Elexon Limited copyright and database right 2026.</li>
+      <li>National Energy System Operator: day-ahead auction price, accepted wind reductions.</li>
+      <li>Weather engine in this repository: wind and demand forecasts from NOAA and ECMWF data (CC BY 4.0).</li>
+      <li>Office for National Statistics: daily gas price (System Average Price). Open Government Licence v3.0.</li>
+      <li>GOV.UK: monthly UK carbon price and Carbon Price Support rate. Open Government Licence v3.0.</li>
+      <li>ENTSO-E day-ahead prices abroad, through a public copy on GitHub. Only the model's own forecasts of them are used on this page.</li>
+      <li>Method reference: Ghelasi and Ziel, <a href="https://arxiv.org/abs/2501.02963">A data-driven merit order</a>, which fits a similar stack to Germany.</li>
+    </ul><p><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/gb-model">Code and rules</a></p></div>
+  </div>
+</section>
+</main>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

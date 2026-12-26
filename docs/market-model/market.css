@@ -1,0 +1,32 @@
+/* Additions to ../lab/lab.css for the market model page. Source colours: imports s1, gas s2, wind s3, biomass s4, storage s7, nuclear and hydro grey. */
+.brand .logo { background: conic-gradient(from 200deg, var(--s1), var(--s2), var(--s3), var(--s1)); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.tog { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; }
+.tog input { accent-color: var(--s1); margin: 0; }
+.sec-sub.flat { margin-left: 0; }
+.controls.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px; }
+select { width: 100%; }
+.fill { display: grid; grid-template-columns: minmax(96px, auto) 1fr 52px; gap: 7px 10px; align-items: center; font-size: 12.5px; }
+.fill .track { position: relative; height: 12px; background: var(--panel-2); border-radius: 3px; }
+.fill .track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; min-width: 2px; }
+.fill .track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--axis); }
+.fill b { font: 600 12px var(--mono); text-align: right; }
+.fill-h { color: var(--muted); font-size: 12px; margin: 12px 0 7px; }
+.tallbox { max-height: 640px; overflow: auto; }
+table.t td.nm, table.t th:first-child { font-family: var(--sans); text-align: left; }
+table.marks td { white-space: normal; }
+table.marks td.nm { min-width: 150px; font-weight: 600; }
+table.marks td.why { font-family: var(--sans); text-align: left; min-width: 260px; }
+.barcell { display: inline-block; height: 9px; border-radius: 0 3px 3px 0; background: var(--s2); vertical-align: middle; margin-right: 7px; }
+.prose li { margin-bottom: 8px; }
+.prose ul { padding-left: 18px; }
+.stepcard p { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
+@media (max-width: 700px) { .controls.row { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+.seg { flex-wrap: wrap; max-width: 100%; }
+table.marks th:last-child { text-align: left; }
+@media (max-width: 700px) {
+  table.marks, table.marks tbody, table.marks tr, table.marks td { display: block; width: auto; text-align: left; }
+  table.marks thead { display: none; }
+  table.marks tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.marks td, table.marks td.nm, table.marks td.why { border: 0; padding: 2px 0; min-width: 0; }
+}

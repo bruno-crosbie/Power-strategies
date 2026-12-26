@@ -24,6 +24,7 @@ CABLES = {"INTFR": "FR", "INTIFA2": "FR", "INTELEC": "FR", "INTNEM": "BE", "INTN
 MARKETS = ["FR", "BE", "NL", "NO_1", "DK_1", "IE_SEM"]
 RATING = {"INTFR": 2000, "INTIFA2": 1000, "INTELEC": 1000, "INTNEM": 1000, "INTNED": 1000, "INTNSL": 1400, "INTVKL": 1400, "INTIRL": 500,
           "INTEW": 500, "INTGRNL": 500}
+ELEXON_FORECASTS = {"wind": ("WINDFOR", "generation", {}), "demand": ("NDF", "demand", {"boundary": "N"})}
 EFF = np.array([.30, .34, .38, .41, .43, .45, .47, .49, .51, .53, .55])     # efficiency groups, higher heating value
 
 
