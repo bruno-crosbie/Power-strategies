@@ -27,3 +27,4 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; } .t th { t
   .t:not(.sum) td, .t:not(.sum) th { font-size: 12px; } .hb { grid-template-columns: 128px minmax(0, 1fr) 58px; }
   .heat { grid-template-columns: 74px repeat(24, minmax(0, 1fr)); gap: 1px; font-size: 10.5px; } .heat .c, .heat .z { height: 18px; line-height: 18px; } .heat .h { font-size: 9px; }
 }
+.sum .nd { font-family: var(--sans); }
