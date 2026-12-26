@@ -6,7 +6,7 @@ stock_release,2011-06-23,US/IEA,-1,Libya: IEA releases 60 million barrels,yes,ht
 stock_release,2021-11-23,US,-1,US announces 50 million barrels to address petrol prices,yes,https://en.wikipedia.org/wiki/Strategic_Petroleum_Reserve_(United_States)
 stock_release,2022-03-01,US/IEA,-1,Ukraine invasion: first IEA release,yes,https://en.wikipedia.org/wiki/Strategic_Petroleum_Reserve_(United_States)
 stock_release,2022-03-31,US/IEA,-1,US announces 1 million barrels a day for 180 days,yes,https://en.wikipedia.org/wiki/Strategic_Petroleum_Reserve_(United_States)
-stock_release,2022-10-19,US,-1,US announces final 15 million barrels,no,
+stock_release,2022-10-19,US,-1,US announces final 15 million barrels,yes,https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/101922-further-spr-crude-releases-possible-as-part-of-three-step-plan-to-lower-fuel-costs-biden
 stock_release,2026-03-11,US/IEA,-1,Hormuz: record 400 million barrel IEA release,yes,https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict
 stock_release,2026-04-02,US,-1,US lends a further 10 million barrels,yes,https://energycentrist.substack.com/p/heartbeat-of-a-crisis-trump-iran
 stock_release,2026-10-02,G7,-1,G7 agrees 100 million barrels of crude and diesel; US rules out diesel export ban,yes,https://www.nationthailand.com/news/world/40071811
@@ -16,7 +16,7 @@ gas_intervention,2022-03-08,EU,-1,REPowerEU outline: cut Russian gas by two thir
 gas_intervention,2022-03-23,EU,-1,Commission proposes joint purchasing and minimum storage,yes,https://ireland.representation.ec.europa.eu/news-and-events/news/european-commission-outlines-options-mitigate-high-energy-prices-common-gas-purchases-and-minimum-2022-03-23_en
 gas_intervention,2022-05-18,EU,-1,REPowerEU full plan,no,
 gas_intervention,2022-07-20,EU,-1,Commission proposes 15% gas demand cut,yes,https://cyprus.representation.ec.europa.eu/news/save-gas-safe-winter-commission-proposes-gas-demand-reduction-plan-prepare-eu-supply-cuts-2022-07-20_en
-gas_intervention,2022-08-29,EU,-1,Commission president promises emergency intervention in the power market,no,
+gas_intervention,2022-08-29,EU,-1,Commission president promises emergency intervention in the power market,yes,https://www.euronews.com/2022/08/29/energy-crisis-ursula-von-der-leyen-calls-for-emergency-intervention-in-electricity-market
 gas_intervention,2022-09-08,UK,-1,UK Energy Price Guarantee,no,
 gas_intervention,2022-09-14,EU,-1,Commission proposes generator revenue cap and solidarity levy,yes,https://taxnews.ey.com/news/2022-1372-eu-considers-electricity-revenue-cap-and-windfall-tax-as-part-of-emergency-package
 gas_intervention,2022-09-29,Germany,-1,Germany announces EUR 200bn shield and gas price brake,yes,https://www.cleanenergywire.org/news/germany-agrees-200-billion-euro-defence-shield-against-soaring-energy-prices
@@ -45,33 +45,33 @@ net_zero,2009-02-17,US,1,Recovery Act signed,no,
 net_zero,2015-12-16,US,1,Solar and wind tax credit extension agreed,yes,https://fortune.com/2015/12/17/solar-wind-tax-credit/
 net_zero,2016-11-09,US,-1,Trump elected,no,
 net_zero,2018-01-23,US,-1,Solar import tariffs (22 January after close),no,
-net_zero,2019-12-11,EU,1,European Green Deal,no,
-net_zero,2020-07-21,EU,1,EU recovery fund with climate share,no,
+net_zero,2019-12-11,EU,1,European Green Deal,yes,https://en.wikipedia.org/wiki/European_Green_Deal
+net_zero,2020-07-21,EU,1,EU recovery fund with climate share,yes,https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/072120-eu-leaders-back-billions-for-climate-energy-projects-to-2027
 net_zero,2020-12-22,US,1,Tax credits extended in year-end bill,no,
 net_zero,2021-01-06,US,1,Democrats win Senate control,no,
-net_zero,2021-12-20,US,-1,Manchin rejects Build Back Better,no,
+net_zero,2021-12-20,US,-1,Manchin rejects Build Back Better,yes,https://www.npr.org/2021/12/19/1065665886/manchin-says-build-back-betters-climate-measures-are-risky-thats-not-true
 net_zero,2022-05-18,EU,1,REPowerEU full plan,no,
 net_zero,2022-06-06,US,1,Solar tariff pause,yes,https://www.axios.com/2022/06/06/solar-panel-tariff-suspension-biden-solar-stocks
 net_zero,2022-07-28,US,1,Manchin and Schumer agree the Inflation Reduction Act,yes,https://www.fool.com/investing/2022/07/28/solar-energy-stocks-were-flying-high-today
 net_zero,2022-08-16,US,1,Inflation Reduction Act signed,no,
-net_zero,2023-02-01,EU,1,Green Deal Industrial Plan,no,
-net_zero,2023-03-16,EU,1,Net-Zero Industry Act proposed,no,
-net_zero,2023-09-08,UK,-1,UK auction draws no offshore wind,no,
-net_zero,2024-09-03,UK,1,UK auction round 6 results,no,
+net_zero,2023-02-01,EU,1,Green Deal Industrial Plan,yes,https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_510/IP_23_510_EN.pdf
+net_zero,2023-03-16,EU,1,Net-Zero Industry Act proposed,yes,https://www.clearygottlieb.com/-/media/files/alert-memos-2023/the-net-zero-industry-act-the-european-commissions-latest-initiative-to-scale-up-the-clean-energy-transition.pdf
+net_zero,2023-09-08,UK,-1,UK auction draws no offshore wind,yes,https://www.gov.uk/government/publications/contracts-for-difference-cfd-allocation-round-5-results/contracts-for-difference-cfd-allocation-round-5-results-accessible-webpage
+net_zero,2024-09-03,UK,1,UK auction round 6 results,yes,https://cms.law/en/gbr/legal-updates/uk-government-publishes-results-to-the-contract-for-difference-allocation-round-six
 net_zero,2024-11-06,US,-1,Trump elected again,no,
 net_zero,2025-01-21,US,-1,Wind permits paused (20 January market holiday),yes,https://www.yahoo.com/news/articles/factbox-trumps-moves-dismantle-us-215026940.html
-net_zero,2025-02-26,EU,1,Clean Industrial Deal,no,
+net_zero,2025-02-26,EU,1,Clean Industrial Deal,yes,https://malta.representation.ec.europa.eu/news/clean-industrial-deal-competitiveness-and-decarbonisation-eu-2025-02-26_en
 net_zero,2025-05-22,US,-1,House passes bill cutting clean energy credits,yes,https://www.carbonbrief.org/tax-bill-passed-by-house-republicans-would-gut-biden-era-clean-energy-tax-credits
 net_zero,2025-07-07,US,-1,Bill ending wind and solar credits signed (4 July holiday),yes,https://www.yahoo.com/news/articles/factbox-trumps-moves-dismantle-us-215026940.html
 net_zero,2025-08-15,US,-1,Treasury tightens tax credit rules,yes,https://www.yahoo.com/news/articles/factbox-trumps-moves-dismantle-us-215026940.html
 net_zero,2025-08-25,US,-1,Revolution Wind stop-work order (22 August after close),yes,https://www.yahoo.com/news/articles/factbox-trumps-moves-dismantle-us-215026940.html
-net_zero,2026-01-14,UK,1,UK auction round 7: record offshore wind,no,
+net_zero,2026-01-14,UK,1,UK auction round 7: record offshore wind,yes,https://www.energy-uk.org.uk/publications/energy-uk-explains-allocation-round-7-offshore-wind-results/
 net_zero,2026-04-22,EU,1,AccelerateEU electrification plan,yes,https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_629/IP_26_629_EN.pdf
 windfall,2021-09-14,EU,-1,Spain claws back generator gas windfall,yes,https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/091521-spain-details-shock-measures-to-reduce-gas-power-bills
 windfall,2022-05-26,UK,-1,UK Energy Profits Levy; generators under review,no,
 windfall,2022-09-14,EU,-1,EU EUR 180/MWh generator revenue cap,yes,https://taxnews.ey.com/news/2022-1372-eu-considers-electricity-revenue-cap-and-windfall-tax-as-part-of-emergency-package
 windfall,2022-10-12,UK,-1,UK cost-plus revenue limit (11 October evening),no,
-windfall,2022-11-17,UK,-1,UK Electricity Generator Levy at 45%,no,
-windfall,2025-10-31,UK,-1,UK consults on cutting Renewables Obligation indexation,no,https://www.gov.uk/government/consultations/renewables-obligation-ro-scheme-indexation-changes
+windfall,2022-11-17,UK,-1,UK Electricity Generator Levy at 45%,yes,https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111722-uks-45-low-carbon-generator-tax-longer-harsher-than-trailed
+windfall,2025-10-31,UK,-1,UK consults on cutting Renewables Obligation indexation,yes,https://www.theaic.co.uk/aic/news/industry-news/renewables-funds-rocked-by-subsidy-freeze-threat-as-treasury-looks-to-switch
 windfall,2026-04-07,EU,-1,Five finance ministers ask for EU windfall tax (4 April; markets shut to 7 April),yes,https://www.cnbc.com/2026/04/04/europe-energy-windfall-profit-tax.html
 windfall,2026-04-21,UK,-1,UK generator levy raised to 55% and extended,yes,https://www.carbonbrief.org/qa-how-the-uk-government-aims-to-break-link-between-gas-and-electricity-prices
