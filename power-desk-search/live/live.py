@@ -1,7 +1,7 @@
 """Daily paper trade of the GB auction to cash-out rule. Rules in rules.md. No order is sent.
 
 python live.py            score finished days, then fix tomorrow's orders if the time is between 09:15 and 09:50 UK
-WAIT=1                    if started earlier the same morning, wait until 09:16 (used by the scheduled job)
+WAIT=1                    if started up to 5 h 20 min early, wait until 09:16 (used by the scheduled job)
 FOLDER                    where downloaded inputs are kept; they are not committed
 """
 import glob, json, os, sys, time
@@ -106,7 +106,7 @@ if __name__ == "__main__":
         score()
     t = now()
     start = t.normalize() + OPEN + pd.Timedelta(minutes=1)
-    if t < start and os.environ.get("WAIT") == "1":
+    if pd.Timedelta(0) < start - t < pd.Timedelta(hours=5, minutes=20) and os.environ.get("WAIT") == "1":  # a hosted job may run six hours at most
         inputs(t.normalize())                                    # fill the history before the window opens
         while now() < start:
             time.sleep(20)

@@ -1,4 +1,7 @@
 # Forward paper test: GB auction to cash-out
+
+**Amended 26 December 2026, before the first order.** The daily job is `../../live/live.py` and runs three books: `frozen`, `A` and `late`. Book B is dropped, because it needs older auction prices that cannot be stored in a public repository, and it did worse than `frozen` in 2026. The verdict was always on `frozen`, so the test is unchanged. Rules in force: `../../live/rules.md`. Text below about book B is kept as a record.
+
 Frozen 25 December 2026. First orders are fixed on 26 December 2026 for delivery on 27 December. Code: `forward.py`. No setting may change during the test.
 
 ## Books

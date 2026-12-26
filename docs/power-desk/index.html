@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power desk search</title>
-<meta name="claude:search" content="Results page for a search across six power trading desks. Each strategy was fixed on older data and scored once on locked prices. Shows a scoreboard, an hour-by-hour replay of New York zone orders, a GB auction trade, a combined book and interview questions with answers.">
-<meta name="description" content="Power trading strategies fixed on data to 2024 or 2025 and scored once on locked prices.">
+<meta name="claude:search" content="Research report on power trading strategies in GB, New York, New England, California, MISO and SPP. Covers which results held on unseen data, which are unproven, own price impact, size, causes, bad days and a paper trade of the GB auction rule.">
+<meta name="description" content="Power trading strategies tested on unseen data, with causes, price impact, size and weak points.">
 <link rel="stylesheet" href="../lab/lab.css">
 <link rel="stylesheet" href="desk.css">
 <script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
@@ -13,58 +13,97 @@
 <body>
 <header class="top"><div class="top-inner">
   <div class="brand"><span class="logo"></span>Power desk search</div>
-  <nav class="tabs jump" aria-label="Sections"><a href="#board-s">Results</a><a href="#ny">New York</a><a href="#gb">GB</a><a href="#book">Book</a><a href="#cut">Cut</a><a href="#qa">Questions</a></nav>
+  <nav class="tabs jump" aria-label="Sections"><a href="#sum">Results</a><a href="#gb">GB</a><a href="#rights">Rights auctions</a><a href="#ny">New York</a><a href="#miso">MISO</a><a href="#book">Book</a><a href="#qa">Questions</a></nav>
   <div class="top-right"><button class="iconbtn" id="theme" aria-label="Switch between light and dark">◐</button><a class="iconbtn" href="../">← Dashboards</a></div>
 </div></header>
 <main>
   <h1>Power desk search</h1>
-  <p class="lede" id="lede"></p>
+  <p class="lede">Seven sets of trading rules were tested in GB and US power markets. The GB auction trade is the only one with support from two separate unseen periods and a profit at a tradable size. None of the US rules on this page is proven to pay today.</p>
   <div class="kpis" id="kpis"></div>
 
-  <div class="sec-head" id="board-s"><h2>One score each on locked data</h2></div>
-  <p class="sec-sub">Every strategy was fixed before the locked prices were downloaded, then scored once. The bar is the t-statistic: average profit divided by its uncertainty. The pass mark of 3.2 was set beforehand to allow for about 70 tests. The hollow dot is the result in the search period.</p>
-  <div class="card"><div id="board"></div></div>
+  <div class="sec-head" id="sum"><h2>Results by strategy</h2></div>
+  <p class="sec-sub">Figures are t-statistics: average profit divided by its uncertainty. About 2 is needed for a single test. The mark set in advance was 3.2 for the 2025–26 test and 2.5 for the older years. No strategy meets the 3.2 mark.</p>
+  <div class="card scroll"><table class="t sum" id="sumt"></table></div>
+  <p class="note">"After own impact" deducts the price move caused by the strategy's own orders, estimated from public bids where they exist. It is for 2026 in GB at 10 MW and for 2025–26 elsewhere. California is the low-impact case. The New England score already includes an assumed impact. MISO prices for 2025–26 had been used by the first version of that rule, so they are not a clean test of the rebuilt one.</p>
+
+  <div class="sec-head"><h2>What the tests can and cannot show</h2></div>
+  <p class="sec-sub">A failed test is not proof that a trade loses. The bars show the range of yearly Sharpe ratio (profit divided by risk) that fits the data, for the rules on this page and the trading ideas on the <a href="../failed-research/">failed research page</a>. A range wholly below 1 is treated as disproved, because a desk is assumed to need at least 1.</p>
+  <div class="card"><div class="legend" id="gradeleg"></div><div class="ch" id="gradech"></div></div>
+  <p class="note">A strategy with a true Sharpe ratio of 1 needs about eight years of data for an 80% chance of reaching t 2. Most ideas had one or two unseen years. Search and unseen years are pooled, which flatters ideas chosen on the search years.</p>
+
+  <div class="sec-head" id="gb"><h2>GB day-ahead auction to cash-out</h2></div>
+  <p class="sec-sub">Two limit orders are placed for each hour in the N2EX day-ahead auction. A fill is left open and settled at the imbalance price, known as the system price. The trade is a view that the auction has cleared too far from what the wind, solar and demand forecasts imply.</p>
+  <div class="card"><div class="card-h"><span class="t">Order for one hour, illustration</span></div>
+    <div class="ord"><div><b style="background:var(--short)">Buy</b><span>Auction clears below the buy limit</span></div><div><b class="no">No trade</b><span>Auction clears between the limits</span></div><div><b style="background:var(--long)">Sell</b><span>Auction clears above the sell limit</span></div></div>
+    <p class="note">Both limits are fixed at 09:15, before the auction closes at 09:50. The expected gain must exceed £2/MWh.</p></div>
+  <div class="grid g-main-side gap">
+    <div class="card"><div class="card-h"><span class="t">Cumulative profit after costs, 1 MW</span></div><div class="ch" id="gbch"></div><p class="note">The rule was designed on 2021–25. It was then run unchanged on October 2017 to June 2021. No auction prices were found for July to September 2021, and the model then needed a year of data, so the line restarts in October 2022. The 2022 bar covers three months.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Profit per MWh by year</span></div><div class="ch" id="gbyr"></div><div class="legend"><span><i style="background:var(--s3)"></i>Unseen</span><span><i style="background:var(--faint)"></i>Search</span></div></div>
+  </div>
+  <div class="grid g-2 gap">
+    <div class="card"><div class="card-h"><span class="t">Who gains from open positions</span><span class="s">£/MWh against the auction price</span></div><div id="gbwho"></div><p class="note">60 random days in 2023–25. Generators and suppliers are left open by errors in output and demand. Traders choose their side. One firm made 73% of the traders' gain.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Effect of removing each input</span><span class="s">t-statistic, 2023–25</span></div><div id="gbabl"></div><p class="note">No single forecast is essential. The forecasts together and the price-dependent curve carry the result.</p></div>
+  </div>
+  <div class="card gap"><div class="card-h"><span class="t">Size against profit a year, own impact included</span></div>
+    <div class="scroll"><table class="t" id="gbsize"></table></div><p class="note">Final settlement prices. The working size is 10 MW. Capital is about £58,000 per MW on 95% of days, which gives a return near 14% a year at 10 MW before fixed fees and staff.</p></div>
+  <div class="card gap"><div class="card-h"><span class="t">Weak points</span></div><ul class="pts">
+    <li>The older profit came in 2017 to 2019. January 2020 to June 2021 made almost nothing (t 0.4).</li>
+    <li>72% of the 2026 profit came after 1 October, and five days made most of that.</li>
+    <li>The same orders placed a week late also made £2.10/MWh in 2026. Some of that year's profit may be a slow price trend and not forecast skill.</li>
+    <li>If open positions had paid network balancing charges before 2023, the older result would be a loss. The charging code applied them to metered volume only.</li>
+    <li>The position is allowed under current rules. Elexon has proposed that a trader without assets must have contracts that net to zero. That would end the trade. Consultations are expected before decisions in 2027.</li></ul></div>
+  <div class="card gap"><div class="card-h"><span class="t">Paper trade</span><span class="s" id="liveupd"></span></div><div id="live"></div></div>
+
+  <div class="sec-head" id="rights"><h2>Transmission rights auctions</h2></div>
+  <p class="sec-sub">A transmission right pays the difference in congestion price between two places for a month. Grid operators sell them with no reserve price, and electricity users carry the shortfall. In New England, rights for months further ahead have been sold more cheaply than rights for the next month.</p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">New England, profit by year</span><span class="s">$ thousand</span></div><div class="ch" id="neyr"></div><div class="legend"><span><i style="background:var(--s3)"></i>Unseen</span><span><i style="background:var(--faint)"></i>Search (January to September 2020 was unseen)</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">New England, profit by months after the next one</span><span class="s">$/MWh</span></div><div class="ch" id="neah"></div><p class="note">Later months made 70% of the profit from 13% of the volume.</p></div>
+  </div>
+  <div class="grid g-2 gap">
+    <div class="card"><div class="card-h"><span class="t">Holders of New England monthly rights, 2013–26</span><span class="s">net profit, $ million</span></div><div id="newho"></div></div>
+    <div class="card"><div class="card-h"><span class="t">California rule after own price impact</span></div><table class="t" id="cat"></table><p class="note">The first score left out own impact. Public bids for 2022–24 were used to estimate it.</p></div>
+  </div>
+  <div class="card gap"><div class="card-h"><span class="t">Same rules in two new markets</span><span class="s">net profit, $ thousand (t)</span></div><div class="scroll"><table class="t" id="sppt"></table></div>
+    <p class="note">Traders without load made $2.28bn in SPP rights in 2014–24, before funding cuts and costs. Copying their purchases a month later did not pay after costs. SPP's method for sharing payment shortfalls is not confirmed; a milder method gives t 3.7 for the later-month rule, but almost no profit in 2022–24.</p></div>
+  <div class="card gap"><div class="card-h"><span class="t">Weak points</span></div><ul class="pts">
+    <li>New England fails its older test (t 0.38). One 10 MW position lost $322,000 in August 2015, when a small area ran short of import capacity.</li>
+    <li>Every New England year since 2017 was profitable, but the first eleven months of 2026 made only $66,000.</li>
+    <li>In over 90% of later-month fills nobody else had bid for the same path, so the effect of a larger order is not known.</li>
+    <li>California's 2026 gain was shared by all trading firms ($3m in 2025, $35m in 2026). It was a good year for the trade and not proof of the rule.</li></ul></div>
 
   <div class="sec-head" id="ny"><h2>New York zone spreads</h2></div>
-  <p class="sec-sub">Virtual power is sold day-ahead in zones where that price tends to exceed real-time, and bought in zones where it falls short. Megawatts sold and bought match in every hour, so the overall price level cancels and only the gap between zones is traded. No plant is needed.</p>
+  <p class="sec-sub">Virtual power is sold day-ahead in zones where that price tends to exceed real-time, and bought in zones where it falls short. Megawatts sold and bought match in every hour, so only the gap between zones is traded.</p>
   <div class="card">
-    <div class="card-h"><span class="t">Orders by zone and hour, <span id="nyday"></span></span><span class="s">Profit that day at full size: <b id="nypnl" class="num"></b></span></div>
+    <div class="card-h"><span class="t">Orders by zone and hour, <span id="nyday"></span></span><span class="s">Profit that day before own impact: <b id="nypnl" class="num"></b></span></div>
     <div class="heat" id="heat" role="img" aria-label="Megawatts sold or bought in each New York zone and hour on the selected day"></div>
     <div class="legend"><span><i style="background:var(--long)"></i>Sell day-ahead</span><span><i style="background:var(--short)"></i>Buy day-ahead</span><span>Stronger colour: more MW, up to 50</span></div>
     <div class="play"><button class="btn" id="play">Play</button><input type="range" id="day" min="0" max="119" value="119" aria-label="Day"></div>
   </div>
-  <div class="grid g-main-side gap">
-    <div class="card"><div class="card-h"><span class="t">Cumulative profit after costs, locked period</span></div><div class="ch" id="nych"></div>
-      <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>As scored, 50 MW cap</span><span><i class="ln" style="background:var(--s3)"></i>25 MW cap, with own price impact</span></div></div>
-    <div class="card"><div class="card-h"><span class="t">Size against profit</span></div>
-      <table class="t" id="nysize"></table>
-      <p class="note">Own orders are assumed to move the price by $0.50/MWh for each 50 MW. This is the middle case. New York's published bid curves give $0.18 to $0.41 for the whole state, and a single zone is thinner.</p></div>
+  <div class="grid g-2 gap">
+    <div class="card"><div class="card-h"><span class="t">Cumulative profit, 2025–26</span></div><div class="ch" id="nych"></div>
+      <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Original rule, before own impact</span><span><i class="ln" style="background:var(--s2)"></i>Impact-aware version, after own impact</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Profit across the Central East boundary</span><span class="s">gross, $ thousand a year</span></div><div class="ch" id="nyce"></div><p class="note">This line was the main source of profit for 20 years. It hardly limited flows in 2026.</p></div>
   </div>
+  <div class="card gap"><div class="card-h"><span class="t">Net profit by largest order, after own impact</span><span class="s">$ thousand for the period (t)</span></div><div class="scroll"><table class="t" id="nysize"></table></div>
+    <p class="note">Middle impact case, from public bids replayed hour by hour. A second check from day-to-day changes in load gives about 60% of this impact.</p></div>
   <div class="card gap"><div class="card-h"><span class="t">Weak points</span></div><ul class="pts">
-    <li>Profit fell from $1.39m in 2025 to $0.35m in 2026. The first quarter of 2025 made 45% of the total.</li>
-    <li>The same rule, unchanged, lost money in Texas and was too small to matter in New England. The effect belongs to New York.</li>
-    <li>The 2025 and 2026 New York fee rates were not found. The test charged $0.17/MWh on buys and $0.30/MWh on sales. At $0.60 on sales the t-statistic is 3.15.</li></ul></div>
+    <li><b>Correction.</b> This rule was first reported as a pass at t 3.53. The operator's archive lacks 19 days of July 2026, and they had been counted as zero. With the days filled from five-minute prices the result is t 3.12, below the mark of 3.2.</li>
+    <li>A year as poor as 2026 is expected 1% to 5% of the time if nothing has changed, so chance alone is an unlikely explanation.</li>
+    <li>The same rule, unchanged, lost money in Texas and was too small to matter in New England.</li></ul></div>
 
-  <div class="sec-head" id="gb"><h2>GB day-ahead auction to cash-out</h2></div>
-  <p class="sec-sub">Two limit orders are placed for each hour in the N2EX day-ahead auction. A fill is left open and settled at the imbalance price, known as the system price. The trade is a view that the auction has cleared too far from what the wind, solar and demand forecasts imply.</p>
-  <div class="card"><div class="card-h"><span class="t">Order for one hour, illustration</span></div><div id="order"></div></div>
-  <div class="grid g-main-side gap">
-    <div class="card"><div class="card-h"><span class="t">Cumulative profit after costs, 1 MW</span></div><div class="ch" id="gbch"></div><p class="note">Left of the line, the rule was being chosen. Right of it, prices were locked.</p></div>
-    <div class="card"><div class="card-h"><span class="t">Profit per MWh by year</span></div><div id="gbyr"></div>
-      <div class="card-h gap"><span class="t">Size against 2026 profit</span></div><table class="t" id="gbsize"></table></div>
-  </div>
-  <div class="card gap"><div class="card-h"><span class="t">Weak points</span></div><ul class="pts">
-    <li>The t-statistic in 2026 was 2.3 against a mark of 3.2, so this is a lead and not a pass. Most of the profit came from October onwards.</li>
-    <li>Capacity is about 10 to 20 MW. Beyond that the position moves the system price against itself.</li>
-    <li>GB prices in 2026 had been used by earlier models in this project, although not by this rule.</li>
-    <li>Holding a deliberate imbalance position needs a compliance check before trading.</li></ul></div>
+  <div class="sec-head" id="miso"><h2>MISO node spreads</h2></div>
+  <p class="sec-sub">The first version was rejected because 35% of its profit came from locations that were disconnected from the grid, where no order can fill. It was rebuilt on live locations, fixed, and then run once on 2012 to 2017.</p>
+  <div class="card"><div class="card-h"><span class="t">Net profit per MWh by year</span><span class="s">$/MWh, before own impact</span></div><div class="ch" id="misoch"></div>
+    <div class="legend"><span><i style="background:var(--s3)"></i>Unseen</span><span><i style="background:var(--faint)"></i>Search</span><span><i style="background:var(--s2)"></i>Used by an earlier version</span></div>
+    <p class="note">All six unseen years made a profit (t 10.2). The profit then fell from 2021 and was close to zero in 2025–26. The fall is too large to be chance. More competition is a possible cause: virtual volume in the public bids rose from 15,300 MW an hour in 2018 to about 23,500 in 2022–24. This has not been proven.</p></div>
 
   <div class="sec-head" id="book"><h2>All desks in one book</h2></div>
   <p class="sec-sub" id="booktxt"></p>
-  <div class="card"><div class="card-h"><span class="t">Monthly profit by desk, in units of normal monthly risk</span></div><div class="ch tall" id="bookch"></div><div class="legend" id="bookleg"></div></div>
-  <p class="note">Each desk is scaled to the same monthly volatility, measured in its search period. Own price impact is not deducted. The rule for combining was written after the individual scores were known, so this describes the results and is not a further test.</p>
+  <div class="card"><div class="card-h"><span class="t">Monthly profit by desk after own price impact, in units of normal monthly risk</span></div><div class="ch tall" id="bookch"></div><div class="legend" id="bookleg"></div></div>
+  <p class="note">Each desk is scaled to the same monthly volatility, measured in 2023–24 (2024–25 for GB). New York is the impact-aware version. The book was formed after the results were known, so it describes them and is not a further test.</p>
 
-  <div class="sec-head" id="cut"><h2>What was cut</h2></div>
+  <div class="sec-head" id="cut"><h2>Ideas that failed on the facts</h2></div>
   <div class="grid g-2" id="cuts"></div>
 
   <div class="sec-head" id="qa"><h2>Questions to expect</h2></div>
@@ -72,13 +111,13 @@
 
   <div class="sec-head"><h2>Method and limitations</h2></div>
   <div class="card"><ul class="pts">
-    <li>US strategies were fixed on data to December 2024 and scored on January 2025 to December 2026. GB was fixed on data to December 2025 and scored on 2026.</li>
-    <li>A pass needed all of: t-statistic of 3.2 or more, profit at double costs, profit without the best five days (best month for auctions), profit in both halves, and orders that do not change when later data are removed.</li>
-    <li>California payout cuts for October and November 2026 use an average, because the operator reports for those months were not available.</li>
-    <li>About 1,400 versions were compared during the search. They are listed in the repository.</li>
-    <li>The locked period has now been used. Any changed rule needs new prices.</li>
-    <li>Collateral is not modelled for any desk. These are backtests; no order has been placed.</li></ul>
-    <p class="note">Rules, code, version logs and the risk audit: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/power-desk-search/power-desk-search">power-desk-search folder on GitHub</a>. Updated <span id="upd"></span>.</p></div>
+    <li>US rules were designed on data to December 2024 and GB rules on data to December 2025. Later prices were locked and scored once.</li>
+    <li>In the second phase, unchanged rules were run on years before the design period. Any change forced by older files was written down before a profit was computed.</li>
+    <li>Older markets had fewer traders. A profit there shows that an effect was real. It does not show that it still pays.</li>
+    <li>About <span id="ntr"></span> versions were compared and logged. Orders were checked for leaks by scrambling later data.</li>
+    <li>Guarantee charges in New York and MISO, GB auction fees and own price impact are partly estimates.</li>
+    <li>These are backtests. No order has been placed.</li></ul>
+    <p class="note">Rules, code, full findings by market and version logs: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/power-desk-search">power-desk-search folder on GitHub</a>. Updated <span id="upd"></span>.</p></div>
 </main>
 <div class="tip" id="tip"></div>
 <footer>Backtests on public data. Not financial advice.</footer>
