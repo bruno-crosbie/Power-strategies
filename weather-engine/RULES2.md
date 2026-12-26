@@ -30,3 +30,17 @@ with t above 2, and the 80% range still holds within 3 points.
   other blend half-lives, more inputs for solar and demand, bank holidays. This morning's misses with older runs and wind shear gained 0.5%
   in one of four forms (t 2.3 to 2.8) and nothing in the others, so they were dropped as well.
 - About 30 variants were tried.
+
+## Correction, written after scoring
+
+The settings above left out one departure from the selection rule. Sunshine and temperature at 32 points cut the solar miss of each weather model on its
+own, but in the finished noon forecast of 2022 to 2024 the solar gain had t 1.5 and demand was slightly worse (t -1.1). By the rule both should have kept
+the 8 points. The version was scored as it stood and has not been changed since.
+
+## Result, 2025 to 24 December 2026, scored once
+
+- Pass mark met. Wind at noon: 807 against 841 MW in 2025 (t 3.0), 769 against 801 in 2026 (t 3.5). Residual demand at noon: 1,050 against 1,074 (t 2.28)
+  and 1,082 against 1,100 (t 2.03, so only just). 80% ranges hold 79.5% and 79.6%.
+- Demand at noon did not improve: 645 against 642 MW (t -1.4). At 09:00 it was worse, 702 against 697 (t -2.0).
+- Price check B with version 2 inputs, same rule and threshold: GBP 89.5k against 67.6k with version 1 and 54.1k without weather, 2025 and 2026.
+  The entry price is the market index, and the prices had been used before.

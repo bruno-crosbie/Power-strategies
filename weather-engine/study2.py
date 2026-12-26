@@ -1,7 +1,7 @@
 """Version 2 against version 1 on the same hours.
 
   python study2.py LAST_DAY [names of models to leave out, comma separated]
-Writes results/backtest2.json and data/runs2.pkl. Needs data/runs.pkl from study.py.
+Writes results/backtest2.json and data/runs2.pkl, or results/backtest2_without_2025_models.json when models are left out. Needs data/runs.pkl from study.py.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 import farmwind
+import integrate
 import market
 import model
 import nowcast
@@ -55,6 +56,15 @@ def compare(a, b, mask):
             "width80_v1": round(float((a["q"][:n][..., j(.9)] - a["q"][:n][..., j(.1)])[m].mean())), "width80": round(float((b["q"][..., j(.9)] - b["q"][..., j(.1)])[m].mean()))}
 
 
+def imbalance(h, two):
+    """Price check B of RULES.md with version 2 inputs, same threshold and same rules."""
+    hh = pd.read_parquet(market.DATA / "half_hourly.parquet")
+    hh = hh[(hh.index >= "2021-06-01") & (hh.index < h.index[-1])]
+    d = integrate.imbalance_table(hh, {n: {c: pd.Series(x[c], h.index) for c in ("p", "op", "miss")} for n, x in two.items()})
+    pick = {k: integrate.EXTRA[k] for k in ("base", "+ wind and demand parts")}
+    return {k: integrate.check_imbalance(d, .15, *p, pick) for k, p in {"tune": ("2022-01-01", "2024-12-01"), "test": ("2025-01-01", f"{h.index[-1]:%Y-%m}-01")}.items()}
+
+
 def main(end, drop=(), save=True):
     fr = study.Frame("2021-01-01", end)
     old = pickle.load(open(market.DATA / "runs.pkl", "rb"))
@@ -68,14 +78,18 @@ def main(end, drop=(), save=True):
         a = old["runs"][k] if k != "today" else old["today"]
         out[f"issue_{k}"] = {n: {p: compare(a[n], runs[k][n], fr.years(*y)) for p, y in periods.items()} for n in T}
         print(k, {n: out[f"issue_{k}"][n] and [(p, x["v1"], x["v2"], x["t"]) for p, x in out[f"issue_{k}"][n].items() if x] for n in T}, flush=True)
+    if not save:                                                                # the comparison of weather models needs only the day-ahead forecasts
+        (study.RES / "backtest2_without_2025_models.json").write_text(json.dumps(out, indent=1))
+        return out
     h = old["h"]
     h = h[h.index <= pd.Timestamp(end, tz="UTC") + pd.Timedelta(hours=23)]
     now = nowcast.run(h, blends(runs[12], fr), blends(runs["today"], fr), declared=units.declared(), regions=np.array(REGION))
     year = h.index.year.values
     out["within_day"] = {str(k): {n: {p: compare(old["now"][k][n], x[n], (year >= y[0]) & (year <= y[1])) for p, y in periods.items()} for n in x} for k, x in now.items()}
     print({k: [(n, x["tune"]["v1"], x["tune"]["v2"], x["tune"]["t"]) for n, x in v.items()] for k, v in out["within_day"].items()}, flush=True)
+    out["price_B"] = imbalance(h, now[2])
     if save:
-        (study.RES / "backtest2.json").write_text(json.dumps(out, indent=1))
+        (study.RES / "backtest2.json").write_text(json.dumps(out, indent=1, default=float))
         pickle.dump(dict(fr=fr, runs=runs, now=now, h=h), open(market.DATA / "runs2.pkl", "wb"), protocol=5)
     return out
 
@@ -84,4 +98,4 @@ if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
     import study2
-    study2.main(sys.argv[1], sys.argv[2].split(",") if len(sys.argv) > 2 else ())
+    study2.main(sys.argv[1], sys.argv[2].split(",") if len(sys.argv) > 2 else (), save=len(sys.argv) <= 2)

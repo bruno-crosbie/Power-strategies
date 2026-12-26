@@ -18,8 +18,9 @@ HERE = Path(__file__).resolve().parent
 URL = "https://bruno-crosbie.github.io/Power-strategies/weather/data/latest.json"
 
 
-def history(issue="noon") -> pd.DataFrame:
-    return pd.read_parquet(HERE / "results" / f"history_{issue}.parquet")
+def history(issue="noon", version=2) -> pd.DataFrame:
+    """Version 2 uses more weather data. Its settings were fixed on 2022 to 2024, but 2025 and 2026 had been scored once before with version 1."""
+    return pd.read_parquet(HERE / "results" / f"history{'2' if version == 2 else ''}_{issue}.parquet")
 
 
 def latest(source=None) -> pd.DataFrame:

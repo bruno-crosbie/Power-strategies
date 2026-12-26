@@ -75,6 +75,15 @@
   <div class="sec-head"><span class="step">3</span><h2>Value of updating</h2></div>
   <p class="sec-sub" id="rc-stop-s"></p>
   <div class="card scroll"><table class="t" id="rc-stop"></table></div>
+  <div class="sec-head"><span class="step">4</span><h2>Version 2: more weather data</h2></div>
+  <p class="sec-sub" id="v2-lede"></p>
+  <div class="card scroll"><table class="t" id="v2-table"></table></div>
+  <p class="note">Mean absolute miss on the same hours of 2025 and 2026. Sections 1 to 3 show version 1. Both years had been scored for version 1 before version 2 was built, so this is a comparison and not an unseen test. <span id="v2-without"></span></p>
+  <div class="flow-bar" style="margin-top:14px"><div class="seg" id="v2-target"><button data-v="wind" class="on">Wind</button><button data-v="solar">Solar</button><button data-v="demand">Demand</button><button data-v="residual">Residual demand</button></div></div>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t" id="v2-lead-t"></span><span class="s">MW, 2025 and 2026</span></div><div class="chart"><canvas id="v2-lead"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Version 2</span><span><i class="ln" style="background:var(--s3)"></i>Version 1</span><span><i class="ln" style="background:var(--s2)"></i>Operator, newest at the time</span></div></div>
+    <div class="card"><div class="card-h"><span class="t">Miss by month</span><span class="s">MW, noon the day before</span></div><div class="chart"><canvas id="v2-month"></canvas></div><div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Version 2</span><span><i class="ln" style="background:var(--s3)"></i>Version 1</span><span><i class="ln" style="background:var(--s2)"></i>Operator forecast</span></div></div>
+  </div>
 </section>
 
 <section class="tab" id="tab-wrong">
@@ -103,7 +112,7 @@
     <div class="card"><div class="card-h"><span class="t">Price swing by confidence</span><span class="s">mean gap between market index and day-ahead price, £/MWh, 2025 and 2026</span></div><div class="chart"><canvas id="tr-conf"></canvas></div></div>
   </div>
   <div class="sec-head"><span class="step">1</span><h2>Tests on the models</h2></div>
-  <div class="card scroll"><table class="t" id="tr-table"></table></div><p class="note">A use passes only if t is above 2 and both years are positive. The price range test had t 1.7 when first scored and 2.1 after the first and last hours of each day were added, so it is counted as not passed. The imbalance test uses the market index as the entry price, which a real order may not get.</p>
+  <div class="card scroll"><table class="t" id="tr-table"></table></div><p class="note">A use passes only if t is above 2 and both years are positive. The price range test had t 1.7 when first scored and 2.1 after the first and last hours of each day were added, so it is counted as not passed. The version 2 row was added later, on prices already used for the first four. The imbalance test uses the market index as the entry price, which a real order may not get.</p>
   <div class="sec-head"><span class="step">2</span><h2>Reading it from another model</h2></div>
   <div class="card"><pre class="code">from engine import history, latest
 
@@ -113,7 +122,7 @@ now  = latest()                 # the live forecast, one row per hour and target
 
 expected_miss = now.xs("residual")["op"] - now.xs("residual")["p"]   # MW the operator is expected to be too high
 size = 50 * (now.xs("residual")["conf"] / 100).clip(.3, 1)           # smaller positions when confidence is low</pre>
-  <p class="note">Files: <span class="mono">weather-engine/results/history_auction.parquet</span> (09:00 inputs, before the auction), <span class="mono">history_noon.parquet</span> (12:00 inputs), <span class="mono">history_2h.parquet</span> (2 hours ahead) and <span class="mono">docs/weather/data/latest.json</span>.</p></div>
+  <p class="note">Files: <span class="mono">weather-engine/results/history2_auction.parquet</span> (09:00 inputs, before the auction), <span class="mono">history2_noon.parquet</span> (12:00 inputs), <span class="mono">history2_2h.parquet</span> (2 hours ahead), the same without the 2 for version 1, and <span class="mono">docs/weather/data/latest.json</span>.</p></div>
 </section>
 
 <section class="tab" id="tab-how">

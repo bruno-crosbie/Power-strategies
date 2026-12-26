@@ -22,7 +22,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120        # the first run downloads 600 days of forecasts, later runs only the newest
+    timeout-minutes: 330        # the first run downloads 600 days of forecasts (two to four hours), later runs only the newest
     steps:
       - uses: actions/checkout@v4
 
@@ -44,9 +44,14 @@ jobs:
           key: weather-${{ steps.day.outputs.day }}
           restore-keys: weather-
 
-      - name: Refit and forecast
+      - name: Version 1
         working-directory: weather-engine
-        run: python live.py
+        run: python live.py 1
+
+      - name: Version 2                # runs last, so its forecast is the published one. If it fails, version 1 stands
+        working-directory: weather-engine
+        continue-on-error: true
+        run: python live.py 2
 
       - name: Save results
         run: |

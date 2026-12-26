@@ -1,6 +1,7 @@
 """Turns the finished backtest into the files other code reads.
 
   results/history_auction.parquet, history_noon.parquet, history_2h.parquet    forecasts exactly as they would have been made, for backtests
+  results/history2_*.parquet                                                   the same for version 2
   docs/weather/data/summary.json, replay.json                                  the page
 """
 from __future__ import annotations
@@ -33,15 +34,38 @@ def table(fr, o):
     return d[d.wind_miss.notna()].round(0).astype("float32")
 
 
+def tables(fr, runs, now, h, stem):
+    A, N = table(fr, runs[9]), table(fr, runs[12])
+    k2 = pd.concat([pd.DataFrame({"op": x["op"], "p": x["p"], "miss": x["miss"], "q10": x["q"][:, 1], "q90": x["q"][:, 17]}, index=h.index).add_prefix(n + "_") for n, x in now[2].items()], axis=1)
+    for d, issue in ((A, "auction"), (N, "noon"), (k2[k2.wind_miss.notna()].round(0).astype("float32"), "2h")):
+        d.to_parquet(study.RES / f"{stem}_{issue}.parquet", compression="zstd")
+    return A, N
+
+
+def second(s):
+    """Version 2: its history files, and its scores next to version 1."""
+    z = pickle.load(open(market.DATA / "runs2.pkl", "rb"))
+    _, N = tables(z["fr"], z["runs"], z["now"], z["h"], "history2")
+    s["v2"] = json.loads((study.RES / "backtest2.json").read_text())
+    f = study.RES / "backtest2_without_2025_models.json"
+    if f.exists():
+        s["v2"]["without"] = json.loads(f.read_text())
+    s["v2"]["monthly"] = {}
+    h = z["h"].reindex(N.index)
+    for n, y in {"wind": h.wind, "solar": h.solar, "demand": h.demand, "residual": h.demand - h.wind}.items():
+        d = pd.DataFrame({"y": y, "p": N[n + "_p"], "op": N[n + "_op"]}).dropna()
+        d = d[(d.op > 0) | (n != "solar")]
+        s["v2"]["monthly"][n] = (d.p - d.y).abs().groupby(d.index.strftime("%Y-%m")).mean()[s["monthly"][n]["m"]].round().astype(int).tolist()
+    o = z["runs"][12]["wind"]
+    w = pd.DataFrame(o["weights"][:, :-1], index=z["fr"].days, columns=o["names"])["2025":].fillna(0)
+    s["v2"]["weights"] = w.mean().round(3).to_dict()
+
+
 def main():
     z = pickle.load(open(market.DATA / "runs.pkl", "rb"))
     fr, runs, now, h = z["fr"], z["runs"], z["now"], z["h"]
     res = json.loads((study.RES / "backtest.json").read_text())
-    A, N = table(fr, runs[9]), table(fr, runs[12])
-    A.to_parquet(study.RES / "history_auction.parquet", compression="zstd")
-    N.to_parquet(study.RES / "history_noon.parquet", compression="zstd")
-    k2 = pd.concat([pd.DataFrame({"op": x["op"], "p": x["p"], "miss": x["miss"], "q10": x["q"][:, 1], "q90": x["q"][:, 17]}, index=h.index).add_prefix(n + "_") for n, x in now[2].items()], axis=1)
-    k2[k2.wind_miss.notna()].round(0).astype("float32").to_parquet(study.RES / "history_2h.parquet", compression="zstd")
+    A, N = tables(fr, runs, now, h, "history")
 
     h = h.reindex(N.index)
     y = pd.DataFrame({"wind": h.wind, "solar": h.solar, "demand": h.demand, "residual": h.demand - h.wind})
@@ -106,6 +130,7 @@ def main():
                   "slope": {k: round(float(np.polyfit(v.miss, v.gap, 1)[0]), 1) for k, v in r.groupby(r.index.year)}}
     cf = pd.DataFrame({"c": np.clip(N.residual_conf // 20, 0, 4), "gap": (h.mid - h.da).abs(), "da": h.da}).dropna()
     s["price"]["by_conf"] = [[int(k), round(float(v), 1)] for k, v in cf[cf.index.year >= 2025].groupby("c").gap.mean().items()]
+    second(s)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(s, separators=(",", ":")))
     R = N[N.index >= "2024-12-31 23:00+00:00"]

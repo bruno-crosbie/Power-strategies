@@ -26,7 +26,7 @@
     const main = plot("fc-chart", { yFmt: gw, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit" }), tipHead: full, padBottom: true, xTicks: 8 });
     const conf = plot("fc-conf", { yDomain: [0, 100], yTicks: 3, xFmt: (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit" }), xTicks: 8 });
     const now = Date.parse(L.made), age = (Date.now() - now) / 36e5;
-    $("fc-lede").textContent = `Made ${full(now)} UK time from the ECMWF ensemble of ${dm(L.runs.ens)}, the US ensemble of ${dm(L.runs.gefs)}, two single model runs and the system operator's own forecast (NESO). The operator's forecast is what the market sees for free. The engine corrects it and states how sure it is.` + (age > 14 ? ` This forecast is ${Math.round(age)} hours old.` : "");
+    $("fc-lede").textContent = `Made ${full(now)} UK time from the ECMWF ensemble of ${dm(L.runs.ens)}, the US ensemble of ${dm(L.runs.gefs)}, ${L.version === 2 ? `the Met Office 2 km model of ${dm(L.runs.ukv)}, three more model runs` : "two single model runs"} and the system operator's own forecast (NESO). The operator's forecast is what the market sees for free. The engine corrects it and states how sure it is.` + (age > 14 ? ` This forecast is ${Math.round(age)} hours old.` : "");
     const get = seg("fc-target", "residual", draw);
     redraw.push(draw);
     function draw() {
@@ -59,7 +59,7 @@
     if (L.week.length) week(); else $("fc-week").parentElement.outerHTML = '<p class="note">Shown once this morning\'s runs are published.</p>'; if (L.week.length) redraw.push(week);
     $("fc-recent").innerHTML = "<thead><tr><th></th><th>Engine</th><th>Operator</th><th>Cut</th><th>In 80% range</th></tr></thead><tbody>" + T.map((n) => { const r = L.recent[n]; return `<tr><td>${N[n]}</td><td>${int(r.mae)}</td><td>${int(r.op_mae)}</td><td class="${r.cut > 0 ? "pos" : "neg"}">${pc(r.cut).replace("-", "−")}</td><td>${pc(r.cover["80"])}</td></tr>`; }).join("") + "</tbody>";
     const nm = { auction: "Before the auction", noon: "Noon", "2h": "2 hours ahead" };
-    $("fc-live").innerHTML = L.live.length ? `<p class="note">Live record, forecasts saved before delivery and never changed:</p><table class="t"><thead><tr><th>Forecast</th><th></th><th>Hours</th><th>Engine</th><th>Operator</th><th>In 80% range</th></tr></thead><tbody>` + L.live.map((r) => `<tr><td>${N[r.target]}</td><td class="txt">${nm[r.issue]}</td><td>${r.hours}</td><td>${int(r.mae)}</td><td>${int(r.op_mae)}</td><td>${pc(r.in80)}</td></tr>`).join("") + "</tbody></table>" : '<p class="note">The live record starts with the first forecast saved on 26 December 2026. Scores appear after 24 finished hours.</p>';
+    $("fc-live").innerHTML = L.live.length ? `<p class="note">Live record, forecasts saved before delivery and never changed:</p><table class="t"><thead><tr><th>Forecast</th><th></th><th>Version</th><th>Hours</th><th>Engine</th><th>Operator</th><th>In 80% range</th></tr></thead><tbody>` + L.live.map((r) => `<tr><td>${N[r.target]}</td><td class="txt">${nm[r.issue]}</td><td>${r.version || 1}</td><td>${r.hours}</td><td>${int(r.mae)}</td><td>${int(r.op_mae)}</td><td>${pc(r.in80)}</td></tr>`).join("") + "</tbody></table>" : '<p class="note">The live record starts with the first forecast saved on 26 December 2026. Scores appear after 24 finished hours.</p>';
     if (L.map) map(L);
   };
 
@@ -112,8 +112,29 @@
     const Q = B.learning_stopped, a = n12.wind.test.mae, z = Q.wind.test.mae;
     $("rc-stop-s").textContent = `The same engine was scored with all learning stopped on 31 December 2024. Its wind miss was ${int(z)} MW against ${int(a)} MW when it kept learning.`;
     $("rc-stop").innerHTML = `<thead><tr><th>Mean absolute miss, MW</th><th>Operator</th><th>Learning stopped</th><th>Updated daily</th><th>2026: stopped</th><th>2026: updated</th><th>80% range holds, stopped</th><th>80% range holds, updated</th></tr></thead><tbody>` + T.map((n) => `<tr><td>${N[n]}</td><td>${int(n12[n].test.op_mae)}</td><td>${int(Q[n].test.mae)}</td><td><b>${int(n12[n].test.mae)}</b></td><td>${int(Q[n]["2026"].mae)}</td><td>${int(n12[n]["2026"].mae)}</td><td>${pc(Q[n].test.cover["80"], 1)}</td><td>${pc(n12[n].test.cover["80"], 1)}</td></tr>`).join("") + "</tbody>";
+    if (S.v2) second(S);
     redraw.push(draw); draw();
   };
+
+  // version 2 next to version 1, same hours
+  function second(S) {
+    const V = S.v2, W2 = V.within_day["2"], V0 = V.without, sg = (v) => pc(v, 1).replace("-", "−");
+    const w = V.issue_12.wind.test, r = W2.residual.test, d = V.issue_12.demand.test;
+    $("v2-lede").textContent = `At noon the day before, version 2 missed wind by ${int(w.v2)} MW against ${int(w.v1)} MW for version 1. Two hours ahead, it missed residual demand by ${int(r.v2)} MW against ${int(r.v1)} MW. Demand at noon did not improve (${int(d.v2)} against ${int(d.v1)} MW). Version 2 reads wind at 99 farms instead of 27 sites and sunshine at 32 points instead of 8. It adds the Met Office 2 km model, ECMWF's AI ensemble and each farm's own declared output.`;
+    const row = (a, n, x) => { const t = x.test, g = (p) => `<td class="${x[p].gain > 0 ? "pos" : "neg"}">${sg(x[p].gain)}</td><td>${x[p].t.toFixed(1).replace("-", "−")}</td>`; return `<tr><td class="txt">${a}</td><td class="txt">${N[n]}</td><td>${int(t.op)}</td><td>${int(t.v1)}</td><td><b>${int(t.v2)}</b></td>${g("test")}${g("2025")}${g("2026")}<td>${pc(t.cover["80"], 1)}</td></tr>`; };
+    $("v2-table").innerHTML = `<thead><tr><th>Made</th><th>Target</th><th>Operator miss, MW</th><th>Version 1</th><th>Version 2</th><th>Gain on version 1</th><th>t</th><th>2025</th><th>t</th><th>2026</th><th>t</th><th>In 80%</th></tr></thead><tbody>` + T.map((n) => row("09:00, day before", n, V.issue_9[n])).join("") + T.map((n) => row("12:00, day before", n, V.issue_12[n])).join("") + ["wind", "demand", "residual"].map((n) => row("2 hours ahead", n, W2[n])).join("") + "</tbody>";
+    if (V0) $("v2-without").textContent = `Without the Met Office model and the AI ensemble, whose archives start in December 2024 and July 2025, the noon wind miss was ${int(V0.issue_12.wind.test.v2)} MW and the residual demand miss ${int(V0.issue_12.residual.test.v2)} MW, against ${int(w.v2)} and ${int(V.issue_12.residual.test.v2)} MW with them.`;
+    const p = plot("v2-lead", { yFmt: int, xLabel: "hours ahead", xTickVals: [2, 4, 6, 8, 12], xFmt: (v) => v, tipHead: (v) => v + " hours ahead" }), m = plot("v2-month", { yFmt: int, xType: "time", tipHead: (t) => new Date(t).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) });
+    const draw = () => {
+      const n = get(), ks = Object.keys(V.within_day).map(Number), nl = n === "solar" ? "residual" : n, L = (q) => ks.map((h) => V.within_day[h][nl].test[q]);
+      $("v2-lead-t").textContent = `Miss by hours ahead, ${N[nl].toLowerCase()}`;
+      p.set([["op", "--s2", "Operator"], ["v1", "--s3", "Version 1"], ["v2", "--s1", "Version 2"]].map(([q, k, name]) => ({ type: "line", x: ks, y: L(q), color: c(k), name, dots: 4 })), { yDomain: [0, Math.max(...L("op")) * 1.15] });
+      const M = S.monthly[n], x = M.m.map((z) => Date.parse(z + "-01"));
+      m.set([{ type: "line", x, y: M.op, color: c("--s2"), name: "Operator" }, { type: "line", x, y: M.p, color: c("--s3"), name: "Version 1" }, { type: "line", x, y: V.monthly[n], color: c("--s1"), name: "Version 2" }], { yDomain: [0, Math.max(...M.op, ...M.p) * 1.1] });
+    };
+    const get = seg("v2-target", "wind", draw);
+    redraw.push(draw); draw();
+  }
 
   // ---------------------------------------------------------------- when it goes wrong
   Lab.hooks.wrong = async () => {
@@ -164,6 +185,7 @@
       <tr><td class="txt">Day-ahead price forecast at 09:00, mean miss, £/MWh</td><td>${A.test.mae_operator_inputs.toFixed(2)}</td><td>${A.test.mae_engine_inputs.toFixed(2)}</td><td>${A.test.t.toFixed(2)}</td><td>${v(A.test.t > 2)}</td></tr>
       <tr><td class="txt">Range of the later market price around day-ahead, quantile loss, £/MWh</td><td>${D.test["operator inputs"].loss}</td><td>${D.test["engine inputs"].loss}</td><td>${D.test.t.toFixed(2)}</td><td>${v(false)}</td></tr>
       <tr><td class="txt">Imbalance direction 90 minutes ahead, 50 MW, profit after £1/MWh</td><td>${gbp(ib.pnl)}</td><td>${gbp(ie.pnl)}</td><td>${ie.gain_t.toFixed(2)}</td><td>${v(ie.gain_t > 2 && pos(ie.by_year))}</td></tr>
+      ${S.v2 && S.v2.price_B ? ((e) => `<tr><td class="txt">The same imbalance rule with version 2 of the engine</td><td>${gbp(ib.pnl)}</td><td>${gbp(e.pnl)}</td><td>${e.gain_t.toFixed(2)}</td><td>${v(e.gain_t > 2 && pos(e.by_year))}</td></tr>`)(S.v2.price_B.test[eng]) : ""}
       <tr><td class="txt">Day-ahead against market index when engine and operator differ by over 1 GW, per MWh after £1</td><td>–</td><td>${C.test.gbp_per_mwh < 0 ? "−" : ""}£${Math.abs(C.test.gbp_per_mwh).toFixed(2)}</td><td>${C.test.t.toFixed(2)}</td><td>${v(C.test.t > 2)}</td></tr></tbody>`;
     redraw.push(draw); draw();
   };
@@ -209,6 +231,15 @@
   <li>Past misses divided by the expected miss give the ranges, by output level. An online step widens or narrows them when coverage drifts from 80%.</li>
   <li>Within the day, the newest runs, the operator's newest forecast and the misses of the last hours correct the next 2 to 12 hours.</li></ol>
   <h2>Test</h2><p>Settings were chosen on 2022 to 2024. The rules, the settings and the pass marks were committed before 2025 and 2026 were scored. The test was scored a second time after a fault was corrected that left the first and last hour of each day without a range. No setting changed and the results moved by less than half a percentage point. Every fitted number uses past days only, in both periods.</p>
+  <h2>Version 2</h2><p>Version 2 keeps the same chain and changes the inputs. Its rules were committed before any new result was seen, and its settings before 2025 and 2026 were scored.</p><ul>
+  <li><b>More places.</b> Wind at 99 farms that have their own meter, with refitted weights, and sunshine and temperature at 32 points.</li>
+  <li><b>More models.</b> The Met Office 2 km UK model (03Z run) and ECMWF's AI ensemble. Their archives start in December 2024 and July 2025. They could not be tuned and join the blend by the rule used for every other model.</li>
+  <li><b>More inputs to the wind correction.</b> Output by area, disagreement between models, and the shape of the day.</li>
+  <li><b>Declared output.</b> Each wind farm files its planned output up to one hour before a half-hour starts. The sum is compared with the forecast and the gap is carried forward 2 to 12 hours.</li>
+  <li><b>Rejected.</b> About 30 variants were tried on 2022 to 2024. A power curve fitted to each farm's meter, the previous day's ECMWF run as an extra model, bank holidays and more demand and solar inputs gave no reliable gain.</li>
+  <li><b>Exceptions to the rule.</b> The 32 points cut the solar miss of each weather model on its own, but in tuning the gain in the finished noon solar forecast was below the threshold (t 1.5), and demand was slightly worse (t −1.1). The points were kept for both. In 2025 and 2026 solar improved and noon demand did not.</li></ul>
+  <p>2025 and 2026 had been scored for version 1, so the comparison is not an unseen test of version 2. The live record is, and both versions are saved in it side by side.</p>
+  <p class="note">Contains Met Office data, CC BY-SA 4.0, processed to site averages.</p>
   <h2>Limitations</h2><ul>
   <li>The archive's ECMWF ensemble was a paid product for part of the period. It is free now, but a trader in 2022 would have paid for the same information.</li>
   <li>Solar outturn is itself an estimate and its capacity is revised later, so the solar comparison flatters neither side precisely. Part of the solar gain is a capacity correction.</li>
