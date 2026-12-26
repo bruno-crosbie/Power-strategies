@@ -46,7 +46,7 @@
     $("wi-day").onchange = (e) => pick(e.target.value);
 
     const hf = (t) => String(d.hr[t] ?? "").padStart(2, "0") + ":00";
-    const ticks = () => d.hr.map((_, i) => i).filter((i) => i % 3 === 0);
+    const ticks = () => d.hr.map((_, i) => i).filter((i) => i % (innerWidth < 700 ? 6 : 3) === 0);
     const P = new Plot("wi-price", { xFmt: hf, tipHead: (t) => hf(t), yFmt: (v) => pound(v), onClick: (n) => { $("wi-hour").value = n.i; hour = n.i; paint(); } });
     const C = new Plot("wi-curve", { yFmt: (v) => pound(v), xFmt: (v) => v.toFixed(0), tipHead: () => "At this price", pad: { l: 50, r: 12, t: 12, b: 28 } });
     const M = new Plot("wi-mix", { xFmt: hf, yFmt: (v) => v.toFixed(0), tipHead: hf });

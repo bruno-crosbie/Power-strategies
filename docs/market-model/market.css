@@ -30,3 +30,4 @@ table.marks th:last-child { text-align: left; }
   table.marks tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
   table.marks td, table.marks td.nm, table.marks td.why { border: 0; padding: 2px 0; min-width: 0; }
 }
+#st-table th:last-child { text-align: left; }
