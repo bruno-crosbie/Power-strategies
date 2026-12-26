@@ -47,7 +47,10 @@ def fuel_cost():
     c = pd.read_csv(ROOT / "inputs" / "uk_carbon.csv")
     c = pd.Series(c.gbp_per_t.values, pd.PeriodIndex(c.month, freq="M").to_timestamp())
     c = c.reindex(pd.date_range(c.index.min(), g.index.max(), freq="D")).ffill().reindex(g.index)
-    return pd.DataFrame({"gas": g, "carbon": c, "F": g + CPS + CO2 * c})
+    # what could be known two days before delivery: the gas price of that day and the carbon average of the last complete month
+    k = c.groupby(c.index.to_period("M")).first()
+    known = pd.Series(k.shift(1).reindex(c.index.to_period("M")).values, c.index)
+    return pd.DataFrame({"gas": g, "carbon": c, "F": g + CPS + CO2 * c, "carbon_known": known, "F_known": g + CPS + CO2 * known})
 
 
 @lru_cache
@@ -129,7 +132,8 @@ def _common(x, day, u, fuel_lag):
     g, must = gas_groups(u)
     fc = fuel_cost()
     lagged = fc.shift(fuel_lag, freq="D")
-    x["F"], x["gas"], x["carbon"] = (lagged[c].reindex(day).values for c in ("F", "gas", "carbon"))
+    k = "_known" if fuel_lag else ""
+    x["F"], x["gas"], x["carbon"] = (lagged[c].reindex(day).values for c in ("F" + k, "gas", "carbon" + k))
     for c in g:
         x[c] = g[c].reindex(day).values
     x["must"] = must.reindex(day).values

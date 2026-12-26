@@ -80,6 +80,20 @@ def fit(years):
             print(f"{a:%F} fitted", flush=True)
 
 
+def clear_again():
+    """Rebuild the forecast inputs and clear them with the saved parameters and unit costs, without refitting."""
+    q = pd.read_csv(RES / "parameters.csv", index_col=0)
+    for issue, k in (("auction", "forecast"), ("2h", "near")):
+        f0 = build.forecast(build.units("2024-01-01"), issue)
+        f0.to_parquet(RUN / f"inputs_{issue}.parquet")
+        for s, p in q.iterrows():
+            a = pd.Timestamp(s, tz="UTC")
+            f = build.with_units(f0, pd.read_parquet(RUN / f"units_{a:%Y%m%d}.parquet"))
+            model.clear(f[(f.index >= a) & (f.index < min(a + pd.DateOffset(months=3), END))], p.values).to_parquet(RUN / f"{k}_{a:%Y%m%d}.parquet")
+            if s == "2024-01-01":
+                model.clear(f[f.index < a], p.values).to_parquet(RUN / f"{k}_before_{a:%Y%m%d}.parquet")
+
+
 def runs(k):
     return pd.concat([pd.read_parquet(p) for p in sorted(RUN.glob(f"{k}_*.parquet")) if "before" not in p.name or "before" in k]).sort_index()
 
@@ -180,14 +194,16 @@ def predictors(x, w):
     return x, out[ok]
 
 
-def trade(p, x, thr, cost=1.):
+def trade(p, x, thr, cost=1., more=True):
     """Limit orders in the auction at forecast -/+ thr, 1 MW, closed at the market index of the hour."""
     gap = p - x.da
     pos = np.sign(gap).where(gap.abs() > thr, 0.)
     v = (pos * (x["mid"] - x.da) - pos.abs() * cost).where(x["mid"].notna() & x.da.notna() & p.notna())
     d = v.groupby(x.day).sum()
     return {"mwh": int(pos.abs().sum()), "gbp": round(float(v.sum())), "per_mwh": round(float(v.sum() / max(pos.abs().sum(), 1)), 2), "t": t_stat(d),
-            "without_best5": round(float(d.sum() - d.nlargest(5).sum())), "by_year": {int(k): round(float(g)) for k, g in v.groupby(x.day.dt.year).sum().items()}}
+            "without_best5": round(float(d.sum() - d.nlargest(5).sum())), "by_year": {int(k): round(float(g)) for k, g in v.groupby(x.day.dt.year).sum().items()},
+            **({"cost_2": trade(p, x, thr, 2., False), "cost_3": trade(p, x, thr, 3., False),
+                "buy": round(float(v[pos > 0].sum())), "sell": round(float(v[pos < 0].sum()))} if more else {})}
 
 
 # ---------------------------------------------------------------- imbalance direction 90 minutes ahead (method of weather-engine/integrate.py)
@@ -242,7 +258,8 @@ def score_imbalance(years):
     a = imbalance_walk(d, IMB, f"{years[0]}-01-01", f"{years[-1]}-12-01")
     b = imbalance_walk(d, IMB + IMBX, f"{years[0]}-01-01", f"{years[-1]}-12-01")
     da, db = (x.groupby(x.start.dt.date).pnl.sum() for x in (a, b))
-    return {"without": round(a.pnl.sum()), "with": round(b.pnl.sum()), "gain_t": t_stat(db - da), "t_without": t_stat(da), "t_with": t_stat(db),
+    best = lambda d, n: round(float(d.sum() - d.nlargest(n).sum()))
+    return {"without_less_best_day": best(da, 1), "with_less_best_day": best(db, 1), "without": round(a.pnl.sum()), "with": round(b.pnl.sum()), "gain_t": t_stat(db - da), "t_without": t_stat(da), "t_with": t_stat(db),
             "mwh_without": round(a.pos.abs().sum() / 2), "mwh_with": round(b.pos.abs().sum() / 2),
             "by_year": {int(y): [round(a[a.start.dt.year == y].pnl.sum()), round(b[b.start.dt.year == y].pnl.sum())] for y in years}}
 
@@ -288,5 +305,7 @@ if __name__ == "__main__":
     years = [int(a) for a in sys.argv[2:]]
     if sys.argv[1] == "fit":
         fit(years)
+    elif sys.argv[1] == "again":
+        clear_again()
     else:
         print(json.dumps(score(years), indent=1, default=float))

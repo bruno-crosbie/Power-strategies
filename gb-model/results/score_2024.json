@@ -64,45 +64,45 @@
  },
  "forecast": {
   "linear": {
-   "mae": 11.67,
-   "bias": -2.78,
-   "r2": 0.655,
-   "corr": 0.815,
+   "mae": 11.9,
+   "bias": -3.06,
+   "r2": 0.649,
+   "corr": 0.812,
    "n": 8781
   },
   "linear_lags": {
-   "mae": 11.23,
-   "bias": -2.56,
-   "r2": 0.68,
-   "corr": 0.83,
+   "mae": 11.37,
+   "bias": -2.7,
+   "r2": 0.678,
+   "corr": 0.829,
    "n": 8781
   },
   "trees": {
-   "mae": 9.24,
-   "bias": -1.35,
-   "r2": 0.77,
+   "mae": 9.25,
+   "bias": -1.37,
+   "r2": 0.768,
    "corr": 0.878,
    "n": 8781
   },
   "trees_stack": {
-   "mae": 9.03,
-   "bias": -1.77,
-   "r2": 0.788,
+   "mae": 8.97,
+   "bias": -1.79,
+   "r2": 0.789,
    "corr": 0.89,
    "n": 8781
   },
   "stack": {
-   "mae": 9.24,
-   "bias": 0.73,
-   "r2": 0.798,
-   "corr": 0.895,
+   "mae": 9.38,
+   "bias": 0.75,
+   "r2": 0.795,
+   "corr": 0.893,
    "n": 8781
   },
   "stackL": {
-   "mae": 9.01,
-   "bias": 0.34,
-   "r2": 0.803,
-   "corr": 0.897,
+   "mae": 9.04,
+   "bias": 0.15,
+   "r2": 0.8,
+   "corr": 0.895,
    "n": 8781
   },
   "naive": {
@@ -115,183 +115,449 @@
  },
  "forecast_by_year": {
   "linear": {
-   "2024": 11.67
+   "2024": 11.9
   },
   "linear_lags": {
-   "2024": 11.23
+   "2024": 11.37
   },
   "trees": {
-   "2024": 9.24
+   "2024": 9.25
   },
   "trees_stack": {
-   "2024": 9.03
+   "2024": 8.97
   },
   "stack": {
-   "2024": 9.24
+   "2024": 9.38
   },
   "stackL": {
-   "2024": 9.01
+   "2024": 9.04
   },
   "naive": {
    "2024": 15.39
   }
  },
  "adds": {
-  "lower_error": 0.0227,
-  "t": 1.18,
-  "stack_vs_linear_t": 6.56,
-  "stack_vs_linear_lags_t": 5.11
+  "lower_error": 0.0303,
+  "t": 1.64,
+  "stack_vs_linear_t": 6.86,
+  "stack_vs_linear_lags_t": 5.34
  },
  "tight": {
-  "linear": 15.84,
-  "linear_lags": 15.14,
-  "trees": 11.91,
-  "trees_stack": 11.86,
-  "stack": 17.29,
-  "stackL": 16.41,
-  "naive": 16.42
+  "linear": 15.92,
+  "linear_lags": 15.18,
+  "trees": 11.99,
+  "trees_stack": 11.79,
+  "stack": 17.48,
+  "stackL": 16.02,
+  "naive": 16.37
  },
  "trade_grid": {
   "stackL 3": {
-   "mwh": 6723,
-   "gbp": 8514,
-   "per_mwh": 1.27,
-   "t": 3.41,
-   "without_best5": 6221,
+   "mwh": 6716,
+   "gbp": 7898,
+   "per_mwh": 1.18,
+   "t": 3.02,
+   "without_best5": 5582,
    "by_year": {
-    "2024": 8514
-   }
+    "2024": 7898
+   },
+   "cost_2": {
+    "mwh": 6716,
+    "gbp": 1182,
+    "per_mwh": 0.18,
+    "t": 0.45,
+    "without_best5": -1031,
+    "by_year": {
+     "2024": 1182
+    }
+   },
+   "cost_3": {
+    "mwh": 6716,
+    "gbp": -5534,
+    "per_mwh": -0.82,
+    "t": -2.11,
+    "without_best5": -7644,
+    "by_year": {
+     "2024": -5534
+    }
+   },
+   "buy": -529,
+   "sell": 8427
   },
   "stackL 5": {
-   "mwh": 5444,
-   "gbp": 8600,
-   "per_mwh": 1.58,
-   "t": 3.62,
-   "without_best5": 6295,
+   "mwh": 5424,
+   "gbp": 8075,
+   "per_mwh": 1.49,
+   "t": 3.31,
+   "without_best5": 5824,
    "by_year": {
-    "2024": 8600
-   }
+    "2024": 8075
+   },
+   "cost_2": {
+    "mwh": 5424,
+    "gbp": 2651,
+    "per_mwh": 0.49,
+    "t": 1.09,
+    "without_best5": 495,
+    "by_year": {
+     "2024": 2651
+    }
+   },
+   "cost_3": {
+    "mwh": 5424,
+    "gbp": -2773,
+    "per_mwh": -0.51,
+    "t": -1.13,
+    "without_best5": -4834,
+    "by_year": {
+     "2024": -2773
+    }
+   },
+   "buy": 152,
+   "sell": 7922
   },
   "stackL 10": {
-   "mwh": 2878,
-   "gbp": 7190,
-   "per_mwh": 2.5,
-   "t": 3.72,
-   "without_best5": 5044,
+   "mwh": 2885,
+   "gbp": 6883,
+   "per_mwh": 2.39,
+   "t": 3.5,
+   "without_best5": 4703,
    "by_year": {
-    "2024": 7190
-   }
+    "2024": 6883
+   },
+   "cost_2": {
+    "mwh": 2885,
+    "gbp": 3998,
+    "per_mwh": 1.39,
+    "t": 2.05,
+    "without_best5": 1893,
+    "by_year": {
+     "2024": 3998
+    }
+   },
+   "cost_3": {
+    "mwh": 2885,
+    "gbp": 1113,
+    "per_mwh": 0.39,
+    "t": 0.57,
+    "without_best5": -917,
+    "by_year": {
+     "2024": 1113
+    }
+   },
+   "buy": 602,
+   "sell": 6281
   },
   "stackL 15": {
-   "mwh": 1468,
-   "gbp": 4308,
+   "mwh": 1457,
+   "gbp": 4262,
    "per_mwh": 2.93,
-   "t": 2.7,
-   "without_best5": 2399,
+   "t": 2.65,
+   "without_best5": 2376,
    "by_year": {
-    "2024": 4308
-   }
+    "2024": 4262
+   },
+   "cost_2": {
+    "mwh": 1457,
+    "gbp": 2805,
+    "per_mwh": 1.93,
+    "t": 1.76,
+    "without_best5": 980,
+    "by_year": {
+     "2024": 2805
+    }
+   },
+   "cost_3": {
+    "mwh": 1457,
+    "gbp": 1348,
+    "per_mwh": 0.93,
+    "t": 0.85,
+    "without_best5": -416,
+    "by_year": {
+     "2024": 1348
+    }
+   },
+   "buy": 539,
+   "sell": 3724
   },
   "stackL 20": {
-   "mwh": 738,
-   "gbp": 2721,
-   "per_mwh": 3.69,
-   "t": 2.08,
-   "without_best5": 1041,
+   "mwh": 737,
+   "gbp": 2706,
+   "per_mwh": 3.67,
+   "t": 2.09,
+   "without_best5": 993,
    "by_year": {
-    "2024": 2721
-   }
+    "2024": 2706
+   },
+   "cost_2": {
+    "mwh": 737,
+    "gbp": 1969,
+    "per_mwh": 2.67,
+    "t": 1.53,
+    "without_best5": 299,
+    "by_year": {
+     "2024": 1969
+    }
+   },
+   "cost_3": {
+    "mwh": 737,
+    "gbp": 1232,
+    "per_mwh": 1.67,
+    "t": 0.96,
+    "without_best5": -395,
+    "by_year": {
+     "2024": 1232
+    }
+   },
+   "buy": 483,
+   "sell": 2224
   },
   "trees_stack 3": {
-   "mwh": 6511,
-   "gbp": 7305,
-   "per_mwh": 1.12,
-   "t": 2.79,
-   "without_best5": 4906,
+   "mwh": 6436,
+   "gbp": 7434,
+   "per_mwh": 1.16,
+   "t": 2.81,
+   "without_best5": 4967,
    "by_year": {
-    "2024": 7305
-   }
+    "2024": 7434
+   },
+   "cost_2": {
+    "mwh": 6436,
+    "gbp": 998,
+    "per_mwh": 0.16,
+    "t": 0.37,
+    "without_best5": -1372,
+    "by_year": {
+     "2024": 998
+    }
+   },
+   "cost_3": {
+    "mwh": 6436,
+    "gbp": -5438,
+    "per_mwh": -0.84,
+    "t": -2.02,
+    "without_best5": -7711,
+    "by_year": {
+     "2024": -5438
+    }
+   },
+   "buy": -638,
+   "sell": 8072
   },
   "trees_stack 5": {
-   "mwh": 5100,
-   "gbp": 7601,
-   "per_mwh": 1.49,
-   "t": 3.17,
-   "without_best5": 5189,
+   "mwh": 5089,
+   "gbp": 8145,
+   "per_mwh": 1.6,
+   "t": 3.34,
+   "without_best5": 5748,
    "by_year": {
-    "2024": 7601
-   }
+    "2024": 8145
+   },
+   "cost_2": {
+    "mwh": 5089,
+    "gbp": 3056,
+    "per_mwh": 0.6,
+    "t": 1.24,
+    "without_best5": 748,
+    "by_year": {
+     "2024": 3056
+    }
+   },
+   "cost_3": {
+    "mwh": 5089,
+    "gbp": -2033,
+    "per_mwh": -0.4,
+    "t": -0.82,
+    "without_best5": -4252,
+    "by_year": {
+     "2024": -2033
+    }
+   },
+   "buy": 308,
+   "sell": 7837
   },
   "trees_stack 10": {
-   "mwh": 2748,
-   "gbp": 6387,
-   "per_mwh": 2.32,
-   "t": 2.93,
-   "without_best5": 4080,
+   "mwh": 2756,
+   "gbp": 6458,
+   "per_mwh": 2.34,
+   "t": 3.0,
+   "without_best5": 4186,
    "by_year": {
-    "2024": 6387
-   }
+    "2024": 6458
+   },
+   "cost_2": {
+    "mwh": 2756,
+    "gbp": 3702,
+    "per_mwh": 1.34,
+    "t": 1.72,
+    "without_best5": 1511,
+    "by_year": {
+     "2024": 3702
+    }
+   },
+   "cost_3": {
+    "mwh": 2756,
+    "gbp": 946,
+    "per_mwh": 0.34,
+    "t": 0.44,
+    "without_best5": -1164,
+    "by_year": {
+     "2024": 946
+    }
+   },
+   "buy": -495,
+   "sell": 6953
   },
   "trees_stack 15": {
-   "mwh": 1502,
-   "gbp": 4127,
-   "per_mwh": 2.75,
-   "t": 2.19,
-   "without_best5": 2075,
+   "mwh": 1461,
+   "gbp": 4212,
+   "per_mwh": 2.88,
+   "t": 2.17,
+   "without_best5": 1993,
    "by_year": {
-    "2024": 4127
-   }
+    "2024": 4212
+   },
+   "cost_2": {
+    "mwh": 1461,
+    "gbp": 2751,
+    "per_mwh": 1.88,
+    "t": 1.44,
+    "without_best5": 591,
+    "by_year": {
+     "2024": 2751
+    }
+   },
+   "cost_3": {
+    "mwh": 1461,
+    "gbp": 1290,
+    "per_mwh": 0.88,
+    "t": 0.67,
+    "without_best5": -811,
+    "by_year": {
+     "2024": 1290
+    }
+   },
+   "buy": -329,
+   "sell": 4541
   },
   "trees_stack 20": {
-   "mwh": 849,
-   "gbp": 3936,
-   "per_mwh": 4.64,
-   "t": 2.26,
-   "without_best5": 1793,
+   "mwh": 840,
+   "gbp": 3462,
+   "per_mwh": 4.12,
+   "t": 1.99,
+   "without_best5": 1360,
    "by_year": {
-    "2024": 3936
-   }
+    "2024": 3462
+   },
+   "cost_2": {
+    "mwh": 840,
+    "gbp": 2622,
+    "per_mwh": 3.12,
+    "t": 1.53,
+    "without_best5": 571,
+    "by_year": {
+     "2024": 2622
+    }
+   },
+   "cost_3": {
+    "mwh": 840,
+    "gbp": 1782,
+    "per_mwh": 2.12,
+    "t": 1.05,
+    "without_best5": -218,
+    "by_year": {
+     "2024": 1782
+    }
+   },
+   "buy": 206,
+   "sell": 3255
   }
  },
  "trade": {
   "signal": "stackL",
   "threshold": 10,
-  "mwh": 2878,
-  "gbp": 7190,
-  "per_mwh": 2.5,
-  "t": 3.72,
-  "without_best5": 5044,
+  "mwh": 2885,
+  "gbp": 6883,
+  "per_mwh": 2.39,
+  "t": 3.5,
+  "without_best5": 4703,
   "by_year": {
-   "2024": 7190
+   "2024": 6883
   },
+  "cost_2": {
+   "mwh": 2885,
+   "gbp": 3998,
+   "per_mwh": 1.39,
+   "t": 2.05,
+   "without_best5": 1893,
+   "by_year": {
+    "2024": 3998
+   }
+  },
+  "cost_3": {
+   "mwh": 2885,
+   "gbp": 1113,
+   "per_mwh": 0.39,
+   "t": 0.57,
+   "without_best5": -917,
+   "by_year": {
+    "2024": 1113
+   }
+  },
+  "buy": 602,
+  "sell": 6281,
   "without_stack": {
    "mwh": 2771,
-   "gbp": 5608,
-   "per_mwh": 2.02,
-   "t": 2.61,
-   "without_best5": 3382,
+   "gbp": 5637,
+   "per_mwh": 2.03,
+   "t": 2.64,
+   "without_best5": 3460,
    "by_year": {
-    "2024": 5608
-   }
+    "2024": 5637
+   },
+   "cost_2": {
+    "mwh": 2771,
+    "gbp": 2866,
+    "per_mwh": 1.03,
+    "t": 1.34,
+    "without_best5": 771,
+    "by_year": {
+     "2024": 2866
+    }
+   },
+   "cost_3": {
+    "mwh": 2771,
+    "gbp": 95,
+    "per_mwh": 0.03,
+    "t": 0.04,
+    "without_best5": -1918,
+    "by_year": {
+     "2024": 95
+    }
+   },
+   "buy": -500,
+   "sell": 6137
   }
  },
  "imbalance": {
+  "without_less_best_day": -2761,
+  "with_less_best_day": -5713,
   "without": 1413,
-  "with": -3671,
-  "gain_t": -0.67,
+  "with": -1704,
+  "gain_t": -0.39,
   "t_without": 0.12,
-  "t_with": -0.3,
+  "t_with": -0.14,
   "mwh_without": 10735,
-  "mwh_with": 12037,
+  "mwh_with": 12311,
   "by_year": {
    "2024": [
     1413,
-    -3671
+    -1704
    ]
   }
  },
  "choices": {
-  "level_weight": 0.5,
+  "level_weight": 0.75,
   "trade": [
    "stackL",
    10
