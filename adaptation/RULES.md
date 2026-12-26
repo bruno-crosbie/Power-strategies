@@ -50,3 +50,27 @@ Every number is reported, including those that fail.
 - Test 4: correlation between forecast and outcome, because a forecast of the wrong size can still have the right direction.
 - Changes of scope for run time: the 90-day window stops at 100,000 neurons plus the infinite limit; the 365-day window
   runs only the infinite limit with penalties 0, 0.001 and 0.1, refitted every 90 days (the ridge it is compared with too).
+
+# Test 5. Ways of adapting (fixed 26 December 2026, before its results were seen)
+Baseline: 13-input ridge, last 365 days, refitted weekly. Same trade, costs, periods and one-day gap as above.
+Every setting below is fixed in advance; nothing is tuned. One change at a time.
+
+| Family | Method | Setting |
+|---|---|---|
+| Memory | all history | expanding window |
+| Memory | fade old data | half-life 90 days, all history |
+| Memory | average short and long windows | 56, 84, 112, 714, 721, 728 days (Marcjasz et al. 2018) |
+| Memory | similar days | 180 past days nearest in wind, demand, price level and system length |
+| Model | drifting weights | Kalman filter, daily, started from the baseline of the first day; weight drift s.d. of £0.1/MWh a day per input |
+| Model | correct recent bias | actual regressed on forecast over 28 days, half-way shrunk to no correction |
+| Model | alarm then forget | memory cut to 60 days when 20-day error is 2 s.d. above its one-year mean, then regrows |
+| Vote | weight by recent accuracy | 6 windows (30 to all), exponential weights on 60-day error |
+| Vote | follow the leader | the window with the lowest 60-day error |
+| Trade | scale to current price swings | target divided by trailing 30-day s.d., multiplied back |
+| Trade | constant risk | size by trailing 180-day over 30-day P&L s.d., at most 2 |
+| Trade | moving entry threshold | £2, 5, 8 or 12, best 180-day profit, chosen monthly |
+| Combined | one from each family | window average, recent-bias correction, scaled target, constant risk |
+
+Pass, forecast methods: lower squared error than the baseline with a paired daily t above 2 in both periods.
+Pass, trade methods (scaled, risk, threshold, combined): higher Sharpe ratio in both periods, and a paired t above 2 on
+risk-equalised daily P&L over the whole span. All are reported.
