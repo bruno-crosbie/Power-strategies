@@ -36,8 +36,8 @@ _J = None
 
 
 def _month1(m):
-    X, aux, Xp, y, known, dd, start, end = _J
-    tr = known & y["bl"].notna() & (dd < m - pd.Timedelta(days=2)) & (dd >= m - pd.Timedelta(days=1500))
+    X, aux, Xp, y, known, dd, start, end, days = _J
+    tr = known & y["bl"].notna() & (dd < m - pd.Timedelta(days=2)) & (dd >= m - pd.Timedelta(days=days))
     te = known & (dd >= max(m, start)) & (dd < m + pd.offsets.MonthBegin(1)) & (dd <= end)
     if not te.any() or tr.sum() < 24 * 200:
         return None
@@ -51,7 +51,7 @@ def _month1(m):
     return Xt.index, P * at.lev.to_numpy(np.float32)[:, None]
 
 
-def stage1(H, start, end, extra=(), workers=4):
+def stage1(H, start, end, extra=(), days=1500, workers=4):
     """Expected system price minus auction price at each possible auction price. Trained on the first published system price."""
     X, aux = S.features_a(H)
     for c in extra:
@@ -62,7 +62,7 @@ def stage1(H, start, end, extra=(), workers=4):
     y = {"sip": (H.sip - H.da) / aux.lev, "bl": ((H.sip + H.mid) / 2 - H.da) / aux.lev}
     known = X.drop(columns=["p", "pk_p"]).notna().all(axis=1) & aux[["lev", "p7"]].notna().all(axis=1)
     global _J
-    _J = (X, aux, Xp, y, known, H.dd, pd.Timestamp(start), pd.Timestamp(end))
+    _J = (X, aux, Xp, y, known, H.dd, pd.Timestamp(start), pd.Timestamp(end), days)
     with mp.get_context("fork").Pool(workers) as pool:                    # each month is fitted on its own
         out = [o for o in pool.map(_month1, months(start, end), chunksize=1) if o is not None]
     ix = out[0][0].append([o[0] for o in out[1:]])

@@ -54,3 +54,9 @@ A failed mark is reported as failed. No setting changes after the scores are see
 ## Stops
 Position scale falls to zero by itself when forecasts stop predicting (choice 5). Hard stops: fall of GBP 50,000 from the highest point at
 10 MW, or a rule that makes a trader's contracts net to zero.
+
+## Second round, written after the scores above and before it was run
+One improvement is tried, because ten years of inputs now exist: train both stages on all years since 2016 instead of the last 1,500 days
+(stage 1) and 365 to 1,500 days (stage 2, as a fourth member of the mix). Embedded solar and wind in the older years are the operator's output estimates, so the
+models learn the relation without the forecast error. Same rule for keeping it, on October 2022 to December 2024. 2025 to 2026 has been
+seen, so its figure for the second version is a comparison and not a test.
