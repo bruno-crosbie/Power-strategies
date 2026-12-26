@@ -1,0 +1,16 @@
+split,period,slow_share,timing_share,slow_mw_share
+28-day mean of own orders,2005-15,0.59,0.41,0.895
+28-day mean of own orders,2016-21,0.685,0.315,0.921
+28-day mean of own orders,2022-24,0.388,0.612,0.882
+28-day mean of own orders,2025,0.821,0.179,0.894
+28-day mean of own orders,2026,0.403,0.597,0.941
+91-day mean,2005-15,0.5,0.5,0.83
+91-day mean,2016-21,0.518,0.482,0.863
+91-day mean,2022-24,0.331,0.669,0.837
+91-day mean,2025,0.582,0.418,0.829
+91-day mean,2026,0.339,0.661,0.962
+365-day mean,2005-15,0.379,0.621,0.739
+365-day mean,2016-21,0.346,0.654,0.746
+365-day mean,2022-24,0.261,0.739,0.814
+365-day mean,2025,0.379,0.621,0.734
+365-day mean,2026,0.351,0.649,0.987

@@ -1,0 +1,337 @@
+case,interface,split,key,share_binding,move_when_binding,mean_move_binding,p90_when_binding,mean_all_hours
+low,West (WEST | CENTRL),all,2022-26,0.5883,0.0213,0.4912,1.065,0.289
+low,West (WEST | CENTRL),season,Dec-Feb,0.6182,0.0603,0.983,1.6806,0.6076
+low,West (WEST | CENTRL),season,Mar-May,0.6144,0.1225,0.3615,0.8944,0.2221
+low,West (WEST | CENTRL),season,Jun-Aug,0.5914,0.0092,0.2349,0.665,0.1389
+low,West (WEST | CENTRL),season,Sep-Nov,0.5169,0.0168,0.3782,1.163,0.1955
+low,West (WEST | CENTRL),hours,00-06,0.4453,0.0064,0.2026,0.6354,0.0902
+low,West (WEST | CENTRL),hours,06-10,0.5254,0.0752,0.5587,1.1661,0.2936
+low,West (WEST | CENTRL),hours,10-14,0.6257,0.0308,0.4875,1.0361,0.305
+low,West (WEST | CENTRL),hours,14-18,0.7082,0.0482,0.5807,1.1978,0.4113
+low,West (WEST | CENTRL),hours,18-22,0.7218,0.0391,0.697,1.3402,0.5031
+low,West (WEST | CENTRL),hours,22-24,0.5613,0.0095,0.3052,0.7766,0.1713
+low,West (WEST | CENTRL),year,2022,0.859,0.253,0.8937,1.5006,0.7677
+low,West (WEST | CENTRL),year,2023,0.4183,0.004,0.2003,0.6178,0.0838
+low,West (WEST | CENTRL),year,2024,0.3652,0.0079,0.2504,0.6496,0.0915
+low,West (WEST | CENTRL),year,2025,0.6168,0.0047,0.2332,0.7722,0.1439
+low,West (WEST | CENTRL),year,2026,0.7303,0.3755,0.5391,1.2146,0.3937
+low,North (NORTH | MHK VL),all,2022-26,0.7509,0.0303,0.8768,1.6378,0.6584
+low,North (NORTH | MHK VL),season,Dec-Feb,0.7818,0.0404,0.5417,0.8642,0.4235
+low,North (NORTH | MHK VL),season,Mar-May,0.7653,0.0207,0.5096,0.9183,0.39
+low,North (NORTH | MHK VL),season,Jun-Aug,0.7258,0.0285,1.5735,3.2146,1.1421
+low,North (NORTH | MHK VL),season,Sep-Nov,0.7286,0.0386,0.9021,2.222,0.6572
+low,North (NORTH | MHK VL),hours,00-06,0.659,0.0201,0.4561,0.9073,0.3006
+low,North (NORTH | MHK VL),hours,06-10,0.6951,0.0298,0.8025,1.6118,0.5578
+low,North (NORTH | MHK VL),hours,10-14,0.7814,0.0306,0.9258,1.845,0.7234
+low,North (NORTH | MHK VL),hours,14-18,0.8326,0.0416,1.2123,2.1262,1.0094
+low,North (NORTH | MHK VL),hours,18-22,0.8377,0.0404,1.0902,1.9652,0.9133
+low,North (NORTH | MHK VL),hours,22-24,0.7397,0.0262,0.7987,1.5296,0.5908
+low,North (NORTH | MHK VL),year,2022,0.9842,0.4885,1.8767,3.5653,1.8471
+low,North (NORTH | MHK VL),year,2023,0.865,0.0182,0.2368,0.3217,0.2048
+low,North (NORTH | MHK VL),year,2024,0.4862,0.0216,0.9777,2.0493,0.4754
+low,North (NORTH | MHK VL),year,2025,0.7172,0.0226,0.7166,0.4817,0.514
+low,North (NORTH | MHK VL),year,2026,0.6782,0.0093,0.0686,0.0817,0.0465
+low,Central East (MHK VL | CAPITL),all,2022-26,0.7717,0.2755,0.589,1.2813,0.4546
+low,Central East (MHK VL | CAPITL),season,Dec-Feb,0.7946,0.4107,0.8937,1.8612,0.7101
+low,Central East (MHK VL | CAPITL),season,Mar-May,0.7789,0.2859,0.4329,1.0361,0.3372
+low,Central East (MHK VL | CAPITL),season,Jun-Aug,0.7486,0.0975,0.5753,1.1874,0.4307
+low,Central East (MHK VL | CAPITL),season,Sep-Nov,0.7651,0.3006,0.4419,1.0646,0.3381
+low,Central East (MHK VL | CAPITL),hours,00-06,0.6948,0.2489,0.4229,1.0002,0.2938
+low,Central East (MHK VL | CAPITL),hours,06-10,0.7025,0.3167,0.6079,1.3794,0.427
+low,Central East (MHK VL | CAPITL),hours,10-14,0.8055,0.1981,0.5053,1.1683,0.407
+low,Central East (MHK VL | CAPITL),hours,14-18,0.8542,0.3039,0.7054,1.4609,0.6025
+low,Central East (MHK VL | CAPITL),hours,18-22,0.8389,0.3518,0.7986,1.6373,0.6699
+low,Central East (MHK VL | CAPITL),hours,22-24,0.7735,0.2388,0.4658,1.0782,0.3603
+low,Central East (MHK VL | CAPITL),year,2022,0.9813,0.7668,1.1675,2.0185,1.1456
+low,Central East (MHK VL | CAPITL),year,2023,0.8474,0.3125,0.4116,0.7164,0.3488
+low,Central East (MHK VL | CAPITL),year,2024,0.5889,0.04,0.2812,0.6691,0.1656
+low,Central East (MHK VL | CAPITL),year,2025,0.7153,0.054,0.4399,1.0424,0.3147
+low,Central East (MHK VL | CAPITL),year,2026,0.703,0.022,0.3139,0.6178,0.2207
+low,UPNY-ConEd (HUD VL | MILLWD),all,2022-26,0.6855,0.0086,0.1136,0.097,0.0779
+low,UPNY-ConEd (HUD VL | MILLWD),season,Dec-Feb,0.6897,0.004,0.1205,0.0835,0.0831
+low,UPNY-ConEd (HUD VL | MILLWD),season,Mar-May,0.6615,0.0068,0.0937,0.0462,0.062
+low,UPNY-ConEd (HUD VL | MILLWD),season,Jun-Aug,0.7077,0.0248,0.177,0.2232,0.1253
+low,UPNY-ConEd (HUD VL | MILLWD),season,Sep-Nov,0.683,0.0075,0.0471,0.0593,0.0322
+low,UPNY-ConEd (HUD VL | MILLWD),hours,00-06,0.5722,0.004,0.0566,0.0621,0.0324
+low,UPNY-ConEd (HUD VL | MILLWD),hours,06-10,0.6033,0.0057,0.068,0.053,0.041
+low,UPNY-ConEd (HUD VL | MILLWD),hours,10-14,0.7251,0.0109,0.1061,0.0888,0.0769
+low,UPNY-ConEd (HUD VL | MILLWD),hours,14-18,0.7959,0.0151,0.2147,0.1824,0.1709
+low,UPNY-ConEd (HUD VL | MILLWD),hours,18-22,0.7865,0.0132,0.1275,0.1496,0.1003
+low,UPNY-ConEd (HUD VL | MILLWD),hours,22-24,0.6881,0.007,0.0865,0.0726,0.0595
+low,UPNY-ConEd (HUD VL | MILLWD),year,2022,0.9519,0.0111,0.086,0.0686,0.0819
+low,UPNY-ConEd (HUD VL | MILLWD),year,2023,0.6329,0.0097,0.0524,0.0851,0.0331
+low,UPNY-ConEd (HUD VL | MILLWD),year,2024,0.5072,0.0042,0.1132,0.1474,0.0574
+low,UPNY-ConEd (HUD VL | MILLWD),year,2025,0.664,0.0062,0.1569,0.086,0.1042
+low,UPNY-ConEd (HUD VL | MILLWD),year,2026,0.6653,0.0129,0.1961,0.2606,0.1305
+low,New York City (DUNWOD | N.Y.C.),all,2022-26,0.6976,0.186,1.0909,2.0439,0.761
+low,New York City (DUNWOD | N.Y.C.),season,Dec-Feb,0.7,0.3504,1.8466,3.6923,1.2926
+low,New York City (DUNWOD | N.Y.C.),season,Mar-May,0.6735,0.0416,0.6394,1.2708,0.4306
+low,New York City (DUNWOD | N.Y.C.),season,Jun-Aug,0.7477,0.1801,1.106,2.0172,0.827
+low,New York City (DUNWOD | N.Y.C.),season,Sep-Nov,0.6619,0.2038,0.7277,1.3002,0.4816
+low,New York City (DUNWOD | N.Y.C.),hours,00-06,0.5932,0.259,0.829,1.8195,0.4918
+low,New York City (DUNWOD | N.Y.C.),hours,06-10,0.6042,0.0341,0.8464,1.5466,0.5114
+low,New York City (DUNWOD | N.Y.C.),hours,10-14,0.7472,0.1785,1.0233,1.6723,0.7646
+low,New York City (DUNWOD | N.Y.C.),hours,14-18,0.7955,0.1925,1.3713,2.5852,1.0908
+low,New York City (DUNWOD | N.Y.C.),hours,18-22,0.787,0.0731,1.3706,2.7583,1.0786
+low,New York City (DUNWOD | N.Y.C.),hours,22-24,0.7236,0.2862,1.058,1.7505,0.7655
+low,New York City (DUNWOD | N.Y.C.),year,2022,0.8315,0.0259,1.034,2.2325,0.8598
+low,New York City (DUNWOD | N.Y.C.),year,2023,0.5679,0.0139,0.3515,0.6203,0.1996
+low,New York City (DUNWOD | N.Y.C.),year,2024,0.6606,0.1838,0.7468,0.9091,0.4934
+low,New York City (DUNWOD | N.Y.C.),year,2025,0.7269,0.6497,1.8003,3.6103,1.3087
+low,New York City (DUNWOD | N.Y.C.),year,2026,0.7027,0.0432,1.4746,2.2221,1.0362
+low,Long Island (DUNWOD | LONGIL),all,2022-26,0.8187,0.913,6.3774,8.0835,5.2213
+low,Long Island (DUNWOD | LONGIL),season,Dec-Feb,0.8762,1.4237,10.6044,20.5596,9.2915
+low,Long Island (DUNWOD | LONGIL),season,Mar-May,0.7989,0.7004,3.8099,5.2575,3.0437
+low,Long Island (DUNWOD | LONGIL),season,Jun-Aug,0.8112,1.0085,7.1227,9.3308,5.7781
+low,Long Island (DUNWOD | LONGIL),season,Sep-Nov,0.7869,0.6593,3.27,4.001,2.573
+low,Long Island (DUNWOD | LONGIL),hours,00-06,0.7149,0.7071,6.1068,8.0752,4.3657
+low,Long Island (DUNWOD | LONGIL),hours,06-10,0.7405,0.6191,4.9248,5.4362,3.6466
+low,Long Island (DUNWOD | LONGIL),hours,10-14,0.8633,0.7603,5.2887,5.7558,4.5656
+low,Long Island (DUNWOD | LONGIL),hours,14-18,0.9096,1.3265,8.6205,12.1365,7.8414
+low,Long Island (DUNWOD | LONGIL),hours,18-22,0.9023,1.4205,7.6405,10.6606,6.8939
+low,Long Island (DUNWOD | LONGIL),hours,22-24,0.8486,0.616,4.317,4.9756,3.6634
+low,Long Island (DUNWOD | LONGIL),year,2022,0.9501,1.3065,10.1963,18.7668,9.6876
+low,Long Island (DUNWOD | LONGIL),year,2023,0.8678,0.8071,4.363,4.8928,3.7862
+low,Long Island (DUNWOD | LONGIL),year,2024,0.736,0.564,3.4895,4.5953,2.5682
+low,Long Island (DUNWOD | LONGIL),year,2025,0.7557,0.9796,6.1687,7.9708,4.6617
+low,Long Island (DUNWOD | LONGIL),year,2026,0.7668,1.0654,7.1785,11.4845,5.5045
+low,West to New York City,all,2022-26,0.8292,0.4377,1.4561,2.4012,1.2073
+low,West to New York City,season,Dec-Feb,0.8604,0.6297,2.611,4.553,2.2466
+low,West to New York City,season,Mar-May,0.8488,0.4114,0.8664,1.5343,0.7355
+low,West to New York City,season,Jun-Aug,0.8023,0.3974,1.4092,2.4364,1.1306
+low,West to New York City,season,Sep-Nov,0.8022,0.3835,0.8746,1.5913,0.7016
+low,West to New York City,hours,00-06,0.7535,0.338,0.962,1.8524,0.7249
+low,West to New York City,hours,06-10,0.7595,0.4138,1.267,1.997,0.9623
+low,West to New York City,hours,10-14,0.8624,0.4237,1.3681,2.0874,1.1798
+low,West to New York City,hours,14-18,0.909,0.5417,1.8736,3.1092,1.7031
+low,West to New York City,hours,18-22,0.8939,0.5382,1.9809,3.4014,1.7707
+low,West to New York City,hours,22-24,0.8395,0.3971,1.2882,2.2062,1.0814
+low,West to New York City,year,2022,0.9841,0.7255,1.8283,2.9277,1.7993
+low,West to New York City,year,2023,0.8624,0.2361,0.4522,0.693,0.39
+low,West to New York City,year,2024,0.7059,0.2798,0.8152,1.1679,0.5755
+low,West to New York City,year,2025,0.7861,0.6837,1.8692,3.6502,1.4693
+low,West to New York City,year,2026,0.7966,0.508,2.6412,4.3905,2.1041
+middle,West (WEST | CENTRL),all,2022-26,0.605,0.0278,0.7979,1.9088,0.4828
+middle,West (WEST | CENTRL),season,Dec-Feb,0.6411,0.0652,1.5389,3.425,0.9865
+middle,West (WEST | CENTRL),season,Mar-May,0.6234,0.1555,0.6226,1.5612,0.3881
+middle,West (WEST | CENTRL),season,Jun-Aug,0.6112,0.0124,0.3966,1.226,0.2424
+middle,West (WEST | CENTRL),season,Sep-Nov,0.5325,0.0191,0.6099,1.8717,0.3248
+middle,West (WEST | CENTRL),hours,00-06,0.4609,0.0089,0.3446,1.1547,0.1588
+middle,West (WEST | CENTRL),hours,06-10,0.5408,0.0864,0.9034,2.0225,0.4885
+middle,West (WEST | CENTRL),hours,10-14,0.641,0.0345,0.7944,1.8623,0.5092
+middle,West (WEST | CENTRL),hours,14-18,0.7243,0.0578,0.9735,2.2258,0.7051
+middle,West (WEST | CENTRL),hours,18-22,0.7425,0.0489,1.1003,2.4675,0.817
+middle,West (WEST | CENTRL),hours,22-24,0.5807,0.0134,0.4768,1.3892,0.2769
+middle,West (WEST | CENTRL),year,2022,0.8677,0.3536,1.3302,2.5554,1.1542
+middle,West (WEST | CENTRL),year,2023,0.438,0.005,0.3451,1.1075,0.1512
+middle,West (WEST | CENTRL),year,2024,0.3887,0.0098,0.4432,1.2399,0.1723
+middle,West (WEST | CENTRL),year,2025,0.6358,0.0064,0.4231,1.4744,0.269
+middle,West (WEST | CENTRL),year,2026,0.7411,0.6458,1.0269,2.3533,0.761
+middle,North (NORTH | MHK VL),all,2022-26,0.7576,0.0547,1.2496,2.5961,0.9467
+middle,North (NORTH | MHK VL),season,Dec-Feb,0.7897,0.085,0.7926,1.4258,0.6259
+middle,North (NORTH | MHK VL),season,Mar-May,0.7678,0.0377,0.7316,1.5715,0.5617
+middle,North (NORTH | MHK VL),season,Jun-Aug,0.7349,0.0448,2.2784,5.2436,1.6743
+middle,North (NORTH | MHK VL),season,Sep-Nov,0.7364,0.0667,1.2004,2.8038,0.884
+middle,North (NORTH | MHK VL),hours,00-06,0.6654,0.0374,0.7025,1.6381,0.4674
+middle,North (NORTH | MHK VL),hours,06-10,0.6995,0.0566,1.1947,2.6721,0.8357
+middle,North (NORTH | MHK VL),hours,10-14,0.7889,0.0517,1.3164,2.9637,1.0385
+middle,North (NORTH | MHK VL),hours,14-18,0.841,0.0732,1.6791,3.2877,1.4121
+middle,North (NORTH | MHK VL),hours,18-22,0.8449,0.0724,1.4908,2.9517,1.2596
+middle,North (NORTH | MHK VL),hours,22-24,0.7462,0.0454,1.1612,2.3493,0.8665
+middle,North (NORTH | MHK VL),year,2022,0.985,0.9125,2.8413,5.6003,2.7988
+middle,North (NORTH | MHK VL),year,2023,0.8674,0.0338,0.3299,0.5427,0.2862
+middle,North (NORTH | MHK VL),year,2024,0.4899,0.0409,1.2753,2.7782,0.6247
+middle,North (NORTH | MHK VL),year,2025,0.7318,0.0352,0.9047,0.6956,0.6621
+middle,North (NORTH | MHK VL),year,2026,0.6929,0.0137,0.1002,0.134,0.0694
+middle,Central East (MHK VL | CAPITL),all,2022-26,0.777,0.5317,1.2477,2.9924,0.9696
+middle,Central East (MHK VL | CAPITL),season,Dec-Feb,0.8002,0.9555,1.9458,4.6532,1.5571
+middle,Central East (MHK VL | CAPITL),season,Mar-May,0.7828,0.5818,0.97,2.4236,0.7593
+middle,Central East (MHK VL | CAPITL),season,Jun-Aug,0.7558,0.152,1.1221,2.6822,0.8481
+middle,Central East (MHK VL | CAPITL),season,Sep-Nov,0.7699,0.5391,0.9232,2.3799,0.7108
+middle,Central East (MHK VL | CAPITL),hours,00-06,0.6979,0.4948,0.9507,2.4194,0.6635
+middle,Central East (MHK VL | CAPITL),hours,06-10,0.7067,0.6494,1.2889,3.0995,0.9109
+middle,Central East (MHK VL | CAPITL),hours,10-14,0.8122,0.3346,1.0662,2.6912,0.866
+middle,Central East (MHK VL | CAPITL),hours,14-18,0.8602,0.5947,1.439,3.3168,1.2378
+middle,Central East (MHK VL | CAPITL),hours,18-22,0.8471,0.7184,1.6764,3.8456,1.4201
+middle,Central East (MHK VL | CAPITL),hours,22-24,0.7785,0.4396,0.9954,2.4848,0.7749
+middle,Central East (MHK VL | CAPITL),year,2022,0.9815,1.791,2.5566,4.8616,2.5093
+middle,Central East (MHK VL | CAPITL),year,2023,0.8513,0.6682,0.8658,1.6221,0.737
+middle,Central East (MHK VL | CAPITL),year,2024,0.5956,0.0565,0.5863,1.4462,0.3492
+middle,Central East (MHK VL | CAPITL),year,2025,0.7215,0.0799,0.9476,2.5097,0.6836
+middle,Central East (MHK VL | CAPITL),year,2026,0.7152,0.0332,0.517,1.0821,0.3698
+middle,UPNY-ConEd (HUD VL | MILLWD),all,2022-26,0.737,0.0111,0.159,0.1349,0.1172
+middle,UPNY-ConEd (HUD VL | MILLWD),season,Dec-Feb,0.7612,0.0048,0.1774,0.1174,0.135
+middle,UPNY-ConEd (HUD VL | MILLWD),season,Mar-May,0.7355,0.0083,0.1294,0.065,0.0952
+middle,UPNY-ConEd (HUD VL | MILLWD),season,Jun-Aug,0.7259,0.0356,0.2448,0.3405,0.1777
+middle,UPNY-ConEd (HUD VL | MILLWD),season,Sep-Nov,0.7252,0.01,0.066,0.0858,0.0478
+middle,UPNY-ConEd (HUD VL | MILLWD),hours,00-06,0.6514,0.0039,0.0755,0.0754,0.0492
+middle,UPNY-ConEd (HUD VL | MILLWD),hours,06-10,0.6618,0.0071,0.0946,0.0743,0.0626
+middle,UPNY-ConEd (HUD VL | MILLWD),hours,10-14,0.7623,0.0159,0.1592,0.1238,0.1214
+middle,UPNY-ConEd (HUD VL | MILLWD),hours,14-18,0.8254,0.0223,0.2992,0.2619,0.247
+middle,UPNY-ConEd (HUD VL | MILLWD),hours,18-22,0.8264,0.0188,0.1859,0.2133,0.1537
+middle,UPNY-ConEd (HUD VL | MILLWD),hours,22-24,0.7383,0.0088,0.1208,0.1026,0.0892
+middle,UPNY-ConEd (HUD VL | MILLWD),year,2022,0.9758,0.0177,0.1398,0.1014,0.1364
+middle,UPNY-ConEd (HUD VL | MILLWD),year,2023,0.7761,0.0069,0.0643,0.0983,0.0499
+middle,UPNY-ConEd (HUD VL | MILLWD),year,2024,0.5486,0.0048,0.158,0.2092,0.0867
+middle,UPNY-ConEd (HUD VL | MILLWD),year,2025,0.6761,0.0093,0.2322,0.1239,0.157
+middle,UPNY-ConEd (HUD VL | MILLWD),year,2026,0.695,0.0179,0.2525,0.3558,0.1755
+middle,New York City (DUNWOD | N.Y.C.),all,2022-26,0.7098,0.237,1.4429,2.6967,1.0242
+middle,New York City (DUNWOD | N.Y.C.),season,Dec-Feb,0.7109,0.4747,2.515,5.1815,1.788
+middle,New York City (DUNWOD | N.Y.C.),season,Mar-May,0.6909,0.0538,0.8158,1.6085,0.5637
+middle,New York City (DUNWOD | N.Y.C.),season,Jun-Aug,0.7565,0.2366,1.4528,2.6613,1.0991
+middle,New York City (DUNWOD | N.Y.C.),season,Sep-Nov,0.6734,0.2665,0.9358,1.6514,0.6302
+middle,New York City (DUNWOD | N.Y.C.),hours,00-06,0.6064,0.3445,1.1338,2.4217,0.6875
+middle,New York City (DUNWOD | N.Y.C.),hours,06-10,0.619,0.0455,1.0986,2.0108,0.68
+middle,New York City (DUNWOD | N.Y.C.),hours,10-14,0.7585,0.2174,1.3183,2.1968,0.9999
+middle,New York City (DUNWOD | N.Y.C.),hours,14-18,0.8052,0.2452,1.7997,3.4533,1.449
+middle,New York City (DUNWOD | N.Y.C.),hours,18-22,0.7981,0.0988,1.829,3.7705,1.4598
+middle,New York City (DUNWOD | N.Y.C.),hours,22-24,0.7371,0.3623,1.4246,2.3504,1.0501
+middle,New York City (DUNWOD | N.Y.C.),year,2022,0.8421,0.0393,1.3389,2.8624,1.1275
+middle,New York City (DUNWOD | N.Y.C.),year,2023,0.5763,0.0188,0.4477,0.7888,0.258
+middle,New York City (DUNWOD | N.Y.C.),year,2024,0.6736,0.2453,1.0139,1.2556,0.6829
+middle,New York City (DUNWOD | N.Y.C.),year,2025,0.7365,0.8574,2.4505,5.1152,1.8049
+middle,New York City (DUNWOD | N.Y.C.),year,2026,0.7262,0.0551,1.8744,2.8385,1.3611
+middle,Long Island (DUNWOD | LONGIL),all,2022-26,0.8355,1.0579,7.1574,9.2671,5.98
+middle,Long Island (DUNWOD | LONGIL),season,Dec-Feb,0.8868,1.6792,12.2171,24.1325,10.8342
+middle,Long Island (DUNWOD | LONGIL),season,Mar-May,0.8279,0.8014,4.2496,5.7672,3.5182
+middle,Long Island (DUNWOD | LONGIL),season,Jun-Aug,0.822,1.1522,7.8097,10.1699,6.4197
+middle,Long Island (DUNWOD | LONGIL),season,Sep-Nov,0.803,0.7696,3.6546,4.3458,2.9347
+middle,Long Island (DUNWOD | LONGIL),hours,00-06,0.7494,0.787,6.7307,8.7074,5.0441
+middle,Long Island (DUNWOD | LONGIL),hours,06-10,0.7619,0.7386,5.5463,5.9083,4.2256
+middle,Long Island (DUNWOD | LONGIL),hours,10-14,0.8737,0.8937,6.001,6.7112,5.243
+middle,Long Island (DUNWOD | LONGIL),hours,14-18,0.9168,1.5562,9.6489,14.0042,8.8462
+middle,Long Island (DUNWOD | LONGIL),hours,18-22,0.907,1.6274,8.6628,12.4531,7.857
+middle,Long Island (DUNWOD | LONGIL),hours,22-24,0.8592,0.7421,4.9869,5.5485,4.2845
+middle,Long Island (DUNWOD | LONGIL),year,2022,0.9723,1.5624,11.0934,18.8934,10.7856
+middle,Long Island (DUNWOD | LONGIL),year,2023,0.9042,0.8467,4.7579,4.9539,4.3022
+middle,Long Island (DUNWOD | LONGIL),year,2024,0.7375,0.6733,4.0792,5.0826,3.0083
+middle,Long Island (DUNWOD | LONGIL),year,2025,0.7701,1.1878,7.1182,9.5797,5.4817
+middle,Long Island (DUNWOD | LONGIL),year,2026,0.7728,1.3249,8.4194,14.6353,6.5066
+middle,West to New York City,all,2022-26,0.8317,0.7011,2.114,3.7049,1.7581
+middle,West to New York City,season,Dec-Feb,0.8654,1.0749,3.8135,7.5778,3.3001
+middle,West to New York City,season,Mar-May,0.8507,0.6599,1.2943,2.3176,1.1011
+middle,West to New York City,season,Jun-Aug,0.804,0.6007,1.9878,3.4072,1.5981
+middle,West to New York City,season,Sep-Nov,0.8037,0.6103,1.2585,2.2746,1.0114
+middle,West to New York City,hours,00-06,0.7562,0.5777,1.4559,2.7876,1.1009
+middle,West to New York City,hours,06-10,0.7616,0.7045,1.8681,3.2312,1.4227
+middle,West to New York City,hours,10-14,0.8658,0.6544,1.9439,3.2512,1.6829
+middle,West to New York City,hours,14-18,0.9111,0.8281,2.6899,4.8747,2.4507
+middle,West to New York City,hours,18-22,0.8964,0.8732,2.8596,5.2101,2.5634
+middle,West to New York City,hours,22-24,0.8418,0.6218,1.8476,3.1565,1.5554
+middle,West to New York City,year,2022,0.9844,1.1947,2.6918,4.7247,2.6497
+middle,West to New York City,year,2023,0.8664,0.4135,0.6868,1.0594,0.5951
+middle,West to New York City,year,2024,0.7102,0.3974,1.1884,1.7719,0.8439
+middle,West to New York City,year,2025,0.788,0.9762,2.682,5.6415,2.1135
+middle,West to New York City,year,2026,0.7987,0.9259,3.7677,7.0469,3.0093
+high,West (WEST | CENTRL),all,2022-26,0.7149,0.0353,3.2187,9.2835,2.301
+high,West (WEST | CENTRL),season,Dec-Feb,0.7616,0.0547,5.3578,15.922,4.0805
+high,West (WEST | CENTRL),season,Mar-May,0.7121,0.0911,3.124,8.3269,2.2247
+high,West (WEST | CENTRL),season,Jun-Aug,0.7204,0.021,1.6831,4.7264,1.2124
+high,West (WEST | CENTRL),season,Sep-Nov,0.6574,0.0185,2.6157,7.9595,1.7196
+high,West (WEST | CENTRL),hours,00-06,0.572,0.0134,1.3442,4.2697,0.7689
+high,West (WEST | CENTRL),hours,06-10,0.6651,0.052,3.8553,10.8436,2.564
+high,West (WEST | CENTRL),hours,10-14,0.7509,0.0402,3.0993,8.8056,2.3272
+high,West (WEST | CENTRL),hours,14-18,0.8261,0.0627,4.1927,12.249,3.4638
+high,West (WEST | CENTRL),hours,18-22,0.8371,0.0692,4.3243,12.835,3.6201
+high,West (WEST | CENTRL),hours,22-24,0.7039,0.0203,1.9246,5.049,1.3548
+high,West (WEST | CENTRL),year,2022,0.935,0.4541,4.2338,10.7573,3.9588
+high,West (WEST | CENTRL),year,2023,0.5989,0.0042,1.5213,5.6132,0.911
+high,West (WEST | CENTRL),year,2024,0.533,0.0064,2.3512,4.3675,1.2532
+high,West (WEST | CENTRL),year,2025,0.7572,0.0132,1.6954,4.4139,1.2838
+high,West (WEST | CENTRL),year,2026,0.7687,2.1874,6.5104,18.6991,5.0045
+high,North (NORTH | MHK VL),all,2022-26,0.7993,0.3081,4.2374,8.5475,3.3869
+high,North (NORTH | MHK VL),season,Dec-Feb,0.8413,0.5443,2.8801,5.1454,2.4229
+high,North (NORTH | MHK VL),season,Mar-May,0.8032,0.2657,2.7552,6.8345,2.2129
+high,North (NORTH | MHK VL),season,Jun-Aug,0.7853,0.168,7.4165,22.1498,5.8244
+high,North (NORTH | MHK VL),season,Sep-Nov,0.7635,0.3645,3.8013,8.1685,2.9024
+high,North (NORTH | MHK VL),hours,00-06,0.6987,0.248,2.7691,5.6494,1.9349
+high,North (NORTH | MHK VL),hours,06-10,0.7413,0.3552,4.4089,9.5428,3.2685
+high,North (NORTH | MHK VL),hours,10-14,0.8363,0.2484,4.5457,9.431,3.8014
+high,North (NORTH | MHK VL),hours,14-18,0.8864,0.3711,5.1353,10.5312,4.5522
+high,North (NORTH | MHK VL),hours,18-22,0.8857,0.4036,4.7857,9.7083,4.2387
+high,North (NORTH | MHK VL),hours,22-24,0.7955,0.2746,3.917,7.457,3.1159
+high,North (NORTH | MHK VL),year,2022,0.9853,3.8298,10.5387,32.6861,10.3835
+high,North (NORTH | MHK VL),year,2023,0.9064,0.2001,1.4734,2.6887,1.3355
+high,North (NORTH | MHK VL),year,2024,0.5557,0.1287,4.0326,8.1165,2.2408
+high,North (NORTH | MHK VL),year,2025,0.764,0.161,2.1996,3.0503,1.6806
+high,North (NORTH | MHK VL),year,2026,0.7788,0.0394,0.3181,0.5889,0.2477
+high,Central East (MHK VL | CAPITL),all,2022-26,0.8195,1.9281,11.7277,41.1083,9.6108
+high,Central East (MHK VL | CAPITL),season,Dec-Feb,0.8509,5.2897,18.0097,58.7862,15.3243
+high,Central East (MHK VL | CAPITL),season,Mar-May,0.8089,2.6481,12.2914,41.7034,9.9422
+high,Central East (MHK VL | CAPITL),season,Jun-Aug,0.8116,0.4366,7.2859,21.6005,5.9132
+high,Central East (MHK VL | CAPITL),season,Sep-Nov,0.8067,2.1334,9.0152,28.1488,7.2722
+high,Central East (MHK VL | CAPITL),hours,00-06,0.7355,1.8626,10.1024,33.3233,7.4306
+high,Central East (MHK VL | CAPITL),hours,06-10,0.7518,2.6377,12.4471,41.5446,9.3573
+high,Central East (MHK VL | CAPITL),hours,10-14,0.8568,1.1423,9.8661,34.2567,8.4534
+high,Central East (MHK VL | CAPITL),hours,14-18,0.9014,2.2657,12.7136,44.9062,11.4602
+high,Central East (MHK VL | CAPITL),hours,18-22,0.8914,2.664,14.5633,52.1067,12.9822
+high,Central East (MHK VL | CAPITL),hours,22-24,0.8245,1.3127,10.3475,36.4336,8.5318
+high,Central East (MHK VL | CAPITL),year,2022,0.9834,17.7829,26.6255,64.8842,26.1848
+high,Central East (MHK VL | CAPITL),year,2023,0.8928,3.8416,8.4494,22.875,7.5437
+high,Central East (MHK VL | CAPITL),year,2024,0.6806,0.1076,4.6216,10.6949,3.1453
+high,Central East (MHK VL | CAPITL),year,2025,0.7469,0.2352,8.903,30.117,6.6498
+high,Central East (MHK VL | CAPITL),year,2026,0.7814,0.1095,2.5677,3.0192,2.0064
+high,UPNY-ConEd (HUD VL | MILLWD),all,2022-26,0.8003,0.0362,0.582,0.5522,0.4658
+high,UPNY-ConEd (HUD VL | MILLWD),season,Dec-Feb,0.8271,0.0198,0.8932,0.4391,0.7387
+high,UPNY-ConEd (HUD VL | MILLWD),season,Mar-May,0.8228,0.0269,0.4255,0.3195,0.3501
+high,UPNY-ConEd (HUD VL | MILLWD),season,Jun-Aug,0.7755,0.1225,0.692,1.1112,0.5367
+high,UPNY-ConEd (HUD VL | MILLWD),season,Sep-Nov,0.7723,0.0322,0.2686,0.3468,0.2074
+high,UPNY-ConEd (HUD VL | MILLWD),hours,00-06,0.7155,0.0141,0.25,0.4058,0.1789
+high,UPNY-ConEd (HUD VL | MILLWD),hours,06-10,0.7309,0.0255,0.4063,0.3233,0.297
+high,UPNY-ConEd (HUD VL | MILLWD),hours,10-14,0.8335,0.0544,0.7408,0.4781,0.6174
+high,UPNY-ConEd (HUD VL | MILLWD),hours,14-18,0.8819,0.079,0.9744,0.7724,0.8593
+high,UPNY-ConEd (HUD VL | MILLWD),hours,18-22,0.8781,0.0669,0.6502,0.6963,0.571
+high,UPNY-ConEd (HUD VL | MILLWD),hours,22-24,0.8087,0.0289,0.4495,0.5531,0.3635
+high,UPNY-ConEd (HUD VL | MILLWD),year,2022,0.9787,0.0775,0.6993,0.4216,0.6843
+high,UPNY-ConEd (HUD VL | MILLWD),year,2023,0.8605,0.0183,0.2309,0.3491,0.1987
+high,UPNY-ConEd (HUD VL | MILLWD),year,2024,0.6144,0.0098,0.758,0.6996,0.4657
+high,UPNY-ConEd (HUD VL | MILLWD),year,2025,0.7576,0.0331,0.5791,0.5289,0.4388
+high,UPNY-ConEd (HUD VL | MILLWD),year,2026,0.7862,0.0554,0.7369,1.6581,0.5793
+high,New York City (DUNWOD | N.Y.C.),all,2022-26,0.7721,0.4815,5.95,15.8239,4.5938
+high,New York City (DUNWOD | N.Y.C.),season,Dec-Feb,0.791,0.9881,8.6955,24.6777,6.8779
+high,New York City (DUNWOD | N.Y.C.),season,Mar-May,0.7497,0.1504,4.4657,10.924,3.3481
+high,New York City (DUNWOD | N.Y.C.),season,Jun-Aug,0.8023,0.6368,5.6213,15.262,4.5097
+high,New York City (DUNWOD | N.Y.C.),season,Sep-Nov,0.7403,0.6889,4.9151,10.5589,3.6385
+high,New York City (DUNWOD | N.Y.C.),hours,00-06,0.6556,1.1819,5.2435,15.5863,3.4377
+high,New York City (DUNWOD | N.Y.C.),hours,06-10,0.6957,0.0924,5.5587,12.4163,3.8673
+high,New York City (DUNWOD | N.Y.C.),hours,10-14,0.8232,0.2801,5.7889,13.4325,4.7655
+high,New York City (DUNWOD | N.Y.C.),hours,14-18,0.8666,0.3956,6.9338,18.3156,6.0091
+high,New York City (DUNWOD | N.Y.C.),hours,18-22,0.8619,0.1831,6.0371,16.5061,5.2036
+high,New York City (DUNWOD | N.Y.C.),hours,22-24,0.8028,0.9724,6.3787,19.1333,5.1209
+high,New York City (DUNWOD | N.Y.C.),year,2022,0.8871,0.1323,5.713,18.4234,5.068
+high,New York City (DUNWOD | N.Y.C.),year,2023,0.6607,0.0138,2.1724,4.8818,1.4354
+high,New York City (DUNWOD | N.Y.C.),year,2024,0.7692,0.6534,4.8989,6.8019,3.7684
+high,New York City (DUNWOD | N.Y.C.),year,2025,0.7764,4.0413,9.6325,25.3767,7.4784
+high,New York City (DUNWOD | N.Y.C.),year,2026,0.7642,0.1392,7.2434,25.6387,5.5356
+high,Long Island (DUNWOD | LONGIL),all,2022-26,0.8594,6.7908,31.1174,146.4613,26.743
+high,Long Island (DUNWOD | LONGIL),season,Dec-Feb,0.9005,15.3791,51.9777,157.5618,46.8057
+high,Long Island (DUNWOD | LONGIL),season,Mar-May,0.867,4.8667,21.6659,66.8136,18.7849
+high,Long Island (DUNWOD | LONGIL),season,Jun-Aug,0.8428,7.3641,30.7654,147.4084,25.9277
+high,Long Island (DUNWOD | LONGIL),season,Sep-Nov,0.8235,4.3203,17.8278,50.036,14.681
+high,Long Island (DUNWOD | LONGIL),hours,00-06,0.778,3.0156,22.1356,108.7367,17.2209
+high,Long Island (DUNWOD | LONGIL),hours,06-10,0.7945,5.5371,28.2447,143.3009,22.4391
+high,Long Island (DUNWOD | LONGIL),hours,10-14,0.897,7.8113,33.0308,146.3759,29.6289
+high,Long Island (DUNWOD | LONGIL),hours,14-18,0.9368,9.8912,37.0433,151.5263,34.7009
+high,Long Island (DUNWOD | LONGIL),hours,18-22,0.9233,10.3509,37.4678,152.8826,34.5928
+high,Long Island (DUNWOD | LONGIL),hours,22-24,0.8762,6.6556,30.279,142.2495,26.5297
+high,Long Island (DUNWOD | LONGIL),year,2022,0.9852,12.9957,48.975,156.8207,48.2482
+high,Long Island (DUNWOD | LONGIL),year,2023,0.913,5.852,25.6428,117.8813,23.4122
+high,Long Island (DUNWOD | LONGIL),year,2024,0.7571,4.4971,20.8561,73.3369,15.7893
+high,Long Island (DUNWOD | LONGIL),year,2025,0.8168,5.8805,28.0014,151.8789,22.871
+high,Long Island (DUNWOD | LONGIL),year,2026,0.8083,7.9181,26.9183,109.1201,21.758
+high,West to New York City,all,2022-26,0.8582,4.5613,11.4973,29.9323,9.867
+high,West to New York City,season,Dec-Feb,0.9004,8.3341,18.0681,46.5669,16.2685
+high,West to New York City,season,Mar-May,0.8701,4.6269,9.6206,24.4261,8.371
+high,West to New York City,season,Jun-Aug,0.8294,3.4707,9.3843,23.5564,7.7837
+high,West to New York City,season,Sep-Nov,0.8308,3.418,8.4302,21.3046,7.0039
+high,West to New York City,hours,00-06,0.7772,3.6257,9.1098,24.8381,7.08
+high,West to New York City,hours,06-10,0.7952,4.8932,11.6245,29.5413,9.2437
+high,West to New York City,hours,10-14,0.8977,3.6028,10.4769,26.6173,9.4055
+high,West to New York City,hours,14-18,0.9359,5.4571,13.7782,37.0818,12.8949
+high,West to New York City,hours,18-22,0.9195,5.9539,13.5179,34.7461,12.4291
+high,West to New York City,hours,22-24,0.8703,3.9104,10.591,29.49,9.2174
+high,West to New York City,year,2022,0.9854,9.7615,15.8894,34.5049,15.6572
+high,West to New York City,year,2023,0.8903,2.4211,5.3081,12.4418,4.7258
+high,West to New York City,year,2024,0.7799,1.4948,7.7219,15.1383,6.0226
+high,West to New York City,year,2025,0.8086,5.7495,12.671,33.9939,10.2452
+high,West to New York City,year,2026,0.8114,6.3767,17.3952,50.0743,14.1143

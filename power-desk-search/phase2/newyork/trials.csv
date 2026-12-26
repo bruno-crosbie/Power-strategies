@@ -1,0 +1,301 @@
+name,period,net_per_mwh,t,note
+ROB base,2004-15,1.794,13.3,diagnostic, corrected July 2026
+ROB base,2016-21,1.129,8.96,diagnostic, corrected July 2026
+ROB base,2022-24,1.685,5.41,diagnostic, corrected July 2026
+ROB base,2025,1.835,3.61,diagnostic, corrected July 2026
+ROB base,2026,0.573,0.83,diagnostic, corrected July 2026
+ROB base,2025-26,1.309,3.12,diagnostic, corrected July 2026
+ROB slow averages only,2004-15,1.459,11.08,diagnostic, corrected July 2026
+ROB slow averages only,2016-21,0.99,8.06,diagnostic, corrected July 2026
+ROB slow averages only,2022-24,0.862,2.18,diagnostic, corrected July 2026
+ROB slow averages only,2025,1.774,3.13,diagnostic, corrected July 2026
+ROB slow averages only,2026,-0.371,-0.52,diagnostic, corrected July 2026
+ROB slow averages only,2025-26,0.974,2.13,diagnostic, corrected July 2026
+ROB conditional inputs only,2004-15,1.674,9.16,diagnostic, corrected July 2026
+ROB conditional inputs only,2016-21,1.132,5.58,diagnostic, corrected July 2026
+ROB conditional inputs only,2022-24,2.036,4.31,diagnostic, corrected July 2026
+ROB conditional inputs only,2025,1.571,3.15,diagnostic, corrected July 2026
+ROB conditional inputs only,2026,0.432,0.41,diagnostic, corrected July 2026
+ROB conditional inputs only,2025-26,1.078,1.99,diagnostic, corrected July 2026
+ROB drop: last 10 days bias (m10),2004-15,1.824,13.57,diagnostic, corrected July 2026
+ROB drop: last 10 days bias (m10),2016-21,1.122,8.92,diagnostic, corrected July 2026
+ROB drop: last 10 days bias (m10),2022-24,1.688,5.4,diagnostic, corrected July 2026
+ROB drop: last 10 days bias (m10),2025,1.839,3.61,diagnostic, corrected July 2026
+ROB drop: last 10 days bias (m10),2026,0.592,0.86,diagnostic, corrected July 2026
+ROB drop: last 10 days bias (m10),2025-26,1.319,3.14,diagnostic, corrected July 2026
+ROB drop: 40-day bias (m40),2004-15,1.786,13.06,diagnostic, corrected July 2026
+ROB drop: 40-day bias (m40),2016-21,1.147,8.89,diagnostic, corrected July 2026
+ROB drop: 40-day bias (m40),2022-24,1.691,5.37,diagnostic, corrected July 2026
+ROB drop: 40-day bias (m40),2025,1.824,3.63,diagnostic, corrected July 2026
+ROB drop: 40-day bias (m40),2026,0.549,0.8,diagnostic, corrected July 2026
+ROB drop: 40-day bias (m40),2025-26,1.285,3.07,diagnostic, corrected July 2026
+ROB drop: 600-day bias (m600),2004-15,1.781,13.23,diagnostic, corrected July 2026
+ROB drop: 600-day bias (m600),2016-21,1.147,8.94,diagnostic, corrected July 2026
+ROB drop: 600-day bias (m600),2022-24,1.704,5.24,diagnostic, corrected July 2026
+ROB drop: 600-day bias (m600),2025,1.937,3.57,diagnostic, corrected July 2026
+ROB drop: 600-day bias (m600),2026,0.639,0.84,diagnostic, corrected July 2026
+ROB drop: 600-day bias (m600),2025-26,1.403,3.1,diagnostic, corrected July 2026
+ROB drop: neighbouring hours,2004-15,1.788,13.26,diagnostic, corrected July 2026
+ROB drop: neighbouring hours,2016-21,1.133,8.82,diagnostic, corrected July 2026
+ROB drop: neighbouring hours,2022-24,1.696,5.39,diagnostic, corrected July 2026
+ROB drop: neighbouring hours,2025,1.83,3.64,diagnostic, corrected July 2026
+ROB drop: neighbouring hours,2026,0.56,0.81,diagnostic, corrected July 2026
+ROB drop: neighbouring hours,2025-26,1.297,3.1,diagnostic, corrected July 2026
+ROB drop: weekday or weekend bias,2004-15,1.789,13.24,diagnostic, corrected July 2026
+ROB drop: weekday or weekend bias,2016-21,1.127,8.98,diagnostic, corrected July 2026
+ROB drop: weekday or weekend bias,2022-24,1.686,5.41,diagnostic, corrected July 2026
+ROB drop: weekday or weekend bias,2025,1.841,3.62,diagnostic, corrected July 2026
+ROB drop: weekday or weekend bias,2026,0.569,0.82,diagnostic, corrected July 2026
+ROB drop: weekday or weekend bias,2025-26,1.311,3.11,diagnostic, corrected July 2026
+ROB drop: overnight real-time of D-1,2004-15,1.615,11.81,diagnostic, corrected July 2026
+ROB drop: overnight real-time of D-1,2016-21,1.122,8.44,diagnostic, corrected July 2026
+ROB drop: overnight real-time of D-1,2022-24,1.232,4.42,diagnostic, corrected July 2026
+ROB drop: overnight real-time of D-1,2025,1.956,3.36,diagnostic, corrected July 2026
+ROB drop: overnight real-time of D-1,2026,0.574,0.82,diagnostic, corrected July 2026
+ROB drop: overnight real-time of D-1,2025-26,1.407,3.09,diagnostic, corrected July 2026
+ROB drop: Central East spread,2004-15,1.736,12.97,diagnostic, corrected July 2026
+ROB drop: Central East spread,2016-21,1.075,8.67,diagnostic, corrected July 2026
+ROB drop: Central East spread,2022-24,1.722,5.3,diagnostic, corrected July 2026
+ROB drop: Central East spread,2025,1.707,3.34,diagnostic, corrected July 2026
+ROB drop: Central East spread,2026,0.526,0.76,diagnostic, corrected July 2026
+ROB drop: Central East spread,2025-26,1.214,2.88,diagnostic, corrected July 2026
+ROB drop: Long Island spread,2004-15,1.787,13.23,diagnostic, corrected July 2026
+ROB drop: Long Island spread,2016-21,1.147,9.18,diagnostic, corrected July 2026
+ROB drop: Long Island spread,2022-24,1.696,5.34,diagnostic, corrected July 2026
+ROB drop: Long Island spread,2025,1.811,3.56,diagnostic, corrected July 2026
+ROB drop: Long Island spread,2026,0.504,0.68,diagnostic, corrected July 2026
+ROB drop: Long Island spread,2025-26,1.27,2.92,diagnostic, corrected July 2026
+ROB drop: West spread,2004-15,1.794,13.29,diagnostic, corrected July 2026
+ROB drop: West spread,2016-21,1.122,8.78,diagnostic, corrected July 2026
+ROB drop: West spread,2022-24,1.695,5.46,diagnostic, corrected July 2026
+ROB drop: West spread,2025,1.842,3.62,diagnostic, corrected July 2026
+ROB drop: West spread,2026,0.565,0.83,diagnostic, corrected July 2026
+ROB drop: West spread,2025-26,1.309,3.13,diagnostic, corrected July 2026
+ROB drop: all three spreads,2004-15,1.729,12.88,diagnostic, corrected July 2026
+ROB drop: all three spreads,2016-21,1.092,8.75,diagnostic, corrected July 2026
+ROB drop: all three spreads,2022-24,1.746,5.24,diagnostic, corrected July 2026
+ROB drop: all three spreads,2025,1.686,3.3,diagnostic, corrected July 2026
+ROB drop: all three spreads,2026,0.441,0.6,diagnostic, corrected July 2026
+ROB drop: all three spreads,2025-26,1.171,2.71,diagnostic, corrected July 2026
+ROB drop: load forecast level,2004-15,1.795,13.52,diagnostic, corrected July 2026
+ROB drop: load forecast level,2016-21,1.127,9.03,diagnostic, corrected July 2026
+ROB drop: load forecast level,2022-24,1.636,5.37,diagnostic, corrected July 2026
+ROB drop: load forecast level,2025,1.774,3.64,diagnostic, corrected July 2026
+ROB drop: load forecast level,2026,0.48,0.78,diagnostic, corrected July 2026
+ROB drop: load forecast level,2025-26,1.236,3.16,diagnostic, corrected July 2026
+ROB drop: price level,2004-15,1.788,13.21,diagnostic, corrected July 2026
+ROB drop: price level,2016-21,1.111,9.03,diagnostic, corrected July 2026
+ROB drop: price level,2022-24,1.608,5.37,diagnostic, corrected July 2026
+ROB drop: price level,2025,1.824,3.52,diagnostic, corrected July 2026
+ROB drop: price level,2026,0.52,0.72,diagnostic, corrected July 2026
+ROB drop: price level,2025-26,1.274,2.93,diagnostic, corrected July 2026
+ROB drop: zone load shares,2004-15,1.765,13.08,diagnostic, corrected July 2026
+ROB drop: zone load shares,2016-21,1.128,8.92,diagnostic, corrected July 2026
+ROB drop: zone load shares,2022-24,1.669,5.4,diagnostic, corrected July 2026
+ROB drop: zone load shares,2025,1.755,3.44,diagnostic, corrected July 2026
+ROB drop: zone load shares,2026,0.592,0.8,diagnostic, corrected July 2026
+ROB drop: zone load shares,2025-26,1.278,2.95,diagnostic, corrected July 2026
+ROB drop: load shape,2004-15,1.836,13.8,diagnostic, corrected July 2026
+ROB drop: load shape,2016-21,1.143,9.28,diagnostic, corrected July 2026
+ROB drop: load shape,2022-24,1.751,5.26,diagnostic, corrected July 2026
+ROB drop: load shape,2025,2.106,3.77,diagnostic, corrected July 2026
+ROB drop: load shape,2026,0.446,0.71,diagnostic, corrected July 2026
+ROB drop: load shape,2025-26,1.426,3.33,diagnostic, corrected July 2026
+ROB hurdle 0x cost,2004-15,0.756,13.16,diagnostic, corrected July 2026
+ROB hurdle 0x cost,2016-21,0.339,7.28,diagnostic, corrected July 2026
+ROB hurdle 0x cost,2022-24,0.5,5.02,diagnostic, corrected July 2026
+ROB hurdle 0x cost,2025,0.6,3.27,diagnostic, corrected July 2026
+ROB hurdle 0x cost,2026,0.092,0.51,diagnostic, corrected July 2026
+ROB hurdle 0x cost,2025-26,0.357,2.72,diagnostic, corrected July 2026
+ROB hurdle 1x cost,2004-15,1.314,13.67,diagnostic, corrected July 2026
+ROB hurdle 1x cost,2016-21,0.758,8.83,diagnostic, corrected July 2026
+ROB hurdle 1x cost,2022-24,1.115,5.55,diagnostic, corrected July 2026
+ROB hurdle 1x cost,2025,1.227,3.62,diagnostic, corrected July 2026
+ROB hurdle 1x cost,2026,0.371,0.92,diagnostic, corrected July 2026
+ROB hurdle 1x cost,2025-26,0.846,3.21,diagnostic, corrected July 2026
+ROB hurdle 1.5x cost,2004-15,1.562,13.54,diagnostic, corrected July 2026
+ROB hurdle 1.5x cost,2016-21,0.945,8.98,diagnostic, corrected July 2026
+ROB hurdle 1.5x cost,2022-24,1.409,5.51,diagnostic, corrected July 2026
+ROB hurdle 1.5x cost,2025,1.522,3.61,diagnostic, corrected July 2026
+ROB hurdle 1.5x cost,2026,0.482,0.9,diagnostic, corrected July 2026
+ROB hurdle 1.5x cost,2025-26,1.073,3.18,diagnostic, corrected July 2026
+ROB hurdle 3x cost,2004-15,2.223,12.71,diagnostic, corrected July 2026
+ROB hurdle 3x cost,2016-21,1.485,8.76,diagnostic, corrected July 2026
+ROB hurdle 3x cost,2022-24,2.205,5.13,diagnostic, corrected July 2026
+ROB hurdle 3x cost,2025,2.545,3.68,diagnostic, corrected July 2026
+ROB hurdle 3x cost,2026,0.648,0.63,diagnostic, corrected July 2026
+ROB hurdle 3x cost,2025-26,1.796,3.02,diagnostic, corrected July 2026
+ROB hurdle 4x cost,2004-15,2.61,11.96,diagnostic, corrected July 2026
+ROB hurdle 4x cost,2016-21,1.873,8.36,diagnostic, corrected July 2026
+ROB hurdle 4x cost,2022-24,2.629,4.71,diagnostic, corrected July 2026
+ROB hurdle 4x cost,2025,3.222,3.56,diagnostic, corrected July 2026
+ROB hurdle 4x cost,2026,0.397,0.28,diagnostic, corrected July 2026
+ROB hurdle 4x cost,2025-26,2.134,2.69,diagnostic, corrected July 2026
+ROB target $5000,2004-15,1.974,14.41,diagnostic, corrected July 2026
+ROB target $5000,2016-21,1.337,9.96,diagnostic, corrected July 2026
+ROB target $5000,2022-24,1.742,5.27,diagnostic, corrected July 2026
+ROB target $5000,2025,2.029,3.85,diagnostic, corrected July 2026
+ROB target $5000,2026,0.569,0.65,diagnostic, corrected July 2026
+ROB target $5000,2025-26,1.439,2.99,diagnostic, corrected July 2026
+ROB target $7500,2004-15,1.923,14.18,diagnostic, corrected July 2026
+ROB target $7500,2016-21,1.291,9.86,diagnostic, corrected July 2026
+ROB target $7500,2022-24,1.733,5.3,diagnostic, corrected July 2026
+ROB target $7500,2025,1.951,3.79,diagnostic, corrected July 2026
+ROB target $7500,2026,0.597,0.72,diagnostic, corrected July 2026
+ROB target $7500,2025-26,1.399,3.02,diagnostic, corrected July 2026
+ROB target $10000,2004-15,1.873,13.85,diagnostic, corrected July 2026
+ROB target $10000,2016-21,1.231,9.68,diagnostic, corrected July 2026
+ROB target $10000,2022-24,1.727,5.4,diagnostic, corrected July 2026
+ROB target $10000,2025,1.932,3.78,diagnostic, corrected July 2026
+ROB target $10000,2026,0.595,0.78,diagnostic, corrected July 2026
+ROB target $10000,2025-26,1.383,3.12,diagnostic, corrected July 2026
+ROB target $20000,2004-15,1.741,12.9,diagnostic, corrected July 2026
+ROB target $20000,2016-21,1.066,8.51,diagnostic, corrected July 2026
+ROB target $20000,2022-24,1.652,5.4,diagnostic, corrected July 2026
+ROB target $20000,2025,1.688,3.44,diagnostic, corrected July 2026
+ROB target $20000,2026,0.564,0.85,diagnostic, corrected July 2026
+ROB target $20000,2025-26,1.214,3.01,diagnostic, corrected July 2026
+ROB target $30000,2004-15,1.676,12.39,diagnostic, corrected July 2026
+ROB target $30000,2016-21,0.979,7.97,diagnostic, corrected July 2026
+ROB target $30000,2022-24,1.592,5.33,diagnostic, corrected July 2026
+ROB target $30000,2025,1.552,3.31,diagnostic, corrected July 2026
+ROB target $30000,2026,0.518,0.82,diagnostic, corrected July 2026
+ROB target $30000,2025-26,1.112,2.88,diagnostic, corrected July 2026
+ROB cap 5 MW,2004-15,1.458,10.5,diagnostic, corrected July 2026
+ROB cap 5 MW,2016-21,0.762,6.42,diagnostic, corrected July 2026
+ROB cap 5 MW,2022-24,1.376,4.82,diagnostic, corrected July 2026
+ROB cap 5 MW,2025,1.353,2.94,diagnostic, corrected July 2026
+ROB cap 5 MW,2026,0.439,0.83,diagnostic, corrected July 2026
+ROB cap 5 MW,2025-26,0.969,2.75,diagnostic, corrected July 2026
+ROB cap 10 MW,2004-15,1.528,11.28,diagnostic, corrected July 2026
+ROB cap 10 MW,2016-21,0.82,6.87,diagnostic, corrected July 2026
+ROB cap 10 MW,2022-24,1.435,5.01,diagnostic, corrected July 2026
+ROB cap 10 MW,2025,1.399,3.05,diagnostic, corrected July 2026
+ROB cap 10 MW,2026,0.404,0.72,diagnostic, corrected July 2026
+ROB cap 10 MW,2025-26,0.977,2.72,diagnostic, corrected July 2026
+ROB cap 15 MW,2004-15,1.594,11.78,diagnostic, corrected July 2026
+ROB cap 15 MW,2016-21,0.887,7.39,diagnostic, corrected July 2026
+ROB cap 15 MW,2022-24,1.509,5.18,diagnostic, corrected July 2026
+ROB cap 15 MW,2025,1.423,3.13,diagnostic, corrected July 2026
+ROB cap 15 MW,2026,0.419,0.71,diagnostic, corrected July 2026
+ROB cap 15 MW,2025-26,0.995,2.71,diagnostic, corrected July 2026
+ROB cap 20 MW,2004-15,1.641,12.12,diagnostic, corrected July 2026
+ROB cap 20 MW,2016-21,0.942,7.76,diagnostic, corrected July 2026
+ROB cap 20 MW,2022-24,1.547,5.26,diagnostic, corrected July 2026
+ROB cap 20 MW,2025,1.494,3.21,diagnostic, corrected July 2026
+ROB cap 20 MW,2026,0.475,0.77,diagnostic, corrected July 2026
+ROB cap 20 MW,2025-26,1.06,2.78,diagnostic, corrected July 2026
+ROB cap 25 MW,2004-15,1.674,12.37,diagnostic, corrected July 2026
+ROB cap 25 MW,2016-21,0.978,7.97,diagnostic, corrected July 2026
+ROB cap 25 MW,2022-24,1.593,5.32,diagnostic, corrected July 2026
+ROB cap 25 MW,2025,1.553,3.31,diagnostic, corrected July 2026
+ROB cap 25 MW,2026,0.513,0.8,diagnostic, corrected July 2026
+ROB cap 25 MW,2025-26,1.11,2.86,diagnostic, corrected July 2026
+ROB cap 30 MW,2004-15,1.706,12.61,diagnostic, corrected July 2026
+ROB cap 30 MW,2016-21,1.018,8.2,diagnostic, corrected July 2026
+ROB cap 30 MW,2022-24,1.623,5.38,diagnostic, corrected July 2026
+ROB cap 30 MW,2025,1.609,3.37,diagnostic, corrected July 2026
+ROB cap 30 MW,2026,0.538,0.82,diagnostic, corrected July 2026
+ROB cap 30 MW,2025-26,1.154,2.91,diagnostic, corrected July 2026
+ROB cap 40 MW,2004-15,1.751,12.99,diagnostic, corrected July 2026
+ROB cap 40 MW,2016-21,1.08,8.61,diagnostic, corrected July 2026
+ROB cap 40 MW,2022-24,1.655,5.4,diagnostic, corrected July 2026
+ROB cap 40 MW,2025,1.723,3.49,diagnostic, corrected July 2026
+ROB cap 40 MW,2026,0.573,0.86,diagnostic, corrected July 2026
+ROB cap 40 MW,2025-26,1.239,3.05,diagnostic, corrected July 2026
+ROB cap 75 MW,2004-15,1.873,13.87,diagnostic, corrected July 2026
+ROB cap 75 MW,2016-21,1.23,9.67,diagnostic, corrected July 2026
+ROB cap 75 MW,2022-24,1.721,5.4,diagnostic, corrected July 2026
+ROB cap 75 MW,2025,1.934,3.77,diagnostic, corrected July 2026
+ROB cap 75 MW,2026,0.579,0.75,diagnostic, corrected July 2026
+ROB cap 75 MW,2025-26,1.377,3.1,diagnostic, corrected July 2026
+ROB cap 100 MW,2004-15,1.923,14.18,diagnostic, corrected July 2026
+ROB cap 100 MW,2016-21,1.29,9.87,diagnostic, corrected July 2026
+ROB cap 100 MW,2022-24,1.726,5.31,diagnostic, corrected July 2026
+ROB cap 100 MW,2025,1.961,3.81,diagnostic, corrected July 2026
+ROB cap 100 MW,2026,0.569,0.68,diagnostic, corrected July 2026
+ROB cap 100 MW,2025-26,1.393,2.99,diagnostic, corrected July 2026
+ROB fit half-life 500 days,2004-15,1.807,13.58,diagnostic, corrected July 2026
+ROB fit half-life 500 days,2016-21,1.149,8.79,diagnostic, corrected July 2026
+ROB fit half-life 500 days,2022-24,1.694,5.24,diagnostic, corrected July 2026
+ROB fit half-life 500 days,2025,1.763,3.74,diagnostic, corrected July 2026
+ROB fit half-life 500 days,2026,0.497,0.82,diagnostic, corrected July 2026
+ROB fit half-life 500 days,2025-26,1.226,3.23,diagnostic, corrected July 2026
+ROB fit half-life 1000 days,2004-15,1.803,13.38,diagnostic, corrected July 2026
+ROB fit half-life 1000 days,2016-21,1.141,9.02,diagnostic, corrected July 2026
+ROB fit half-life 1000 days,2022-24,1.7,5.34,diagnostic, corrected July 2026
+ROB fit half-life 1000 days,2025,1.81,3.63,diagnostic, corrected July 2026
+ROB fit half-life 1000 days,2026,0.564,0.83,diagnostic, corrected July 2026
+ROB fit half-life 1000 days,2025-26,1.286,3.12,diagnostic, corrected July 2026
+ROB fit half-life 3000 days,2004-15,1.781,13.26,diagnostic, corrected July 2026
+ROB fit half-life 3000 days,2016-21,1.114,8.89,diagnostic, corrected July 2026
+ROB fit half-life 3000 days,2022-24,1.667,5.45,diagnostic, corrected July 2026
+ROB fit half-life 3000 days,2025,1.842,3.57,diagnostic, corrected July 2026
+ROB fit half-life 3000 days,2026,0.571,0.82,diagnostic, corrected July 2026
+ROB fit half-life 3000 days,2025-26,1.317,3.1,diagnostic, corrected July 2026
+ROB without WEST,2004-15,1.828,13.01,diagnostic, corrected July 2026
+ROB without WEST,2016-21,1.035,8.01,diagnostic, corrected July 2026
+ROB without WEST,2022-24,1.536,5.38,diagnostic, corrected July 2026
+ROB without WEST,2025,1.861,3.29,diagnostic, corrected July 2026
+ROB without WEST,2026,0.176,0.21,diagnostic, corrected July 2026
+ROB without WEST,2025-26,1.207,2.47,diagnostic, corrected July 2026
+ROB without GENESE,2004-15,1.821,13.38,diagnostic, corrected July 2026
+ROB without GENESE,2016-21,1.146,8.99,diagnostic, corrected July 2026
+ROB without GENESE,2022-24,1.715,5.43,diagnostic, corrected July 2026
+ROB without GENESE,2025,1.98,3.63,diagnostic, corrected July 2026
+ROB without GENESE,2026,0.554,0.74,diagnostic, corrected July 2026
+ROB without GENESE,2025-26,1.395,3.07,diagnostic, corrected July 2026
+ROB without CENTRL,2004-15,1.797,13.36,diagnostic, corrected July 2026
+ROB without CENTRL,2016-21,1.125,8.98,diagnostic, corrected July 2026
+ROB without CENTRL,2022-24,1.678,5.29,diagnostic, corrected July 2026
+ROB without CENTRL,2025,1.847,3.56,diagnostic, corrected July 2026
+ROB without CENTRL,2026,0.556,0.73,diagnostic, corrected July 2026
+ROB without CENTRL,2025-26,1.32,2.98,diagnostic, corrected July 2026
+ROB without NORTH,2004-15,1.808,13.14,diagnostic, corrected July 2026
+ROB without NORTH,2016-21,1.243,9.11,diagnostic, corrected July 2026
+ROB without NORTH,2022-24,1.925,5.61,diagnostic, corrected July 2026
+ROB without NORTH,2025,2.251,4.02,diagnostic, corrected July 2026
+ROB without NORTH,2026,0.614,0.85,diagnostic, corrected July 2026
+ROB without NORTH,2025-26,1.548,3.4,diagnostic, corrected July 2026
+ROB without MHK VL,2004-15,1.803,13.41,diagnostic, corrected July 2026
+ROB without MHK VL,2016-21,1.127,8.98,diagnostic, corrected July 2026
+ROB without MHK VL,2022-24,1.698,5.41,diagnostic, corrected July 2026
+ROB without MHK VL,2025,1.883,3.63,diagnostic, corrected July 2026
+ROB without MHK VL,2026,0.539,0.78,diagnostic, corrected July 2026
+ROB without MHK VL,2025-26,1.321,3.12,diagnostic, corrected July 2026
+ROB without CAPITL,2004-15,1.763,12.88,diagnostic, corrected July 2026
+ROB without CAPITL,2016-21,1.14,9.01,diagnostic, corrected July 2026
+ROB without CAPITL,2022-24,1.452,4.61,diagnostic, corrected July 2026
+ROB without CAPITL,2025,1.085,2.58,diagnostic, corrected July 2026
+ROB without CAPITL,2026,0.34,0.48,diagnostic, corrected July 2026
+ROB without CAPITL,2025-26,0.776,2.0,diagnostic, corrected July 2026
+ROB without HUD VL,2004-15,1.851,13.3,diagnostic, corrected July 2026
+ROB without HUD VL,2016-21,1.136,9.0,diagnostic, corrected July 2026
+ROB without HUD VL,2022-24,1.717,5.38,diagnostic, corrected July 2026
+ROB without HUD VL,2025,1.944,3.62,diagnostic, corrected July 2026
+ROB without HUD VL,2026,0.648,0.88,diagnostic, corrected July 2026
+ROB without HUD VL,2025-26,1.403,3.14,diagnostic, corrected July 2026
+ROB without MILLWD,2004-15,1.838,13.59,diagnostic, corrected July 2026
+ROB without MILLWD,2016-21,1.131,9.09,diagnostic, corrected July 2026
+ROB without MILLWD,2022-24,1.693,5.4,diagnostic, corrected July 2026
+ROB without MILLWD,2025,1.934,3.61,diagnostic, corrected July 2026
+ROB without MILLWD,2026,0.664,0.96,diagnostic, corrected July 2026
+ROB without MILLWD,2025-26,1.401,3.24,diagnostic, corrected July 2026
+ROB without DUNWOD,2004-15,1.831,13.51,diagnostic, corrected July 2026
+ROB without DUNWOD,2016-21,1.142,8.88,diagnostic, corrected July 2026
+ROB without DUNWOD,2022-24,1.684,5.4,diagnostic, corrected July 2026
+ROB without DUNWOD,2025,1.791,3.67,diagnostic, corrected July 2026
+ROB without DUNWOD,2026,0.614,0.91,diagnostic, corrected July 2026
+ROB without DUNWOD,2025-26,1.3,3.2,diagnostic, corrected July 2026
+ROB without N.Y.C.,2004-15,1.683,11.98,diagnostic, corrected July 2026
+ROB without N.Y.C.,2016-21,1.115,8.37,diagnostic, corrected July 2026
+ROB without N.Y.C.,2022-24,1.669,5.15,diagnostic, corrected July 2026
+ROB without N.Y.C.,2025,1.541,3.52,diagnostic, corrected July 2026
+ROB without N.Y.C.,2026,0.655,0.99,diagnostic, corrected July 2026
+ROB without N.Y.C.,2025-26,1.166,3.06,diagnostic, corrected July 2026
+ROB without LONGIL,2004-15,1.493,10.01,diagnostic, corrected July 2026
+ROB without LONGIL,2016-21,0.957,7.35,diagnostic, corrected July 2026
+ROB without LONGIL,2022-24,1.701,4.64,diagnostic, corrected July 2026
+ROB without LONGIL,2025,2.185,3.47,diagnostic, corrected July 2026
+ROB without LONGIL,2026,0.915,1.35,diagnostic, corrected July 2026
+ROB without LONGIL,2025-26,1.644,3.5,diagnostic, corrected July 2026

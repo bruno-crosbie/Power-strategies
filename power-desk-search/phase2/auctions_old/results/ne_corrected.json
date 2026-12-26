@@ -1,0 +1,74 @@
+{
+ "ne_ftr_book | corrected | search 2020-10..2024-12": {
+  "net": 1232808,
+  "t": 6.13,
+  "sharpe": 3.23,
+  "net_per_mwh": 0.0389
+ },
+ "ne_ftr_book | corrected | locked, used 2025-01..2026-11": {
+  "net": 827944,
+  "t": 2.35,
+  "sharpe": 1.77,
+  "net_per_mwh": 0.0434
+ },
+ "ne_ftr_book | corrected | all": {
+  "net": 2060752,
+  "t": 5.01,
+  "sharpe": 2.16,
+  "net_per_mwh": 0.0406
+ },
+ "ne_ftr_forward | corrected | search 2020-10..2024-12": {
+  "net": 641283,
+  "t": 4.67,
+  "sharpe": 2.68,
+  "net_per_mwh": 0.1128
+ },
+ "ne_ftr_forward | corrected | locked, used 2025-01..2026-11": {
+  "net": 700107,
+  "t": 2.21,
+  "sharpe": 1.71,
+  "net_per_mwh": 0.2217
+ },
+ "ne_ftr_forward | corrected | all": {
+  "net": 1341389,
+  "t": 3.73,
+  "sharpe": 1.68,
+  "net_per_mwh": 0.1517
+ },
+ "ne_ftr_book | as_first_run | search 2020-10..2024-12": {
+  "net": 1220538,
+  "t": 5.97,
+  "sharpe": 3.12,
+  "net_per_mwh": 0.0378
+ },
+ "ne_ftr_book | as_first_run | locked, used 2025-01..2026-11": {
+  "net": 811621,
+  "t": 2.3,
+  "sharpe": 1.73,
+  "net_per_mwh": 0.0424
+ },
+ "ne_ftr_book | as_first_run | all": {
+  "net": 2032159,
+  "t": 4.93,
+  "sharpe": 2.12,
+  "net_per_mwh": 0.0395
+ },
+ "ne_ftr_forward | as_first_run | search 2020-10..2024-12": {
+  "net": 634901,
+  "t": 4.62,
+  "sharpe": 2.65,
+  "net_per_mwh": 0.1096
+ },
+ "ne_ftr_forward | as_first_run | locked, used 2025-01..2026-11": {
+  "net": 700107,
+  "t": 2.21,
+  "sharpe": 1.71,
+  "net_per_mwh": 0.2217
+ },
+ "ne_ftr_forward | as_first_run | all": {
+  "net": 1335008,
+  "t": 3.71,
+  "sharpe": 1.67,
+  "net_per_mwh": 0.1491
+ }
+}

@@ -1,0 +1,10 @@
+date,market,name,period,seen_status,net,net_per_mwh,t,note
+2026-12-25,CA,crr_follow frozen older months,2022-07..2022-08,unseen,-12707,-0.024,,two months: -26962 and +14255; no t
+2026-12-25,NE,ne_ftr_book frozen older years (headline score A),2014-03..2020-09,unseen,203854,0.0049,0.38,fails the 2.5 mark
+2026-12-25,NE,ne_ftr_book older years part with unchanged data (declared split),2017-01..2020-09,unseen,627180,0.0283,3.71,not the headline
+2026-12-25,NE,ne_ftr_book older years part with monthly clusters (declared split),2014-03..2016-12,unseen,-423327,-0.0218,-0.89,not the headline
+2026-12-25,NE,ne_ftr_forward frozen older months (score B),2019-12..2020-09,unseen,167253,0.158,2.17,10 months
+2026-12-26,NE,ne_ftr_book duplicate-row fault corrected,2020-10..2024-12,search,1232808,0.0389,6.13,as first run 1220538 t 5.97
+2026-12-26,NE,ne_ftr_forward duplicate-row fault corrected,2020-10..2024-12,search,641283,0.1128,4.67,as first run 634901 t 4.62
+2026-12-26,NE,ne_ftr_book duplicate-row fault corrected,2025-01..2026-11,used,827944,0.0434,2.35,as first run 811621 t 2.30 (scored by lead)
+2026-12-26,NE,continuous run 2014-2026 all rules,2014-03..2026-11,pooled,2492560,0.0295,3.35,attribution baseline; not a test

@@ -1,0 +1,4 @@
+k,net,gross,value,value_per_mwh_gross,net_mwh_per_half_hour
+generators (net output),335567.97,2954526.2,-12717780.79,-4.3,116.52
+suppliers (net demand),-121506.51,2354238.15,-13355242.74,-5.67,-42.19
+trading only,-63416.17,869038.93,3747120.92,4.31,-22.02

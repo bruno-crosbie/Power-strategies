@@ -1,0 +1,22 @@
+group,value,share_within_25MWh_of_balance,impact_10MW
+wind_level,0-3 GW,0.131,1.02
+wind_level,3-6,0.111,0.89
+wind_level,6-9,0.097,0.76
+wind_level,9-12,0.081,0.72
+wind_level,above 12,0.075,0.68
+efa,1,0.094,0.82
+efa,2,0.087,0.75
+efa,3,0.104,0.82
+efa,4,0.091,0.77
+efa,5,0.096,0.77
+efa,6,0.107,0.87
+season,autumn,0.097,0.8
+season,spring,0.095,0.79
+season,summer,0.102,0.83
+season,winter,0.092,0.79
+tightness,loosest quarter,0.075,0.67
+tightness,25-50%,0.098,0.81
+tightness,50-75%,0.107,0.87
+tightness,75-90%,0.104,0.86
+tightness,90-97%,0.099,0.82
+tightness,tightest 3%,0.147,1.06
