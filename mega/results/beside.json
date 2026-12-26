@@ -1,0 +1,31 @@
+{
+ "book": {
+  "net": 177012,
+  "sharpe": 2.2,
+  "drawdown": -22297
+ },
+ "combined": {
+  "net": 107922,
+  "sharpe": 2.14,
+  "drawdown": -17219
+ },
+ "sum": {
+  "net": 284934,
+  "sharpe": 2.57,
+  "drawdown": -31706
+ },
+ "corr_book": 0.41,
+ "battery": {
+  "net": 898931,
+  "sharpe": 16.7,
+  "drawdown": -1571,
+  "per_year": 919705
+ },
+ "trading_2026": {
+  "net": 110876,
+  "sharpe": 2.58,
+  "drawdown": -17219,
+  "per_year": 113438
+ },
+ "corr_battery": 0.33
+}

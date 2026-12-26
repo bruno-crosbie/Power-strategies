@@ -1,0 +1,254 @@
+{
+ "first version": {
+  "choice": {
+   "net": 353356,
+   "per_year": 156821,
+   "per_mwh": 2.09,
+   "t": 4.74,
+   "sharpe": 3.37,
+   "drawdown": -26234,
+   "worst": -14491,
+   "double_cost": 226924,
+   "no_best5": 290270,
+   "half1": 273847,
+   "half2": 79509,
+   "mwh": 168770,
+   "up_days": 0.571,
+   "by_year": {
+    "2022": 81626,
+    "2023": 195569,
+    "2024": 76161
+   }
+  },
+  "seen": {
+   "net": 166503,
+   "per_year": 84232,
+   "per_mwh": 1.42,
+   "t": 3.09,
+   "sharpe": 2.26,
+   "drawdown": -25675,
+   "worst": -15984,
+   "double_cost": 80119,
+   "no_best5": 109483,
+   "half1": 55417,
+   "half2": 111086,
+   "mwh": 117302,
+   "up_days": 0.543,
+   "by_year": {
+    "2025": 55627,
+    "2026": 110876
+   }
+  }
+ },
+ "stage 1 on all years": {
+  "choice": {
+   "net": 439872,
+   "per_year": 195216,
+   "per_mwh": 2.35,
+   "t": 5.9,
+   "sharpe": 4.17,
+   "drawdown": -28497,
+   "worst": -12862,
+   "double_cost": 302027,
+   "no_best5": 376813,
+   "half1": 335607,
+   "half2": 104265,
+   "mwh": 186796,
+   "up_days": 0.57,
+   "by_year": {
+    "2022": 106790,
+    "2023": 248502,
+    "2024": 84579
+   }
+  },
+  "seen": {
+   "net": 164095,
+   "per_year": 83013,
+   "per_mwh": 1.17,
+   "t": 2.93,
+   "sharpe": 2.16,
+   "drawdown": -24293,
+   "worst": -15675,
+   "double_cost": 62731,
+   "no_best5": 108456,
+   "half1": 55662,
+   "half2": 108433,
+   "mwh": 139795,
+   "up_days": 0.553,
+   "by_year": {
+    "2025": 55929,
+    "2026": 108166
+   }
+  },
+  "kept": true,
+  "t_gain": 1.88
+ },
+ "stage 2 on all years": {
+  "choice": {
+   "net": 374658,
+   "per_year": 166274,
+   "per_mwh": 2.2,
+   "t": 4.93,
+   "sharpe": 3.53,
+   "drawdown": -25281,
+   "worst": -13831,
+   "double_cost": 246314,
+   "no_best5": 310634,
+   "half1": 293120,
+   "half2": 81537,
+   "mwh": 170682,
+   "up_days": 0.571,
+   "by_year": {
+    "2022": 101309,
+    "2023": 195970,
+    "2024": 77378
+   }
+  },
+  "seen": {
+   "net": 172141,
+   "per_year": 87084,
+   "per_mwh": 1.43,
+   "t": 2.98,
+   "sharpe": 2.24,
+   "drawdown": -27402,
+   "worst": -15984,
+   "double_cost": 82930,
+   "no_best5": 110536,
+   "half1": 55507,
+   "half2": 116633,
+   "mwh": 120129,
+   "up_days": 0.543,
+   "by_year": {
+    "2025": 55675,
+    "2026": 116466
+   }
+  },
+  "kept": true,
+  "t_gain": 1.02
+ },
+ "both on all years": {
+  "choice": {
+   "net": 465669,
+   "per_year": 206665,
+   "per_mwh": 2.5,
+   "t": 5.95,
+   "sharpe": 4.35,
+   "drawdown": -24572,
+   "worst": -11570,
+   "double_cost": 328131,
+   "no_best5": 399194,
+   "half1": 358690,
+   "half2": 106980,
+   "mwh": 186490,
+   "up_days": 0.565,
+   "by_year": {
+    "2022": 129424,
+    "2023": 249524,
+    "2024": 86722
+   }
+  },
+  "seen": {
+   "net": 169505,
+   "per_year": 85750,
+   "per_mwh": 1.2,
+   "t": 2.84,
+   "sharpe": 2.15,
+   "drawdown": -26007,
+   "worst": -15675,
+   "double_cost": 66834,
+   "no_best5": 110476,
+   "half1": 55696,
+   "half2": 113809,
+   "mwh": 141102,
+   "up_days": 0.537,
+   "by_year": {
+    "2025": 55937,
+    "2026": 113567
+   }
+  },
+  "kept": true,
+  "t_gain": 2.08
+ },
+ "flat, first version": {
+  "choice": {
+   "net": 94127,
+   "per_year": 41774,
+   "per_mwh": 0.56,
+   "t": 1.92,
+   "sharpe": 1.33,
+   "drawdown": -29276,
+   "worst": -9963,
+   "double_cost": -32853,
+   "no_best5": 57227,
+   "half1": 80656,
+   "half2": 13471,
+   "mwh": 169318,
+   "up_days": 0.553,
+   "by_year": {
+    "2022": 24144,
+    "2023": 36862,
+    "2024": 33122
+   }
+  },
+  "seen": {
+   "net": 107543,
+   "per_year": 54405,
+   "per_mwh": 0.87,
+   "t": 2.72,
+   "sharpe": 1.96,
+   "drawdown": -13629,
+   "worst": -10471,
+   "double_cost": 14857,
+   "no_best5": 63495,
+   "half1": 43630,
+   "half2": 63913,
+   "mwh": 123604,
+   "up_days": 0.544,
+   "by_year": {
+    "2025": 43581,
+    "2026": 63962
+   }
+  }
+ },
+ "flat, all years": {
+  "choice": {
+   "net": 152824,
+   "per_year": 67824,
+   "per_mwh": 0.78,
+   "t": 3.46,
+   "sharpe": 2.31,
+   "drawdown": -17172,
+   "worst": -10236,
+   "double_cost": 6016,
+   "no_best5": 118168,
+   "half1": 119021,
+   "half2": 33803,
+   "mwh": 195759,
+   "up_days": 0.553,
+   "by_year": {
+    "2022": 46253,
+    "2023": 70682,
+    "2024": 35889
+   }
+  },
+  "seen": {
+   "net": 99817,
+   "per_year": 50496,
+   "per_mwh": 0.65,
+   "t": 2.4,
+   "sharpe": 1.72,
+   "drawdown": -18389,
+   "worst": -11476,
+   "double_cost": -15435,
+   "no_best5": 55676,
+   "half1": 39766,
+   "half2": 60051,
+   "mwh": 153683,
+   "up_days": 0.521,
+   "by_year": {
+    "2025": 39705,
+    "2026": 60112
+   }
+  }
+ }
+}
