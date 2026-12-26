@@ -57,6 +57,16 @@ if f.exists():
     out["price"] = dict(refs={k: score(v) for k, v in ref.items()}, models=[])
     for i, (P, lam) in enumerate(Z["keys"]):
         p = Z["pred"][i].astype(float); L[int(P), float(lam)] = day_loss(p); out["price"]["models"].append(dict(P=int(P), lam=float(lam), fit=round(float(np.nanmean(Z["fitr2"][i])), 3), **score(p)))
+    # 15-input ridge on the same rows, same 30-day window, penalty 0.001 per input as in the best large model
+    X = np.column_stack([D.X, mid.shift(5), mid.shift(48)]); okx = np.isfinite(X).all(1); lin = np.full(n, np.nan)
+    for d in range(E0, END, 30):
+        ix = np.arange(D.row0[d - 31], D.row0[d - 1]); ix = ix[okx[ix]]; m, sd = X[ix].mean(0), X[ix].std(0) + 1e-9
+        F = np.clip((X[ix] - m) / sd, -3, 3); fm = F.mean(0); b = np.linalg.solve((F - fm).T @ (F - fm) / len(ix) + 1e-3 * 15 * np.eye(15), (F - fm).T @ (act[ix] - act[ix].mean()) / len(ix))
+        q = np.arange(D.row0[d], D.row0[min(END, d + 30)]); lin[q] = act[ix].mean() + (np.clip((np.nan_to_num(X[q]) - m) / sd, -3, 3) - fm) @ b
+    out["price"]["linear"] = score(lin); L["lin"] = day_loss(lin); out["price"]["big_penalised"] = []
+    for k, (a, e) in PER.items():
+        for name, q in [("300 neurons, same penalty", (300, .001)), ("100 neurons, no penalty", (100, 0.0)), ("15-input linear ridge", "lin"), ("memorising, infinite", (-1, 0.0))]:
+            x = (L[q] - L[-1, .001])[a:e]; out["price"]["big_penalised"].append(dict(period=k, against=name, t=round(float(x.mean() / (x.std(ddof=1) / len(x) ** .5)), 2)))
     out["price"]["t"] = []
     for k, (a, e) in PER.items():
         for name, c in [("best small", [m for m in out["price"]["models"] if 0 < m["P"] < 360 and m["lam"] == 0]), ("best penalised, same size", [m for m in out["price"]["models"] if m["P"] == -1 and m["lam"] > 0]), ("best penalised small", [m for m in out["price"]["models"] if 0 < m["P"] < 360 and m["lam"] > 0])]:

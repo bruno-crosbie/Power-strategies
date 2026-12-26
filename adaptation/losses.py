@@ -46,7 +46,7 @@ def sh(x): return x.mean() / x.std(ddof=1) * 365 ** .5 if x.std() > 0 else 0.0
 def mdd(x): c = np.r_[0, np.cumsum(x)]; return (np.maximum.accumulate(c) - c).max()
 
 
-NAMES = dict(none="Do nothing", stop30="Stop for 30 days", paper="Stop until paper trading recovers", halve="Halve, then quarter", vol="Constant risk", filter90="Trade only if last 90 days made money", kill="Stop for good")
+NAMES = dict(none="Do nothing", stop30="Stop for 30 days", paper="Stop until paper trading recovers", halve="Halve, then quarter", vol="Constant risk", filter90="Trade only after a good 90 days", kill="Stop for good")
 out = dict(rules=[], single=[])
 for rule in NAMES:
     row = dict(rule=rule, name=NAMES[rule])

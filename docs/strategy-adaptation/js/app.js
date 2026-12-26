@@ -5,6 +5,7 @@
   const neg = (s) => String(s).replace("-", "−");
   const gbp = (v) => { const a = Math.abs(v); return (v < 0 ? "−£" : "£") + (a >= 1e6 ? (a / 1e6).toFixed(2) + "m" : a >= 1000 ? Math.round(a / 1000) + "k" : a.toFixed(a < 100 ? 1 : 0)); };
   const NP = (p) => (p < 0 ? "Infinite" : p.toLocaleString("en-GB"));
+  const pc = (v) => neg(v.toLocaleString("en-GB", { minimumFractionDigits: Math.abs(v) < 100 ? 1 : 0, maximumFractionDigits: Math.abs(v) < 100 ? 1 : 0 })) + "%";
   let S, per = "later", T = 30, lam = 0, pi = 0, timer;
 
   $("theme").addEventListener("click", () => {
@@ -75,14 +76,19 @@
     const c = M[pi], q = ["early", "later"].map((k, i) => ({ name: ["2022 to 2023", "2024 to 2026"][i], color: ["--s1", "--s2"][i], pts: M.map((m) => [m.P, m[k].r2]), dots: 1 }));
     legend("of-l", q.map((s) => [s.name, s.color]));
     const xt = [[10, "10"], [100, "100"], [1000, "1k"], [1e4, "10k"], [1e5, "100k"], [1e6, "1m"], [-1, "∞"]].filter((t) => t[0] < 0 || t[0] <= Math.max(...M.map((m) => m.P)));
-    lines($("of"), { h: 330, label: "Forecast skill on unseen half-hours by number of parameters", series: q, x: LP, y0: -100, y1: 10, yt: [0, -25, -50, -75, -100].map((v) => [v, neg(v) + "%"]), xt, xl: "Number of parameters (log scale). Values below −100% are drawn at −100%.", marks: [[N, "as many parameters as data points"]], cur: c.P, tx: (v) => NP(v) + " parameters", ty: (v) => neg(v.toFixed(1)) + "%", pick: (v) => { stop(); pi = M.findIndex((m) => m.P === v); overfit(); } });
-    const K = [["Parameters", NP(c.P), c.P < 0 ? "exact limit" : (c.P / N).toFixed(c.P / N < 1 ? 2 : 0) + " per data point"], ["Fit to training data", (100 * c.fit).toFixed(0) + "%", c.fit > 0.999 ? "every point memorised" : "of the variation"], ["Unseen skill 2022–23", neg(c.early.r2.toFixed(1)) + "%", "simple model " + neg(R.early.r2.toFixed(1)) + "%"], ["Unseen skill 2024–26", neg(c.later.r2.toFixed(1)) + "%", "simple model " + neg(R.later.r2.toFixed(1)) + "%"], ["Profit 2024–26", gbp(c.later.pnl), "simple model " + gbp(R.later.pnl)], ["Typical forecast size", "£" + c.size.toFixed(0), "per MWh"]];
+    lines($("of"), { h: 330, label: "Forecast skill on unseen half-hours by number of parameters", series: q, x: LP, ...(lam ? { y0: -6, y1: 2, yt: [2, 0, -2, -4, -6].map((v) => [v, neg(v) + "%"]) } : { y0: -400, y1: 40, yt: [0, -100, -200, -300, -400].map((v) => [v, neg(v) + "%"]) }), xt, xl: "Number of parameters (log scale)" + (lam ? "" : ". Values below −400% are drawn at −400%."), marks: [[N, "as many parameters as data points"]], cur: c.P, tx: (v) => NP(v) + " parameters", ty: pc, pick: (v) => { stop(); pi = M.findIndex((m) => m.P === v); overfit(); } });
+    const K = [["Parameters", NP(c.P), c.P < 0 ? "exact limit" : (c.P / N).toFixed(c.P / N < 1 ? 2 : 0) + " per data point"], ["Fit to training data", (100 * c.fit).toFixed(0) + "%", c.fit > 0.999 ? "every point memorised" : "of the variation"], ["Unseen skill 2022–23", pc(c.early.r2), "simple model " + pc(R.early.r2)], ["Unseen skill 2024–26", pc(c.later.r2), "simple model " + pc(R.later.r2)], ["Profit 2024–26", gbp(c.later.pnl), "simple model " + gbp(R.later.pnl)], ["Typical forecast size", "£" + Math.round(c.size).toLocaleString("en-GB"), "per MWh"]];
     $("of-k").innerHTML = K.map((k) => `<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join("");
     const sm = S.sample, f = sm.pred[T + "_" + lam + "_" + c.P];
     legend("sm-l", [["Actual price gap", "--s3"], ["Forecast", "--s2"]]);
     lines($("sm"), { h: 330, label: "Forecast and actual price gap on unseen days", series: [{ name: "Actual price gap", color: "--s3", pts: sm.actual.map((v, i) => [i, v]) }, { name: "Forecast", color: "--s2", pts: f.map((v, i) => [i, v]) }], x: (v) => v / (sm.actual.length - 1), y0: -150, y1: 150, yt: [-150, -75, 0, 75, 150].map((v) => [v, neg(v)]), xt: sm.days.map((d, i) => [i * 48 + 24, d]), xl: "Imbalance price minus market price, £/MWh", tx: (i) => sm.days[Math.floor(i / 48)] + " " + String(Math.floor((i % 48) / 2)).padStart(2, "0") + (i % 2 ? ":30" : ":00") + " UTC", ty: (v) => "£" + neg(v.toFixed(0)) });
     $("p-v").textContent = NP(c.P);
     [["win", String(T)], ["pen", String(lam)]].forEach(([id, v]) => document.querySelectorAll(`#${id} button`).forEach((b) => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }));
+  }
+  function price() {
+    const g = (l) => S.price.filter((m) => m.lam === l).map((m) => [m.P, m.later.r2]), q = [{ name: "No penalty", color: "--s2", pts: g(0), dots: 1 }, { name: "Small penalty", color: "--s1", pts: g(0.001), dots: 1 }];
+    legend("pr-l", q.map((s) => [s.name, s.color]));
+    lines($("pr"), { h: 300, label: "Skill at forecasting the market price by number of parameters", series: q, x: (p) => (p < 0 ? 1 : ((Math.log10(p) - 1) / 3.6) * 0.9), y0: -20, y1: 80, yt: [-20, 0, 20, 40, 60, 80].map((v) => [v, neg(v) + "%"]), xt: [[10, "10"], [100, "100"], [1000, "1k"], [1e4, "10k"], [-1, "∞"]], xl: "Number of parameters (log scale). Values below −20% are drawn at −20%.", marks: [[1440, "as many parameters as data points"]], tx: (v) => NP(v) + " parameters", ty: pc });
   }
   const stop = () => { clearInterval(timer); timer = 0; $("play").textContent = "Play"; };
   $("play").onclick = () => { if (timer) return stop(); if (pi >= models().length - 1) pi = 0; $("play").textContent = "Pause"; overfit(); timer = setInterval(() => { if (pi >= models().length - 1) return stop(); pi++; overfit(); }, 900); };
@@ -98,6 +104,6 @@
   function say(h, e) { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.max(4, Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12)) + "px"; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 10) + "px"; }
   document.addEventListener("mousemove", (e) => { const t = e.target.closest("[data-tip]"); if (t) say(esc(t.dataset.tip), e); else if (!e.target.closest(".hit")) hide(); });
 
-  const draw = () => { income(); ageing(); heat(); losses(); overfit(); };
+  const draw = () => { income(); ageing(); heat(); losses(); overfit(); price(); };
   fetch("data/study.json").then((r) => r.json()).then((d) => { S = d; pi = models().findIndex((m) => m.P === T * 48); draw(); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); });
 })();

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How UK power strategies adapt</title>
+<meta name="description" content="How a GB power strategy earns money, goes stale, is updated and is stopped, and whether a model with a million parameters can help. Tested on 2022 to 2026 data.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="adapt.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Strategy adaptation <small>· GB power</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#money">Income</a><a href="#update">Updating</a><a href="#loss">Losses</a><a href="#overfit">Overfitting</a><a href="#interview">Interview</a><a href="#sources">Sources</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button><a class="iconbtn" href="../">← Dashboards</a></div>
+</div></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Great Britain · January 2022 to December 2026</div>
+    <h1>How UK power strategies adapt</h1>
+    <p class="lede">Four questions were tested on one GB trade: where the money comes from, how often a model should be updated, what to do when it loses, and whether a model with far too many parameters can become useful.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Income</div><div class="v">£1.39m → £9k</div><div class="d">profit in 2022, then in 2024, same method</div></div>
+      <div class="kpi"><div class="l">Updating</div><div class="v">about 1 year</div><div class="d">before a frozen model had no skill left</div></div>
+      <div class="kpi"><div class="l">Losses</div><div class="v">1 in 4</div><div class="d">chance that a good strategy (Sharpe 1.5) loses over 3 months</div></div>
+      <div class="kpi"><div class="l">Overfitting</div><div class="v">no benefit</div><div class="d">size helped on an easy target, memorising did not</div></div>
+    </div>
+  </div>
+
+  <div class="sec-head" id="money"><h2>Where the money comes from</h2></div>
+  <p class="sec-sub">A short-term power desk is paid for being right about something that others have not yet priced, or for owning something flexible. Power cannot be stored cheaply, so forecast errors turn into price moves within hours.</p>
+  <div class="card scroll"><table class="t w"><thead><tr><th class="txt">Way of earning</th><th class="txt">Who pays</th><th class="txt">What wears it out</th></tr></thead><tbody>
+    <tr><td class="txt"><b>Imbalance position.</b> Buy or sell in the market and settle at the imbalance price.</td><td class="txt">Suppliers and generators whose forecasts were wrong</td><td class="txt">More traders doing the same; rule changes</td></tr>
+    <tr><td class="txt"><b>Day-ahead against intraday.</b> Trade the change between the auction and delivery.</td><td class="txt">Companies that must trade at the auction</td><td class="txt">Better public weather forecasts</td></tr>
+    <tr><td class="txt"><b>Outages and news.</b> React first to a plant or cable failure.</td><td class="txt">Slower traders</td><td class="txt">Speed of competitors</td></tr>
+    <tr><td class="txt"><b>Flexible assets.</b> Run batteries and gas plant at the best hours.</td><td class="txt">Anyone who cannot shift demand</td><td class="txt">More batteries, so smaller price spreads</td></tr>
+    <tr><td class="txt"><b>Cables.</b> Move power towards the higher price.</td><td class="txt">Buyers in the dearer country</td><td class="txt">New cables and linked auctions</td></tr>
+  </tbody></table></div>
+  <p class="sec-sub" style="margin-top:22px">The trade tested here is the first row. Ninety minutes before each half-hour, a simple model forecasts the gap between the imbalance price and the market price, and up to 50 MW is traded.</p>
+  <div class="card"><div class="mbs" id="income"></div></div>
+  <p class="find"><b>Finding.</b> The profit made on each MWh returned to its 2023 level by 2025, but the amount worth trading fell by about 97% from 2022. Income followed the size of the price gap. The same pattern appears at trading companies: Danske Commodities reported €2.25bn before tax in 2022, €359m in 2023 and €88m in 2025, and gave lower volatility as the reason.</p>
+  <p class="find"><b>Concentration.</b> The best 1% of the half-hours traded made £865k and the worst 1% lost £764k, against a five-year total of £1.77m. A few extreme half-hours decide the year, so position limits matter as much as the forecast.</p>
+
+  <div class="sec-head" id="update"><h2>What continuous updating means</h2></div>
+  <p class="sec-sub">Different parts of a strategy change at different speeds. Most of the daily change comes from new inputs, not from a new model.</p>
+  <div class="card scroll"><table class="t w"><thead><tr><th class="txt">What changes</th><th class="txt">How often</th><th class="txt">Reason</th></tr></thead><tbody>
+    <tr><td class="txt"><b>Inputs</b>: wind, demand, system length, prices</td><td class="txt">Every half-hour</td><td class="txt">The forecast must use the latest information</td></tr>
+    <tr><td class="txt"><b>Position size</b></td><td class="txt">Daily</td><td class="txt">Price swings change faster than the relationship does</td></tr>
+    <tr><td class="txt"><b>Model weights</b></td><td class="txt">Weekly to quarterly</td><td class="txt">Old data describes a different market</td></tr>
+    <tr><td class="txt"><b>Inputs used and model type</b></td><td class="txt">A few times a year</td><td class="txt">Each change is a new chance to fit noise, so it needs a fresh test</td></tr>
+    <tr><td class="txt"><b>The trade itself</b></td><td class="txt">When the rules change</td><td class="txt">No refit can recover an edge that has been removed</td></tr>
+  </tbody></table></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">A frozen model goes stale in about a year</span><span class="s">2024 to 2026</span></div><div class="legend" id="age-l"></div><div id="age"></div><p class="note">Skill is the share of the price gap's variation that was forecast. Zero means no better than forecasting no gap. Small values are normal for this market.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Memory length matters more than refit frequency</span><div class="seg" id="per" role="group" aria-label="Period"><button data-v="early">2022–23</button><button data-v="later" class="on">2024–26</button></div></div><div class="scroll"><div id="heat"></div></div><p class="note">Sharpe ratio: yearly profit divided by its yearly variation. Rows are the length of history used, columns how often the model was refitted. Orange is a loss.</p></div>
+  </div>
+  <p class="find"><b>Finding.</b> With one year of history, refitting daily, monthly or yearly gave similar Sharpe ratios in 2024–26 (1.6 to 2.0). Never refitting gave 0.2. A 30-day memory reacted fastest but lost money for most refit intervals, because it mostly learnt noise. The gain in profit from a fresh model was too noisy to prove on its own; the loss of forecast skill was clear.</p>
+  <p class="find"><b>Rule risk.</b> The government's April 2026 plan says two changes are likely: traded positions would have to match physical notifications, and trading would close an hour before delivery. Both could restrict deliberate imbalance positions, which is this trade. A final decision was planned for the second half of 2026, and none was found when this page was written.</p>
+
+  <div class="sec-head" id="loss"><h2>How losses are handled</h2></div>
+  <p class="sec-sub">The difficulty is that a good strategy in a bad spell and a broken strategy look the same at first.</p>
+  <div class="card scroll"><div class="card-h"><span class="t">Chance that a working strategy is losing money</span><span class="s">simulated from real daily results</span></div><div id="normal"></div></div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Loss rules, 2024 to 2026</span><span class="s">average of 42 versions of the strategy</span></div>
+    <div class="legend"><span><i class="d"></i>Rule applied</span><span><i class="o"></i>Same pauses on random dates</span><span><i class="v"></i>Nothing done</span></div>
+    <div class="rl hd"><span class="nm">Rule</span><span>Sharpe ratio</span><span class="vals">Profit</span><span class="vals">Largest fall</span></div><div id="rules"></div>
+    <p class="note">A rule has good timing only if the solid dot is to the right of the hollow one.</p></div>
+  <p class="find"><b>Finding.</b> Every rule that cut or stopped trading after losses did worse in 2024–26 than the same pauses placed at random. Losing months were not followed by more losing months (correlation −0.07), so a stop often missed the recovery. Stops still limited damage: stopping for good cut the average largest fall from £100k to £29k. Constant risk, which trades less when results become more variable, was the only rule that beat its random version in both periods.</p>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Time to notice that the edge has gone</span><span class="s">typical case, with one false alarm every ten years or so</span></div><div id="detect"></div><p class="note">Forecasts are scored every half-hour, including those that were not traded, so evidence builds about twice as fast as it does from profit.</p></div>
+  <div class="card prose" style="margin-top:14px"><h3>Suggested order of response</h3><ul>
+    <li><b>Before trading:</b> set the largest acceptable fall from the simulated bad spells, not from the backtest's own worst fall.</li>
+    <li><b>Each day:</b> size positions to keep risk constant, with a hard limit in MW and pounds.</li>
+    <li><b>At the first warning:</b> check for data faults, then split the loss into forecast error, execution cost and size.</li>
+    <li><b>If forecasts are still good:</b> keep trading. The loss is within the normal range.</li>
+    <li><b>If forecasts are worse:</b> cut the size, refit, and compare old and new models on paper before restoring it.</li>
+    <li><b>If the hard limit is reached or the market rules change:</b> stop. This protects the company. It should not be expected to raise profit.</li></ul></div>
+
+  <div class="sec-head" id="overfit"><h2>Can massive overfitting become a benefit?</h2></div>
+  <p class="sec-sub">Normally a model gets worse as parameters are added. The worst point is where there is one parameter for each data point. Theory says that beyond it, results can improve again. This is called double descent, and it was tested from 10 to 1,000,000 parameters and then at the exact infinite limit.</p>
+  <div class="card">
+    <div class="of-c"><button class="btn primary" id="play">Play</button><div class="sl"><label for="p"><span>Number of parameters</span><b id="p-v"></b></label><input type="range" id="p" min="0" max="16" step="1"></div>
+      <div><div class="gl">Training data</div><div class="seg" id="win" role="group" aria-label="Training data"><button data-v="30">30 days</button><button data-v="90">90 days</button></div></div>
+      <div><div class="gl">Penalty on large weights</div><div class="seg" id="pen" role="group" aria-label="Penalty"><button data-v="0">None</button><button data-v="0.01">Small</button><button data-v="0.1">Medium</button></div></div></div>
+    <div class="kpis" id="of-k"></div>
+    <div class="grid g-2"><div><h3>Skill on unseen half-hours</h3><div class="legend" id="of-l"></div><div id="of"></div></div><div><h3>Four unseen days</h3><div class="legend" id="sm-l"></div><div id="sm"></div></div></div>
+    <p class="note">The simple model is a 13-input ridge regression with the same training window. The four days are an example and were not chosen for their result.</p>
+  </div>
+  <p class="find"><b>Double descent is real here.</b> @@REAL@@</p>
+  <p class="find"><b>It did not make money.</b> @@MONEY@@</p>
+  <p class="find"><b>With a penalty, size stops mattering.</b> @@PEN@@</p>
+  <div class="grid g-main-side" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">The same models on an easier target: the market price itself</span><span class="s">2024 to 2026</span></div><div class="legend" id="pr-l"></div><div id="pr"></div></div>
+    <div class="card"><h3>What decides it</h3>
+      <p>The price level is mostly signal, so memorising does far less harm. With no penalty, skill recovered from below −9,000% to 58%.</p>
+      <p>Size also helped here. With a small penalty, the infinite model reached 68.3%, against 67.6% for 300 parameters. The gain held in both periods (t 5.5 and 4.4).</p>
+      <p>Memorising was still not a benefit. The infinite model with no penalty lost to a plain 100-parameter model in both periods (62.5% in 2024–26). Against a 15-input linear model, the large penalised model won in 2024–26 but lost in 2022–23.</p>
+      <p class="muted">This comparison was added after the first results.</p></div>
+  </div>
+  <p class="find"><b>Answer.</b> More parameters can help when the signal is strong and a penalty is kept. That suits wind, demand and price-level forecasts. It does not suit a small trading edge, where most of the variation is noise. Research on shares reached a similar view: a 2023 paper reported gains from very large models, and later papers traced those gains to simple momentum or to the historical average.</p>
+
+  <div class="sec-head" id="interview"><h2>Interview questions</h2></div>
+  <div class="card qa">
+    <details open><summary>How often should a model be retrained?</summary><p>Often enough that its data describes the current market, which was under a year for this trade. Weekly and yearly refits gave similar results. The length of history mattered more, and a 30-day memory lost money.</p></details>
+    <details><summary>The strategy has lost money for three months. What should be done?</summary><p>A strategy with a true Sharpe ratio of 1.5 loses over three months about 25% of the time, so the loss alone proves little. Forecast quality should be checked first, because it shows a dead edge in about three months instead of six. Size is cut if forecasts have worsened, and trading stops at a limit set in advance.</p></details>
+    <details><summary>Do stop-losses work?</summary><p>They cap damage. They did not improve returns in this test, because losing months did not predict further losses. Kaminski and Lo reach the same conclusion in theory: stops add return only when losses tend to continue.</p></details>
+    <details><summary>Why not use a very large model?</summary><p>On a small edge the noise is memorised along with the signal. A million parameters with no penalty fitted the training data perfectly and forecast unseen data far worse than forecasting zero. With a penalty the large model was safe, but no better than a small one.</p></details>
+    <details><summary>Why did profit fall after 2022?</summary><p>The price gap shrank from £56/MWh to about £20/MWh, so far fewer half-hours passed the trading threshold. The profit on each MWh traded largely recovered. This points to a smaller opportunity more than to a broken forecast.</p></details>
+  </div>
+
+  <div class="sec-head" id="sources"><h2>Method, limitations and sources</h2></div>
+  <div class="card prose"><ul>
+    <li><b>Not a new strategy.</b> The 2024–26 period had already been used by the Rolling ML study, so it is not unseen data. A finding was accepted only if it held in both periods, except where a single period is named.</li>
+    <li><b>Rules first.</b> The tests and pass marks were written down before any result was seen. The price-level comparison and one extra refit rule were added later and are marked.</li>
+    <li><b>Prices.</b> Trades are assumed to fill at the market index price with a cost of £1/MWh. That price is an average of trades and is not guaranteed to be available, so profits are upper estimates.</li>
+    <li><b>Large model.</b> One layer of random neurons with fitted output weights. A network trained end to end could behave differently. Every model was refitted every 30 days.</li>
+    <li><b>Data.</b> Elexon imbalance prices, market index prices, and wind and demand forecasts as published at the time.</li></ul>
+    <p>Sources: <a href="https://uk.finance.yahoo.com/news/energy-trader-danske-commodities-posts-094150766.html">Danske Commodities 2022 and 2023</a>, <a href="https://danskecommodities.com/media/press/danske-commodities-delivered-solid-earnings-in-low-volatility-markets-during-2025">2025</a>; <a href="https://arxiv.org/pdf/2610.28075">traders without assets in GB imbalance</a>; <a href="https://www.freeths.co.uk/insights-events/legal-articles/2026/reformed-national-pricing-plan-five-key-takeaways/">April 2026 pricing plan</a>; <a href="https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf">Kaminski and Lo on stop-losses</a>; <a href="https://economics.yale.edu/sites/default/files/2024-01/The%20Journal%20of%20Finance%20-%202023%20-%20KELLY%20-%20The%20Virtue%20of%20Complexity%20in%20Return%20Prediction%20%281%29.pdf">Kelly, Malamud and Zhou on very large models</a>; replies by <a href="https://bfi.uchicago.edu/wp-content/uploads/2025/08/BFI_WP_2025-104.pdf">Nagel</a> and in <a href="https://arxiv.org/pdf/2608.23761">a 2026 paper</a>.</p>
+    <p>Code, rules and results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/strategy-adaptation/adaptation">adaptation folder on GitHub</a>.</p></div>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

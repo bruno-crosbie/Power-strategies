@@ -122,7 +122,7 @@
   },
   {
    "rule": "filter90",
-   "name": "Trade only if last 90 days made money",
+   "name": "Trade only after a good 90 days",
    "early": {
     "sharpe": 4.01,
     "placebo_sharpe": 4.02,
