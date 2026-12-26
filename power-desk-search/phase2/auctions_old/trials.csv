@@ -8,3 +8,103 @@ date,market,name,period,seen_status,net,net_per_mwh,t,note
 2026-12-26,NE,ne_ftr_forward duplicate-row fault corrected,2020-10..2024-12,search,641283,0.1128,4.67,as first run 634901 t 4.62
 2026-12-26,NE,ne_ftr_book duplicate-row fault corrected,2025-01..2026-11,used,827944,0.0434,2.35,as first run 811621 t 2.30 (scored by lead)
 2026-12-26,NE,continuous run 2014-2026 all rules,2014-03..2026-11,pooled,2492560,0.0295,3.35,attribution baseline; not a test
+2026-12-26,CA,cut: model cut x 0.00,2022-09..2026-11,seen,6100467,,6.88,2022-24 t 5.74; 2025-26 t 5.03
+2026-12-26,CA,cut: model cut x 0.55,2022-09..2026-11,seen,4297255,,6.09,2022-24 t 4.95; 2025-26 t 4.26
+2026-12-26,CA,cut: model cut x 0.88,2022-09..2026-11,seen,3215328,,5.21,2022-24 t 4.15; 2025-26 t 3.53
+2026-12-26,CA,cut: model cut x 1.00,2022-09..2026-11,seen,2821900,,4.78,2022-24 t 3.77; 2025-26 t 3.21
+2026-12-26,CA,cut: model cut x 1.25,2022-09..2026-11,seen,2101784,,3.86,2022-24 t 3.05; 2025-26 t 2.48
+2026-12-26,CA,cut: model cut x 1.40,2022-09..2026-11,seen,1715432,,3.29,2022-24 t 2.65; 2025-26 t 2.03
+2026-12-26,CA,cut: model cut x 1.60,2022-09..2026-11,seen,1220221,,2.49,2022-24 t 2.02; 2025-26 t 1.48
+2026-12-26,CA,cut: model cut x 2.00,2022-09..2026-11,seen,273382,,0.61,2022-24 t 0.43; 2025-26 t 0.44
+2026-12-26,CA,cut: flat cut 20% in every month,2022-09..2026-11,seen,3465645,,5.42,2022-24 t 4.34; 2025-26 t 3.89
+2026-12-26,CA,cut: flat cut 31% in every month,2022-09..2026-11,seen,2016493,,3.85,2022-24 t 2.97; 2025-26 t 2.79
+2026-12-26,CA,cut: flat cut 40% in every month,2022-09..2026-11,seen,830823,,1.85,2022-24 t 1.33; 2025-26 t 1.47
+2026-12-26,CA,cut: flat cut 50% in every month,2022-09..2026-11,seen,-486588,,-1.22,2022-24 t -1.09; 2025-26 t -0.57
+2026-12-26,CA,cut: October and November 2026 cut 0% (no report yet),2022-09..2026-11,seen,2693319,,4.34,2022-24 t 3.41; 2025-26 t 2.75
+2026-12-26,CA,cut: October and November 2026 cut 20% (no report yet),2022-09..2026-11,seen,2564754,,4.4,2022-24 t 3.41; 2025-26 t 2.91
+2026-12-26,CA,cut: October and November 2026 cut 31% (no report yet),2022-09..2026-11,seen,2494044,,4.36,2022-24 t 3.41; 2025-26 t 2.92
+2026-12-26,CA,cut: October and November 2026 cut 40% (no report yet),2022-09..2026-11,seen,2436190,,4.3,2022-24 t 3.41; 2025-26 t 2.86
+2026-12-26,CA,cut: October and November 2026 cut 50% (no report yet),2022-09..2026-11,seen,2371907,,4.19,2022-24 t 3.41; 2025-26 t 2.7
+2026-12-26,CA,cut: October and November 2026 cut 60% (no report yet),2022-09..2026-11,seen,2307625,,4.05,2022-24 t 3.41; 2025-26 t 2.43
+2026-12-26,CA,cut: October and November 2026 cut 80% (no report yet),2022-09..2026-11,seen,2179061,,3.66,2022-24 t 3.41; 2025-26 t 1.76
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 0.25,2022-09..2026-11,seen,99009,,0.95,2022-24 t 0.95; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 0.25,2022-09..2026-11,seen,91372,,0.88,2022-24 t 0.88; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 0.5,2022-09..2026-11,seen,187623,,0.94,2022-24 t 0.94; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 0.5,2022-09..2026-11,seen,155290,,0.78,2022-24 t 0.78; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 1,2022-09..2026-11,seen,288079,,0.8,2022-24 t 0.8; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 1,2022-09..2026-11,seen,198767,,0.56,2022-24 t 0.56; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 2,2022-09..2026-11,seen,159805,,0.23,2022-24 t 0.23; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 2,2022-09..2026-11,seen,-239886,,-0.34,2022-24 t -0.34; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 3,2022-09..2026-11,seen,-183411,,-0.18,2022-24 t -0.18; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 3,2022-09..2026-11,seen,-1006665,,-0.99,2022-24 t -0.99; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 5,2022-09..2026-11,seen,-1052517,,-0.65,2022-24 t -0.65; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 5,2022-09..2026-11,seen,-3134329,,-2.0,2022-24 t -2.0; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact no uplift where nobody else bids size 10,2022-09..2026-11,seen,-4562001,,-1.67,2022-24 t -1.67; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact 5% + $5 uplift per 1x size where nobody else bids size 10,2022-09..2026-11,seen,-11339894,,-4.55,2022-24 t -4.55; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact every price 1% worse size 1,2022-09..2026-11,seen,1555989,,3.3,2022-24 t 3.3; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact every price 2% worse size 1,2022-09..2026-11,seen,1500076,,3.18,2022-24 t 3.18; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact every price 5% worse size 1,2022-09..2026-11,seen,1332338,,2.83,2022-24 t 2.83; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,impact: impact every price 10% worse size 1,2022-09..2026-11,seen,1052775,,2.24,2022-24 t 2.24; 2025-26 t n/a; superseded: offers to sell counted as rivals; see ca_impact.py
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x0.1,2022-09..2024-12,seen,46985,0.0965,1.07,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x0.1,2022-09..2024-12,seen,119990,0.2198,2.64,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x0.25,2022-09..2024-12,seen,130032,0.1086,1.19,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x0.25,2022-09..2024-12,seen,306686,0.2281,2.71,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x0.5,2022-09..2024-12,seen,249368,0.1078,1.23,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x0.5,2022-09..2024-12,seen,590474,0.2257,2.8,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x1.0,2022-09..2024-12,seen,345628,0.078,0.91,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x1.0,2022-09..2024-12,seen,995558,0.1986,2.54,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x2.0,2022-09..2024-12,seen,-31093,-0.0038,-0.04,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x2.0,2022-09..2024-12,seen,1079680,0.117,1.42,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x3.0,2022-09..2024-12,seen,-850811,-0.075,-0.79,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x3.0,2022-09..2024-12,seen,988576,0.0768,0.92,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x5.0,2022-09..2024-12,seen,-3413802,-0.2122,-2.31,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x5.0,2022-09..2024-12,seen,-200473,-0.0107,-0.12,stress not a version
+2026-12-26,CA,own impact from public bids: same path; full gap to the next bid; size x10.0,2022-09..2024-12,seen,-11633086,-0.4751,-4.4,stress not a version
+2026-12-26,CA,own impact from public bids: same path; rise beyond the cheapest competing bid; size x10.0,2022-09..2024-12,seen,-7672334,-0.2668,-2.98,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x0.1,2022-09..2024-12,seen,66657,0.1332,1.48,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x0.1,2022-09..2024-12,seen,126085,0.2308,2.74,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x0.25,2022-09..2024-12,seen,199001,0.1604,1.77,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x0.25,2022-09..2024-12,seen,346767,0.2567,3.04,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x0.5,2022-09..2024-12,seen,340393,0.1399,1.49,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x0.5,2022-09..2024-12,seen,623515,0.2344,2.71,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x1.0,2022-09..2024-12,seen,544095,0.115,1.25,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x1.0,2022-09..2024-12,seen,1061185,0.2049,2.45,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x2.0,2022-09..2024-12,seen,636300,0.071,0.83,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x2.0,2022-09..2024-12,seen,1546085,0.1577,2.02,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x3.0,2022-09..2024-12,seen,305629,0.024,0.27,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x3.0,2022-09..2024-12,seen,1602614,0.1151,1.39,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x5.0,2022-09..2024-12,seen,-1727669,-0.0892,-1.11,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x5.0,2022-09..2024-12,seen,837218,0.0391,0.49,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; full gap to the next bid; size x10.0,2022-09..2024-12,seen,-8346066,-0.2533,-2.89,stress not a version
+2026-12-26,CA,own impact from public bids: like paths; rise beyond the cheapest competing bid; size x10.0,2022-09..2024-12,seen,-4954594,-0.1367,-1.77,stress not a version
+2026-12-26,NE,ablation: no copy of best firms (shadow),2014-03..2026-11,pooled,2314674,0.0937,4.39,seen data; older t 1.7; search 4.82; used 2.06
+2026-12-26,NE,ablation: no history rule,2014-03..2026-11,pooled,1911198,0.0271,3.22,seen data; older t -0.03; search 4.68; used 2.51
+2026-12-26,NE,ablation: no later-month orders,2014-03..2026-11,pooled,759249,0.0103,1.39,seen data; older t 0.07; search 4.65; used 1.22
+2026-12-26,NE,ablation: only later-month orders,2014-03..2026-11,pooled,1733311,0.1609,3.95,seen data; older t 1.67; search 4.02; used 2.21
+2026-12-26,NE,ablation: copy every firm; not the best four,2014-03..2026-11,pooled,1903798,0.0118,1.75,seen data; older t -0.2; search 4.71; used 2.19
+2026-12-26,NE,ablation: no one-bet-per-group filter,2014-03..2026-11,pooled,23366339,0.0381,3.22,seen data; older t 2.02; search 3.32; used 0.96
+2026-12-26,NE,ablation: no price limit,2014-03..2026-11,pooled,409224,0.0038,0.36,seen data; older t -0.56; search 1.18; used 0.2
+2026-12-26,NE,ablation: no counter-flow (last price below 0 skipped),2014-03..2026-11,pooled,1267031,0.0227,3.09,seen data; older t 0.02; search 3.78; used 2.28
+2026-12-26,NE,ablation: no minimum past payout ($10/MW),2014-03..2026-11,pooled,3534123,0.0258,4.16,seen data; older t 1.11; search 5.25; used 2.51
+2026-12-26,NE,ablation: no cap on share of negative months,2014-03..2026-11,pooled,2563480,0.0294,3.38,seen data; older t 0.46; search 5.32; used 2.24
+2026-12-26,NE,ablation: six months of payouts; not twelve,2014-03..2026-11,pooled,2107564,0.0236,2.36,seen data; older t 0.16; search 4.55; used 1.18
+2026-12-26,NE,ablation: awards one month older,2014-03..2026-11,pooled,2613747,0.0305,3.61,seen data; older t 0.75; search 5.08; used 1.96
+2026-12-26,NE,ablation: limit 100% of past payout,2014-03..2026-11,pooled,2666410,0.0308,3.39,seen data; older t 0.35; search 5.09; used 2.29
+2026-12-26,NE,ablation: limit 50% of past payout,2014-03..2026-11,pooled,2183679,0.0268,3.14,seen data; older t 0.22; search 5.49; used 2.5
+2026-12-26,NE,ablation: half position cap (5 MW),2014-03..2026-11,pooled,1845421,0.0365,3.46,seen data; older t 0.49; search 5.01; used 2.16
+2026-12-26,NE,ablation: equal MW; not risk-sized,2014-03..2026-11,pooled,8256729,0.1176,4.01,seen data; older t 1.37; search 3.53; used 2.47
+2026-12-26,NE,ablation: no own impact charged,2014-03..2026-11,pooled,2986691,0.0354,3.98,seen data; older t 0.78; search 5.73; used 2.59
+2026-12-26,NE,ablation: triple own impact,2014-03..2026-11,pooled,1504299,0.0178,2.06,seen data; older t -0.42; search 4.14; used 1.8
+2026-12-26,NE,ablation: no floor on low prices,2014-03..2026-11,pooled,3571545,0.0423,4.07,seen data; older t 0.59; search 5.21; used 2.78
+2026-12-26,NE,ablation: never gain from a lower price,2014-03..2026-11,pooled,1025286,0.0121,1.47,seen data; older t -0.53; search 3.42; used 1.44
+2026-12-26,CA,parts: first half only (paths that paid),2022-09..2026-11,seen,1196684,,3.55,2022-24 t 2.25; 2025-26 t 2.97
+2026-12-26,CA,parts: second half only (mean-variance mix),2022-09..2026-11,seen,3711601,,3.97,2022-24 t 3.41; 2025-26 t 2.51
+2026-12-26,CA,parts: no past-profit filter: copy every trader award,2022-09..2026-11,seen,1332636,,2.96,2022-24 t 2.07; 2025-26 t 2.21
+2026-12-26,CA,parts: copy load-serving holders instead,2022-09..2026-11,seen,339209,,1.05,2022-24 t -0.37; 2025-26 t 2.07
+2026-12-26,CA,parts: copy every holder,2022-09..2026-11,seen,2451952,,4.34,2022-24 t 3.36; 2025-26 t 2.92
+2026-12-26,CA,parts: no payout cut assumed in choosing,2022-09..2026-11,seen,2364404,,3.65,2022-24 t 2.93; 2025-26 t 2.3
+2026-12-26,CA,parts: six past months; not twelve,2022-09..2026-11,seen,2735987,,3.61,2022-24 t 2.48; 2025-26 t 2.75
+2026-12-26,CA,parts: limit at last price,2022-09..2026-11,seen,1939033,,3.95,2022-24 t 3.01; 2025-26 t 2.89
+2026-12-26,CA,parts: no price limit,2022-09..2026-11,seen,3733319,,2.61,2022-24 t 1.81; 2025-26 t 2.5
+2026-12-26,CA,parts: awards one month older,2022-09..2026-11,seen,1762854,,2.28,2022-24 t 1.75; 2025-26 t 1.72
+2026-12-26,CA,parts: awards two months older,2022-09..2026-11,seen,1455258,,2.17,2022-24 t 1.55; 2025-26 t 1.63

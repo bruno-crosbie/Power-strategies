@@ -1,0 +1,5 @@
+competing,charge,impact_per_mwh,net_2025_26,t_2025_26,net_2025,net_2026,net_all,t_all,sharpe_all
+same path,full gap to the next bid,0.229,185549,0.6,-184958,370507,531177,0.98,0.53
+same path,rise beyond the cheapest competing bid,0.111,543084,1.79,-20025,563109,1538642,2.78,1.5
+like paths,full gap to the next bid,0.193,294729,0.96,-134593,429321,838824,1.54,0.83
+like paths,rise beyond the cheapest competing bid,0.1,579186,1.91,-3370,582557,1640371,2.95,1.6

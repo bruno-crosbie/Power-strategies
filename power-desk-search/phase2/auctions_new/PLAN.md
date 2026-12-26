@@ -43,3 +43,27 @@ Bids for M close after the 9th of M-1 in SPP (calendars) and about a week before
 MISO has 23 months. A true annual Sharpe of 1 would give t of about 1.4 there, so a low t in MISO says little.
 
 After this score, market-specific versions may be tuned on SPP to 2022 and confirmed on 2023-24. The transfer score will have shown 2023-24 totals for related rules, so that confirmation is not fully clean.
+
+## Added 26 December 2026, before the SPP score (no SPP profit had been computed)
+Data faults found and mended. No rule or cost was changed.
+- Day-ahead files before August 2014 have no GMT column. Local time is used as the hour key. It is unique until the autumn clock change.
+- May 2016: the first-round and second-round price files were both read as round 1, and the round 2 award file repeats 2,720 round 1 awards. The rounds are now separate and the repeats are dropped.
+- Checks passed: no missing day from 2014 to 2024, no duplicate node-day, class hours equal SPP's own table in 48 of 48 month-classes, and award price equals the node price difference on 99.9% of awards.
+- Funding percentages are missing on some days of 2014 and 2015 and after 17 December 2024. Those days take the average.
+
+## Market-specific versions (written 26 December 2026, after the transfer score, before any version was computed)
+- Choice period: SPP June 2015 to December 2021. Confirmation: January 2022 to December 2024, opened once, for at most two frozen rules. The transfer score has already shown 2022-24 totals for related rules. MISO is a check only. At most 40 versions, all in `trials.csv`.
+- Publication, from the file stamps on SPP's portal (`src/stamps.py` in scratch): round 1 prices and binding constraints were up before round 2 in 83 of 83 months. Named round 1 awards were up before round 2 in 57 of 83 months, and in only 1 of 27 from October 2021. Named round 1 awards of month M are therefore not used. Round 1 prices are.
+- Inputs allowed for the last round of month M: awards and prices of M-1, round 1 prices of M, day-ahead congestion to the 12th of M-1 (round 2 opens on about the 16th to 23rd).
+- Family P (last monthly round): value each path traders bought last month from public inputs, bid only on the largest expected margin after costs, fewer paths and up to 25 MW.
+- Family Y (annual auction, May): value each product from the same months of earlier years, same filter.
+- Costs as in the transfer test: $1/MW plus 10% of the price per product, $3.87 per bid and $6.18 per fill, $0.02/MWh, and the daily funding cut on positive days.
+- Selection figure: t of monthly net profit at the stated cost, with profit at double impact also positive.
+
+## Freeze (26 December 2026, before any 2022-24 figure of these versions)
+Publication note added: the crowd is counted on named awards of M-1, both rounds, posted by the end of M-2. That is allowed in every month.
+- `spp_crowd` (P1 in `trials.csv`): paths bought by five or more holders without load in the auction for M-1. Up to 60 per class, one per group of paths with correlation above 0.7, ranked by (half the last 30 days' payout + half the past year's, less round 1 price and costs) / (past deviation + 0.3 $/MWh). Size $5,000 / monthly deviation, at most 25 MW. Limit: round 1 price (last price in June to September) + 25% + 0.10 $/MWh.
+- `spp_crowd_recent` (P2): the same, only where the last 30 days' payout is above the round 1 price plus costs, and ranked on that.
+- These two have the highest t of 24 versions on June 2015 to December 2021 (2.0 and 2.1). They overlap almost fully.
+- Confirmation: January 2022 to December 2024, one run each, same costs. A rule is handed in only if it is positive in 2022-24, positive at double impact, and its pooled t for 2015-24 is 2.5 or more.
+- MISO check: same two rules, February 2023 to December 2024, reference price = the same month's price in the auction before. It cannot promote a rule.

@@ -1,0 +1,5 @@
+pandas
+numpy
+lightgbm==4.7.0
+requests
+pyarrow
