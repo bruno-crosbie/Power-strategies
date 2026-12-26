@@ -51,3 +51,17 @@ SUN = {f"{a:.2f}/{b:.2f}": (a, b) for a, b in ((50.25, -5.0), (50.5, -4.25), (50
        (51.75, -4.5), (51.6, -3.25), (51.75, -2.25), (51.75, -1.25), (51.75, 0.5), (52.25, 0.25), (52.25, 1.25), (52.75, 0.75), (52.25, -1.0), (52.5, -2.25), (52.75, -1.25), (52.75, -0.25),
        (53.25, -0.5), (53.25, -1.25), (53.25, -2.75), (53.25, -4.0), (53.75, -1.5), (54.0, -0.75), (54.5, -1.5), (55.0, -1.75), (55.75, -4.0), (56.25, -3.25))}
 UNITS = {u: f for f, (_, _, us) in FARMS.items() for u in us.split()}
+
+_lat, _lon = [v[0] for v in FARMS.values()], [v[1] for v in FARMS.values()]
+_SEA = 36                                                                       # the first 36 farms are offshore
+
+
+def _region(i, a, b):
+    if a > 59:
+        return 0
+    if i >= _SEA:
+        return 1 if a > 56.45 else 2 if a > 54.8 else 3
+    return 4 if a > 57 else 5 if a > 56 else 6 if b < -2.5 else 7 if a > 54.5 else 8 if a > 52.8 else 9
+
+
+REGION = [_region(i, a, b) for i, (a, b) in enumerate(zip(_lat, _lon))]         # Shetland, onshore north to south, offshore by sea area

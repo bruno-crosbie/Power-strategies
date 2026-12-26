@@ -11,15 +11,19 @@ Outturn of day D is used from the forecast for day D+2 on (LAG), as it is not co
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 from scipy.optimize import nnls
 
 LAG = 2
+JOBS = int(os.environ.get("JOBS", 4))                                           # threads for the trees
 FREEZE = None        # set to a day number to stop all learning after it (used only to measure what the updating is worth)
 QS = np.round(np.arange(.05, .96, .05), 2)
 SET = dict(site_hl=45, site_lam=5., blend_hl=30, blend_lam=30., solar_hl=30, solar_lam=3., sblend_hl=200, sblend_lam=.3,
-           demand_hl=180, demand_lam=5., scale_hl=365, band_win=365, band_hl=200, step=.01, trees=True)
+           demand_hl=180, demand_lam=5., scale_hl=365, band_win=365, band_hl=200, step=.01, trees=True, rich=False, thin=1)
+SET2 = {**SET, "site_hl": 30, "site_lam": 15., "solar_lam": 10., "rich": True, "thin": 4}         # version 2: 99 farms, more inputs to the correction
 
 
 def _solve(A, b, free_last):
@@ -42,7 +46,7 @@ def site_weights(X, y, ok, hl, lam, start=60):
     use = ok & np.isfinite(y) & np.isfinite(Z).all(2)
     P, W = np.full((n, h), np.nan), np.full((n, k + 1), np.nan)
     A, b, dec = np.zeros((k + 1, k + 1)), np.zeros(k + 1), .5 ** (1 / hl)
-    prior, R = np.r_[np.full(k, 1 / k), 0.], np.diag(np.r_[np.full(k, lam), 1e-3])
+    prior, R, last = np.r_[np.full(k, 1 / k), 0.], np.diag(np.r_[np.full(k, lam), 1e-3]), None
     for d in range(n):
         q = d - LAG
         if q >= 0 and (FREEZE is None or q <= FREEZE):
@@ -51,9 +55,29 @@ def site_weights(X, y, ok, hl, lam, start=60):
                 z = Z[q, use[q]]
                 A, b = A + z.T @ z, b + z.T @ y[q, use[q]]
         if A[-1, -1] > 24 * 25 and d >= start:
-            W[d] = _solve(A + R, b + R @ prior, False)
+            W[d] = _solve(A + R, b + R @ prior, False) if last is None else warm_nnls(A + R, b + R @ prior, last)
+            last = W[d]
             P[d] = Z[d] @ W[d]
     return P, W
+
+
+def warm_nnls(A, b, w):
+    """Quadratic problem with weights >= 0, started from the weights in use the day before. Falls back to the full solver."""
+    on = w > 0
+    for _ in range(30):
+        x = np.zeros(len(b))
+        if on.any():
+            x[on] = np.linalg.solve(A[np.ix_(on, on)], b[on])
+        if (x[on] < 0).any():
+            on = on & (x > 0)
+            continue
+        g = b - A @ x
+        g[on] = 0
+        if g.max() <= 1e-8 * (1 + abs(b).max()):
+            return x
+        on = on.copy()
+        on[g.argmax()] = True
+    return _solve(A, b, False)
 
 
 def solar_weights(X, y, ok, hl, lam, start=40):
@@ -134,7 +158,7 @@ def trees(p, y, ok, X, days, start=300):
         if old.any(1).sum() < start or not now.any():
             continue
         f = LGBMRegressor(n_estimators=150, learning_rate=.03, num_leaves=8, min_child_samples=300, subsample=.5, subsample_freq=1,
-                          colsample_bytree=.5, objective="l1", verbose=-1, n_jobs=4, random_state=0).fit(x[old], e[old])
+                          colsample_bytree=.5, objective="l1", verbose=-1, n_jobs=JOBS, random_state=0).fit(x[old], e[old])
         out[now] = p[now] + f.predict(x[now])
     return np.where(np.isfinite(out), out, p)
 
@@ -231,6 +255,13 @@ def weather_cos(days):
     return cos_zenith(idx.tz_localize(None).values + np.timedelta64(30, "m"), 52., -1.5).reshape(ok.shape)
 
 
+def shift(x, k):
+    """The value k hours earlier in the day (later if k < 0), held at the ends."""
+    if k > 0:
+        return np.concatenate([np.repeat(x[:, :1], k, 1), x[:, :-k]], 1)
+    return np.concatenate([x[:, -k:], np.repeat(x[:, -1:], -k, 1)], 1)
+
+
 # ---------------------------------------------------------------- the whole chain for one issue time
 def run(days, ok, col, feats, issue, s=SET, full=True):
     """col(name) gives a day x slot array from the hourly table; feats maps a weather model to its features. Returns a dict per target."""
@@ -253,8 +284,13 @@ def run(days, ok, col, feats, issue, s=SET, full=True):
     linear = p
     if s["trees"]:
         far = np.nanmean(feats["ens"]["pw"], 1) if "ens" in feats else np.zeros((len(days), 26, 1))
-        p = trees(p, y, ok, [p, *np.moveaxis(E, 2, 0), day_miss(y - p), slot, season, np.gradient(p, axis=1), *np.moveaxis(far, 2, 0)], days)
-    p = np.clip(p, 0, 1)
+        X = [p, *np.moveaxis(E, 2, 0), day_miss(y - p), slot, season, np.gradient(p, axis=1)]
+        if s["rich"]:
+            lead = E[..., 1 + list(feats).index("ens")] if "ens" in feats else p
+            X += [shift(p, 2), shift(p, -2), np.nanmax(np.where(ok, p, np.nan), 1)[:, None] * one, day_miss(y - p, 3), day_miss(y - p, 7), day_miss(y - E[..., 0]), np.nanstd(E, 2),
+                  *[E[..., j] - p for j in range(E.shape[2])], *[shift(lead, j) - lead for j in (1, -1, 3, -3)]]
+        p = trees(p, y, ok, X + list(np.moveaxis(far[..., :: s["thin"]], 2, 0)), days)
+    p = np.clip(p, 0, 1.1 if s["rich"] else 1)                                      # the published capacity can be behind the real one
     gap = np.nanstd(E, 2)
     signs = [np.nanmean(np.stack(spread, 2), 2), gap, ramp(p), np.clip(p * (1 - p), 0, None), recent(y - p, ok)]
     out["wind"] = dict(y=y * cap, op=op * cap, p=p * cap, unit=cap, signs=signs, level=np.digitize(p, [.15, .35, .6]), experts=E * cap[..., None],
@@ -275,8 +311,8 @@ def run(days, ok, col, feats, issue, s=SET, full=True):
         if s["trees"]:
             main = feats.get("ens", next(iter(feats.values())))
             high = weather_cos(days)
-            p = trees(p, y, sun, [p, *np.moveaxis(E, 2, 0), day_miss(np.where(sun, y - p, np.nan)), slot, season, T, high, *np.moveaxis(main["rad"], 2, 0),
-                                  main["rad_sd"].mean(2)], days)
+            X = [p, *np.moveaxis(E, 2, 0), day_miss(np.where(sun, y - p, np.nan)), slot, season, T, high, *np.moveaxis(main["rad"][..., :: s["thin"]], 2, 0), main["rad_sd"].mean(2)]
+            p = trees(p, y, sun, X, days)
         p = np.where(sun, np.clip(p, 0, 1), np.where(np.isfinite(ops) & ok, 0., np.nan))
         out["solar"] = dict(y=y * scap, op=op_mw, p=p * scap, unit=scap, experts=E * scap[..., None], names=["operator", *feats], weights=w, floor=0., sun=sun,
                             signs=[np.nanmean(np.stack(sd, 2), 2), np.nanstd(E, 2), np.nan_to_num(p), np.clip(p * (.7 - p), 0, None), recent(np.where(sun, y - p, np.nan), ok)],
@@ -288,8 +324,9 @@ def run(days, ok, col, feats, issue, s=SET, full=True):
         F = [op_mw - sol, sol, cold, cold - back(cold, 1), back(e, 2), back(e, 7), day_miss(e), (dow >= 5) * 1., np.sin(h), np.cos(h), np.sin(2 * h), np.cos(2 * h)]
         p = op + ridge(np.stack(F, 2), e, ok, s["demand_hl"], s["demand_lam"])
         if s["trees"]:
-            p = trees(p, y, ok, [op_mw - sol, sol, T, cold - back(cold, 1), back(e, 2), back(e, 7), day_miss(e), day_miss(e, 3), dow, slot, season, op,
-                                 col(f"wind_op_{k}"), back(op, 1) - op, scap - col(f"solar_op_cap_{k}")], days)
+            X = [op_mw - sol, sol, T, cold - back(cold, 1), back(e, 2), back(e, 7), day_miss(e), day_miss(e, 3), dow, slot, season, op,
+                 col(f"wind_op_{k}"), back(op, 1) - op, scap - col(f"solar_op_cap_{k}")]
+            p = trees(p, y, ok, X, days)
         su = out["solar"]
         out["demand"] = dict(y=y, op=op, p=p, unit=30000., floor=0., level=np.digitize(np.nan_to_num(su["p"] / scap), [.02, .2]),
                              signs=[su["signs"][0] * scap / 30000, su["signs"][1] * scap / 30000, ramp(p) / 30000, recent((y - p) / 30000, ok)])
@@ -305,7 +342,7 @@ def run(days, ok, col, feats, issue, s=SET, full=True):
         Q, o["stretch"] = ranges(err, S, o["level"], good, s["band_win"], s["band_hl"], s["step"])
         q = o["p"][..., None] + Q * (u[..., None] if np.ndim(u) else u)
         if o["floor"] is not None:
-            q = np.clip(q, o["floor"], u[..., None] if np.ndim(u) else None)
+            q = np.clip(q, o["floor"], (1.1 if s["rich"] and name == "wind" else 1) * u[..., None] if np.ndim(u) else None)
         if name == "solar":
             q = np.where((ok & ~good & np.isfinite(o["p"]))[..., None], 0., q)
         o["q"], o["miss"], o["conf"] = q, S * u, confidence(np.where(good, S, np.nan), good)

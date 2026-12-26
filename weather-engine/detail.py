@@ -3,7 +3,7 @@
   gefs, ens         00Z, members kept as farm output (0 to 1), plus mean speed, direction and 10 m speed
   gfs, aifs         00, 06, 12 and 18Z
   aifsens           ECMWF AIFS ensemble, 51 members, from July 2025
-  python detail.py NAME FIRST [LAST] [WORKERS]
+  python detail.py NAME FIRST [LAST] [WORKERS] [HOURS]
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def reduce(name, get):
                 v10=lo.mean(0).astype("f2"), sw=sw.mean(0).astype("f2"), sw_sd=sw.std(0).astype("f2"), t=t.mean(0).astype("f2"))
 
 
-def download(name, first, last=None, workers=4):
+def download(name, first, last=None, workers=4, hours=None):
     ds = open_store(name)
     la, lo = ds.latitude.values, ds.longitude.values
     lead = (ds.lead_time.values / np.timedelta64(1, "h")).astype(int)
@@ -62,7 +62,7 @@ def download(name, first, last=None, workers=4):
     runs = pd.DatetimeIndex(ds.init_time.values)
     (OUT / name).mkdir(parents=True, exist_ok=True)
     f = lambda r: OUT / name / f"{r:%Y-%m-%dT%H}.npz"
-    todo = [k for k, r in enumerate(runs) if r.hour in HOURS[name] and r >= pd.Timestamp(first) and (last is None or r <= pd.Timestamp(last)) and not f(r).exists()]
+    todo = [k for k, r in enumerate(runs) if r.hour in (hours or HOURS[name]) and r >= pd.Timestamp(first) and (last is None or r <= pd.Timestamp(last)) and not f(r).exists()]
 
     def one(k):
         def get(var, pts):
@@ -94,4 +94,4 @@ def download(name, first, last=None, workers=4):
 
 if __name__ == "__main__":
     a = sys.argv
-    download(a[1], a[2], a[3] if len(a) > 3 and a[3] != "-" else None, int(a[4]) if len(a) > 4 else 4)
+    download(a[1], a[2], a[3] if len(a) > 3 and a[3] != "-" else None, int(a[4]) if len(a) > 4 else 4, [int(x) for x in a[5].split(",")] if len(a) > 5 else None)

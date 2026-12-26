@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 import market
-from model import QS, SET, _wq
+from model import JOBS, QS, SET, _wq
 
 LEADS = (2, 3, 4, 6, 8, 12)
 H = pd.Timedelta(hours=1)
@@ -76,11 +76,34 @@ def bands(y, p, S, win=180, lag=48):
     return p[:, None] + Q * S[:, None]
 
 
-def run(h, noon, today, leads=LEADS, hl=120, ready=9):
-    """h: hourly table. noon / today: dict target -> series of blends. Returns {lead: {target: frame}}."""
+def sharpen(t, p, y, unit, X, start=300, lag=48):
+    """What the ridge leaves out: small trees on its past misses, refitted monthly on hours at least two days old."""
+    from lightgbm import LGBMRegressor
+    e, X = (y - p) / unit, np.stack(np.broadcast_arrays(*X), 1).astype("f4")
+    out, good = p.copy(), np.isfinite(e)
+    for m in pd.date_range(t[0].replace(day=1).normalize(), t[-1], freq="MS"):
+        old, now = (t < m - pd.Timedelta(hours=lag)) & good, (t >= m) & (t < m + pd.offsets.MonthBegin(1)) & np.isfinite(p)
+        if old.sum() < start * 24 or not now.any():
+            continue
+        f = LGBMRegressor(n_estimators=200, learning_rate=.03, num_leaves=15, min_child_samples=200, subsample=.5, subsample_freq=1, colsample_bytree=.5,
+                          objective="l1", verbose=-1, n_jobs=JOBS, random_state=0).fit(X[old], e[old])
+        out[now] = p[now] + f.predict(X[now]) * unit[now]
+    return out
+
+
+def run(h, noon, today, leads=LEADS, hl=120, ready=9, declared=None, regions=None):
+    """With `declared` (farms' own final notifications, hour x farm) and `regions` (a region number per farm) this is version 2: it also uses
+    what farms declared for the hour that starts now, recent solar misses for demand, and trees. noon and today then need "solar" too.
+    h: hourly table. noon / today: dict target -> series of blends. Returns {lead: {target: frame}}."""
     t = h.index
     vint = {"wind": market.load("windfor"), "demand": market.load("ndf")}
     out = {}
+    late = lambda x, a: np.r_[np.full(a, np.nan), x[:-a]]
+    if declared is not None:
+        pn = declared.reindex(t)
+        total = pn.sum(axis=1, min_count=20).values
+        area = [np.nansum(pn.values[:, regions == j], 1) for j in range(regions.max() + 1)]
+        local = t.tz_convert("Europe/London")
     for k in leads:
         out[k] = {}
         op = {"wind": market.as_of_lead(vint["wind"], t, k).values}
@@ -91,9 +114,24 @@ def run(h, noon, today, leads=LEADS, hl=120, ready=9):
             unit = h.wind_cap.values if name == "wind" else np.full(len(t), 30000.)
             base, used = newest(noon[name].reindex(t).values, None if today is None else today[name].reindex(t).values, t, k, ready)
             y = h[name].values
-            p, S, w = fit(y, base, op[name], k, unit, hl)
+            extra, X = None, None
+            if declared is not None:
+                b, e = base / unit, (y - base) / unit
+                X = [(op[name] - base) / unit, *[late(e, k + a) for a in (1, 2, 3, 4, 6)], np.r_[np.nan, np.diff(b)], np.r_[-np.diff(b), np.nan], b - late(b, k), local.hour.values, t.dayofyear.values]
+                if name == "wind":
+                    d = (total - base) / unit
+                    extra = [late(d, k), late(d, k + 1)]
+                    X += extra + [(late(a, k) - late(a, k + 2)) / unit for a in area]
+                else:
+                    sun = noon["solar"].reindex(t).values
+                    d = np.nan_to_num((h.solar.values - sun) / unit)
+                    extra = [late(d, k + 1), late(d, k + 2)]
+                    X += extra + [sun / unit, late(e, 48), late(e, 168), late((y - op[name]) / unit, k + 1), (local.dayofweek.values >= 5) * 1.]
+            p, S, w = fit(y, base, op[name], k, unit, hl, extra=extra)
+            if X is not None:
+                p = sharpen(t, p, y, unit, [p / unit, *X])
             if name == "wind":
-                p = np.clip(p, 0, unit)
+                p = np.clip(p, 0, unit * (1 if declared is None else 1.1))
             q = np.clip(bands(y, p, S), 0, None)
             out[k][name] = dict(y=y, op=op[name], base=base, p=p, miss=S, q=q, weights=w)
         a, b = out[k]["demand"], out[k]["wind"]
