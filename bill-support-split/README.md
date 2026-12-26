@@ -18,7 +18,7 @@ The main trade (sell gilts and buy bunds, buy FTSE 250 and sell Euro Stoxx 50) p
 Returns are per 20-day trade, scaled to 10% yearly volatility. September 2022 made +12.7% of the +19.0% total on the rates leg's support events, and that window contains the September 2022 mini-budget.
 
 ## Limits
-Few events; 2022 was known beforehand; 20 event dates are from memory and marked `no` in `events.csv`; prices are unofficial copies. NBP is taken as USD per MMBtu, which puts its median ratio to TTF near 1.
+Few events; 2022 was known beforehand; 19 event dates are from memory (marked `no` in `events.csv`) and one is confirmed only to the month; prices are unofficial copies. NBP is taken as USD per MMBtu, which puts its median ratio to TTF near 1.
 
 ## Run
 `python study.py DATA_DIR`, then `python chart.py`. The price files are private and are not stored here.
