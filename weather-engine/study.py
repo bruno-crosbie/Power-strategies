@@ -102,6 +102,8 @@ def main(end):
     import integrate
     import nowcast
     import pickle
+    global PERIODS
+    PERIODS = {k: v for k, v in PERIODS.items() if v[0] <= int(end[:4])}
     fr = Frame("2021-01-01", end)
     res, runs = {"last_day": end}, {}
     feats = {}
@@ -110,10 +112,11 @@ def main(end):
         runs[issue] = o = model.run(fr.days, fr.ok, fr.col, feats[issue], issue)
         res[f"issue_{issue}"] = {n: {k: score(x, fr.years(*p)) for k, p in PERIODS.items()} for n, x in o.items()}
         res[f"issue_{issue}"]["experts"] = {n: {m: {k: _expert(o[n], j, fr.years(*p)) for k, p in PERIODS.items()} for j, m in enumerate(o[n]["names"])} for n in ("wind", "solar")}
-    model.FREEZE = int(np.where(fr.days == "2024-12-31")[0][0])
-    o = model.run(fr.days, fr.ok, fr.col, feats[12], 12)
-    model.FREEZE = None
-    res["learning_stopped"] = {n: {k: score(x, fr.years(*PERIODS[k])) for k in ("test", "2025", "2026")} for n, x in o.items()}
+    if "test" in PERIODS:
+        model.FREEZE = int(np.where(fr.days == "2024-12-31")[0][0])
+        o = model.run(fr.days, fr.ok, fr.col, feats[12], 12)
+        model.FREEZE = None
+        res["learning_stopped"] = {n: {k: score(x, fr.years(*PERIODS[k])) for k in ("test", "2025", "2026")} for n, x in o.items()}
     del feats
     print("day-ahead done", flush=True)
     today = model.run(fr.days, fr.ok, fr.col, {m: weather.features(m, fr.days, -1) for m in ("gefs", "ens", "gfs", "aifs")}, 12)
@@ -133,7 +136,9 @@ def main(end):
     N = {n: {c: pd.Series(x[c], h.index) for c in ("p", "op", "miss")} for n, x in now[2].items()}
     d = integrate.imbalance_table(hh, N)
     pick = {k: integrate.EXTRA[k] for k in ("base", "+ wind and demand parts")}
-    res["price_B"] = {"tune": integrate.check_imbalance(d, .15, "2022-01-01", "2024-12-01", pick), "test": integrate.check_imbalance(d, .15, "2025-01-01", end[:7] + "-01", pick)}
+    res["price_B"] = {"tune": integrate.check_imbalance(d, .15, "2022-01-01", "2024-12-01", pick)}
+    if "test" in PERIODS:
+        res["price_B"]["test"] = integrate.check_imbalance(d, .15, "2025-01-01", end[:7] + "-01", pick)
     (RES / "backtest.json").write_text(json.dumps(res, indent=1, default=float))
     with open(market.DATA / "runs.pkl", "wb") as f:
         pickle.dump(dict(fr=fr, runs=runs, now=now, h=h, today=today), f)
