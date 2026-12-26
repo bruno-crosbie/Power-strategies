@@ -3,11 +3,11 @@ import json
 import numpy as np
 from update import D, E0, L0, END, y, stats, fit, predict, n, ROOT, FEATS
 
-def walk30(w):
+def walk30(w, every=30):
     p = np.full(n, np.nan)
-    for d in range(E0, END, 30): a, e = D.row0[d], D.row0[min(END, d + 30)]; p[a:e] = predict(fit(d, w), a, e)
+    for d in range(E0, END, every): a, e = D.row0[d], D.row0[min(END, d + every)]; p[a:e] = predict(fit(d, w), a, e)
     return p
-RIDGE = {w: walk30(w) for w in (30, 90, 365)}
+RIDGE = {30: walk30(30), 90: walk30(90), 365: walk30(365, 90)}      # same refit dates as the large models
 PER = dict(early=(E0, L0), later=(L0, END))
 loss = lambda p: np.bincount(D.day, np.where(D.ok & np.isfinite(p), (y - np.nan_to_num(p)) ** 2, 0), D.D)
 def paired(p, q):                                     # daily t of (loss of q - loss of p): positive = p better

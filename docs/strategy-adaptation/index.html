@@ -85,9 +85,9 @@
     <div class="grid g-2"><div><h3>Skill on unseen half-hours</h3><div class="legend" id="of-l"></div><div id="of"></div></div><div><h3>Four unseen days</h3><div class="legend" id="sm-l"></div><div id="sm"></div></div></div>
     <p class="note">The simple model is a 13-input ridge regression with the same training window. The four days are an example and were not chosen for their result.</p>
   </div>
-  <p class="find"><b>Double descent is real here.</b> @@REAL@@</p>
-  <p class="find"><b>It did not make money.</b> @@MONEY@@</p>
-  <p class="find"><b>With a penalty, size stops mattering.</b> @@PEN@@</p>
+  <p class="find"><b>Double descent was found.</b> Skill collapsed as the number of parameters approached the number of data points, then recovered as more were added. It happened with 30 and 90 days of training data, in both periods, and with three sets of random neurons.</p>
+  <p class="find"><b>It did not make money.</b> The recovery stopped at a skill of about −96% with 30 days of data and −78% with 90 days in 2024–26. That is far worse than forecasting zero. The model had memorised the noise in the training data and repeated it. It lost £1.12m and £0.92m in that period.</p>
+  <p class="find"><b>With a penalty, size stops mattering.</b> A medium penalty made large models safe: 100 parameters and infinitely many gave nearly the same skill with 90 days of data (0.30% and 0.27% in 2024–26). The extra parameters added no profit. @@365@@</p>
   <div class="grid g-main-side" style="margin-top:14px">
     <div class="card"><div class="card-h"><span class="t">The same models on an easier target: the market price itself</span><span class="s">2024 to 2026</span></div><div class="legend" id="pr-l"></div><div id="pr"></div></div>
     <div class="card"><h3>What decides it</h3>
