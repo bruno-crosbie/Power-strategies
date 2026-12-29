@@ -1,4 +1,1 @@
-2026-12-28 17:57:41.631584+00:00: ok, 0 fair prices
-- temps download failed: RuntimeError("download failed: https://api.open-meteo.com/v1/forecast {'latitude': 51.5, 'longitude': -0.12, 'past_days': 14, 'forecast_days': 1, 'daily': 'temperature_2m_mean', 'timezone': 'Europe/London'}")
-- power data unavailable: FileNotFoundError(2, 'No such file or directory')
-- gas data unavailable: FileNotFoundError(2, 'No such file or directory')
+2026-12-29 15:51:52.134857+00:00: ok, 4 fair prices
