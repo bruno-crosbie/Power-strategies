@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-sys.path.insert(0, str(HERE.parent / "weather-engine"))
+sys.path.append(str(HERE.parent / "weather-engine"))                    # after this folder, because both hold a study.py and a model.py
 from farms import FARMS  # noqa: E402
 
 ZONES = ["North Highlands and Aberdeenshire", "Perthshire, Angus and Seagreen", "Argyll, Stirling and Fife", "South Scotland",
