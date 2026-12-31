@@ -1,0 +1,13 @@
+.split { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 26px; } .ctl { display: flex; flex-direction: column; gap: 15px; }
+.ctl label { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13px; } .ctl label output { font: 600 13px var(--mono); } .ctl input[type=range] { grid-column: 1/-1; width: 100%; accent-color: var(--s1); margin: 0; height: 22px; }
+.ctl label.ck { grid-template-columns: auto 1fr; align-items: start; } .ctl input[type=checkbox] { accent-color: var(--s1); width: 17px; height: 17px; margin: 1px 4px 0 0; }
+.ctl .btn { align-self: flex-start; } .ctl.one { flex-direction: row; margin-bottom: 10px; } .res { font-size: 15px; line-height: 1.5; margin-bottom: 14px; } .res b { font: 650 24px var(--mono); letter-spacing: -.02em; }
+.res small { display: block; color: var(--muted); font-size: 13px; } #wbal { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+.seg { display: flex; flex-wrap: wrap; gap: 5px; } .kpi .d { white-space: normal; } #checks li { margin: 7px 0; } input:focus-visible, .chip:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .ctl input[type=range] { height: 30px; } }
+:root { --f0: #00a888; --f1: #d28e05; --f2: #e24d8b; --f3: #0aac23; --f4: #9887ef; --f5: #eb6263; --f6: #338ced; --f7: #e76624; --heat0: #181c24; --heat1: #6aabf1; }
+:root[data-theme="light"] { --f0: #00b894; --f1: #f2a600; --f2: #ee7fac; --f3: #008a17; --f4: #6a4ce2; --f5: #ec4647; --f6: #257de0; --f7: #f47230; --heat0: #eef2f7; --heat1: #1757ac; }
+.key i.sq { border-radius: 3px; } .play { display: flex; gap: 12px; align-items: center; margin: 4px 0 12px; } .play .btn { min-width: 58px; justify-content: center; } .play input { flex: 1; } .play b { font: 600 15px var(--mono); min-width: 52px; }
+.now { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 10px; font-size: 13px; color: var(--muted); } .now b { color: var(--text); font: 600 16px var(--mono); margin-left: 5px; }
+.scroll { overflow-x: auto; } .met, .not { white-space: nowrap; } .met { color: var(--pos); font-weight: 600; } .not { color: var(--neg); font-weight: 600; } .note { color: var(--muted); font-size: 13px; max-width: 90ch; }
+.gap { margin-top: 14px; } svg.c text.lab { font-size: 11px; } .pick { max-width: 420px; margin-bottom: 12px; }

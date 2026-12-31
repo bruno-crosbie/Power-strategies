@@ -26,6 +26,7 @@ def pick(t):
     """Keep the run nearest each quarter-hour."""
     s = t.column('SCED Time Stamp').to_pandas(); u = pd.Series(s.unique()); ts = pd.to_datetime(u, format='%m/%d/%Y %H:%M:%S')
     q = (ts + pd.Timedelta('2min')).dt.floor('5min'); k = q.dt.minute % 15 == 0
+    k &= ~pd.Series(q).where(k).duplicated(keep='last').values | ~k   # one run per quarter-hour
     m = dict(zip(u[k], q[k])); mask = s.isin(m.keys())
     return t.filter(pa.array(mask.values)), m
 

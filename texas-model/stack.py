@@ -14,13 +14,16 @@ G = {'NUC': 'nuclear', 'CLLIG': 'coal', 'CCGT90': 'cc', 'CCLE90': 'cc', 'SCGT90'
 N = ['nuclear', 'coal', 'cc', 'steam', 'gt', 'hydro', 'bat', 'wind', 'solar']; GI = {n: i for i, n in enumerate(N)}; GAS = [GI[x] for x in ('cc', 'steam', 'gt')]; COM = ['coal', 'cc', 'steam', 'gt']
 C = [f'c{int(g)}' for g in GRID]
 
+NUM = ['hsl_on', 'hsl_off', 'hsl_out', 'out', 'base', 'res', 'soc', 'lsl_on']; DUP = []
 def cube(out='data/cube.npz'):
     """days x hours x groups: curves (mean of the quarter-hours) and capacity, on the local clock."""
     F = sorted(glob.glob('data/sced/cur/*.parquet')); days, S, K = [], [], []
     for f in F:
         d = pd.read_parquet(f); d = d[~d.rep]; d['g'] = d.type.map(G); d['d'] = d.q.dt.normalize(); d['h'] = d.q.dt.hour; n = d.groupby(['d', 'h']).q.nunique()
+        # from February 2026 ERCOT lists every 5-minute run, and an extra run can land on the same quarter-hour: halve what was counted twice
+        t = d.groupby('q')[['hsl_on', 'out']].sum().sum(axis=1); k = (t / t.rolling(9, center=True, min_periods=3).median()).round().clip(lower=1); DUP.append(int((k > 1).sum())); d[C + NUM] = d[C + NUM].div(d.q.map(k), axis=0)
         for c in ('hasl_on',): d[c] = d[c].fillna(0)
-        a = d.groupby(['d', 'h', 'g'])[C + ['hsl_on', 'hsl_off', 'hsl_out', 'out', 'base', 'res', 'soc', 'lsl_on']].sum()
+        a = d.groupby(['d', 'h', 'g'])[C + NUM].sum()
         for day in a.index.get_level_values(0).unique():
             x = a.loc[day].div(n.loc[day], axis=0, level=0); cv, kk = np.zeros((24, len(N), NG), 'f4'), np.full((24, len(N), 8), 0, 'f4')
             for (h, g), r in x.iterrows(): cv[h, GI[g]] = r.values[:NG]; kk[h, GI[g]] = r.values[NG:]
@@ -28,7 +31,7 @@ def cube(out='data/cube.npz'):
             for h in miss: cv[h], kk[h] = cv[h - 1], kk[h - 1]
             days.append(day); S.append(cv); K.append(kk)
     o = np.argsort(days); days = np.array(days, 'M8[D]')[o]; u, i = np.unique(days, return_index=True); S, K = np.array(S)[o][i], np.array(K)[o][i]
-    np.savez(out, days=u, S=S, K=K); print('cube', S.shape, u[0], u[-1], 'gaps', int((np.diff(u) > np.timedelta64(1, 'D')).sum()))
+    np.savez(out, days=u, S=S, K=K); print('cube', S.shape, 'quarters counted twice', sum(DUP), u[0], u[-1], 'gaps', int((np.diff(u) > np.timedelta64(1, 'D')).sum()))
 
 Q0 = dict(gt=1.1, steam=.8, bat=1.1, held_hi=-5.0, start=15., span=35., sig=1.2, damp=.7)   # settings fixed on data before July 2025
 class Stack:

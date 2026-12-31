@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas power market model</title>
+<meta name="description" content="A model of the Texas (ERCOT) power market built from the offers of every power station and battery: what sets the price, how batteries run down on tight nights, and the risk of shortage in 2027.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<link rel="stylesheet" href="page.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Texas power <small>· market model</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#stack-s">Supply stack</a><a href="#nights">Tight nights</a><a href="#sets">What sets the price</a><a href="#when">When</a><a href="#risk">Shortage risk</a><a href="#test">Test</a><a href="#method">Method</a><a href="#limits">Limits</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow">ERCOT · Demand · Wind · Solar · Batteries · Gas</div>
+    <h1>Batteries set the Texas power price in most hours above $100</h1>
+    <p class="lede" id="lede"></p>
+    <div class="kpis" id="kpis"></div></div>
+
+  <div class="sec-head" id="stack-s"><h2>The supply stack of a real hour</h2></div>
+  <p class="sec-sub">Each colour is one fuel. Its width at a given price is the power offered at or below that price. The model price is where total offers meet the generation needed.</p>
+  <div class="card"><div class="split">
+    <div class="ctl"><label>Hour<select id="hour" style="grid-column:1/-1"></select></label>
+      <label>Demand<output id="o-dem"></output><input type="range" id="dem" min="-10" max="10" step="0.5" value="0"></label>
+      <label>Wind output<output id="o-wind"></output><input type="range" id="wind" min="0" max="200" step="5" value="100"></label>
+      <label>Solar output<output id="o-solar"></output><input type="range" id="solar" min="0" max="200" step="5" value="100"></label>
+      <label>Batteries<output id="o-bat"></output><input type="range" id="bat" min="0" max="200" step="5" value="100"></label>
+      <label>Gas price<output id="o-gas"></output><input type="range" id="gas" min="-50" max="150" step="5" value="0"></label>
+      <label>Coal and gas plant lost<output id="o-lost"></output><input type="range" id="lost" min="0" max="15" step="0.5" value="0"></label>
+      <button class="btn" id="reset">Reset</button></div>
+    <div><div class="res" id="sres" aria-live="polite"></div><div class="key" id="skey"></div>
+      <svg class="c" id="stack" role="img" aria-label="Supply stack: power offered at each price, by fuel"></svg></div>
+  </div></div>
+  <p class="note">The horizontal axis starts below zero because batteries offer to charge when prices are low. Offers come from plant that was switched on in that hour. A large change would bring more plant on, so prices after large changes are overstated. Real prices were higher than the model when batteries were nearly empty, because the energy they have left is not limited here. The price scale is compressed above $50.</p>
+
+  <div class="sec-head" id="nights"><h2>Four tight days, replayed</h2></div>
+  <p class="sec-sub">Generation by fuel, energy left in the batteries and the price, every 15 minutes.</p>
+  <div class="card"><div class="pick"><select id="night" aria-label="Day"></select></div>
+    <div class="play"><button class="btn" id="play">Play</button><input type="range" id="scrub" min="0" value="0" aria-label="Time of day"><b id="clock"></b></div>
+    <div class="now" id="now" aria-live="off"></div><div class="key" id="nkey"></div>
+    <svg class="c" id="nsvg" role="img" aria-label="Generation, battery energy and price through the day"></svg>
+    <p class="note" id="nsay"></p></div>
+
+  <div class="sec-head" id="sets"><h2>What sets the price</h2></div>
+  <p class="sec-sub">Share of offers close to the clearing price, by fuel, for each price band.</p>
+  <div class="card"><div class="ctl one"><div class="seg" id="yr" role="group" aria-label="Period"></div></div><div class="key" id="mkey"></div>
+    <svg class="c" id="margin" role="img" aria-label="Fuel that sets the price, by price band"></svg>
+    <details><summary>Show as a table</summary><div class="scroll"><table class="t" id="mtab"></table></div></details></div>
+  <p class="note" id="mnote"></p>
+  <div class="card gap"><div class="card-h"><span class="t">Battery output, highest 1-hour average in each month</span><span class="s">GW</span></div><svg class="c" id="fleet" role="img" aria-label="Highest battery output by month"></svg><p class="note" id="fnote"></p></div>
+
+  <div class="sec-head" id="when"><h2>When prices exceed $100</h2></div>
+  <p class="sec-sub" id="whens"></p>
+  <div class="card"><svg class="c" id="tight" role="img" aria-label="Hours above $100 by month and hour of day"></svg></div>
+
+  <div class="sec-head" id="risk"><h2>Shortage risk in 2027</h2></div>
+  <p class="sec-sub">The 2027 fleet and demand were run through the weather of 2001 to 2024, with 30 random draws of plant faults and forecast error for each year. An alert hour has less than 2.5 GW of reserve left after emergency supplies are used.</p>
+  <div>
+    <div class="card"><div class="card-h"><span class="t">Alert hours if a past year's weather returned</span><span class="s">average hours</span></div><svg class="c" id="years" role="img" aria-label="Average alert hours by weather year"></svg></div>
+    <div class="card gap"><div class="card-h"><span class="t">Chance of at least one alert in the year</span><span class="s">%</span></div><svg class="c" id="scen" role="img" aria-label="Chance of an alert under each case"></svg></div>
+  </div>
+  <div class="card gap"><div class="card-h"><span class="t">Chance that an hour has under 6 GW of reserve</span><span class="s">% of hours, by month and hour starting (Central time)</span></div><svg class="c" id="rheat" role="img" aria-label="Chance of low reserve by month and hour"></svg></div>
+  <div class="prose gap"><div class="card" id="risktxt"></div></div>
+
+  <div class="sec-head" id="test"><h2>Test results</h2></div>
+  <p class="sec-sub">Rules and pass marks were committed to the repository before scoring. The test ran from 1 July 2025 to 26 December 2026 (544 days).</p>
+  <div class="card scroll"><table class="t" id="marks"></table></div>
+  <div class="card gap"><div class="card-h"><span class="t">Day-ahead auction price and forecast, daily average</span><span class="s">$/MWh</span></div><div class="key"><span><i class="ln" style="background:var(--s1)"></i>Auction</span><span><i class="ln" style="background:var(--s2)"></i>Model forecast</span></div><svg class="c" id="daily" role="img" aria-label="Auction price and model forecast by day"></svg></div>
+  <p class="note" id="tnote"></p>
+
+  <div class="sec-head" id="method"><h2>Method</h2></div>
+  <div class="grid g-2 prose"><div class="card"><b>Price model</b><ul>
+    <li>ERCOT publishes the offer curve, output, limits and reserves of every unit 60 days after delivery. 1,013 days were collected, from 24 January 2024 to 1 November 2026.</li>
+    <li>Offers were summed by fuel at 71 price levels for each quarter-hour, and cleared against the generation that ran.</li>
+    <li>For the forecast, offers at least 62 days old were used. They were adjusted for the gas price and for how much plant is normally switched on at that level of demand.</li>
+    <li>Demand, wind and solar were forecast from the 06 UTC weather run of the day before delivery. 200 draws of forecast error gave the odds of a high price.</li></ul></div>
+  <div class="card"><b>Shortage model</b><ul>
+    <li>Demand is ERCOT's own hourly forecast for each weather year, raised to the level metered in 2026.</li>
+    <li>Wind and solar output were learnt from 2024 to 2026 and applied to weather since 2001. On quarters left out of the fit, R² was 0.89 for wind and 0.99 for solar.</li>
+    <li>Plant availability was drawn from the unit records for the same season.</li>
+    <li>Batteries (22.7 GW, 1.9 hours) lift the lowest hours of each day as far as their energy allows.</li>
+    <li>Up to 3 GW of crypto-mining demand is assumed to stop when reserve is low. A cut of 3.3 GW was seen on 22 July 2026.</li>
+    <li>Run on real 2024 to 2026 data, the model gave no emergency in any year. None was declared.</li></ul></div></div>
+  <p class="note">Sources: <a href="https://www.ercot.com/mp/data-products/data-product-details?id=NP3-965-ER">ERCOT 60-day disclosure</a>, ERCOT prices, load and resource outlooks, EIA demand and generation, NOAA GFS forecasts and NASA POWER weather. Code, rules and full results are in <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/texas-model">texas-model</a>.</p>
+
+  <div class="sec-head" id="limits"><h2>Limitations</h2></div>
+  <div class="card prose"><ul>
+    <li>Texas prices of 2025 and 2026 had been used by other studies in this project. The test is therefore weaker evidence than a test on unused prices.</li>
+    <li>The test was scored twice. ERCOT began listing extra 5-minute runs in February 2026, and 353 quarter-hours had been counted twice. The fix changed no pass or fail.</li>
+    <li>The highest prices are understated. Offers from batteries that are nearly empty still count as supply, and local network limits are not modelled.</li>
+    <li>The shortage model assumes that battery owners know each day in advance. Real operation is worse, so this lowers the risk shown.</li>
+    <li>No day in the unit records was as cold as February 2021. Extra plant loss in such cold is an assumption: 10 GW at a daily average of −10 °C. Assuming 30 GW raised the average alert hours from 4.1 to 4.7 a year.</li>
+    <li>The market design changed on 5 December 2025, when energy and reserves began to be bought together. Older offers may describe the new market less well.</li></ul></div>
+</main>
+<script src="../site/research.js"></script><script src="page.js"></script>
+</body></html>
