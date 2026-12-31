@@ -1,0 +1,55 @@
+name: GB auction paper trade
+
+on:
+  schedule:                    # scheduled jobs often start hours late, so there are several attempts; an early one waits for 09:15 UK
+    - cron: "11 22 * * *"
+    - cron: "11 0 * * *"
+    - cron: "11 2 * * *"
+    - cron: "11 4 * * *"
+    - cron: "11 6 * * *"
+    - cron: "41 7 * * *"
+    - cron: "21 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gb-auction
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      FOLDER: ${{ github.workspace }}/.gb-live
+      WAIT: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: power-desk-search/live/requirements.txt
+
+      - uses: actions/cache@v4
+        with:
+          path: .gb-live
+          key: gb-live-${{ github.run_id }}
+          restore-keys: gb-live-
+
+      - run: pip install -r power-desk-search/live/requirements.txt
+
+      - name: Score finished days and record tomorrow's orders
+        run: python power-desk-search/live/live.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add power-desk-search/live docs/power-desk/data/live.json
+          git diff --cached --quiet && exit 0
+          git commit -m "GB auction paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

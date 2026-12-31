@@ -62,14 +62,13 @@ def build():
     (RESULTS / "dashboard.html").write_text(html, encoding="utf-8")
     docs = ROOT / "docs"          # served by GitHub Pages
     docs.mkdir(exist_ok=True)
-    (docs / "index.html").write_text(html, encoding="utf-8")
+    (docs / "tracker.html").write_text(html, encoding="utf-8")
 
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="300">
-<title>Power Strategy Tracker</title>
+<title>First 10-day tracker</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--text:#16191d;--muted:#646b75;--border:#e3e6ea;--grid:rgba(0,0,0,.06);
@@ -86,17 +85,10 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}h1{font-size:22px;mar
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}th{color:var(--muted);font-weight:500}
 .scroll{overflow-x:auto}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .note{color:var(--muted);font-size:12px}
-</style></head><body><main>
-<h1>Power Strategy Tracker</h1>
+</style></head><body><script src="site/nav.js"></script><main>
+<h1>First 10-day tracker</h1>
 <div class="sub" id="meta"></div>
-<div class="card" style="margin-top:12px;border-color:#3b82f6"><b><a href="lab/">&#9654; Trading Lab</a></b> - interactive version of the three strategies. The page shows the model fit step by step, prices a single trade and recomputes the backtest when a parameter is changed.</div>
-<div class="card" style="margin-top:12px;border-color:#3b82f6"><b><a href="lab/#portfolio">&#9654; Portfolio</a></b> - the five live models combined. Weights, date ranges, a weight search under a drawdown limit, a walk-forward check and the combined live paper book.</div>
-<div class="card" style="margin-top:12px;border-color:#3b82f6"><b><a href="market-making/">&#9654; Market-making simulator</a></b> - a market maker quotes every half-hour of GB power against an informed trader. Quotes move after each trade and positions settle at the real imbalance price.</div>
-<div class="card" style="margin-top:12px;border-color:#3b82f6"><b><a href="us/">&#9654; US power and gas</a></b> - separate page for all US work: a California day-ahead strategy, weather and price replays, tests across seven power markets and the US gas storage forecast log.</div>
-<div class="card" style="margin-top:12px;border-color:#00a888"><b><a href="battery/">&#9654; GB battery optimiser</a></b> - a battery scheduled across the day-ahead, intraday, response, reserve and balancing markets, with 27 locations compared, capacity market and network charges, and results against real batteries. Any day of 2026 can be solved in the browser.</div>
-<div class="card" style="margin-top:12px;border-color:#eb6263"><b><a href="failed-research/">&#9654; Failed research</a></b> - 35 trading ideas in power, gas and commodities that failed and two that are not settled, with a diagram of each idea, the step that failed and the test results.</div>
-<div class="card" style="margin-top:12px"><b>Also here:</b> <a href="imbalance.html"><b>Imbalance strategy (ML)</b></a> - seven variants compared, one retained and paper traded live · <a href="remit.html"><b>REMIT outage strategy</b></a> - nine variants tested on 325,000 outage messages, two retained and paper traded live · <a href="month-ahead.html"><b>Month-ahead weather fade, live</b></a> - fair prices for the next
-month and quarter (power and gas), compared with market prices entered by hand · <a href="weather-fade.html">Weather fade research</a> - backtests and method · <a href="weather-fade-day-ahead.html">Day-ahead weather fade</a> and <a href="weather-fade-forward.html">forward weather fade</a> - variant comparisons of weather fades against real prices.</div>
+<div class="card" style="margin-top:12px">The first test in this project: three simple rules, paper traded for ten days in October 2026. The record is finished and is kept unchanged. Later work is listed on the <a href="./">front page</a>.</div>
 
 <h2>Live paper trading (10 days)</h2>
 <div class="tiles" id="tiles"></div>
@@ -112,7 +104,7 @@ month and quarter (power and gas), compared with market prices entered by hand �
 
 <p class="note">Paper trading only. Each trade is 1 MW for one half-hour, bought or sold at the Elexon market index price (MID) and settled at the
 system imbalance price (SIP); P&amp;L = position &times; (SIP &minus; MID) &times; 0.5 MWh, net of an assumed £<span id="cost"></span>/MWh cost.
-Real trading would carry further costs, limited liquidity and market access requirements, which are not modelled. Not financial advice. The page reloads every 5 minutes.</p>
+Real trading would carry further costs, limited liquidity and market access requirements, which are not modelled. Not financial advice.</p>
 </main>
 <script>
 const D = __DATA__;

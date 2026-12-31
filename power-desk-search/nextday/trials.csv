@@ -1,0 +1,296 @@
+script,name,period,net_per_mwh,t
+ex4,"NY-implied Mass Hub signal, edge>0, fill at day worst",2003-2024,-0.43,-3.75
+ex4,"same, edge>0, fill at average (NOT achievable: average includes trades before NY posts)",2003-2024,0.66,6.14
+ex4,"NY-implied Mass Hub signal, edge>1, fill at day worst",2003-2024,-0.37,-2.57
+ex4,"same, edge>1, fill at average (NOT achievable: average includes trades before NY posts)",2003-2024,0.88,6.52
+ex4,"NY-implied Mass Hub signal, edge>2, fill at day worst",2003-2024,-0.33,-1.76
+ex4,"same, edge>2, fill at average (NOT achievable: average includes trades before NY posts)",2003-2024,1.14,6.54
+ex4,"NY-implied Mass Hub signal, edge>4, fill at day worst",2003-2024,-0.44,-1.42
+ex4,"same, edge>4, fill at average (NOT achievable: average includes trades before NY posts)",2003-2024,1.52,5.08
+ex5,mass virtual curve at ICE avg +/-0 INC (gross),2003-2024,1.13,3.03
+ex5,mass virtual curve at ICE avg +/-0 DEC (gross),2003-2024,-1.0,-3.3
+ex5,mass virtual curve at ICE avg +/-0 both (gross),2003-2024,,-0.09
+ex5,mass virtual curve at ICE hilo +/-0 INC (gross),2003-2024,0.69,1.61
+ex5,mass virtual curve at ICE hilo +/-0 DEC (gross),2003-2024,-1.07,-3.34
+ex5,mass virtual curve at ICE hilo +/-0 both (gross),2003-2024,,-1.04
+ex5,mass virtual curve at ICE avg +/-1 INC (gross),2003-2024,1.24,2.56
+ex5,mass virtual curve at ICE avg +/-1 DEC (gross),2003-2024,-1.39,-3.82
+ex5,mass virtual curve at ICE avg +/-1 both (gross),2003-2024,,-0.67
+ex5,mass virtual curve at ICE hilo +/-1 INC (gross),2003-2024,0.66,1.19
+ex5,mass virtual curve at ICE hilo +/-1 DEC (gross),2003-2024,-1.37,-3.35
+ex5,mass virtual curve at ICE hilo +/-1 both (gross),2003-2024,,-1.36
+ex5,mass virtual curve at ICE avg +/-2 INC (gross),2003-2024,1.41,2.21
+ex5,mass virtual curve at ICE avg +/-2 DEC (gross),2003-2024,-1.52,-3.32
+ex5,mass virtual curve at ICE avg +/-2 both (gross),2003-2024,,-0.54
+ex5,mass virtual curve at ICE hilo +/-2 INC (gross),2003-2024,1.08,1.55
+ex5,mass virtual curve at ICE hilo +/-2 DEC (gross),2003-2024,-1.75,-3.53
+ex5,mass virtual curve at ICE hilo +/-2 both (gross),2003-2024,,-1.14
+ex5,mass virtual curve at ICE avg +/-4 INC (gross),2003-2024,1.66,1.75
+ex5,mass virtual curve at ICE avg +/-4 DEC (gross),2003-2024,-2.77,-3.65
+ex5,mass virtual curve at ICE avg +/-4 both (gross),2003-2024,,-1.05
+ex5,mass virtual curve at ICE hilo +/-4 INC (gross),2003-2024,1.19,1.08
+ex5,mass virtual curve at ICE hilo +/-4 DEC (gross),2003-2024,-2.56,-2.82
+ex5,mass virtual curve at ICE hilo +/-4 both (gross),2003-2024,,-0.99
+ex5,pjmw virtual curve at ICE avg +/-0 INC (gross),2020-2024,0.52,0.41
+ex5,pjmw virtual curve at ICE avg +/-0 DEC (gross),2020-2024,-0.12,-0.06
+ex5,pjmw virtual curve at ICE avg +/-0 both (gross),2020-2024,,0.15
+ex5,pjmw virtual curve at ICE hilo +/-0 INC (gross),2020-2024,1.81,2.16
+ex5,pjmw virtual curve at ICE hilo +/-0 DEC (gross),2020-2024,-0.02,-0.01
+ex5,pjmw virtual curve at ICE hilo +/-0 both (gross),2020-2024,,0.61
+ex5,pjmw virtual curve at ICE avg +/-1 INC (gross),2020-2024,0.6,0.38
+ex5,pjmw virtual curve at ICE avg +/-1 DEC (gross),2020-2024,-0.36,-0.14
+ex5,pjmw virtual curve at ICE avg +/-1 both (gross),2020-2024,,0.06
+ex5,pjmw virtual curve at ICE hilo +/-1 INC (gross),2020-2024,1.8,1.72
+ex5,pjmw virtual curve at ICE hilo +/-1 DEC (gross),2020-2024,0.22,0.06
+ex5,pjmw virtual curve at ICE hilo +/-1 both (gross),2020-2024,,0.52
+ex5,pjmw virtual curve at ICE avg +/-2 INC (gross),2020-2024,0.01,0.0
+ex5,pjmw virtual curve at ICE avg +/-2 DEC (gross),2020-2024,0.01,0.0
+ex5,pjmw virtual curve at ICE avg +/-2 both (gross),2020-2024,,0.0
+ex5,pjmw virtual curve at ICE hilo +/-2 INC (gross),2020-2024,1.28,0.91
+ex5,pjmw virtual curve at ICE hilo +/-2 DEC (gross),2020-2024,0.54,0.11
+ex5,pjmw virtual curve at ICE hilo +/-2 both (gross),2020-2024,,0.35
+ex5,pjmw virtual curve at ICE avg +/-4 INC (gross),2020-2024,1.03,0.51
+ex5,pjmw virtual curve at ICE avg +/-4 DEC (gross),2020-2024,0.6,0.1
+ex5,pjmw virtual curve at ICE avg +/-4 both (gross),2020-2024,,0.23
+ex5,pjmw virtual curve at ICE hilo +/-4 INC (gross),2020-2024,-0.69,-0.27
+ex5,pjmw virtual curve at ICE hilo +/-4 DEC (gross),2020-2024,1.58,0.18
+ex5,pjmw virtual curve at ICE hilo +/-4 both (gross),2020-2024,,0.11
+ex5,indy virtual curve at ICE avg +/-0 INC (gross),2020-2024,14.92,2.42
+ex5,indy virtual curve at ICE avg +/-0 DEC (gross),2020-2024,-2.41,-1.52
+ex5,indy virtual curve at ICE avg +/-0 both (gross),2020-2024,,1.58
+ex5,indy virtual curve at ICE hilo +/-0 INC (gross),2020-2024,11.86,2.25
+ex5,indy virtual curve at ICE hilo +/-0 DEC (gross),2020-2024,-2.16,-1.31
+ex5,indy virtual curve at ICE hilo +/-0 both (gross),2020-2024,,1.35
+ex5,indy virtual curve at ICE avg +/-1 INC (gross),2020-2024,19.47,2.38
+ex5,indy virtual curve at ICE avg +/-1 DEC (gross),2020-2024,-2.14,-1.14
+ex5,indy virtual curve at ICE avg +/-1 both (gross),2020-2024,,1.77
+ex5,indy virtual curve at ICE hilo +/-1 INC (gross),2020-2024,15.72,2.16
+ex5,indy virtual curve at ICE hilo +/-1 DEC (gross),2020-2024,-2.29,-1.22
+ex5,indy virtual curve at ICE hilo +/-1 both (gross),2020-2024,,1.43
+ex5,indy virtual curve at ICE avg +/-2 INC (gross),2020-2024,24.24,2.1
+ex5,indy virtual curve at ICE avg +/-2 DEC (gross),2020-2024,-2.92,-1.33
+ex5,indy virtual curve at ICE avg +/-2 both (gross),2020-2024,,1.4
+ex5,indy virtual curve at ICE hilo +/-2 INC (gross),2020-2024,20.52,2.05
+ex5,indy virtual curve at ICE hilo +/-2 DEC (gross),2020-2024,-2.82,-1.28
+ex5,indy virtual curve at ICE hilo +/-2 both (gross),2020-2024,,1.26
+ex5,indy virtual curve at ICE avg +/-4 INC (gross),2020-2024,34.49,1.87
+ex5,indy virtual curve at ICE avg +/-4 DEC (gross),2020-2024,-5.25,-1.36
+ex5,indy virtual curve at ICE avg +/-4 both (gross),2020-2024,,1.2
+ex5,indy virtual curve at ICE hilo +/-4 INC (gross),2020-2024,31.72,1.82
+ex5,indy virtual curve at ICE hilo +/-4 DEC (gross),2020-2024,-5.08,-1.3
+ex5,indy virtual curve at ICE hilo +/-4 both (gross),2020-2024,,1.1
+ex5,"sp15 virtual curve at ICE avg +/-0 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,8.13,6.59
+ex5,"sp15 virtual curve at ICE avg +/-0 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-8.16,-6.97
+ex5,"sp15 virtual curve at ICE avg +/-0 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-0.99
+ex5,"sp15 virtual curve at ICE hilo +/-0 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,8.24,5.73
+ex5,"sp15 virtual curve at ICE hilo +/-0 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-8.79,-9.33
+ex5,"sp15 virtual curve at ICE hilo +/-0 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.63
+ex5,"sp15 virtual curve at ICE avg +/-1 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,8.5,5.39
+ex5,"sp15 virtual curve at ICE avg +/-1 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-8.27,-5.72
+ex5,"sp15 virtual curve at ICE avg +/-1 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-0.89
+ex5,"sp15 virtual curve at ICE hilo +/-1 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,8.66,4.42
+ex5,"sp15 virtual curve at ICE hilo +/-1 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-9.48,-8.22
+ex5,"sp15 virtual curve at ICE hilo +/-1 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.87
+ex5,"sp15 virtual curve at ICE avg +/-2 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,8.63,4.24
+ex5,"sp15 virtual curve at ICE avg +/-2 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-8.7,-4.86
+ex5,"sp15 virtual curve at ICE avg +/-2 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.04
+ex5,"sp15 virtual curve at ICE hilo +/-2 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,9.53,3.34
+ex5,"sp15 virtual curve at ICE hilo +/-2 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-10.02,-7.46
+ex5,"sp15 virtual curve at ICE hilo +/-2 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.86
+ex5,"sp15 virtual curve at ICE avg +/-4 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,12.66,3.36
+ex5,"sp15 virtual curve at ICE avg +/-4 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-9.39,-3.54
+ex5,"sp15 virtual curve at ICE avg +/-4 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-0.56
+ex5,"sp15 virtual curve at ICE hilo +/-4 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,15.38,2.81
+ex5,"sp15 virtual curve at ICE hilo +/-4 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-11.76,-6.2
+ex5,"sp15 virtual curve at ICE hilo +/-4 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.35
+ex5,"np15 virtual curve at ICE avg +/-0 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,1.83,0.3
+ex5,"np15 virtual curve at ICE avg +/-0 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-10.07,-3.87
+ex5,"np15 virtual curve at ICE avg +/-0 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.29
+ex5,"np15 virtual curve at ICE hilo +/-0 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-2.55,-0.44
+ex5,"np15 virtual curve at ICE hilo +/-0 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-9.93,-3.75
+ex5,"np15 virtual curve at ICE hilo +/-0 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-2.04
+ex5,"np15 virtual curve at ICE avg +/-1 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,1.13,0.15
+ex5,"np15 virtual curve at ICE avg +/-1 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-10.65,-3.81
+ex5,"np15 virtual curve at ICE avg +/-1 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.39
+ex5,"np15 virtual curve at ICE hilo +/-1 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-4.6,-0.67
+ex5,"np15 virtual curve at ICE hilo +/-1 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-11.02,-4.05
+ex5,"np15 virtual curve at ICE hilo +/-1 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-2.22
+ex5,"np15 virtual curve at ICE avg +/-2 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-0.61,-0.07
+ex5,"np15 virtual curve at ICE avg +/-2 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-12.11,-4.17
+ex5,"np15 virtual curve at ICE avg +/-2 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.6
+ex5,"np15 virtual curve at ICE hilo +/-2 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-7.1,-0.88
+ex5,"np15 virtual curve at ICE hilo +/-2 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-12.52,-4.45
+ex5,"np15 virtual curve at ICE hilo +/-2 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-2.41
+ex5,"np15 virtual curve at ICE avg +/-4 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-2.08,-0.17
+ex5,"np15 virtual curve at ICE avg +/-4 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-17.51,-3.71
+ex5,"np15 virtual curve at ICE avg +/-4 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.45
+ex5,"np15 virtual curve at ICE hilo +/-4 INC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-9.26,-0.78
+ex5,"np15 virtual curve at ICE hilo +/-4 DEC (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,-16.96,-3.81
+ex5,"np15 virtual curve at ICE hilo +/-4 both (gross) - 5-minute price, NOT what virtual bids settle at",2020-2024,,-1.96
+ex6,"mass limit order -0.5 from last auction sell, conservative fill",2003-2024,-1.3,-11.68
+ex6,"mass limit order -0.5 from last auction sell, participation fill",2003-2024,-0.17,-1.78
+ex6,mass limit order -0.5 from last auction buy,2003-2024,-1.34,-12.43
+ex6,"mass limit order 0 from last auction sell, conservative fill",2003-2024,-1.13,-7.55
+ex6,"mass limit order 0 from last auction sell, participation fill",2003-2024,0.0,0.03
+ex6,mass limit order 0 from last auction buy,2003-2024,-0.87,-6.8
+ex6,"mass limit order 0.05 from last auction sell, conservative fill",2003-2024,-1.16,-5.27
+ex6,"mass limit order 0.05 from last auction sell, participation fill",2003-2024,0.09,0.42
+ex6,mass limit order 0.05 from last auction buy,2003-2024,-0.86,-4.71
+ex6,"mass limit order 0.1 from last auction sell, conservative fill",2003-2024,-1.16,-3.6
+ex6,"mass limit order 0.1 from last auction sell, participation fill",2003-2024,0.29,0.93
+ex6,mass limit order 0.1 from last auction buy,2003-2024,-0.71,-2.53
+ex6,"mass limit order 0.2 from last auction sell, conservative fill",2003-2024,-1.59,-2.66
+ex6,"mass limit order 0.2 from last auction sell, participation fill",2003-2024,0.54,0.93
+ex6,mass limit order 0.2 from last auction buy,2003-2024,0.19,0.32
+ex6,"mass limit order 0.3 from last auction sell, conservative fill",2003-2024,-1.6,-1.87
+ex6,"mass limit order 0.3 from last auction sell, participation fill",2003-2024,0.83,0.99
+ex6,mass limit order 0.3 from last auction buy,2003-2024,1.53,1.48
+ex6,"sp15 limit order -0.5 from last auction sell, conservative fill",2020-2024,-1.19,-2.7
+ex6,"sp15 limit order -0.5 from last auction sell, participation fill",2020-2024,1.16,2.61
+ex6,sp15 limit order -0.5 from last auction buy,2020-2024,-2.7,-6.73
+ex6,"sp15 limit order 0 from last auction sell, conservative fill",2020-2024,-1.45,-1.65
+ex6,"sp15 limit order 0 from last auction sell, participation fill",2020-2024,1.58,2.0
+ex6,sp15 limit order 0 from last auction buy,2020-2024,-2.27,-3.03
+ex6,"sp15 limit order 0.05 from last auction sell, conservative fill",2020-2024,-1.33,-1.22
+ex6,"sp15 limit order 0.05 from last auction sell, participation fill",2020-2024,2.16,2.18
+ex6,sp15 limit order 0.05 from last auction buy,2020-2024,-2.72,-2.85
+ex6,"sp15 limit order 0.1 from last auction sell, conservative fill",2020-2024,-1.92,-1.39
+ex6,"sp15 limit order 0.1 from last auction sell, participation fill",2020-2024,1.99,1.74
+ex6,sp15 limit order 0.1 from last auction buy,2020-2024,-2.88,-2.4
+ex6,"sp15 limit order 0.2 from last auction sell, conservative fill",2020-2024,-2.96,-1.28
+ex6,"sp15 limit order 0.2 from last auction sell, participation fill",2020-2024,1.69,0.76
+ex6,sp15 limit order 0.2 from last auction buy,2020-2024,-4.5,-1.93
+ex6,"sp15 limit order 0.3 from last auction sell, conservative fill",2020-2024,-3.02,-0.92
+ex6,"sp15 limit order 0.3 from last auction sell, participation fill",2020-2024,2.67,0.85
+ex6,sp15 limit order 0.3 from last auction buy,2020-2024,-3.26,-1.45
+ex6,"np15 limit order -0.5 from last auction sell, conservative fill",2020-2024,-0.61,-0.61
+ex6,"np15 limit order -0.5 from last auction sell, participation fill",2020-2024,1.22,1.21
+ex6,np15 limit order -0.5 from last auction buy,2020-2024,-1.2,-1.66
+ex6,"np15 limit order 0 from last auction sell, conservative fill",2020-2024,-0.33,-0.23
+ex6,"np15 limit order 0 from last auction sell, participation fill",2020-2024,2.3,1.65
+ex6,np15 limit order 0 from last auction buy,2020-2024,-1.25,-1.21
+ex6,"np15 limit order 0.05 from last auction sell, conservative fill",2020-2024,-0.01,-0.01
+ex6,"np15 limit order 0.05 from last auction sell, participation fill",2020-2024,3.06,1.81
+ex6,np15 limit order 0.05 from last auction buy,2020-2024,-1.28,-0.94
+ex6,"np15 limit order 0.1 from last auction sell, conservative fill",2020-2024,0.08,0.04
+ex6,"np15 limit order 0.1 from last auction sell, participation fill",2020-2024,3.66,1.71
+ex6,np15 limit order 0.1 from last auction buy,2020-2024,-1.6,-0.83
+ex6,"np15 limit order 0.2 from last auction sell, conservative fill",2020-2024,0.78,0.2
+ex6,"np15 limit order 0.2 from last auction sell, participation fill",2020-2024,6.5,1.77
+ex6,np15 limit order 0.2 from last auction buy,2020-2024,-6.6,-2.21
+ex6,"np15 limit order 0.3 from last auction sell, conservative fill",2020-2024,0.58,0.12
+ex6,"np15 limit order 0.3 from last auction sell, participation fill",2020-2024,7.54,1.55
+ex6,np15 limit order 0.3 from last auction buy,2020-2024,-12.49,-2.27
+ex6,"pjmw limit order -0.5 from last auction sell, conservative fill",2020-2024,-1.89,-8.85
+ex6,"pjmw limit order -0.5 from last auction sell, participation fill",2020-2024,-0.43,-1.68
+ex6,pjmw limit order -0.5 from last auction buy,2020-2024,-3.37,-9.57
+ex6,"pjmw limit order 0 from last auction sell, conservative fill",2020-2024,-1.34,-3.9
+ex6,"pjmw limit order 0 from last auction sell, participation fill",2020-2024,-0.02,-0.04
+ex6,pjmw limit order 0 from last auction buy,2020-2024,-2.28,-9.29
+ex6,"pjmw limit order 0.05 from last auction sell, conservative fill",2020-2024,-0.91,-2.07
+ex6,"pjmw limit order 0.05 from last auction sell, participation fill",2020-2024,0.54,1.06
+ex6,pjmw limit order 0.05 from last auction buy,2020-2024,-2.15,-7.08
+ex6,"pjmw limit order 0.1 from last auction sell, conservative fill",2020-2024,-0.65,-1.1
+ex6,"pjmw limit order 0.1 from last auction sell, participation fill",2020-2024,0.97,1.42
+ex6,pjmw limit order 0.1 from last auction buy,2020-2024,-2.35,-5.61
+ex6,"pjmw limit order 0.2 from last auction sell, conservative fill",2020-2024,-0.02,-0.02
+ex6,"pjmw limit order 0.2 from last auction sell, participation fill",2020-2024,2.0,1.64
+ex6,pjmw limit order 0.2 from last auction buy,2020-2024,-2.59,-2.43
+ex6,"pjmw limit order 0.3 from last auction sell, conservative fill",2020-2024,1.71,0.98
+ex6,"pjmw limit order 0.3 from last auction sell, participation fill",2020-2024,3.73,2.22
+ex6,pjmw limit order 0.3 from last auction buy,2020-2024,-2.84,-1.11
+ex7,"sp15 sell DA buy 15-min, block all (gross)",Sep2020-2024,,2.49
+ex7,"sp15 sell DA buy 15-min, block peak7-22 (gross)",Sep2020-2024,,1.71
+ex7,"sp15 sell DA buy 15-min, block eve17-22 (gross)",Sep2020-2024,,-0.11
+ex7,"sp15 sell DA buy 15-min, block solar9-16 (gross)",Sep2020-2024,,5.23
+ex7,"sp15 sell DA buy 15-min, block night (gross)",Sep2020-2024,,5.31
+ex7,"np15 sell DA buy 15-min, block all (gross)",Sep2020-2024,,0.98
+ex7,"np15 sell DA buy 15-min, block peak7-22 (gross)",Sep2020-2024,,-0.09
+ex7,"np15 sell DA buy 15-min, block eve17-22 (gross)",Sep2020-2024,,-0.16
+ex7,"np15 sell DA buy 15-min, block solar9-16 (gross)",Sep2020-2024,,-1.4
+ex7,"np15 sell DA buy 15-min, block night (gross)",Sep2020-2024,,6.98
+ex8,sp15_s off-peak 7x8 sale less $0,Sep2020-2024,,nan
+ex8,sp15_s off-peak 7x8 sale less $0.5,Sep2020-2024,,nan
+ex8,sp15_s off-peak 7x8 sale less $1.0,Sep2020-2024,,nan
+ex8,np15_s off-peak 7x8 sale less $0,Sep2020-2024,,6.7
+ex8,np15_s off-peak 7x8 sale less $0.5,Sep2020-2024,,5.05
+ex8,np15_s off-peak 7x8 sale less $1.0,Sep2020-2024,,3.4
+ex8,both off-peak 7x8 sale less $0,Sep2020-2024,,nan
+ex8,both off-peak 7x8 sale less $0.5,Sep2020-2024,,nan
+ex8,both off-peak 7x8 sale less $1.0,Sep2020-2024,,nan
+ex9,"SP15-NP15 matched virtual spread, block all, $0.30 cost",Sep2020-2024,,1.03
+ex9,"SP15-NP15 matched virtual spread, block solar9-16, $0.30 cost",Sep2020-2024,,4.87
+ex9,"SP15-NP15 matched virtual spread, block 10-15, $0.30 cost",Sep2020-2024,,4.93
+ex9,"SP15-NP15 matched virtual spread, block 8-17, $0.30 cost",Sep2020-2024,,4.34
+ex9,"SP15-NP15 matched virtual spread, block night, $0.30 cost",Sep2020-2024,,-1.64
+ex9,"SP15-NP15 matched virtual spread, block eve, $0.30 cost",Sep2020-2024,,-0.12
+ex10,pjm_rt unconditional sale,2020-2024,0.83,0.72
+ex10,"pjm_rt unconditional sale, risk scaled",2020-2024,,0.1
+ex10,pjm_da unconditional sale,2020-2024,-0.52,-1.97
+ex10,"pjm_da unconditional sale, risk scaled",2020-2024,,-3.22
+ex10,mass_da unconditional sale,2003-2024,-0.2,-2.0
+ex10,"mass_da unconditional sale, risk scaled",2003-2024,,-2.84
+ex10,mass_rt unconditional sale,2003-2024,0.26,0.97
+ex10,"mass_rt unconditional sale, risk scaled",2003-2024,,-0.46
+ex10,sp_da unconditional sale,2020-2024,1.05,2.36
+ex10,"sp_da unconditional sale, risk scaled",2020-2024,,1.66
+ex10,np_da unconditional sale,2020-2024,1.29,1.31
+ex10,"np_da unconditional sale, risk scaled",2020-2024,,0.33
+ex10,sp_fmm unconditional sale,2020-2024,1.9,1.48
+ex10,"sp_fmm unconditional sale, risk scaled",2020-2024,,0.92
+ex10,indy_rt unconditional sale,2020-2024,6.44,3.5
+ex10,"indy_rt unconditional sale, risk scaled",2020-2024,,3.19
+ex10,"basket A ['pjm_rt', 'mass_da', 'sp_da', 'np_da']",Oct2020-2024,,0.77
+ex10,"basket B ['pjm_rt', 'sp_da', 'np_da']",Oct2020-2024,,1.2
+ex10,"basket C ['pjm_rt', 'mass_rt', 'sp_da', 'np_da']",Oct2020-2024,,1.18
+ex10,"basket D ['pjm_rt', 'mass_rt', 'sp_da']",Oct2020-2024,,1.25
+ex10,"basket E ['pjm_rt', 'sp_da']",Oct2020-2024,,1.29
+ex10,"basket F ['pjm_rt', 'mass_rt', 'sp_fmm']",Oct2020-2024,,0.69
+ex10,"basket G ['pjm_rt', 'mass_rt', 'sp_da', 'np_da', 'indy_rt']",Oct2020-2024,,1.44
+ex10,"basket H ['pjm_da', 'mass_da', 'sp_da', 'np_da']",Oct2020-2024,,-0.54
+ex11,"mass own-hub walk-forward ridge, edge>0",2004-2024,-0.09,-0.46
+ex11,"mass own-hub walk-forward ridge, edge>0.5",2004-2024,-0.0,-0.01
+ex11,"sp15 own-hub walk-forward ridge, edge>0",walk-forward to 2024,0.95,1.8
+ex11,"sp15 own-hub walk-forward ridge, edge>0.5",walk-forward to 2024,1.51,1.74
+ex11,"pjmw own-hub walk-forward ridge, edge>0",walk-forward to 2024,3.13,2.55
+ex11,"pjmw own-hub walk-forward ridge, edge>0.5",walk-forward to 2024,3.8,2.65
+ex11,"np15 own-hub walk-forward ridge, edge>0",walk-forward to 2024,0.69,0.53
+ex11,"np15 own-hub walk-forward ridge, edge>0.5",walk-forward to 2024,1.41,1.23
+ex12,"off-peak 7x8, uplift x0",Sep2020-2024,,6.17
+ex12,Sat-Sun-Mon flow only x0,Sep2020-2024,,6.65
+ex12,"off-peak 7x8, uplift x1",Sep2020-2024,,2.78
+ex12,Sat-Sun-Mon flow only x1,Sep2020-2024,,4.41
+ex12,"off-peak 7x8, uplift x1.5",Sep2020-2024,,1.06
+ex12,Sat-Sun-Mon flow only x1.5,Sep2020-2024,,3.27
+ex12,"off-peak 7x8, uplift x2",Sep2020-2024,,-0.64
+ex12,Sat-Sun-Mon flow only x2,Sep2020-2024,,2.12
+ex13,"mass pooled walk-forward ridge, edge>0, fill avg",Oct2020-2024,-0.72,-1.57
+ex13,"mass pooled walk-forward ridge, edge>0, fill worst",Oct2020-2024,-2.42,-4.21
+ex13,"sp15 pooled walk-forward ridge, edge>0, fill avg",Oct2020-2024,0.35,0.47
+ex13,"sp15 pooled walk-forward ridge, edge>0, fill worst",Oct2020-2024,-2.84,-3.03
+ex13,"pjmw pooled walk-forward ridge, edge>0, fill avg",Oct2020-2024,3.88,1.89
+ex13,"pjmw pooled walk-forward ridge, edge>0, fill worst",Oct2020-2024,-0.83,-0.56
+ex13,"np15 pooled walk-forward ridge, edge>0, fill avg",Oct2020-2024,0.82,0.47
+ex13,"np15 pooled walk-forward ridge, edge>0, fill worst",Oct2020-2024,-2.79,-1.5
+ex13,"ALL pooled walk-forward ridge, edge>0, fill avg",Oct2020-2024,0.27,0.49
+ex13,"ALL pooled walk-forward ridge, edge>0, fill worst",Oct2020-2024,-2.54,-3.67
+ex13,"mass pooled walk-forward ridge, edge>0.5, fill avg",Oct2020-2024,-1.69,-1.81
+ex13,"mass pooled walk-forward ridge, edge>0.5, fill worst",Oct2020-2024,-4.5,-3.62
+ex13,"sp15 pooled walk-forward ridge, edge>0.5, fill avg",Oct2020-2024,1.59,0.74
+ex13,"sp15 pooled walk-forward ridge, edge>0.5, fill worst",Oct2020-2024,-4.1,-1.76
+ex13,"pjmw pooled walk-forward ridge, edge>0.5, fill avg",Oct2020-2024,6.34,1.71
+ex13,"pjmw pooled walk-forward ridge, edge>0.5, fill worst",Oct2020-2024,0.51,0.2
+ex13,"np15 pooled walk-forward ridge, edge>0.5, fill avg",Oct2020-2024,2.82,0.8
+ex13,"np15 pooled walk-forward ridge, edge>0.5, fill worst",Oct2020-2024,-3.64,-1.03
+ex13,"ALL pooled walk-forward ridge, edge>0.5, fill avg",Oct2020-2024,1.18,0.83
+ex13,"ALL pooled walk-forward ridge, edge>0.5, fill worst",Oct2020-2024,-3.69,-2.37
+ex13,pjmw sale after lagged high-low range >0.05,Oct2020-2024,0.57,1.02
+ex13,pjmw sale after lagged high-low range >0.08,Oct2020-2024,2.06,1.92
+ex14,"sp15 virtual sale above ICE high +0, settled at 15-minute price (gross)",Sep2020-2024,1.05,0.53
+ex14,"sp15 virtual sale above ICE high +1, settled at 15-minute price (gross)",Sep2020-2024,0.93,0.33
+ex14,"sp15 virtual sale above ICE high +2, settled at 15-minute price (gross)",Sep2020-2024,0.83,0.2
+ex14,"sp15 virtual sale above ICE high +4, settled at 15-minute price (gross)",Sep2020-2024,3.65,0.46
+ex14,"np15 virtual sale above ICE high +0, settled at 15-minute price (gross)",Sep2020-2024,-13.05,-1.9
+ex14,"np15 virtual sale above ICE high +1, settled at 15-minute price (gross)",Sep2020-2024,-15.99,-1.95
+ex14,"np15 virtual sale above ICE high +2, settled at 15-minute price (gross)",Sep2020-2024,-18.72,-1.92
+ex14,"np15 virtual sale above ICE high +4, settled at 15-minute price (gross)",Sep2020-2024,-21.53,-1.57

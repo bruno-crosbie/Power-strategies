@@ -80,4 +80,5 @@ The scripts read and write under `/tmp/us/`. Raw files are not stored here. Down
 `live/live.py` runs daily from `.github/workflows/us-power.yml` under the rules in `rules-live.md`. It scores finished days, then records the next day's offers in `live/results/offers.csv` before the market closes. `live/results/daily.csv` holds one row a day.
 `live/fit_inputs.py` and `live/fit_models.py` fitted the saved models once, from the files the backtest left in `/tmp/us/`. They are not part of the daily job.
 Rebuilding six past days with the daily job gave the same decision as the backtest in 286 of 288 hours, given the same demand, wind and solar forecasts. The other two were at prices next to the limit.
+The EIA demand file has been a day older at bidding time than the backtest assumed on both days checked (25 and 26 December 2026), so live days are marked. Rerunning the backtest with demand, wind and solar outturns one day older gave $1.49/MWh, t 4.3, for CAISO on the unseen period (against $1.52, t 4.4), and $0.89/MWh, t 2.9, for the four markets.
 `python us-power/live/live.py --dry-run` prints the offers and saves nothing.

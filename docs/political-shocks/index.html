@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Political responses to price shocks</title>
+<meta name="description" content="Tests of five trading rules on government responses to energy price shocks: supply cuts, rescues, stock releases, net zero subsidies and generator taxes.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Political responses to price shocks <small>· event study, 1991 to 2026</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#trades">Every trade</a><a href="#rules">Results</a><a href="#react">When governments act</a><a href="#why">Reasons</a><a href="#limits">Limits</a><a href="#events">Events</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow">Europe · United Kingdom · United States</div>
+    <h1>No rule on government responses to energy shocks passed its test</h1>
+    <p class="lede">Five rules were fixed in writing and then tested on 57 trades from 1991 to December 2026. Trading against net zero subsidy news came closest. It made 1.9% a trade, but random dates did as well 14% of the time, above the 10% limit.</p>
+    <div class="kpis"><div class="kpi"><div class="l">Rules passed</div><div class="v">0 of 5</div></div><div class="kpi"><div class="l">Trades</div><div class="v">57</div><div class="d">76 dated events</div></div><div class="kpi"><div class="l">Holding time</div><div class="v">20 days</div><div class="d">entry one day after the event</div></div><div class="kpi"><div class="l">Closest rule</div><div class="v">+1.9%</div><div class="d">a trade, not proven</div></div></div></div>
+  <div class="sec-head" id="trades"><h2>Every trade</h2></div>
+  <p class="sec-sub">Net profit of each trade in per cent of the position. Hover over or tap a mark for the event. Two losses, in July 2022 and September 2026, cancel all five gas rescue wins.</p>
+  <div class="card"><div class="key"><span><i class="hol"></i>Development period</span><span><i style="background:var(--s2)"></i>Unseen period</span></div><svg class="c" id="dots" role="img" aria-label="Net profit of each trade by rule"></svg></div>
+  <div class="sec-head" id="rules"><h2>Results by rule</h2></div>
+  <p class="sec-sub">Entry is the close one trading day after the event, so the jump on the day is never counted. Costs are included.</p>
+  <div class="card scroll"><table class="t" id="tab"></table></div>
+  <div class="sec-head" id="react"><h2>Governments act once gas is about 50% above its yearly average</h2></div>
+  <p class="sec-sub">Share of days followed by a UK or European intervention within 28 days, by Dutch gas price relative to its 250-day average. August 2021 to December 2026.</p>
+  <div class="card"><svg class="c" id="bars" role="img" aria-label="Share of days followed by an intervention"></svg></div>
+  <div class="sec-head" id="why"><h2>Why the obvious trades failed</h2></div>
+  <div class="grid g-2 prose">
+    <div class="card"><b>Supply cuts are priced the same day</b><p>Gas rose 13% on average on the day of a cut. Buying at the next close made money in 2021 and 2022, and lost in 2023 to 2026.</p></div>
+    <div class="card"><b>A rescue does not end the shortage</b><p>The EU demand cut was proposed on 20 July 2022. Five days later Nord Stream flows fell to 20% and the short position lost 62%.</p></div>
+    <div class="card"><b>Stock releases have no steady effect</b><p>Crude fell 30% on the 1991 release, when the Gulf War began. Across the other nine releases it rose 0.3% on the day.</p></div>
+    <div class="card"><b>Generator taxes barely moved shares</b><p>After the announcement, taxed generators performed in line with their national index.</p></div></div>
+  <div class="sec-head" id="limits"><h2>Limitations</h2></div>
+  <div class="card prose"><ul><li>Events were chosen by hand with the 2022 outcome known. Each rule has only 7 to 22 trades.</li><li>18 event dates were not fully checked against a source. They are marked in the table below.</li><li>Gas and share prices are unofficial copies. Reuse rights are uncertain, so this page shows returns only and no price history.</li><li>The gas file has no 5 September 2022 price, so that entry is one day late.</li><li>US events made almost nothing. Most of the net zero profit came from EU and UK news, which has a weak link to the US-listed funds traded.</li></ul>
+  <p>Rules, code and trades: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/policy-shocks">policy-shocks folder</a>. A related test is on the <a href="../bill-support/">UK and EU bill support page</a>.</p></div>
+  <div class="sec-head" id="events"><h2>Events and sources</h2></div>
+  <details class="card"><summary>All 76 events</summary><div class="scroll"><table class="t" id="ev"></table></div></details>
+</main>
+<script src="../site/research.js"></script>
+<script>
+R.load("results.json", d => {
+  R.dots("dots", d.rules); const f = v => R.sg(v) + "%";
+  R.table("tab", ["Rule", "Trades", "Won", "Average", "Development", "Unseen", "Random dates as good"], d.rules.map(r => [r.name, r.n, r.won + "%", f(r.mean), f(r.dev), f(r.new), r.p + "%"]));
+  R.bars("bars", ["Below 0.8 times", "0.8 to 1.0", "1.0 to 1.2", "1.2 to 1.5", "1.5 to 2.0", "Above 2.0"].map((n, i) => ({ name: n, v: d.react[i], l: d.react[i] + "%" })), { left: 130 });
+  R.events("ev", d.events, { supply_cut: "Supply cut", gas_intervention: "Gas rescue", stock_release: "Stock release", net_zero: "Net zero", windfall: "Generator tax" });
+});
+</script>
+</body>
+</html>

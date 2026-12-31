@@ -1,7 +1,7 @@
 :root{--bg:#000;--panel:#070809;--line:#24282d;--amber:#ff9f1c;--text:#e8e6e1;--dim:#8b9199;--up:#1fd97b;--dn:#ff5252;--cy:#54c7ec;--mg:#e77bff;--yl:#ffe14d;--mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color:var(--text);font:12px/1.35 var(--mono);-webkit-text-size-adjust:100%}
-body{height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden}
+body{height:100vh;display:grid;grid-template-rows:auto auto auto 1fr auto;overflow:hidden}
 button,input,select{font:inherit;color:inherit;background:#101316;border:1px solid var(--line);border-radius:0;padding:3px 8px}
 button{cursor:pointer}button:hover{border-color:var(--amber)}:focus-visible{outline:1px solid var(--amber);outline-offset:0}
 header{display:flex;align-items:center;gap:14px;padding:6px 10px;border-bottom:1px solid var(--amber)}
