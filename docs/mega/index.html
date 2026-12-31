@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined GB power strategy</title>
+<meta name="claude:search" content="Backtest report of one combined power trading strategy for Great Britain: day-ahead auction orders, a within-day revision and one position limit. Shows cumulative profit, an hour-by-hour replay of single days, profit against size, stress tests and limits.">
+<link rel="stylesheet" href="mega.css">
+</head>
+<body>
+<header><div class="in"><b>Combined GB power strategy</b><span>Paper results on public data. Not financial advice.</span><a id="home" href="../">All dashboards</a></div></header>
+<main>
+<section class="top">
+  <h1>10 MW of combined trading made £84,000 a year in 2025 and 2026</h1>
+  <p class="lede">Limit orders are placed in the day-ahead auction. The position in each hour is then closed, added to or reversed 8.5 hours before delivery. What is left is settled at the system price. One limit of 10 MW applies throughout.</p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section>
+  <h2>Profit over time</h2>
+  <p class="sub" id="eqsub"></p>
+  <div class="bar"><div class="seg" id="per"><button data-v="new" class="on">Oct 2022 to Dec 2026</button><button data-v="old">Oct 2017 to Sep 2020</button></div>
+  <div class="key"><i class="a"></i>Auction and revision <i class="b"></i>Auction alone</div></div>
+  <div class="card"><svg id="eq" height="340" role="img" aria-label="Cumulative profit"></svg></div>
+</section>
+
+<section>
+  <h2>One day, hour by hour</h2>
+  <p class="sub">Positions and prices of real days in 2025 and 2026: the best eight, the worst eight and the latest 24.</p>
+  <div class="bar"><label for="day">Day</label><select id="day"></select><div class="seg" id="stage"><button data-v="1">1. Auction</button><button data-v="2">2. Revision</button><button data-v="3" class="on">3. Settlement</button></div></div>
+  <div class="card"><p id="dtext" aria-live="polite"></p>
+    <h3>Position, MW</h3><svg id="dpos" height="170" role="img" aria-label="Position by hour"></svg>
+    <h3>Price, £/MWh</h3><svg id="dpx" height="210" role="img" aria-label="Prices by hour"></svg>
+    <div class="key"><i class="b"></i>Auction <i class="c"></i>Market index <i class="a"></i>System price</div>
+    <div id="dnetw"><h3>Profit, £</h3><svg id="dnet" height="130" role="img" aria-label="Profit by hour"></svg></div></div>
+</section>
+
+<section>
+  <h2>Marks fixed before the test</h2>
+  <p class="sub">Three of four were met. Rules were committed before any result was computed.</p>
+  <div class="scroll"><table id="marks"><thead><tr><th>Mark</th><th>Result</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>Size</h2>
+  <p class="sub">Profit a year in 2025 and 2026, with the effect of the position on the auction and system prices included. Profit stops rising near 40 MW, and the Sharpe ratio falls with every step up in size.</p>
+  <div class="card"><label for="mw">Position limit <b id="mwv"></b></label><input type="range" id="mw" min="0" max="7" step="1" value="2">
+  <div class="kpis small" id="sizek"></div><svg id="size" height="240" role="img" aria-label="Profit a year by position limit"></svg></div>
+</section>
+
+<section>
+  <h2>Attempts to break it</h2>
+  <p class="sub">Sharpe ratio (return for the risk taken) after each change. The strategy was not altered afterwards.</p>
+  <div class="scroll"><table id="chk"><thead><tr><th>Change</th><th>2025 to 2026</th><th>2017 to 2020</th><th>Net £, 2025 to 2026</th></tr></thead><tbody></tbody></table></div>
+  <ul>
+    <li>The revision used in 2025 and 2026 was no better than one copied from another week. Its value was in 2017 to 2023.</li>
+    <li>A fill £3/MWh worse than the market index removes the whole profit of 2025 and 2026.</li>
+    <li>If open positions were banned, so that every auction position had to be closed at the market index, £108,000 of the £167,000 would remain.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What each earlier piece added</h2>
+  <p class="sub">t value of the change in daily profit, October 2022 to December 2024. An addition was kept if both halves gained and t was above 1.</p>
+  <div class="card" id="adds"></div>
+  <p>The weather engine, supply stack and outage notices did not improve the trades. A likely reason is that the auction price already contains most of what they forecast. Scaling positions by recent forecast skill cut profit in both halves. The only adaptation kept is monthly refitting on several lengths of history, weighted by recent error.</p>
+</section>
+
+<section>
+  <h2>Beside the present paper book and a battery</h2>
+  <div class="scroll"><table id="bes"><thead><tr><th>Book</th><th>Period</th><th>Net £</th><th>Sharpe</th><th>Largest fall £</th></tr></thead><tbody></tbody></table></div>
+  <ul id="besn"></ul>
+</section>
+
+<section>
+  <h2>Limitations</h2>
+  <ul>
+    <li><b>2025 and 2026 are not unseen.</b> Earlier studies in this repository used the same prices. The auction rule was designed with 2023 to 2025 in view.</li>
+    <li><b>The older years are cleaner but far away.</b> The revision had never been run on 2017 to 2020. No solar forecast or indicated imbalance exists for those years. At that time metered users paid a balancing charge; it is assumed that a trader without meters did not. October 2020 to September 2022 is not scored.</li>
+    <li><b>Recent profit is uneven.</b> October to December 2026 made £62,000 of the £167,000.</li>
+    <li><b>The within-day fill is assumed.</b> The market index is an average of trades and not a quote. A cost of £1/MWh is charged on top.</li>
+    <li><b>Fixed costs are left out:</b> exchange membership, credit cover, staff and data.</li>
+    <li><b>Regulation.</b> <a href="https://www.elexon.co.uk/elexondocuments/about/consultations/2026-consultations/elexons-response-to-nesos-reformed-national-pricing-call-for-input/">Elexon has proposed</a> that contracts of a trader with no physical assets must net to zero. Decisions are planned for 2027.</li>
+    <li><b>Tail.</b> The system price can reach £6,000/MWh. 10 MW sold for four such hours would lose about £240,000. The rule makes no auction sales on the tightest 3% of days, but the revision may still sell.</li>
+  </ul>
+  <p>Code, rules and all runs: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/mega-strategy/mega">mega/ in the repository</a>.</p>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<script src="mega.js"></script>
+</body>
+</html>

@@ -15,3 +15,5 @@ remit/data/
 !us-power/live/data/
 !docs/market-model/data/
 !docs/strategy-adaptation/data/
+mega/data/
+!docs/mega/data/

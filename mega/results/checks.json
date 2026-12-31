@@ -1,0 +1,302 @@
+{
+ "choice 2022-24": {
+  "combined": {
+   "net": 353356,
+   "per_mwh": 2.09,
+   "t": 4.74,
+   "sharpe": 3.37,
+   "drawdown": -26234
+  },
+  "always flat at settlement": {
+   "net": 94127,
+   "per_mwh": 0.56,
+   "t": 1.92,
+   "sharpe": 1.33,
+   "drawdown": -29276
+  },
+  "revision may only reduce": {
+   "net": 244336,
+   "per_mwh": 1.95,
+   "t": 3.71,
+   "sharpe": 2.64,
+   "drawdown": -24730
+  },
+  "revision 2 h earlier": {
+   "net": 325598,
+   "per_mwh": 1.96,
+   "t": 4.41,
+   "sharpe": 3.12,
+   "drawdown": -26530
+  },
+  "revision 4 h earlier": {
+   "net": 294665,
+   "per_mwh": 1.8,
+   "t": 3.9,
+   "sharpe": 2.88,
+   "drawdown": -27973
+  },
+  "revision 8 h earlier": {
+   "net": 269671,
+   "per_mwh": 1.7,
+   "t": 3.52,
+   "sharpe": 2.53,
+   "drawdown": -26915
+  },
+  "revision from another week": {
+   "net": 128356,
+   "per_mwh": 0.72,
+   "t": 1.9,
+   "sharpe": 1.27,
+   "drawdown": -37692
+  },
+  "index fill GBP 1 worse": {
+   "net": 269262,
+   "per_mwh": 1.6,
+   "t": 3.63,
+   "sharpe": 2.57,
+   "drawdown": -29084
+  },
+  "index fill GBP 2 worse": {
+   "net": 185168,
+   "per_mwh": 1.1,
+   "t": 2.51,
+   "sharpe": 1.76,
+   "drawdown": -31933
+  },
+  "index fill GBP 3 worse": {
+   "net": 101074,
+   "per_mwh": 0.6,
+   "t": 1.37,
+   "sharpe": 0.96,
+   "drawdown": -38049
+  },
+  "bootstrap": {
+   "low5": 103580,
+   "mid": 157305,
+   "high95": 215047,
+   "loss_chance": 0.0
+  },
+  "revision by kind": {
+   "add": {
+    "net": 21662,
+    "mwh": 6987,
+    "per_mwh": 3.1
+   },
+   "cut": {
+    "net": -15782,
+    "mwh": 17770,
+    "per_mwh": -0.89
+   },
+   "open new": {
+    "net": 7672,
+    "mwh": 17395,
+    "per_mwh": 0.44
+   },
+   "reverse": {
+    "net": 192609,
+    "mwh": 42001,
+    "per_mwh": 4.59
+   }
+  }
+ },
+ "test 2025-26": {
+  "combined": {
+   "net": 166503,
+   "per_mwh": 1.42,
+   "t": 3.09,
+   "sharpe": 2.26,
+   "drawdown": -25675
+  },
+  "always flat at settlement": {
+   "net": 107543,
+   "per_mwh": 0.87,
+   "t": 2.72,
+   "sharpe": 1.96,
+   "drawdown": -13629
+  },
+  "revision may only reduce": {
+   "net": 181948,
+   "per_mwh": 1.95,
+   "t": 3.58,
+   "sharpe": 2.69,
+   "drawdown": -15321
+  },
+  "revision 2 h earlier": {
+   "net": 175594,
+   "per_mwh": 1.51,
+   "t": 3.4,
+   "sharpe": 2.52,
+   "drawdown": -17789
+  },
+  "revision 4 h earlier": {
+   "net": 184497,
+   "per_mwh": 1.6,
+   "t": 3.49,
+   "sharpe": 2.59,
+   "drawdown": -16582
+  },
+  "revision 8 h earlier": {
+   "net": 162790,
+   "per_mwh": 1.51,
+   "t": 3.11,
+   "sharpe": 2.24,
+   "drawdown": -24934
+  },
+  "revision from another week": {
+   "net": 149807,
+   "per_mwh": 1.24,
+   "t": 2.9,
+   "sharpe": 2.16,
+   "drawdown": -16643
+  },
+  "index fill GBP 1 worse": {
+   "net": 111037,
+   "per_mwh": 0.95,
+   "t": 2.06,
+   "sharpe": 1.51,
+   "drawdown": -28447
+  },
+  "index fill GBP 2 worse": {
+   "net": 55570,
+   "per_mwh": 0.47,
+   "t": 1.03,
+   "sharpe": 0.75,
+   "drawdown": -31341
+  },
+  "index fill GBP 3 worse": {
+   "net": 104,
+   "per_mwh": 0.0,
+   "t": 0.0,
+   "sharpe": 0.0,
+   "drawdown": -54711
+  },
+  "bootstrap": {
+   "low5": 40547,
+   "mid": 84435,
+   "high95": 129422,
+   "loss_chance": 0.0005
+  },
+  "revision by kind": {
+   "add": {
+    "net": 4197,
+    "mwh": 4914,
+    "per_mwh": 0.85
+   },
+   "cut": {
+    "net": -20730,
+    "mwh": 17211,
+    "per_mwh": -1.2
+   },
+   "open new": {
+    "net": -9265,
+    "mwh": 11084,
+    "per_mwh": -0.84
+   },
+   "reverse": {
+    "net": 10152,
+    "mwh": 22317,
+    "per_mwh": 0.45
+   }
+  }
+ },
+ "older 2017-20": {
+  "combined": {
+   "net": 272621,
+   "per_mwh": 2.15,
+   "t": 8.83,
+   "sharpe": 6.07,
+   "drawdown": -11524
+  },
+  "always flat at settlement": {
+   "net": 140323,
+   "per_mwh": 1.06,
+   "t": 7.44,
+   "sharpe": 4.83,
+   "drawdown": -11634
+  },
+  "revision may only reduce": {
+   "net": 210911,
+   "per_mwh": 2.22,
+   "t": 7.49,
+   "sharpe": 5.22,
+   "drawdown": -11441
+  },
+  "revision 2 h earlier": {
+   "net": 267386,
+   "per_mwh": 2.16,
+   "t": 8.74,
+   "sharpe": 6.03,
+   "drawdown": -11379
+  },
+  "revision 4 h earlier": {
+   "net": 267736,
+   "per_mwh": 2.16,
+   "t": 8.76,
+   "sharpe": 6.07,
+   "drawdown": -11415
+  },
+  "revision 8 h earlier": {
+   "net": 269984,
+   "per_mwh": 2.2,
+   "t": 8.72,
+   "sharpe": 6.07,
+   "drawdown": -11247
+  },
+  "revision from another week": {
+   "net": 173434,
+   "per_mwh": 1.35,
+   "t": 5.09,
+   "sharpe": 3.12,
+   "drawdown": -19308
+  },
+  "index fill GBP 1 worse": {
+   "net": 212779,
+   "per_mwh": 1.68,
+   "t": 6.97,
+   "sharpe": 4.76,
+   "drawdown": -11931
+  },
+  "index fill GBP 2 worse": {
+   "net": 152936,
+   "per_mwh": 1.21,
+   "t": 5.04,
+   "sharpe": 3.43,
+   "drawdown": -13119
+  },
+  "index fill GBP 3 worse": {
+   "net": 93093,
+   "per_mwh": 0.74,
+   "t": 3.08,
+   "sharpe": 2.09,
+   "drawdown": -18930
+  },
+  "bootstrap": {
+   "low5": 74498,
+   "mid": 90521,
+   "high95": 107835,
+   "loss_chance": 0.0
+  },
+  "revision by kind": {
+   "add": {
+    "net": 8342,
+    "mwh": 5071,
+    "per_mwh": 1.64
+   },
+   "cut": {
+    "net": -15655,
+    "mwh": 17408,
+    "per_mwh": -0.9
+   },
+   "open new": {
+    "net": 41440,
+    "mwh": 19312,
+    "per_mwh": 2.15
+   },
+   "reverse": {
+    "net": 55722,
+    "mwh": 18623,
+    "per_mwh": 2.99
+   }
+  }
+ }
+}
