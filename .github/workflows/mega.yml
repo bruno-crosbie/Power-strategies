@@ -20,6 +20,12 @@ jobs:
     env:
       MEGA_LIVE: ${{ github.workspace }}/.mega-live
     steps:
+      - name: Start the GB auction paper trade      # it needs a start within five hours before 09:15 UK, and GitHub's schedule can miss that. This chain always has one
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gb-auction.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
