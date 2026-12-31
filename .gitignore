@@ -17,3 +17,5 @@ remit/data/
 !docs/strategy-adaptation/data/
 mega/data/
 !docs/mega/data/
+!docs/power-desk/data/
+.gb-live/

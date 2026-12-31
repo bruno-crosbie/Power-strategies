@@ -1,0 +1,7 @@
+credit_price,level,elexon_cover,auction_funding,exchange_margin,total_together
+£120/MWh (August 2026 proposal),median day,7426,0,5107,19929
+£120/MWh (August 2026 proposal),95th percentile,38053,31509,11917,50500
+£120/MWh (August 2026 proposal),worst day,52371,80128,19128,94371
+£195/MWh (November 2026 proposal),median day,7721,0,5107,22151
+£195/MWh (November 2026 proposal),95th percentile,45135,31509,11917,57662
+£195/MWh (November 2026 proposal),worst day,62053,80128,19128,94371

@@ -1,0 +1,11 @@
+,NewEngland_book,NewEngland_forward,California_follow,NewEngland_book_months,NewEngland_forward_months,California_follow_months
+spp_ne_book,-0.04,-0.13,0.069,24,24,24
+spp_ne_forward,0.044,0.061,0.268,24,24,24
+spp_ca_follow,0.152,0.116,-0.13,24,24,24
+miso_ne_book,-0.152,0.025,-0.049,23,23,23
+miso_ne_forward,0.265,0.304,-0.144,23,23,23
+miso_ca_follow,-0.403,-0.246,-0.103,17,17,17
+spp_crowd,-0.117,-0.322,0.157,24,24,24
+NewEngland_book,1.0,0.91,-0.247,24,24,24
+NewEngland_forward,0.91,1.0,-0.375,24,24,24
+California_follow,-0.247,-0.375,1.0,24,24,24

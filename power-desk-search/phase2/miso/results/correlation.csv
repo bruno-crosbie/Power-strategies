@@ -1,0 +1,7 @@
+strategy,months,monthly_correlation
+first-phase MISO A,24,0.74
+first-phase MISO B,24,0.8
+New York spreads,24,0.07
+New England rights,24,-0.23
+California rights,24,0.31
+GB auction to cash-out,12,0.16

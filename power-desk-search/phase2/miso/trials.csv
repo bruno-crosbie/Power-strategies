@@ -1,0 +1,69 @@
+name,stage,years,net_k,net_per_mwh,t,t_35c,gross_mw,void_share,worst_day_k,by_year_k,why
+"A: nine sparse books, masked",select,2018-2021,2332,0.386,5.89,4.36,172,0.0019,-92.0,430 403 364 1135,first-phase book A with dead nodes removed
+"member (1, 45, 1000000000.0, 120)",select,2018-2021,2010,0.198,2.76,1.37,290,0.0015,-197.9,143 291 736 841,each part of A alone
+"member (1, 60, 1000000000.0, 120)",select,2018-2021,2381,0.235,4.13,2.37,289,0.0017,-61.8,114 300 707 1259,each part of A alone
+"member (1, 90, 1000000000.0, 120)",select,2018-2021,1656,0.163,3.6,1.4,289,0.0021,-164.6,139 184 374 959,each part of A alone
+"member (1, 180, 45.0, 120)",select,2018-2021,2032,0.201,3.72,1.87,288,0.0017,-150.6,70 90 830 1042,each part of A alone
+"member (2, 60, 1000000000.0, 200)",select,2018-2021,2671,0.264,3.63,2.25,289,0.0019,-77.2,154 499 765 1253,each part of A alone
+"member (2, 90, 1000000000.0, 200)",select,2018-2021,2078,0.205,4.21,2.15,289,0.0019,-87.2,336 296 492 954,each part of A alone
+"member (4, 60, 1000000000.0, 300)",select,2018-2021,2316,0.223,2.88,1.59,297,0.0016,-253.2,339 778 302 897,each part of A alone
+"member (4, 90, 1000000000.0, 300)",select,2018-2021,2301,0.221,3.33,1.82,296,0.0019,-426.0,673 513 241 873,each part of A alone
+"member (4, 180, 45.0, 300)",select,2018-2021,2387,0.23,3.81,2.15,296,0.002,-302.5,597 438 397 955,each part of A alone
+A variant hub,select,2018-2021,1031,0.137,2.16,0.59,214,0.0011,-278.0,132 192 46 662,"hubs, load zones and interfaces only: deepest and hardest to disconnect"
+A variant follow5,select,2018-2021,1617,0.252,4.21,2.54,183,0.002,-97.2,224 272 430 691,"only nodes where other traders cleared 5 MW or more, bids 95 days old"
+A variant fast,select,2018-2021,2487,0.321,2.82,1.94,221,0.0018,-81.4,335 496 992 663,windows of 20 and 30 days
+A variant slow,select,2018-2021,978,0.127,1.58,0.34,219,0.002,-462.5,139 15 321 502,windows of 270 and 365 days
+yearly forecast book alone,select,2018-2021,1103,0.29,3.62,2.36,108,0.0016,-60.6,113 335 276 378,"first-phase B logic, sampling fixed"
+A + 0.5 x yearly forecast book,select,2018-2021,1722,0.493,6.15,4.9,100,0.002,-64.5,289 333 304 796,"first-phase B logic, sampling fixed"
+A variant strict,select,2018-2021,2302,0.383,5.49,4.06,171,0.0074,-143.5,393 418 277 1214,"only public bids 95 days old for the mask, no report"
+A variant follow20,select,2018-2021,985,0.127,2.57,0.55,220,0.002,-121.0,57 118 346 464,same at 20 MW
+A variant now,select,2018-2021,2409,0.395,5.1,3.81,174,0.0019,-261.6,374 492 246 1297,
+constraint forecast book alone,select,2018-2021,3782,0.604,5.08,4.23,179,0.0031,-236.7,1513 701 568 1000,"day-ahead minus real-time shadow prices forecast by constraint, times learned shift factors"
+A + 0.5 x constraint forecast book,select,2018-2021,2574,0.622,7.37,6.18,118,0.0025,-90.5,668 439 377 1090,"day-ahead minus real-time shadow prices forecast by constraint, times learned shift factors"
+A + 1.0 x constraint forecast book,select,2018-2021,2769,0.721,6.8,5.85,109,0.0029,-124.7,840 483 452 993,"day-ahead minus real-time shadow prices forecast by constraint, times learned shift factors"
+A variant nowfast,select,2018-2021,2388,0.304,3.21,2.15,224,0.0017,-109.5,45 776 198 1369,
+A variant nomask,select,2018-2021,2371,0.396,5.94,4.44,171,0.0081,-58.3,365 439 391 1176,
+A variant lam3,select,2018-2021,2378,0.373,4.79,3.5,182,0.002,-211.6,508 593 292 985,three times the shrinkage
+"constraint forecast, nodes where others clear 5 MW, book alone",select,2018-2021,4699,0.599,4.71,3.92,224,0.0021,-315.3,1286 1141 1111 1161,constraint forecast on nodes with other traders
+"constraint forecast, hubs and zones, book alone",select,2018-2021,4279,0.503,3.52,2.82,243,0.001,-274.1,1863 790 782 843,constraint forecast on the deepest nodes
+A + 0.5 constraint + 0.5 yearly forecast,select,2018-2021,2153,0.733,7.28,6.28,84,0.0026,-101.5,554 402 376 820,all three signals
+"A(follow5) + 0.5 x constraint forecast, nodes where others clear 5 MW, book",select,2018-2021,2673,0.529,6.92,5.6,144,0.002,-107.8,574 598 632 869,constraint forecast on nodes with other traders
+"A(follow5) + 1.0 x constraint forecast, nodes where others clear 5 MW, book",select,2018-2021,3223,0.641,6.32,5.33,143,0.002,-157.0,803 783 762 874,constraint forecast on nodes with other traders
+"A(follow5) + 2.0 x constraint forecast, nodes where others clear 5 MW, book",select,2018-2021,3615,0.669,5.38,4.57,154,0.0021,-210.0,954 843 858 960,constraint forecast on nodes with other traders
+A variant few,select,2018-2021,2458,0.32,4.19,2.88,219,0.0021,-385.4,424 427 212 1395,half as many positions
+A variant more,select,2018-2021,1480,0.44,5.27,4.08,96,0.002,-152.9,311 307 167 694,twice as many positions
+A variant wnow,select,2018-2021,2287,0.38,6.11,4.5,172,0.002,-82.1,392 470 369 1056,
+wind-miss forecast book alone,select,2018-2021,-3113,-0.357,-5.04,-6.44,248,0.0031,-183.9,-1072 -542 -1131 -368,node sensitivity to wind miss times recent miss
+A(mask) + 0.5 x wind-miss forecast book,select,2018-2021,652,0.116,1.83,0.25,161,0.0025,-115.3,-7 47 -115 728,node sensitivity to wind miss times recent miss
+A(mask) + 0.5 x constraint forecast book,confirm,2022-2024,2243,0.708,6.07,5.21,120,0.0023,-154.4,1026 857 360,"day-ahead minus real-time shadow prices forecast by constraint, times learned shift factors"
+constraint forecast book alone,confirm,2022-2024,3190,0.671,3.67,3.13,181,0.0034,-427.5,1563 1262 365,"day-ahead minus real-time shadow prices forecast by constraint, times learned shift factors"
+A variant mask,confirm,2022-2024,2405,0.523,5.86,4.74,175,0.0016,-76.7,1193 738 474,
+A(mask) + 0.5 x yearly forecast book,confirm,2022-2024,1749,0.683,6.93,5.91,97,0.0016,-43.9,757 621 370,"first-phase B logic, sampling fixed"
+"A(follow5) + 0.5 x constraint forecast, nodes where others clear 5 MW, book",confirm,2022-2024,2467,0.756,7.3,6.33,124,0.0018,-94.1,953 884 630,constraint forecast on nodes with other traders
+"constraint forecast, hubs and zones, book alone",confirm,2022-2024,2911,0.492,2.4,1.91,225,0.0012,-670.7,1305 1175 432,constraint forecast on the deepest nodes
+FROZEN strategy.py: A + 0.5 x constraint book fitted on block averages,select,2018-2021,2460,0.614,7.34,,114,,-78.0,633 408 351 1069,same rule as the chosen version; block averages because hourly 2025-26 prices are not held
+FROZEN strategy.py: A + 0.5 x constraint book fitted on block averages,confirm,2022-2024,1965,0.656,6.09,,114,,-124.5,890 756 319,same
+FROZEN strategy.py after the repeatability fix,select,2018-2021,2391,0.593,7.26,6.03,115,,-81.2,622 394 340 1035,nodes need 30 days of prices in the constraint book; risk average over priced nodes
+FROZEN strategy.py after the repeatability fix,confirm,2022-2024,2116,0.704,6.94,5.95,114,,-130.0,880 728 508,same
+FROZEN strategy.py after the repeatability fix,older years once,2012-2017,4233,0.72,10.15,8.74,112,0.002,-51.5,519 856 1073 649 547 589,PLAN.md
+FROZEN strategy.py after the repeatability fix,shown once used,2025-2026,159,0.089,0.54,-0.07,104,0.004,-101.3,-135 294,cannot pass
+sensitivity: node-price books removed,sensitivity after freezing,2018-2024,5649,0.555,6.73,5.51,166,,,,not used to choose
+sensitivity: constraint forecast removed,sensitivity after freezing,2018-2024,4729,0.445,8.22,6.38,173,,,,not used to choose
+sensitivity: real-time constraints removed from the forecast,sensitivity after freezing,2018-2024,4355,0.598,9.12,7.59,119,,,,not used to choose
+sensitivity: day-ahead constraints removed from the forecast,sensitivity after freezing,2018-2024,3425,0.461,6.69,5.23,121,,,,not used to choose
+sensitivity: model replaced by the 30-day mean,sensitivity after freezing,2018-2024,2500,0.401,6.67,5.01,102,,,,not used to choose
+sensitivity: constraint files 1 days late,sensitivity after freezing,2018-2024,4298,0.605,9.42,7.86,116,,,,not used to choose
+sensitivity: constraint files 3 days late,sensitivity after freezing,2018-2024,3718,0.522,7.8,6.3,116,,,,not used to choose
+sensitivity: constraint files 7 days late,sensitivity after freezing,2018-2024,3414,0.477,7.3,5.77,117,,,,not used to choose
+sensitivity: constraint weight 0.25,sensitivity after freezing,2018-2024,4449,0.545,9.28,7.58,133,,,,not used to choose
+sensitivity: constraint weight 1.0,sensitivity after freezing,2018-2024,4489,0.715,9.25,7.95,102,,,,not used to choose
+sensitivity: constraint weight 2.0,sensitivity after freezing,2018-2024,4567,0.707,7.97,6.84,105,,,,not used to choose
+"sensitivity: smallest order 2.0 per 1,000 MW",sensitivity after freezing,2018-2024,5658,0.483,10.02,7.94,191,,,,not used to choose
+"sensitivity: smallest order 6.0 per 1,000 MW",sensitivity after freezing,2018-2024,3088,0.754,9.27,8.05,67,,,,not used to choose
+"sensitivity: smallest order 10.0 per 1,000 MW",sensitivity after freezing,2018-2024,1064,0.943,5.92,5.31,18,,,,not used to choose
+sensitivity: node prices 8 days old,sensitivity after freezing,2018-2024,4415,0.629,9.83,8.27,114,,,,not used to choose
+sensitivity: node prices 14 days old,sensitivity after freezing,2018-2024,4349,0.621,10.19,8.54,114,,,,not used to choose
+"sensitivity: refit every sixth day, not every second",sensitivity after freezing,2018-2024,4446,0.631,9.55,8.04,115,,,,not used to choose
+sensitivity: dead-node mask removed from the node-price books,sensitivity after freezing,2018-2024,4436,0.64,9.64,8.13,113,,,,not used to choose
+"sensitivity: shift factors: shrinkage 3e+05, 60 days",sensitivity after freezing,2018-2024,4722,0.658,10.18,8.63,117,,,,not used to choose
+"sensitivity: shift factors: shrinkage 1e+05, 30 days",sensitivity after freezing,2018-2024,4618,0.651,10.11,8.56,116,,,,not used to choose
