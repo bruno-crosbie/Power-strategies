@@ -114,7 +114,7 @@ def simulate(x, units, m0, pool, new, paths=300):
     return sim - new[rng.integers(0, len(new), paths)], known
 
 
-def run(first="2018-01-04"):
+def run(first="2018-01-04", save=True):
     n, units = load()
     last = np.floor(n.pub.max())
     th = lambda s: pd.Timestamp(s, tz="UTC").timestamp() / DAY + 1      # Friday 00:00 after the Thursday
@@ -162,7 +162,22 @@ def run(first="2018-01-04"):
                                   **{f"q{c}": p5[i] for i, c in enumerate([5, 10, 25, 50, 75, 90, 95])}}))
     out = pd.concat(rows, ignore_index=True)
     out["N3"] = (out.N1 + out.N2) / 2
-    out.to_parquet(DATA / "nuclear_fc.parquet")
+    if save: out.to_parquet(DATA / "nuclear_fc.parquet")
+    run.state = n, units, d, pool                       # last decision, for the reactor table
+    return out
+
+
+def reactors():
+    """State of every reactor at the last decision, with the declared return and the return seen after similar outages."""
+    n, units, d, pool = run.state; k = asof(n, d); k = k[k.live & (k.e > d) & (k.s <= d) & (k.cut > 0)].sort_values("cut"); m0 = d + 3; out = []
+    for i, u in units.iterrows():
+        r = {"n": u.label, "site": u.site, "mw": int(u.mw), "lat": round(u.lat, 3), "lon": round(u.lon, 3), "av": int(u.mw)}; x = k[k.u == i]
+        if u.on > d or u.off <= d: continue
+        if len(x):
+            z = x.iloc[[-1]]; q = int(bucket(z, m0)[0]); p = pool.get(q); p = p if p is not None and len(p) >= 25 else pool.get(q - q % 10, pool[-1])
+            e = np.maximum(z.e.values[0] + p[:, 1], d); day = lambda v: str(pd.Timestamp(v * DAY, unit="s").date())
+            r |= {"av": int(u.mw - z.cut.values[0]), "plan": bool(z.planned.values[0]), "since": day(z.s.values[0]), "back": day(z.e.values[0]), "med": day(np.median(e)), "late": day(np.percentile(e, 90)), "like": len(p)}
+        out.append(r)
     return out
 
 

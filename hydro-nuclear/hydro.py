@@ -18,7 +18,7 @@ def series():
     return lv.interpolate(limit=2, limit_area="inside")
 
 
-def states():
+def states(until=None):
     """Weekly weather states (week ends on Tuesday, two days after the level) by country."""
     w = pd.read_parquet(DATA / "weather.parquet"); out = {}
     for c in CC:
@@ -26,7 +26,10 @@ def states():
         # degree-day snow store, in days of normal rain; stations sit below the catchments, so the temperature is lowered
         T, P = (x.t.fillna(0) + x.tn).values - LAPSE[c], x.p.fillna(1).values
         out[c] = pd.DataFrame({"t": x.t.fillna(0), "tabs": T, "p": x.p, "snow_obs": x.snow, "store": bucket(T[None], P[None], np.zeros(1), 0.45)[0][0]}, index=x.index)
-        last = x.p.last_valid_index(); out[c] = out[c][:last]
+        out[c] = out[c][:x.p.last_valid_index()]
+        if until is not None and out[c].index[-1] < until:            # no station report yet: normal weather
+            z = out[c].reindex(pd.date_range(out[c].index[0], until)); g = z.t.isna(); doy = z.index.dayofyear
+            tn = (out[c].tabs - out[c].t)[:"2018"]; tn = tn.groupby(tn.index.dayofyear).mean(); z.loc[g, "tabs"] = tn.reindex(doy[g]).values; z.loc[g, "t"] = 0.0; z.loc[g, "p"] = 1.0; out[c] = z
     return out
 
 

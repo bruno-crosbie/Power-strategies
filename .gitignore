@@ -20,3 +20,4 @@ mega/data/
 .mega-live/
 !docs/power-desk/data/
 .gb-live/
+!docs/hydro-nuclear/data/
