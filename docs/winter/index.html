@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Winter Tightness</title>
+<meta name="description" content="The chance that GB power supply runs tight on each of the next 14 days and over the winter, from weather, station breakdowns, cables and network limits. Tested on 624 winter days.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="winter.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23338ced%22/%3E%3Cpath d=%22M3 4l3 3 3-1 4 6%22 stroke=%22%23fff%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Winter Tightness</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">Next 14 days</button>
+    <button data-tab="winter">This winter</button>
+    <button data-tab="notices">Warnings and network</button>
+    <button data-tab="test">Test results</button>
+    <button data-tab="past">Past days</button>
+    <button data-tab="method">Method and limits</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock" hidden><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <h1>How tight GB power supply will be</h1>
+  <p class="lede">Spare supply is what stations, wind, cables and batteries can deliver, less demand and less the generation that the network cannot carry south. A day is tight when its lowest half-hour has under 5 GW spare. About one winter day in four has been tight since 2024.</p>
+  <div class="callout warn" id="ov-old" hidden></div>
+  <div class="kpis" id="ov-kpis"></div>
+  <div class="sec-head"><h2>Chance of a tight day</h2></div>
+  <p class="sec-sub flat" id="ov-when"></p>
+  <div class="days" id="ov-days"></div>
+  <div class="grid g-main-side" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t" id="ov-ht">Spare supply by hour, GW</span><span class="s">UK time</span></div>
+      <div class="chart"><canvas id="ov-hour" aria-label="Spare supply by hour on the selected day"></canvas></div><div class="legend" id="ov-hour-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t" id="ov-pt">Tightest hour</span><span class="s">GW</span></div><div class="fill" id="ov-parts"></div><p class="note" id="ov-pn"></p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Lowest spare supply of each day, GW</span><span class="s">past five weeks and next two</span></div>
+    <div class="chart"><canvas id="ov-line" aria-label="Lowest spare supply by day"></canvas></div><div class="legend" id="ov-line-l"></div>
+    <details class="tbl"><summary>Forecast table</summary><div class="scroll"><table class="t" id="ov-table"></table></div></details></div>
+  <p class="note">A shortage means demand that stations, cables and batteries together could not meet before emergency measures. No such day has occurred since 2021, so its chance cannot be tested. It is shown under two assumptions about the cables, because the answer depends mostly on them.</p>
+  <div class="sec-head"><h2>Record of published forecasts</h2></div>
+  <div class="card"><p id="ov-rec" style="margin:0"></p><div class="scroll"><table class="t" id="ov-rect"></table></div></div>
+</section>
+
+<section class="tab" id="tab-winter">
+  <h1>October 2026 to March 2027</h1>
+  <p class="lede" id="wi-lede"></p>
+  <div class="kpis" id="wi-kpis"></div>
+  <div class="sec-head"><h2>Change the winter</h2></div>
+  <p class="sec-sub flat">The browser recalculates 27,664 simulated days: 76 past weather winters and two breakdown histories on this winter's fleet. The market's reaction is kept as fitted. Extra stations or cables that respond to a larger loss are therefore not added, so large losses are overstated. Only the tightest hour of each day is kept, so improvements are slightly overstated too.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="presets" id="wf-presets"></div>
+      <div class="ctl"><label for="wf-stn">Stations lost all winter <b id="wf-stn-v"></b></label><input type="range" id="wf-stn" min="-4" max="8" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wf-dem">Demand <b id="wf-dem-v"></b></label><input type="range" id="wf-dem" min="-10" max="10" step="1" value="0"></div>
+      <div class="ctl"><label for="wf-wind">Wind output <b id="wf-wind-v"></b></label><input type="range" id="wf-wind" min="-50" max="50" step="5" value="0"></div>
+      <div class="ctl"><label for="wf-bat">Battery power <b id="wf-bat-v"></b></label><input type="range" id="wf-bat" min="0" max="12" step="0.5" value="4"></div>
+      <div class="ctl"><label for="wf-net">Generation locked in the north <b id="wf-net-v"></b></label><input type="range" id="wf-net" min="0" max="200" step="10" value="100"></div>
+      <div class="ctl"><label for="wf-cab">Cables in the tightest hour</label><select id="wf-cab">
+        <option value="m">Follow the market</option><option value="x">Exports stopped</option><option value="3000">Bring at least 3 GW</option><option value="6600">Bring at least 6.6 GW, as NESO assumes</option><option value="0">Nothing in or out</option></select></div>
+      <button class="btn small" id="wf-reset">Reset changes</button>
+    </div></div>
+    <div class="grid" style="align-content:start">
+      <div class="kpis" id="wf-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Chance of a tight day by date, %</span><span class="s">mean of seven days</span></div>
+        <div class="chart"><canvas id="wf-day" aria-label="Chance of a tight day by date"></canvas></div><div class="legend" id="wf-day-l"></div></div>
+      <div class="card"><div class="card-h"><span class="t">Tight days if the weather of each past winter returned</span><span class="s">this winter's stations and cables</span></div>
+        <div class="chart"><canvas id="wf-win" aria-label="Tight days by weather winter"></canvas></div><div class="legend" id="wf-win-l"></div></div>
+    </div>
+  </div>
+  <div class="sec-head"><h2>The operator's margin depends on the cables</h2></div>
+  <p class="sec-sub flat" id="wi-neso"></p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Hours of shortage a winter against guaranteed imports, GW</span></div>
+      <div class="chart"><canvas id="wi-curve" aria-label="Shortage hours against guaranteed imports"></canvas></div><p class="note">Exports are stopped and batteries run for 1.7 hours at full power before a shortage is counted. The government standard is 3 hours a year.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Winter margin at peak, GW</span></div><div class="scroll"><table class="t" id="wi-firm"></table></div><p class="note">The model values wind and cables by the constant output that would leave the tightest hours equally frequent. NESO uses a similar measure called de-rating. Rows marked – are not given on the same basis.</p></div>
+  </div>
+  <div class="sec-head"><h2>What each change does</h2></div>
+  <div class="card"><div class="scroll"><table class="t" id="wi-cases"></table></div><p class="note">Full simulation with six breakdown histories. Shortage hours assume that exports stop and that cables otherwise follow the market.</p></div>
+  <div class="sec-head"><h2>Does the winter simulation match past winters?</h2></div>
+  <p class="sec-sub flat">Only partly. It counts too many tight days in 2021/22 and 2022/23. The first version was within range in two winters of five and failed its mark. Station levels, imports and the market's reaction were then corrected with those results in view, so the corrected version has not been tested on unseen winters.</p>
+  <div class="card"><div class="scroll"><table class="t" id="wi-replay"></table></div></div>
+</section>
+
+<section class="tab" id="tab-notices">
+  <h1>Why warnings came with a large published margin</h1>
+  <p class="lede">NESO issued margin notices on nine winter days between October 2023 and 24 December 2026. On the last six, its published margin stood near 10 GW or higher. That figure counts stations behind full power lines in the north, and appears to count batteries at full power.</p>
+  <div class="card"><div class="scroll"><table class="t" id="no-table"></table></div>
+    <p class="note">Values are for the hours named in the notice. Shortfall and generation behind the network are from its text. NESO margin is the derated margin last published before it, and NESO chance of loss is the loss of load probability published with it. Imports are net. Spare is the lowest seen after the notice, so it includes any reply from the market. Model chance is that of a tight day at noon the day before. The largest shortfall notice of each day is shown.</p></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Operator's margin less spare supply, GW</span><span class="s">median daily minimum by winter</span></div>
+      <div class="chart"><canvas id="no-gap" aria-label="Difference between operator margin and spare supply by winter"></canvas></div>
+      <p class="note">The published margin was about 3 GW below this measure in 2021/22 and is about 4 GW above it now. A fixed limit such as "margin under 5 GW" no longer means what it did.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Net imports in tight half-hours, GW</span><span class="s">mean by winter</span></div>
+      <div class="chart"><canvas id="no-cab" aria-label="Net imports in tight half-hours by winter"></canvas></div>
+      <p class="note" id="no-cabn"></p></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-test">
+  <h1>Test on 624 winter days</h1>
+  <p class="lede">October 2023 to 24 December 2026, forecast 1 to 14 days ahead by models fitted on earlier winters only. The eight marks were fixed first and scored once. Four were met and four were not.</p>
+  <div class="card"><div class="scroll"><table class="t marks" id="te-marks"></table></div></div>
+  <div class="sec-head"><h2>Accuracy by days ahead</h2></div>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Error of the tight day chance</span><span class="s">Brier score, lower is better</span></div><div class="chart"><canvas id="te-brier" aria-label="Brier score by days ahead"></canvas></div><div class="legend" id="te-brier-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Mean miss of the lowest spare supply, GW</span></div><div class="chart"><canvas id="te-mae" aria-label="Mean miss by days ahead"></canvas></div><div class="legend" id="te-mae-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Stated chance and how often it happened, %</span><span class="s">tight days, all days ahead</span></div><div class="chart"><canvas id="te-rel" aria-label="Reliability of the tight day chance"></canvas></div><p class="note">Points on the dashed line are exact. Point labels give the number of forecasts.</p></div>
+    <div class="card"><div class="card-h"><span class="t">Evening power price by forecast chance, £/MWh</span><span class="s">16:00 to 20:00</span></div><div class="chart"><canvas id="te-price" aria-label="Auction and system price by forecast chance"></canvas></div><div class="legend" id="te-price-l"></div></div>
+  </div>
+  <div class="sec-head"><h2>Trading the forecast</h2></div>
+  <p class="sec-sub flat" id="te-trade"></p>
+  <div class="card"><div class="scroll"><table class="t" id="te-tt"></table></div></div>
+</section>
+
+<section class="tab" id="tab-past">
+  <h1>How the forecast of one day developed</h1>
+  <p class="lede">Any winter day from October 2023 to 24 December 2026 can be selected. The chart shows each forecast from 14 days ahead to the day before, and what happened.</p>
+  <div class="card"><div class="flow-bar"><select id="pa-day" aria-label="Day" style="width:auto;max-width:100%"></select><div class="presets" id="pa-pre"></div></div>
+    <div class="chart tall"><canvas id="pa-one" aria-label="Forecast of the selected day by days ahead"></canvas></div><div class="legend" id="pa-one-l"></div><p class="note" id="pa-n"></p></div>
+  <div class="card" style="margin-top:14px"><div class="flow-bar"><div class="seg" id="pa-w"><button data-v="2023">2023/24</button><button data-v="2024">2024/25</button><button data-v="2025">2025/26</button><button data-v="2026" class="on">2026/27</button></div><div class="ctl" style="flex:1;min-width:180px"><label for="pa-lead">Days ahead <b id="pa-lead-v"></b></label><input type="range" id="pa-lead" min="1" max="14" step="1" value="1"></div></div>
+    <div class="chart tall"><canvas id="pa-all" aria-label="Forecast and seen spare supply through the winter"></canvas></div><div class="legend" id="pa-all-l"></div></div>
+</section>
+
+<section class="tab" id="tab-method">
+  <h1>Method and limits</h1>
+  <p class="lede">Each part of the balance is forecast with its own errors, then 204 versions of each day are added up. The share of versions under 5 GW gives the chance.</p>
+  <div class="grid g-3" id="me-steps"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card prose"><h3>Limits</h3><ul id="me-limits"></ul></div>
+    <div class="card prose"><h3>Sources</h3><ul>
+      <li>Elexon Insights: unit limits and availability, generation, demand, wind and demand forecasts, surplus forecasts, loss of load probability and system warnings. Contains BMRS data © Elexon Limited copyright and database right 2026.</li>
+      <li>National Energy System Operator: day-ahead network limits and flows, wind reductions, demand. NESO Open Data Licence.</li>
+      <li>ECMWF ensemble forecasts through dynamical.org (CC BY 4.0). ERA5 weather since 1950 from Copernicus and ECMWF, through Open-Meteo (CC BY 4.0).</li>
+      <li><a href="https://www.neso.energy/document/388726/download">NESO Winter Outlook 2026/27</a>: 5.9 GW margin, 9.5% of peak.</li>
+      <li><a href="https://www.neso.energy/news/why-have-we-seen-more-electricity-notices-and-higher-balancing-costs">NESO on electricity notices and network limits</a>.</li>
+      <li><a href="https://watt-logic.com/2026/10/27/neso-winter-outlook-flattered-by-optimistic-assumptions-and-a-methodology-change/">Watt-Logic on the change of margin method</a>.</li>
+    </ul><p><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/winter-margin">Code and rules</a></p></div>
+  </div>
+</section>
+</main>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
