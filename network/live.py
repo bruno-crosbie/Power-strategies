@@ -27,7 +27,7 @@ PACKS = ["thermal-constraint-costs", "constraint-breakdown", "day-ahead-constrai
 
 
 def update():
-    first = (pd.Timestamp.now() - pd.DateOffset(months=14)).strftime("%Y-%m-01")
+    first = "2023-06-01"                                              # the outlook was tested with all history since then
     fetch.START = dt.date.fromisoformat(first)
     fetch.neso(PACKS)
     fetch.pull("actions")

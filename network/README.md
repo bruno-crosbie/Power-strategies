@@ -37,6 +37,7 @@ Downloads go to `network/data`, or to the folder named in `NETWORK_DATA`. `study
 ## Limits
 - NESO keeps only the last version of its day-ahead file, so the publication time of older values cannot be checked.
 - Limits inside a zone, voltage limits and single outages are not modelled.
+- The tree correction reacts to rounding differences in its inputs. Two runs on the same data gave 28.2 and 29.6 GWh for 1 January 2027.
 - Values for extra capacity assume the full rating is usable at every boundary crossed.
 
 ## Sources
