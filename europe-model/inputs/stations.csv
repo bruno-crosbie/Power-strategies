@@ -1,0 +1,614 @@
+zone,name,fuel,tech,mw,year_in,year_out,lat,lon
+BE,Les Awirs,Natural Gas,CCGT,875.0,2025.8,,50.585,5.418
+BE,Seraing,Natural Gas,CCGT,485.0,1994.0,,50.603,5.492
+BE,Herdersbrug,Natural Gas,CCGT,465.0,1998.0,,51.263,3.211
+BE,Drogenbos,Natural Gas,CCGT,460.0,1993.0,,50.802,4.299
+BE,Beringen,Natural Gas,CCGT,422.0,2011.0,,51.059,5.106
+BE,Marcinelle Energie Carsid,Natural Gas,CCGT,413.0,2011.0,,50.414,4.407
+BE,Zandvliet,Natural Gas,CCGT,386.2,2005.0,,51.369,4.264
+BE,Ringvaart,Natural Gas,CCGT,385.0,1997.0,,51.105,3.726
+BE,Saint Ghislain,Natural Gas,CCGT,350.0,2000.0,,50.472,3.825
+BE,Zelzate Knippegroen,Natural Gas,Steam Turbine,315.0,2010.0,,51.159,3.807
+BE,Angleur,Natural Gas,Steam Turbine,178.0,1978.0,,50.618,5.584
+BE,Ham Gent,Natural Gas,Steam Turbine,159.0,1993.0,,51.06,3.736
+BE,Scheldelaan Exxonmobil,Natural Gas,CCGT,140.0,2009.0,,51.254,4.334
+BE,Inesco,Natural Gas,CCGT,138.0,2008.0,,51.241,4.326
+BE,Wilmarsdonk Total,Natural Gas,Steam Turbine,129.0,,,51.272,4.326
+BE,Jemeppe Sur Sambre,Natural Gas,CCGT,106.0,2000.0,,50.448,4.661
+BE,Vilvoorde,Natural Gas,Steam Turbine,105.0,1961.0,2023.0,50.941,4.425
+BE,Lillo Degussa,Natural Gas,CCGT,85.0,1999.0,,51.31,4.304
+BE,Zwijndrecht Lanxess,Natural Gas,CCGT,58.0,2010.0,,51.238,4.341
+BE,Aalst Syral,Natural Gas,CCGT,48.0,2000.0,,50.935,4.045
+BE,Sappi Lanaken,Natural Gas,CCGT,43.0,,,50.883,5.642
+BE,Monsanto Oud Lillo,Natural Gas,CCGT,43.0,,,51.316,4.29
+BE,Covestro Oorderen,Natural Gas,Steam Turbine,43.0,,,51.297,4.319
+BE,Zeebrugge Fluxys,Natural Gas,Steam Turbine,40.0,1987.0,2024.0,51.352,3.209
+BE,Izegem,Natural Gas,Steam Turbine,20.0,1995.0,,50.924,3.213
+BE,Beerse,Oil,CCGT,33.0,,,51.326,4.853
+BE,Turon Tj,Oil,Steam Turbine,18.6,,,50.73,3.853
+BE,Cierreux Tj,Oil,Steam Turbine,18.0,,,50.244,5.93
+BE,Aalter Tj,Oil,Steam Turbine,18.0,,,51.09,3.447
+BE,Zelzate Tj,Oil,Steam Turbine,18.0,,,51.159,3.808
+BE,Zeebrugge Tj,Oil,Steam Turbine,18.0,,,51.329,3.182
+BE,Zedelgem Tj,Oil,Steam Turbine,18.0,,,51.142,3.137
+BE,Noordschote Tj,Oil,Steam Turbine,18.0,,,50.955,2.81
+DE,Datteln 4,Hard Coal,Steam Turbine,1052.0,2020.0,2038.0,51.633,7.342
+DE,Mannheim 6-8,Hard Coal,Steam Turbine,935.0,1990.0,2031.0,49.447,8.493
+DE,Heyden,Hard Coal,Steam Turbine,875.0,1951.0,2024.25,52.379,8.997
+DE,Mannheim 9,Hard Coal,Steam Turbine,843.0,2015.0,2031.0,49.447,8.493
+DE,Karlsruhe 8,Hard Coal,Steam Turbine,842.0,2014.0,2031.0,49.013,8.304
+DE,Altbach Chp,Hard Coal,Steam Turbine,783.0,1985.0,2028.0,48.717,9.371
+DE,Heilbronn 7,Hard Coal,Steam Turbine,778.0,1985.0,2027.0,49.175,9.208
+DE,Scholven,Hard Coal,Steam Turbine,760.0,1948.0,2024.25,51.6,7.006
+DE,Altbach Deizisau,Hard Coal,Steam Turbine,756.0,1971.0,2024.25,48.719,9.371
+DE,Lunen Trianel,Hard Coal,Steam Turbine,735.0,2013.0,2032.0,,
+DE,Bexbach,Hard Coal,Steam Turbine,726.0,1983.0,2024.25,49.361,7.237
+DE,Wilhelmshaven Onyx,Hard Coal,Steam Turbine,726.0,2015.0,2031.0,,
+DE,Walsum 10,Hard Coal,Steam Turbine,725.0,2013.0,2031.0,51.527,6.713
+DE,Reuter,Hard Coal,Steam Turbine,724.0,1969.0,2029.0,52.532,13.243
+DE,Bergkamen,Hard Coal,Steam Turbine,720.0,1981.0,2024.25,51.637,7.619
+DE,Kwm,Hard Coal,Steam Turbine,690.0,1979.0,2024.0,52.313,10.091
+DE,Weiher,Hard Coal,Steam Turbine,655.6,1918.0,2024.25,49.334,7.028
+DE,Staudinger,Hard Coal,Steam Turbine,522.0,1965.0,2024.25,50.088,8.952
+DE,Kng Rostock,Hard Coal,Steam Turbine,514.0,1994.0,2030.0,54.141,12.131
+DE,Karlsruhe 7,Hard Coal,Steam Turbine,505.0,1985.0,2024.25,49.013,8.304
+DE,Zolling,Hard Coal,Steam Turbine,472.0,1985.0,2031.0,48.455,11.796
+DE,Herne,Hard Coal,Steam Turbine,435.0,1957.0,2031.0,51.549,7.184
+DE,Fenne,Hard Coal,Steam Turbine,390.0,1982.0,2031.0,49.249,6.881
+DE,Walsum 9,Hard Coal,Steam Turbine,370.0,1988.0,2024.25,51.527,6.713
+DE,Farge,Hard Coal,Steam Turbine,350.0,1969.0,2024.0,53.199,8.519
+DE,West,Hard Coal,Steam Turbine,277.0,1984.0,2024.0,52.442,10.763
+DE,Gkh,Hard Coal,Steam Turbine,272.0,1989.0,2028.0,52.42,9.651
+DE,Wedel,Hard Coal,Steam Turbine,253.0,1961.0,2027.0,53.568,9.724
+DE,Heilbronn 5-6,Hard Coal,Steam Turbine,250.0,1966.0,2024.25,49.175,9.208
+DE,Walheim,Hard Coal,Steam Turbine,244.0,1964.0,2024.25,49.018,9.158
+DE,Chemiepark Marl,Hard Coal,Steam Turbine,204.0,1966.0,2024.0,51.696,7.094
+DE,Tiefstack,Hard Coal,Steam Turbine,193.9,1993.0,2030.0,53.526,10.066
+DE,Wd Ffw,Hard Coal,Steam Turbine,123.0,1988.0,2026.0,50.099,8.653
+DE,Nord,Hard Coal,Steam Turbine,122.0,1998.0,2024.0,52.433,10.786
+DE,Krefeld Uerdingen,Hard Coal,Steam Turbine,120.0,1957.0,2030.0,51.377,6.659
+DE,Hastedt,Hard Coal,Steam Turbine,119.0,1989.0,2024.0,53.06,8.873
+DE,Stuttgart Muenster St,Hard Coal,Steam Turbine,96.4,1982.0,2026.0,48.814,9.219
+DE,Moabit,Hard Coal,Steam Turbine,89.0,1990.0,2030.0,52.538,13.346
+DE,Buer,Hard Coal,Steam Turbine,76.0,1985.0,2023.0,51.603,7.009
+DE,Lev,Hard Coal,Steam Turbine,75.5,1955.0,2025.0,51.018,6.989
+DE,Infraserv Hoechst,Hard Coal,Steam Turbine,66.0,1989.0,2024.0,50.092,8.531
+DE,Flensburg,Hard Coal,Steam Turbine,65.8,1974.0,2030.0,54.805,9.43
+DE,Uer,Hard Coal,Steam Turbine,54.2,1963.0,2026.0,51.368,6.662
+DE,Kt,Hard Coal,Steam Turbine,53.7,1940.0,2024.0,51.685,7.102
+DE,Romerbrucke,Hard Coal,Steam Turbine,53.0,1988.0,,49.224,7.015
+DE,Offenbach Evo,Hard Coal,Steam Turbine,49.0,1988.0,2030.0,50.112,8.745
+DE,Ekt,Hard Coal,Steam Turbine,46.0,1972.0,2024.0,51.686,7.102
+DE,Mitte,Hard Coal,Steam Turbine,44.5,1984.0,2024.0,52.278,10.515
+DE,Neumunster,Hard Coal,Steam Turbine,34.5,1974.0,2024.0,54.082,9.988
+DE,Gt,Hard Coal,Steam Turbine,34.2,1941.0,2024.0,51.685,7.102
+DE,St,Hard Coal,Steam Turbine,27.4,1962.0,2023.0,49.977,9.069
+DE,Gks Gemeinschaftskraftwerk Schweinfurt Gmbh,Hard Coal,Steam Turbine,24.4,1990.0,2030.0,50.03,10.224
+DE,Oberkirch,Hard Coal,Steam Turbine,18.5,1987.0,2024.0,48.525,8.086
+DE,Karcherstr,Hard Coal,Steam Turbine,15.0,1996.0,2030.0,49.435,7.761
+DE,Ssw Nt,Hard Coal,Steam Turbine,12.3,1957.0,,51.392,8.071
+DE,Neurath BoA,Lignite,Steam Turbine,2120.0,2012.0,2033.0,51.038,6.612
+DE,Janschwalde A-D,Lignite,Steam Turbine,1860.0,1985.0,2028.0,51.836,14.453
+DE,Lippendorf,Lignite,Steam Turbine,1750.0,2000.0,2035.0,51.177,12.377
+DE,Schwarze Pumpe,Lignite,Steam Turbine,1510.0,1997.0,2038.0,51.531,14.349
+DE,Weisweiler G-H,Lignite,Steam Turbine,1319.0,1975.0,2029.0,50.837,6.319
+DE,Niederaussem G-H,Lignite,Steam Turbine,1276.0,1974.0,2030.0,50.991,6.67
+DE,Neurath D-E,Lignite,Steam Turbine,1211.0,1975.0,2024.25,51.038,6.612
+DE,Niederaussem K,Lignite,Steam Turbine,944.0,2002.0,2030.0,50.991,6.67
+DE,Boxberg N-P,Lignite,Steam Turbine,930.0,1985.0,2029.0,51.413,14.563
+DE,Janschwalde E-F,Lignite,Steam Turbine,930.0,1988.0,2024.25,51.836,14.453
+DE,Schkopau,Lignite,Steam Turbine,900.0,1995.0,2034.0,51.401,11.951
+DE,Boxberg Q,Lignite,Steam Turbine,857.0,2000.0,2038.0,51.413,14.563
+DE,Boxberg R,Lignite,Steam Turbine,640.0,2012.0,2038.0,51.413,14.563
+DE,Niederaussem E-F,Lignite,Steam Turbine,594.0,1970.0,2024.25,50.991,6.67
+DE,Weisweiler F,Lignite,Steam Turbine,321.0,1967.0,2025.0,50.837,6.319
+DE,Chemnitz Nord,Lignite,Steam Turbine,150.5,1988.0,2024.0,50.858,12.923
+DE,Berrenrath,Lignite,Steam Turbine,98.0,1917.0,2030.0,50.857,6.837
+DE,Merkenich Rheinenergie,Lignite,Steam Turbine,75.3,2010.0,2025.0,51.019,6.963
+DE,Goldenberg,Lignite,Steam Turbine,63.0,1992.0,2030.0,50.863,6.844
+DE,Fab Frechen,Lignite,Steam Turbine,56.0,1962.0,,50.899,6.799
+DE,Fernwarmekraftwerk Kassel,Lignite,Steam Turbine,53.6,1988.0,2026.0,51.278,9.486
+DE,Grubenheizkraftwerk Amsdorf,Lignite,Steam Turbine,45.2,1960.0,,51.463,11.72
+DE,Ikw Wahlitz,Lignite,Steam Turbine,31.0,1994.0,2030.0,51.167,12.076
+DE,Konnern Generator,Lignite,Steam Turbine,28.5,1993.0,,51.697,11.758
+DE,Kwk Anlage Generator,Lignite,Steam Turbine,19.8,1961.0,,50.945,6.665
+DE,Generator,Lignite,,19.0,1962.0,,52.295,8.024
+DE,Frankfurt Oder,Lignite,Steam Turbine,17.0,1997.0,2024.0,52.318,14.531
+DE,Fab Fortuna,Lignite,Steam Turbine,15.0,1939.0,2030.0,50.985,6.668
+DE,Emsland,Natural Gas,CCGT,1877.0,1973.0,,52.48,7.305
+DE,Irsching,Natural Gas,CCGT,1722.0,2010.0,,48.768,11.58
+DE,Knapsack,Natural Gas,CCGT,1310.0,2007.0,,50.859,6.845
+DE,Swm Sued Gud,Natural Gas,CCGT,915.4,1980.0,2023.0,48.112,11.552
+DE,Altbach Deizisau,Natural Gas,OCGT,913.0,1971.0,,48.718,9.372
+DE,Trianel Gaskraftwerk Hamm,Natural Gas,CCGT,890.0,2007.0,,51.674,7.929
+DE,Mainz,Natural Gas,CCGT,869.0,1976.0,,50.026,8.238
+DE,Gud Niehl Rheinenergie,Natural Gas,CCGT,865.9,2005.0,,50.974,6.989
+DE,Swd Kwl Gte,Natural Gas,CCGT,826.4,1957.0,,51.223,6.731
+DE,Franken,Natural Gas,Steam Turbine,823.0,1973.0,,49.421,11.008
+DE,Heilbronn,Natural Gas,CCGT,675.0,2026.0,,49.179,9.208
+DE,Gud Herne,Natural Gas,CCGT,608.0,2000.0,,51.549,7.183
+DE,Huckingen,Natural Gas,Steam Turbine,606.0,1975.0,,51.371,6.719
+DE,Mittelsburen,Natural Gas,Steam Turbine,604.5,1975.0,,53.13,8.683
+DE,Staudinger,Natural Gas,Steam Turbine,580.0,1977.0,,50.088,8.952
+DE,Dormagen,Natural Gas,CCGT,562.0,2000.0,,51.087,6.818
+DE,Mitte,Natural Gas,CCGT,444.0,1996.0,,52.51,13.42
+DE,Chemiepark Marl,Natural Gas,CCGT,423.8,1973.0,,51.68,7.097
+DE,Cuno Herdecke Bhkw,Natural Gas,CCGT,423.0,2004.0,,51.404,7.416
+DE,Iph,Natural Gas,Steam Turbine,420.0,1980.0,2025.0,50.092,8.532
+DE,Weissweiler,Natural Gas,Steam Turbine,400.0,1965.0,,50.837,6.319
+DE,Dt,Natural Gas,Steam Turbine,389.7,1977.0,,50.027,8.241
+DE,Hamborn,Natural Gas,Steam Turbine,385.9,1958.0,,51.492,6.742
+DE,Gt,Natural Gas,CCGT,381.3,1977.0,,50.027,8.241
+DE,Bnbm Gaskw Bib Gt,Natural Gas,OCGT,378.4,2023.0,,49.706,8.415
+DE,Munchen Nord,Natural Gas,Steam Turbine,365.0,2024.0,2035.0,48.181,11.64
+DE,Salzgitter,Natural Gas,Steam Turbine,354.0,1939.0,2025.0,52.161,10.431
+DE,Rheinhafen Dampfkraftwerk,Natural Gas,CCGT,353.0,1998.0,,49.013,8.303
+DE,Hermann Wenzel,Natural Gas,Steam Turbine,342.0,1955.0,,51.46,6.731
+DE,Swm Nord,Natural Gas,Steam Turbine,333.0,1991.0,2024.0,48.181,11.638
+DE,Luftspeicher Gasturbinenkraftwerk Huntorf,Natural Gas,OCGT,321.0,1978.0,,53.196,8.388
+DE,Ruhrort,Natural Gas,Steam Turbine,318.3,1955.0,,51.492,6.742
+DE,Bnbm Gaskraftwerk Leipheim,Natural Gas,OCGT,310.0,2023.0,,48.435,10.233
+DE,Duisburg,Natural Gas,Steam Turbine,305.0,2002.0,,51.391,6.748
+DE,Leuna,Natural Gas,CCGT,303.0,1994.0,,51.298,12.016
+DE,Gud West,Natural Gas,CCGT,300.0,2023.0,,52.444,10.758
+DE,Wolfsburg West,Natural Gas,CCGT,288.0,2022.0,,52.442,10.765
+DE,Mainova West,Natural Gas,CCGT,273.5,1994.0,,50.099,8.656
+DE,Gasturbinen Nossener Brucke,Natural Gas,CCGT,260.0,1995.0,,51.042,13.708
+DE,Marzahn,Natural Gas,CCGT,258.8,2020.0,,52.525,13.521
+DE,Hagen Kabel,Natural Gas,CCGT,247.0,1980.0,2025.0,51.413,7.488
+DE,Jena,Natural Gas,CCGT,241.9,1972.0,,50.897,11.586
+DE,Gud Sud,Natural Gas,CCGT,237.0,1997.0,,49.495,8.434
+DE,Thermisches Burghausen,Natural Gas,Steam Turbine,233.9,1979.0,,48.181,12.847
+DE,Stuttgart Munster,Natural Gas,Steam Turbine,231.5,1974.0,,48.814,9.219
+DE,Gud,Natural Gas,CCGT,228.7,1994.0,,51.309,12.002
+DE,Wd Ffw,Natural Gas,CCGT,225.9,1994.0,,50.099,8.653
+DE,Sandreuth Gas Gud,Natural Gas,Steam Turbine,199.9,1982.0,,49.439,11.062
+DE,Kustenkraftwerk Motor,Natural Gas,CCGT,189.1,2018.0,,54.341,10.179
+DE,Berlin Klingenberg,Natural Gas,Steam Turbine,188.0,2017.0,,52.49,13.496
+DE,Gt,Natural Gas,CCGT,185.7,1973.0,2025.0,51.689,7.082
+DE,Mitte,Natural Gas,CCGT,181.8,1971.0,2024.0,52.279,10.514
+DE,Wedel,Natural Gas,CCGT,180.0,1965.0,,53.567,9.726
+DE,Romerbrucke,Natural Gas,Steam Turbine,179.5,1965.0,,49.224,7.015
+DE,Upm Schongau,Natural Gas,CCGT,178.0,1954.0,,47.806,10.902
+DE,Industriekraftwerk Eisenhuttenstadt,Natural Gas,Steam Turbine,176.7,1954.0,,52.163,14.632
+DE,Kirchmoser,Natural Gas,CCGT,176.0,1994.0,,52.395,12.418
+DE,Dieselstrasse,Natural Gas,CCGT,172.9,2020.0,,51.458,11.991
+DE,Std Gt,Natural Gas,CCGT,161.9,1975.0,,53.635,9.487
+DE,Gudi,Natural Gas,Steam Turbine,149.5,1971.0,,49.801,9.924
+DE,Gtkw Ahrensfelde,Natural Gas,CCGT,148.4,1990.0,,52.581,13.571
+DE,Solvay Bernburg Industriekraftwerk,Natural Gas,CCGT,143.7,1994.0,,51.802,11.751
+DE,Friedensbrucke,Natural Gas,Steam Turbine,142.0,1971.0,,49.8,9.923
+DE,Scholven,Natural Gas,CCGT,138.0,1954.0,2030.0,51.602,7.01
+DE,Gud Sud Wolfsburg,Natural Gas,CCGT,135.0,2021.0,,52.432,10.786
+DE,Leipzig Sud Gta,Natural Gas,CCGT,132.3,2022.0,,51.297,12.385
+DE,Karlstrasse,Natural Gas,CCGT,128.8,2013.0,,50.734,7.08
+DE,Tiefstack Gud,Natural Gas,CCGT,127.0,2009.0,,53.526,10.066
+DE,Gud Merkenich Rheinenergie,Natural Gas,Steam Turbine,123.7,2004.0,2026.0,51.019,6.963
+DE,Gud Erfurt Ost,Natural Gas,CCGT,123.5,1999.0,,51.019,11.041
+DE,Bhkw Potsdam Sud,Natural Gas,CCGT,121.8,1995.0,,52.367,13.112
+DE,Bonn Nord Gud Anlage,Natural Gas,,121.7,1998.0,,50.733,7.079
+DE,Schwarzheide,Natural Gas,CCGT,117.3,1994.0,,51.478,13.889
+DE,Plattling,Natural Gas,CCGT,117.2,2010.0,,48.801,12.868
+DE,Dillingen,Natural Gas,CCGT,115.0,2009.0,,49.351,6.751
+DE,Wi,Natural Gas,Steam Turbine,114.6,1962.0,,50.891,9.995
+DE,Sammelschienen Gas Und Dampfturbinen,Natural Gas,CCGT,112.7,1920.0,,49.828,9.152
+DE,Rostock Marienehe,Natural Gas,CCGT,108.0,1996.0,,54.126,12.084
+DE,Gud Bitterfeld,Natural Gas,CCGT,108.0,2000.0,,51.629,12.305
+DE,Rheinland Refinery,Natural Gas,CCGT,107.0,2016.0,,50.856,6.979
+DE,Flensburg,Natural Gas,Steam Turbine,105.3,1980.0,,54.805,9.43
+DE,Munster Port,Natural Gas,CCGT,104.1,2005.0,,51.95,7.641
+DE,Gud,Natural Gas,CCGT,103.0,1999.0,,49.995,8.396
+DE,Kirchlengern,Natural Gas,OCGT,102.0,1981.0,,52.195,8.649
+DE,Sindelfingen,Natural Gas,Steam Turbine,100.2,1963.0,,48.697,8.999
+DE,Qed Gud Stassfurt,Natural Gas,CCGT,100.0,1997.0,,51.865,11.573
+DE,Bhkw,Natural Gas,Combustion Engine,99.3,2020.0,,50.027,8.241
+DE,Cottbus,Natural Gas,CCGT,98.5,1999.0,,51.761,14.369
+DE,Kessel,Natural Gas,CCGT,98.2,2022.0,,54.805,9.43
+DE,Kessel,Natural Gas,Steam Turbine,94.2,1963.0,2026.0,51.068,6.847
+DE,Gtkw Darmstadt,Natural Gas,OCGT,93.0,2011.0,,49.886,8.649
+DE,Gasmotoren Dresden Reick,Natural Gas,CCGT,92.0,1986.0,,51.026,13.784
+DE,Worth,Natural Gas,CCGT,90.8,2007.0,,49.068,8.302
+DE,Gkw,Natural Gas,Steam Turbine,89.3,1962.0,,49.355,6.741
+DE,Motor Chemnitz Nord,Natural Gas,CCGT,87.8,1986.0,,50.855,12.92
+DE,Freiburg,Natural Gas,CCGT,86.0,1998.0,,48.002,7.846
+DE,Barmen,Natural Gas,CCGT,84.4,1978.0,2023.0,51.269,7.2
+DE,Upm Schongau,Natural Gas,Steam Turbine,83.6,1979.0,,47.808,10.902
+DE,Gud Anlage Nordland Papier,Natural Gas,CCGT,81.3,2022.0,,52.98,7.358
+DE,Modul,Natural Gas,Combustion Engine,78.3,2023.0,,51.407,6.75
+DE,Wi Biebrich,Natural Gas,CCGT,78.0,2006.0,,50.041,8.253
+DE,Eltmann,Natural Gas,Steam Turbine,75.2,2007.0,,49.984,10.654
+DE,Uer,Natural Gas,Steam Turbine,74.5,1967.0,2026.0,51.368,6.662
+DE,Gud Baunatal,Natural Gas,CCGT,74.4,2011.0,,51.253,9.437
+DE,Gud Nb Gt,Natural Gas,CCGT,73.3,1997.0,,53.563,13.296
+DE,Gendorf Works,Natural Gas,Steam Turbine,73.0,2002.0,,48.177,12.731
+DE,Holthausen,Natural Gas,Steam Turbine,72.7,1948.0,2026.0,51.176,6.839
+DE,Bna,Natural Gas,,72.5,1967.0,,48.178,12.72
+DE,Schildescher Strasse,Natural Gas,Steam Turbine,72.0,1966.0,,52.034,8.539
+DE,Gt,Natural Gas,,70.0,2009.0,,52.372,9.715
+DE,Gasmotoren Blockheizkraftwerk Generator,Natural Gas,Combustion Engine,68.9,1998.0,,51.128,13.712
+DE,Halle Trotha,Natural Gas,CCGT,67.0,1994.0,,51.524,11.943
+DE,Bp Lingen,Natural Gas,CCGT,66.1,1996.0,,52.563,7.303
+DE,Dampfkessel,Natural Gas,CCGT,65.6,2022.0,,51.068,6.847
+DE,Kwk Anlage,Natural Gas,Steam Turbine,64.0,1968.0,,47.808,10.902
+DE,Motor Chemnitz Sud,Natural Gas,CCGT,63.7,2022.0,,50.798,12.918
+DE,Karcherstrasse Gt,Natural Gas,CCGT,60.8,1989.0,,49.435,7.761
+DE,Weig,Natural Gas,Steam Turbine,59.7,1971.0,,50.321,7.234
+DE,Robert Frank,Natural Gas,Steam Turbine,58.0,1973.0,,52.546,9.114
+DE,Gud Anlage Wvk,Natural Gas,CCGT,56.8,1998.0,,48.023,7.844
+DE,Kombi,Natural Gas,CCGT,56.2,1988.0,,51.278,9.486
+DE,Solvay Rb,Natural Gas,CCGT,54.0,1961.0,,51.563,6.578
+DE,Dessau,Natural Gas,Steam Turbine,53.0,2021.0,,51.828,12.231
+DE,Lev,Natural Gas,CCGT,52.5,1971.0,,51.018,6.989
+DE,Gud Emden,Natural Gas,CCGT,52.0,1973.0,,53.341,7.21
+DE,Gasturbine Basell Wesseling,Natural Gas,CCGT,51.9,1996.0,,50.841,6.965
+DE,Frankfurt Oder,Natural Gas,CCGT,51.8,2022.0,,52.318,14.533
+DE,Slkw Wolfen,Natural Gas,OCGT,50.0,1996.0,,51.657,12.256
+DE,Wolfen Envia,Natural Gas,Steam Turbine,50.0,1997.0,,51.624,12.305
+DE,Ha Gt,Natural Gas,CCGT,49.3,2006.0,,50.848,9.958
+DE,Dt,Natural Gas,Steam Turbine,49.2,1973.0,2025.0,51.689,7.085
+DE,Erlangen,Natural Gas,CCGT,48.7,2005.0,,49.593,11.002
+DE,Gud Anlage,Natural Gas,CCGT,47.8,2013.0,,49.989,9.154
+DE,Ds Smith Aschaffenburg Mill,Natural Gas,CCGT,47.0,2013.0,,49.988,9.156
+DE,West Turbine,Natural Gas,Steam Turbine,46.9,1994.0,,50.098,8.653
+DE,Dampfturbine Stora Enso Sachsen,Natural Gas,Steam Turbine,46.9,1993.0,,51.468,12.59
+DE,Faserzentrum Kelheim,Natural Gas,Steam Turbine,46.7,1970.0,2026.0,48.906,11.903
+DE,Kt,Natural Gas,Steam Turbine,45.5,2008.0,,49.495,8.434
+DE,Essity Mannheim,Natural Gas,Steam Turbine,45.5,1966.0,,49.536,8.465
+DE,Sn Sud Gud Gt,Natural Gas,CCGT,45.3,1994.0,,53.578,11.397
+DE,Isw,Natural Gas,CCGT,43.7,2021.0,,50.035,8.248
+DE,Hiltrop,Natural Gas,Steam Turbine,43.4,1975.0,,51.508,7.25
+DE,Sudraum,Natural Gas,CCGT,39.0,2012.0,,49.214,6.978
+DE,Grenzach Wyhlen,Natural Gas,Steam Turbine,38.4,1979.0,,47.547,7.662
+DE,Industriekraftwerk Greifswald,Natural Gas,CCGT,38.2,2013.0,2025.0,54.151,13.657
+DE,Brb,Natural Gas,CCGT,36.8,1997.0,,52.43,12.542
+DE,Brandenburg Havel,Natural Gas,Steam Turbine,36.0,1997.0,,51.512,13.971
+DE,Pfaffenwald Generator,Natural Gas,Steam Turbine,35.1,1963.0,,48.75,9.11
+DE,Generator,Natural Gas,Steam Turbine,34.9,1965.0,,52.975,10.558
+DE,Sw Karlsruhe West,Natural Gas,Steam Turbine,33.0,1984.0,,49.014,8.348
+DE,Generator,Natural Gas,Steam Turbine,32.8,1977.0,,50.035,8.249
+DE,Bhkw,Natural Gas,CCGT,32.0,2004.0,,48.394,10.916
+DE,Bhkw Hanau,Natural Gas,Combustion Engine,31.3,2026.0,,50.094,8.959
+DE,Bhkw Merheim Rheinenergie,Natural Gas,CCGT,30.8,2001.0,,50.956,7.047
+DE,Kwk Aos Gmbh,Natural Gas,CCGT,30.7,2012.0,,53.653,9.493
+DE,Esll Sbr Sud Gud,Natural Gas,CCGT,30.7,2012.0,,49.213,6.974
+DE,Gm,Natural Gas,Combustion Engine,30.2,2011.0,,47.856,12.127
+DE,Kwk Anlage Grossenkneten,Natural Gas,CCGT,30.2,2014.0,,52.956,8.225
+DE,Kwk Gebaude,Natural Gas,Combustion Engine,30.0,2017.0,,48.645,12.462
+DE,Exxonmobil Production,Natural Gas,CCGT,30.0,2014.0,,52.41,9.813
+DE,Gud Sachsenmilch Leppersdorf,Natural Gas,CCGT,29.8,2014.0,,51.149,13.976
+DE,Werk Kwk,Natural Gas,Combustion Engine,29.6,2013.0,,48.188,11.566
+DE,Gaskraftwerk Upm Augsburg,Natural Gas,Steam Turbine,29.5,1976.0,2023.0,48.379,10.9
+DE,Stuttgart Gaisburg Motor,Natural Gas,Combustion Engine,29.2,2018.0,,48.784,9.23
+DE,Gt,Natural Gas,CCGT,29.0,2008.0,,53.522,9.96
+DE,Mannheim Mill,Natural Gas,Steam Turbine,29.0,1969.0,,49.536,8.464
+DE,Bhkw Gom,Natural Gas,Combustion Engine,28.7,2002.0,,48.356,11.768
+DE,Dt Kre,Natural Gas,Steam Turbine,25.7,1964.0,,51.339,6.664
+DE,Pkv Dampfsammelschienen Kwk Anlage Generator Turbine Gt,Natural Gas,Steam Turbine,25.2,1989.0,,53.403,8.133
+DE,Nord Gt,Natural Gas,CCGT,25.0,1965.0,,52.306,10.507
+DE,Gri,Natural Gas,Steam Turbine,25.0,1964.0,,48.793,11.479
+DE,Bhkw Julich,Natural Gas,CCGT,24.2,2002.0,,50.917,6.373
+DE,Ineos,Natural Gas,Steam Turbine,24.0,1995.0,,51.469,6.644
+DE,Oberhausen,Natural Gas,CCGT,23.0,1971.0,,51.471,6.862
+DE,Gebaude Bhkw Modul,Natural Gas,CCGT,22.9,2012.0,,51.258,6.792
+DE,Zi Tr Gt,Natural Gas,CCGT,22.8,1995.0,,52.3,11.673
+DE,Bmw Landshut Kwk,Natural Gas,CCGT,22.4,2009.0,2024.0,48.557,12.148
+DE,Tinz,Natural Gas,CCGT,22.4,2018.0,,50.905,12.064
+DE,Bhkw,Natural Gas,Combustion Engine,22.1,2009.0,2026.0,48.399,9.976
+DE,Gts,Natural Gas,CCGT,22.0,1994.0,2024.0,52.265,7.705
+DE,Generator,Natural Gas,Steam Turbine,22.0,2017.0,,50.874,6.918
+DE,Bhkw Ford Saarlouis Modul,Natural Gas,CCGT,21.6,2016.0,,49.345,6.766
+DE,Humboldtstrasse Hkwh,Natural Gas,CCGT,21.5,2005.0,,54.327,10.126
+DE,Stawag Bhkw Schwarzer Weg,Natural Gas,CCGT,21.5,2012.0,,50.797,6.114
+DE,Bhkw Klinkerweg Modul,Natural Gas,,21.3,2000.0,2025.0,51.217,6.947
+DE,Zanders Paper Gmbh,Natural Gas,Steam Turbine,21.1,1989.0,,50.988,7.126
+DE,Buchmann Karton Paper Mill,Natural Gas,Steam Turbine,21.0,2010.0,,49.205,7.944
+DE,Dk,Natural Gas,Steam Turbine,20.8,2010.0,,51.422,6.742
+DE,Franziskanergasse,Natural Gas,Steam Turbine,20.4,1976.0,,48.364,10.927
+DE,Bhkw Hafen Modul,Natural Gas,Combustion Engine,20.2,2013.0,,51.679,7.784
+DE,Hdh Industrieheizkraftwerk Heidenheim Gm,Natural Gas,CCGT,20.1,1999.0,,48.668,10.151
+DE,Gasmotor Mod,Natural Gas,CCGT,20.0,2011.0,,49.248,6.881
+DE,Veits Peaker,Natural Gas,Steam Turbine,20.0,,,47.651,10.262
+DE,Spitzenlastkraftwerk Veits,Natural Gas,OCGT,20.0,1988.0,,47.684,10.319
+DE,Bad Salzungen,Natural Gas,CCGT,19.8,1993.0,,50.8,10.221
+DE,Tg,Natural Gas,Steam Turbine,19.5,1974.0,,51.47,6.647
+DE,Gasturbine,Natural Gas,CCGT,19.5,2014.0,,49.464,7.15
+DE,Gud,Natural Gas,,19.4,2005.0,,49.594,11.001
+DE,Kwk Modul Gotha West,Natural Gas,Combustion Engine,19.4,2014.0,2026.0,50.941,10.683
+DE,Prufstand,Natural Gas,Combustion Engine,19.1,2003.0,,48.396,10.932
+DE,Sn Sud Gud Dt,Natural Gas,Steam Turbine,18.9,1994.0,,53.578,11.397
+DE,Uni Gottingen,Natural Gas,CCGT,18.8,1998.0,,51.554,9.934
+DE,Felix Schoeller Gmbh Co Kg Weissenborn Gt,Natural Gas,CCGT,18.1,1976.0,,50.872,13.394
+DE,Kwk Anlage Barby,Natural Gas,CCGT,17.8,1994.0,,51.985,11.878
+DE,Dts,Natural Gas,Steam Turbine,17.8,2004.0,,51.051,12.116
+DE,Stw Bhkw Kwk,Natural Gas,CCGT,17.7,1997.0,2023.0,51.376,6.416
+DE,Bhkw Potsdam Nord,Natural Gas,Combustion Engine,17.7,2016.0,,52.39,13.032
+DE,Kwk Adlershof Modul,Natural Gas,Combustion Engine,17.6,2023.0,,52.427,13.528
+DE,Lusan,Natural Gas,CCGT,17.5,2018.0,,50.846,12.078
+DE,Gud Steinitz,Natural Gas,Steam Turbine,17.4,1994.0,,52.828,11.104
+DE,Kwk Hamburg,Natural Gas,Combustion Engine,17.4,2016.0,2024.0,53.525,10.15
+DE,Sn Lankow Gud,Natural Gas,CCGT,17.2,1994.0,2023.0,53.654,11.372
+DE,Kronos Titan Gud Nordenham,Natural Gas,,17.1,2013.0,,53.499,8.492
+DE,Gt,Natural Gas,CCGT,17.1,1987.0,,53.913,9.161
+DE,Bhkw Jungfernwiese,Natural Gas,Combustion Engine,17.0,2013.0,2024.0,54.07,13.398
+DE,Gt Ahk,Natural Gas,CCGT,16.9,2025.0,,51.22,6.696
+DE,Kwk Sudzucker Ochsenfurt,Natural Gas,Steam Turbine,16.5,1987.0,,49.666,10.082
+DE,Bhkw Kwk Klein,Natural Gas,Combustion Engine,16.5,2014.0,,50.794,12.484
+DE,Kessel,Natural Gas,Steam Turbine,16.3,2022.0,,49.594,11.001
+DE,Gud Anlage Drewsen Spezialpapiere Dampfturbine,Natural Gas,CCGT,16.0,2000.0,,52.625,10.246
+DE,Dt,Natural Gas,Steam Turbine,15.8,1971.0,,51.22,6.696
+DE,Bhkw Hauffstrasse,Natural Gas,CCGT,15.7,2011.0,2025.0,48.494,9.186
+DE,Dampfgeneratorturbine,Natural Gas,Steam Turbine,15.7,1969.0,,48.195,12.837
+DE,Rheinfelden Dampfturbine,Natural Gas,Steam Turbine,15.7,1979.0,,47.568,7.805
+DE,Gt Anlage,Natural Gas,CCGT,15.6,2024.0,,51.506,8.979
+DE,Gt,Natural Gas,CCGT,15.5,1994.0,,51.909,8.411
+DE,Bhkw Kre,Natural Gas,Combustion Engine,15.2,1996.0,2024.0,51.354,6.654
+DE,Turboeinheit Dampfturbine Gen Mw,Natural Gas,Steam Turbine,15.1,1972.0,,52.54,13.364
+DE,Hur Ikw,Natural Gas,Steam Turbine,15.0,1977.0,,52.317,7.352
+DE,Kesselhaus,Natural Gas,Steam Turbine,15.0,1993.0,,53.854,13.709
+DE,Ruhr Oel Gmbh,Natural Gas,Steam Turbine,15.0,2025.0,,51.598,7.026
+DE,Bhkw Sommerda,Natural Gas,Combustion Engine,14.9,2018.0,,51.17,11.121
+DE,Gt,Natural Gas,CCGT,14.8,1996.0,,50.706,6.65
+DE,Gt,Natural Gas,,14.8,1993.0,,53.121,8.734
+DE,Frbg Buggingerstrasse Weingarten,Natural Gas,Combustion Engine,14.7,2013.0,2024.0,47.998,7.807
+DE,Schoeller Technocell Osnabruck,Natural Gas,,14.5,1994.0,,52.274,8.12
+DE,Gt,Natural Gas,CCGT,14.3,2012.0,,50.569,9.682
+DE,Kwk Anlage,Natural Gas,Steam Turbine,14.2,1994.0,,52.073,11.386
+DE,Bhkw,Natural Gas,Combustion Engine,13.9,2006.0,2025.0,47.661,9.471
+DE,Kwk Anlage Fhw Ratingen West Modul,Natural Gas,Combustion Engine,13.8,2015.0,,51.292,6.828
+DE,Bhkw,Natural Gas,Combustion Engine,13.7,2016.0,2025.0,52.007,11.732
+DE,Meggle,Natural Gas,Steam Turbine,13.6,2000.0,,48.056,12.185
+DE,Bhkw Campus Melaten,Natural Gas,Combustion Engine,13.4,2004.0,,50.786,6.06
+DE,Enve,Natural Gas,Steam Turbine,13.4,2020.0,,50.874,6.918
+DE,Regensburg Kwk,Natural Gas,CCGT,13.3,2011.0,,48.981,12.159
+DE,Modul,Natural Gas,Combustion Engine,13.3,2013.0,,49.052,8.279
+DE,Kwkk Heidelberg,Natural Gas,CCGT,13.3,2001.0,,49.422,8.673
+DE,Ikwk Projekt Bhkw,Natural Gas,Combustion Engine,13.3,2020.0,,53.101,7.37
+DE,Wun Pellets Bhkw,Natural Gas,Combustion Engine,13.2,2018.0,,50.042,12.033
+DE,Stendal,Natural Gas,Combustion Engine,13.2,2018.0,,52.607,11.834
+DE,Fabrik Ne Gt Tr,Natural Gas,CCGT,13.2,1990.0,,50.46,9.601
+DE,Bhkw Obere Viehweide Waldhauser Str,Natural Gas,CCGT,13.1,2000.0,,48.542,9.055
+DE,Bhkw Bautzen Ost Modul,Natural Gas,CCGT,13.1,2013.0,,51.181,14.449
+DE,Da,Natural Gas,CCGT,13.0,1999.0,,49.898,8.654
+DE,Kwk Anlage Zuckerfabrik,Natural Gas,Steam Turbine,13.0,1988.0,,52.17,9.794
+DE,Generator,Natural Gas,Steam Turbine,13.0,1993.0,,52.17,9.794
+DE,Fzj Wvvz Bhkw,Natural Gas,Combustion Engine,12.9,2022.0,,50.903,6.408
+DE,Energiezentrale Langen,Natural Gas,CCGT,12.9,2014.0,,50.008,8.651
+DE,Kit Cn Bhkw,Natural Gas,Combustion Engine,12.8,2011.0,,49.093,8.435
+DE,Co Generation,Natural Gas,CCGT,12.8,1991.0,,49.667,8.355
+DE,Gaskraftwerk,Natural Gas,Steam Turbine,12.8,1975.0,,51.319,9.848
+DE,Bhkw Ramstein,Natural Gas,Combustion Engine,12.8,2018.0,,49.443,7.57
+DE,Kwk,Natural Gas,Combustion Engine,12.7,2013.0,,51.327,6.533
+DE,Magirusstrasse,Natural Gas,Steam Turbine,12.6,1978.0,2030.0,48.397,9.965
+DE,Kwk Kesselhaus,Natural Gas,CCGT,12.5,2007.0,,50.818,8.998
+DE,Hamburg,Natural Gas,Combustion Engine,12.4,2002.0,2023.0,53.475,9.931
+DE,Turbine,Natural Gas,Steam Turbine,12.3,1962.0,,50.006,8.318
+DE,Fernheizwerk Bhkw,Natural Gas,Combustion Engine,12.3,2020.0,,52.479,13.455
+DE,Kwk Pronsfeld,Natural Gas,Steam Turbine,12.3,2021.0,,50.17,6.348
+DE,Generator,Natural Gas,Steam Turbine,11.9,1990.0,,49.653,8.362
+DE,Dresden Nord,Natural Gas,CCGT,11.5,1918.0,,51.087,13.765
+DE,Generator,Natural Gas,Steam Turbine,11.5,1978.0,,52.023,10.545
+DE,Appeldorn Generator,Natural Gas,Steam Turbine,11.4,1977.0,,51.73,6.358
+DE,Bkr Gasturbine,Natural Gas,CCGT,11.3,2006.0,2024.0,49.858,7.886
+DE,Turbine,Natural Gas,Steam Turbine,11.1,1955.0,,49.389,8.045
+DE,Gaskraftwerk,Natural Gas,Steam Turbine,11.0,1912.0,,51.983,9.822
+DE,Wuppertal Turbine,Natural Gas,Steam Turbine,11.0,1957.0,,51.264,7.236
+DE,Kwk Anlage,Natural Gas,CCGT,10.9,2011.0,,53.049,8.888
+DE,Dampfturbine,Natural Gas,Steam Turbine,10.8,2014.0,,49.21,7.936
+DE,Erdgas Bhkw Kla Bottrop Ag,Natural Gas,Combustion Engine,10.7,2021.0,,51.515,6.983
+DE,Messe,Natural Gas,Steam Turbine,10.6,1991.0,2024.0,50.112,8.647
+DE,Gasturbine,Natural Gas,CCGT,10.6,1994.0,,52.073,11.386
+DE,Bhkw Neu Ulm,Natural Gas,CCGT,10.5,2021.0,,48.386,10.013
+DE,Gud Anlage Dt,Natural Gas,,10.5,2013.0,,51.28,12.767
+DE,Ub Gt,Natural Gas,Steam Turbine,10.4,1995.0,,50.816,9.976
+DE,Bhkw Braunschweig,Natural Gas,CCGT,10.4,2014.0,,52.295,10.522
+DE,Breuberg,Natural Gas,CCGT,10.4,1999.0,,49.811,9.012
+DE,Iph Strom Gt,Natural Gas,Steam Turbine,10.4,1956.0,,50.088,8.534
+DE,Bhkw Chemnitzer Strasse,Natural Gas,Combustion Engine,10.4,2011.0,,50.919,13.326
+DE,Fernheizwerk Bad Elster,Natural Gas,CCGT,10.3,2012.0,2025.0,50.287,12.239
+DE,Bhkw Hamburg Reichsbahnstr,Natural Gas,Combustion Engine,10.3,2010.0,,53.597,9.907
+DE,Gk Hanau,Natural Gas,Combustion Engine,10.2,2025.0,,50.13,8.925
+DE,West Gasturbine,Natural Gas,CCGT,10.2,1988.0,,52.026,8.866
+DE,Bhkw,Natural Gas,Combustion Engine,10.0,2013.0,,52.47,13.455
+DE,Gasturbinenanlage Castrop Rauxel,Natural Gas,CCGT,10.0,1991.0,2026.0,51.577,7.297
+DE,Bhkw Kopenick Gasturbine,Natural Gas,CCGT,10.0,1994.0,,52.435,13.582
+DE,Marbach,Oil,OCGT,732.4,1970.0,2023.0,48.927,9.231
+DE,Ingolstadt,Oil,Steam Turbine,720.0,1973.0,,48.762,11.502
+DE,Irsching,Oil,Steam Turbine,415.0,1974.0,2023.0,48.768,11.58
+DE,Leuna Refinery,Oil,CCGT,254.5,1996.0,,51.287,12.0
+DE,Fra Nea,Oil,Combustion Engine,231.7,2001.0,2026.0,50.121,8.742
+DE,Iks,Oil,Steam Turbine,212.0,1972.0,,53.096,14.233
+DE,Fr Generator,Oil,Combustion Engine,144.4,2008.0,,50.141,8.74
+DE,Slkw Grosskayna,Oil,OCGT,136.9,1994.0,,51.291,11.947
+DE,Walheim,Oil,OCGT,136.0,1981.0,2025.0,49.016,9.159
+DE,Industriepark Zeitz,Oil,CCGT,126.0,2013.0,,51.069,12.196
+DE,Ikw,Oil,Steam Turbine,121.5,1972.0,,53.089,14.226
+DE,Maxau Mill,Oil,Steam Turbine,120.0,1968.0,,49.042,8.314
+DE,Hausham,Oil,Steam Turbine,100.0,1982.0,,47.752,11.84
+DE,Miro,Oil,Steam Turbine,95.0,1995.0,,49.053,8.336
+DE,Gen,Oil,Combustion Engine,93.8,2004.0,,50.129,8.6
+DE,Raffineriekraftwerk Leuna,Oil,Steam Turbine,92.5,1997.0,,51.291,12.001
+DE,Rlr Godorf,Oil,,92.0,2016.0,,50.854,6.976
+DE,Gasturbinenkraftwerk Audorf,Oil,OCGT,90.0,1973.0,,54.291,9.723
+DE,Basell Wesseling,Oil,,90.0,1962.0,,50.84,6.965
+DE,Emsland Refinery,Oil,CCGT,89.0,1996.0,,52.559,7.308
+DE,Mittelsburen,Oil,CCGT,88.5,1964.0,,53.129,8.685
+DE,Gasturbinenkraftwerk Itzehoe,Oil,OCGT,87.0,1972.0,,53.966,9.45
+DE,Swd Kwf Gtkw,Oil,OCGT,86.2,1972.0,,51.225,6.815
+DE,Fr Generator,Oil,Combustion Engine,85.5,1999.0,,50.098,8.607
+DE,Rd Geb,Oil,Combustion Engine,72.6,2014.0,,48.785,9.241
+DE,Fra Gen,Oil,Combustion Engine,70.2,2022.0,,50.013,8.46
+DE,Stuttgart Munster,Oil,OCGT,70.0,1974.0,2026.0,48.813,9.218
+DE,Shell Deutschland Oil Gmbh Rrs Turbine,Oil,Steam Turbine,69.3,1979.0,,50.814,7.005
+DE,Barmen,Oil,OCGT,58.8,2008.0,2023.0,51.269,7.2
+DE,Wilhelmshaven Gt,Oil,OCGT,56.0,1973.0,2023.0,53.565,8.146
+DE,Moabit,Oil,OCGT,55.0,1971.0,2025.0,52.538,13.346
+DE,In Nea,Oil,Combustion Engine,54.3,1990.0,,48.784,11.412
+DE,Gtkw Wedel,Oil,OCGT,51.0,1969.0,2024.0,53.568,9.724
+DE,Zolling Gt,Oil,OCGT,49.0,1976.0,,48.455,11.796
+DE,Gt,Oil,OCGT,46.4,1982.0,2023.0,47.752,11.84
+DE,Raffinerie Heide Gmbh,Oil,Steam Turbine,45.2,1961.0,,54.155,9.077
+DE,Fsn Dc Nea,Oil,Combustion Engine,41.9,2009.0,,50.478,12.336
+DE,Nea Gs Agg,Oil,Combustion Engine,40.0,2012.0,,49.974,8.449
+DE,Gen Asf Nea,Oil,Combustion Engine,39.2,2018.0,,49.974,8.449
+DE,Ber Aa Gen Nea,Oil,Combustion Engine,38.8,2022.0,,52.437,13.373
+DE,Fenne,Oil,CCGT,34.9,1982.0,2024.0,49.249,6.88
+DE,Ludwigshafen Chp,Oil,CCGT,33.0,1967.0,,49.485,8.425
+DE,Aa Tf Nea,Oil,Combustion Engine,32.0,2007.0,,52.538,13.237
+DE,Fulda Aggregat,Oil,CCGT,24.8,2010.0,,50.545,9.675
+DE,Fra Nea,Oil,Combustion Engine,23.9,2020.0,,50.127,8.586
+DE,Nec Werk Pst Nord,Oil,Combustion Engine,22.7,1994.0,,49.194,9.221
+DE,Werk Ruhrchemie,Oil,Steam Turbine,22.0,1951.0,,51.525,6.798
+DE,Prufstande Bruhl,Oil,Combustion Engine,20.8,2019.0,,48.744,9.269
+DE,Gen Gs,Oil,Combustion Engine,20.2,2020.0,,49.974,8.449
+DE,Gen Nea,Oil,Combustion Engine,20.0,2019.0,,50.063,8.484
+DE,Nea System,Oil,Combustion Engine,20.0,2017.0,,48.293,11.574
+DE,Notstromaggregat Xj,Oil,Combustion Engine,19.2,1987.0,,52.473,7.324
+DE,Kirchlengern,Oil,OCGT,19.0,1973.0,2026.0,52.196,8.649
+DE,Pst Mantelobjekt,Oil,Combustion Engine,18.9,2016.0,,48.851,8.901
+DE,Aa Gen Gs,Oil,Combustion Engine,18.8,2017.0,,50.129,8.6
+DE,Sermuth Bhkw,Oil,CCGT,18.6,1995.0,,51.161,12.781
+DE,Rhr Gen Nea,Oil,Combustion Engine,18.4,2017.0,,50.748,7.074
+DE,Pasm Nea Bordeland Am Schiens,Oil,Combustion Engine,18.0,2014.0,,51.982,11.654
+DE,Nea Si,Oil,Combustion Engine,17.8,2004.0,,48.882,9.083
+DE,Nea,Oil,Combustion Engine,17.4,2000.0,,49.975,8.451
+DE,Dus Nea,Oil,Combustion Engine,17.1,2008.0,,51.188,6.868
+DE,Ber Nea,Oil,Combustion Engine,16.8,2016.0,,52.48,13.307
+DE,Mu Generator,Oil,Combustion Engine,16.5,2000.0,,48.143,11.556
+DE,Fra Nea,Oil,Combustion Engine,15.6,2025.0,,50.161,8.536
+DE,Nbg Dc Nea,Oil,Combustion Engine,15.2,2012.0,,49.45,11.014
+DE,Esta,Oil,Combustion Engine,15.1,1985.0,,47.806,9.104
+DE,Tsi Nea Munchen Dachauer,Oil,Combustion Engine,15.1,2005.0,2026.0,48.209,11.482
+DE,Goes Anlagen Dotternhausen Blocke,Oil,,15.0,2000.0,,48.146,8.806
+DE,Notstrom,Oil,Combustion Engine,14.5,2010.0,,52.367,13.529
+DE,Geb Nea Agg,Oil,Combustion Engine,14.4,2006.0,2026.0,48.978,8.336
+DE,Mu Nea Gen,Oil,Combustion Engine,14.2,2000.0,,48.148,11.701
+DE,Prufstand,Oil,Combustion Engine,13.8,2009.0,,48.38,10.898
+DE,Notstromaggregat,Oil,Combustion Engine,13.6,1979.0,,53.594,9.991
+DE,Zf Frd Prufstand,Oil,Combustion Engine,13.2,2000.0,2025.0,47.667,9.49
+DE,Rt Ee Nea,Oil,Combustion Engine,13.1,2008.0,,48.495,9.191
+DE,Geb Nea Agg,Oil,Combustion Engine,12.6,1992.0,,48.997,8.437
+DE,Netzersatzanlage Ratingen,Oil,Combustion Engine,12.4,2004.0,,51.341,6.847
+DE,Nea Trst,Oil,Combustion Engine,12.1,2009.0,,47.775,11.377
+DE,Dkw Leinau Diesel,Oil,CCGT,11.4,1978.0,,47.912,10.612
+DE,Fr Genset Mech,Oil,Combustion Engine,11.4,2012.0,,50.143,8.741
+DE,Nbg Nea Ez,Oil,Combustion Engine,11.2,2020.0,,49.407,11.14
+DE,Mitte Notstromaggregat,Oil,Combustion Engine,11.0,2022.0,,52.51,13.42
+DE,Nea,Oil,Combustion Engine,11.0,2011.0,,52.334,9.823
+DE,Bhkw Agg,Oil,Combustion Engine,10.6,1992.0,,48.356,11.768
+DE,Nea Ez,Oil,Combustion Engine,10.4,2001.0,,51.916,7.592
+DE,Cs Usv,Oil,Combustion Engine,10.2,2013.0,,52.433,10.768
+DE,Datacenter Nea,Oil,Combustion Engine,10.2,2001.0,,51.884,8.444
+DE,Spitzenlastkraftwerk Veits,Oil,CCGT,10.0,1978.0,,47.684,10.319
+DE,Prufstand,Oil,Combustion Engine,10.0,2012.0,,49.425,11.073
+FR,Cordemais,Hard Coal,Steam Turbine,1260.0,1983.0,2027.0,47.277,-1.882
+FR,Emile Huchet 6,Hard Coal,Steam Turbine,595.0,1981.0,2027.0,49.153,6.701
+FR,Martigues,Natural Gas,CCGT,930.0,2012.0,,43.358,5.021
+FR,Emile Huchet,Natural Gas,CCGT,880.0,2010.0,,49.153,6.701
+FR,Dk Dunkerque,Natural Gas,CCGT,808.0,2005.0,,51.048,2.326
+FR,Bouchain,Natural Gas,CCGT,585.0,2016.0,,50.297,3.316
+FR,Combigolfe,Natural Gas,CCGT,453.0,2010.0,,43.407,4.868
+FR,Pont Sur Sambre,Natural Gas,CCGT,450.0,2009.0,,50.229,3.868
+FR,Landivisiau,Natural Gas,CCGT,446.0,2022.0,,48.522,-4.072
+FR,Montoir De Bretagne,Natural Gas,CCGT,435.0,2010.0,,47.307,-2.137
+FR,Cycofos,Natural Gas,CCGT,428.0,2009.0,,43.428,4.887
+FR,Blenod,Natural Gas,CCGT,427.0,2011.0,,48.869,6.08
+FR,Croix De Metz Toul,Natural Gas,CCGT,413.0,2012.0,,48.693,5.915
+FR,Bayet Combined Cycle,Natural Gas,CCGT,401.0,2011.0,,46.273,3.301
+FR,Montereau,Natural Gas,Steam Turbine,400.0,2010.0,,48.38,2.851
+FR,Amfard,Natural Gas,CCGT,240.0,2004.0,,49.48,0.22
+FR,Gennevilliers,Natural Gas,Steam Turbine,203.0,1994.0,,48.937,2.261
+FR,Fos Sur Mer Steel,Natural Gas,Steam Turbine,195.0,1973.0,,43.435,4.883
+FR,Saint Etienne Du Rouvray,Natural Gas,CCGT,132.0,2000.0,,49.365,1.116
+FR,Saint Ouen Sur Seine,Natural Gas,Steam Turbine,128.0,1991.0,,48.912,2.328
+FR,Vitry Sur Seine Cogeneration,Natural Gas,Steam Turbine,125.0,2001.0,,48.789,2.417
+FR,Auguette,Natural Gas,Steam Turbine,106.4,2000.0,,43.382,5.01
+FR,La Madeleine,Natural Gas,Steam Turbine,96.0,,,48.638,6.265
+FR,Tavaux Works,Natural Gas,CCGT,96.0,2015.0,,47.055,5.409
+FR,Condat Le Lardin,Natural Gas,Steam Turbine,87.2,2003.0,,45.127,1.23
+FR,Lestrem,Natural Gas,Steam Turbine,80.0,2015.0,,49.398,3.107
+FR,Pont De Claix,Natural Gas,Steam Turbine,78.0,1969.0,,45.135,5.703
+FR,Les Ulis,Natural Gas,Steam Turbine,48.7,2001.0,,48.676,2.179
+FR,Nesle,Natural Gas,Steam Turbine,48.0,,,49.769,2.902
+FR,Ilot Haubourdin,Natural Gas,Steam Turbine,47.0,2001.0,,50.606,2.983
+FR,Dombasle,Natural Gas,Steam Turbine,46.0,2010.0,,48.628,6.334
+FR,Lille,Natural Gas,Steam Turbine,46.0,2006.0,,50.624,3.007
+FR,Peage De Roussillon Sud,Natural Gas,Steam Turbine,46.0,1999.0,,45.358,4.794
+FR,Champblain,Natural Gas,Steam Turbine,44.0,1999.0,,45.217,4.812
+FR,Sethelec Arles,Natural Gas,Steam Turbine,44.0,2002.0,,43.674,4.609
+FR,Saint Fons,Natural Gas,Steam Turbine,43.0,1999.0,,45.686,4.841
+FR,Varengeville,Natural Gas,Steam Turbine,43.0,1998.0,,49.902,1.002
+FR,Saint Denis,Natural Gas,Steam Turbine,42.0,2001.0,,48.931,2.361
+FR,Sethelec Saillat,Natural Gas,,33.0,2005.0,,45.871,0.836
+FR,Meaux,Natural Gas,Steam Turbine,30.0,1999.0,,48.953,2.907
+FR,Bassens,Natural Gas,Steam Turbine,29.0,1998.0,,44.917,-0.527
+FR,Renaires,Natural Gas,Steam Turbine,24.5,2020.0,,43.361,5.017
+FR,Darblay,Natural Gas,Steam Turbine,24.0,1980.0,,49.377,1.015
+FR,Lacq,Natural Gas,Steam Turbine,20.9,1995.0,,43.407,-0.644
+FR,Solvay Chalampe,Natural Gas,Steam Turbine,20.0,2001.0,,47.808,7.534
+FR,Vaires,Oil,CCGT,600.0,2008.0,,48.874,2.656
+FR,Brennilis,Oil,Steam Turbine,324.0,1980.0,,48.357,-3.869
+FR,Vitry Arrighi,Oil,Steam Turbine,250.0,1997.0,,48.786,2.419
+FR,Lucciana,Oil,Steam Turbine,231.0,1992.0,,42.528,9.447
+FR,Dirinon,Oil,Steam Turbine,184.0,1980.0,,48.39,-4.262
+FR,Vazzio,Oil,CCGT,133.0,1981.0,,41.932,8.72
+FR,Lacq,Oil,CCGT,61.0,2010.0,,43.407,-0.644
+FR,Ruhbogen,Oil,Steam Turbine,50.0,2020.0,,48.167,7.598
+FR,Gonfreville Orcher,Oil,Steam Turbine,48.0,1970.0,,49.475,0.295
+FR,Spem Pointe,Oil,Steam Turbine,46.0,2015.0,,47.306,-2.138
+FR,Tavaux Works,Oil,Steam Turbine,45.0,2000.0,,47.055,5.409
+FR,Ratier,Oil,Steam Turbine,44.0,1972.0,,49.479,0.228
+FR,Saint Fons,Oil,Steam Turbine,43.0,2004.0,,45.686,4.841
+FR,Lavera,Oil,CCGT,28.0,2001.0,,43.391,4.997
+FR,Berre Refinery,Oil,Steam Turbine,22.0,1980.0,,43.493,5.181
+FR,La Hague,Oil,CCGT,21.0,1987.0,,49.681,-1.873
+FR,Provence Refinery,Oil,Steam Turbine,21.0,1986.0,,43.394,5.113
+NL,Eemshaven,Hard Coal,Steam Turbine,1560.0,2015.0,2030.0,53.436,6.879
+NL,Maasvlakte 3,Hard Coal,Steam Turbine,1070.0,2016.0,2030.0,51.959,4.027
+NL,Rotterdam Onyx,Hard Coal,Steam Turbine,731.0,2015.0,2030.0,51.944,4.072
+NL,Amer 9,Hard Coal,Steam Turbine,600.0,1994.0,2030.0,51.71,4.844
+NL,Eemscentrale,Natural Gas,CCGT,1750.0,1996.0,,53.445,6.856
+NL,Eemscentrale,Natural Gas,CCGT,1750.0,1996.0,,53.442,6.856
+NL,Magnum Centrale,Natural Gas,CCGT,1311.0,2013.0,,53.451,6.853
+NL,Claus C,Natural Gas,CCGT,1304.0,2012.0,,51.154,5.909
+NL,Maxima,Natural Gas,CCGT,880.0,2010.0,,52.577,5.53
+NL,Sloe,Natural Gas,CCGT,870.0,2009.0,,51.448,3.693
+NL,Enecogen,Natural Gas,CCGT,870.0,2011.0,,51.957,4.092
+NL,Velsen,Natural Gas,Steam Turbine,840.0,1984.0,,52.47,4.634
+NL,Rijnmond,Natural Gas,CCGT,810.0,2004.0,2026.0,51.89,4.355
+NL,Diemen,Natural Gas,CCGT,684.0,1995.0,,52.339,5.021
+NL,Delesto,Natural Gas,CCGT,523.0,1987.0,,53.318,6.954
+NL,Elsta,Natural Gas,CCGT,460.0,1998.0,,51.333,3.779
+NL,Maasstroom,Natural Gas,CCGT,426.0,2004.0,,51.89,4.352
+NL,Moerdijk,Natural Gas,CCGT,418.0,1997.0,,51.685,4.581
+NL,Pergen,Natural Gas,CCGT,308.0,2008.0,,51.882,4.378
+NL,Pernis Refinery,Natural Gas,Steam Turbine,269.0,1981.0,,51.881,4.338
+NL,Rotterdam Capelle Roca,Natural Gas,Steam Turbine,268.0,1982.0,,51.954,4.562
+NL,Lage Weide,Natural Gas,CCGT,248.0,1959.0,,52.102,5.071
+NL,Swentibold,Natural Gas,CCGT,230.0,1999.0,,50.972,5.791
+NL,Merwedekanaal,Natural Gas,CCGT,224.0,1925.0,2030.0,52.102,5.079
+NL,Ijmuiden Steel Works,Natural Gas,CCGT,144.0,1997.0,,52.478,4.603
+NL,Bergum,Natural Gas,Steam Turbine,144.0,2019.0,,53.21,6.03
+NL,Nam Schoonebeek,Natural Gas,CCGT,128.0,2010.0,,52.681,6.895
+NL,Den Haag,Natural Gas,CCGT,112.0,1947.0,,52.077,4.291
+NL,Mk,Natural Gas,CCGT,103.0,1989.0,,52.102,5.08
+NL,Akzo Salinco,Natural Gas,Steam Turbine,100.0,1993.0,,51.709,4.843
+NL,Botlek,Natural Gas,CCGT,94.0,1991.0,,51.88,4.275
+NL,Leiden,Natural Gas,CCGT,85.0,1950.0,,52.164,4.494
+NL,Maastricht Mill,Natural Gas,CCGT,74.4,2007.0,,50.858,5.69
+NL,Berkelcentrale,Natural Gas,CCGT,72.0,1995.0,,52.121,6.537
+NL,Maasvlakte Ucml,Natural Gas,CCGT,70.0,2003.0,,51.96,4.025
+NL,Sluiskil Works,Natural Gas,Steam Turbine,68.0,2005.0,,51.292,3.801
+NL,Pu,Natural Gas,CCGT,67.0,1988.0,,52.516,4.995
+NL,Emmtec Industry Businesspark,Natural Gas,Steam Turbine,60.0,1982.0,,52.775,6.905
+NL,Ede,Natural Gas,CCGT,50.0,1992.0,,52.023,5.66
+NL,Helmond,Natural Gas,CCGT,49.6,1982.0,,51.474,5.583
+NL,Ter Apelkanaal Siem,Natural Gas,CCGT,40.0,1995.0,,52.921,7.044
+NL,Dordrecht Dupont,Natural Gas,Steam Turbine,29.0,1998.0,,51.815,4.725
+NL,Gasselternijveen,Natural Gas,Steam Turbine,24.5,,,52.99,6.868
+NL,Rotterdam Irp,Natural Gas,Steam Turbine,24.0,1999.0,,51.961,4.098
+NL,Foxhol,Natural Gas,CCGT,20.0,1995.0,,53.17,6.714
+NL,Schiphol,Oil,CCGT,107.0,2023.0,,52.284,4.768
+DE,Units below 10 MW,Hard Coal,Combustion Engine,29.8,2005.0,,,
+DE,Units below 10 MW,Lignite,Combustion Engine,20.8,2005.0,,,
+DE,Units below 10 MW,Natural Gas,Combustion Engine,4593.7,2005.0,,,
+DE,Units below 10 MW,Oil,Combustion Engine,2847.4,2005.0,,,
