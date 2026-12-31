@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK and EU bill support</title>
+<meta name="description" content="Test of a trade on UK energy bill support against a harder-right EU: gilts and bunds, UK and euro area shares, sterling, gas and suppliers.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>UK and EU bill support <small>· event study, 2017 to 2026</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#trades">Every trade</a><a href="#legs">Results</a><a href="#cond">Conditional trade</a><a href="#limits">Limits</a><a href="#events">Events</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow">Gilts · Bunds · Shares · Sterling · Gas</div>
+    <h1>The bill support trade failed. One part of it is kept as an untested idea</h1>
+    <p class="lede">The idea was that the UK supports energy bills with borrowing while a harder-right EU does not. The main trade sold gilts, bought bunds, bought UK shares and sold euro area shares after 31 events. It made 0.13% a trade and lost on the unseen years.</p>
+    <div class="kpis"><div class="kpi"><div class="l">Marks passed</div><div class="v">1 of 5</div></div><div class="kpi"><div class="l">Main trade</div><div class="v">+0.13%</div><div class="d">a trade, 31 trades</div></div><div class="kpi"><div class="l">Unseen, 2024 to 2026</div><div class="v">−0.19%</div><div class="d">a trade</div></div><div class="kpi"><div class="l">Position now</div><div class="v">None</div><div class="d">conditions not met on 26 Dec 2026</div></div></div></div>
+  <div class="sec-head" id="trades"><h2>Every trade</h2></div>
+  <p class="sec-sub">Return of each 20-day trade, scaled to 10% yearly volatility. Hover over or tap a mark for the event. The last row is the only part that looked useful. It was picked out after the results were seen.</p>
+  <div class="card"><div class="key"><span><i class="hol"></i>Development period</span><span><i style="background:var(--s2)"></i>Unseen period</span></div><svg class="c" id="dots" role="img" aria-label="Return of each trade by leg"></svg></div>
+  <div class="sec-head" id="legs"><h2>Results by leg</h2></div>
+  <p class="sec-sub">p is the share of 5,000 random date sets that did at least as well. The mark was below 0.10 for the main trade.</p>
+  <div class="card scroll"><table class="t" id="tab"></table></div>
+  <div class="sec-head" id="cond"><h2>Conditional trade, still to be tested</h2></div>
+  <div class="card prose"><p>Selling 10-year gilts and buying 10-year bunds after support events made 1.19% a trade (p 0.03, 16 trades). September 2022 made two thirds of it, and that window contains the mini-budget. The trade is therefore a hypothesis for new events.</p>
+  <ul><li><b>Enter only if</b> UK support is at least £9bn, is paid for by borrowing, and has no EU match.</li><li><b>Exit</b> at a 50 basis point gain, a 25 basis point loss or after 20 days.</li></ul>
+  <p>The premise needed a correction. Several hard-right parties support bill relief through tax cuts. The policy they oppose is joint EU borrowing.</p></div>
+  <div class="sec-head" id="limits"><h2>Limitations</h2></div>
+  <div class="card prose"><ul><li>There are few events, and the outcome of 2022 was known beforehand.</li><li>19 event dates were entered from memory and not checked, and one is confirmed only to the month. They are marked in the table below.</li><li>Bond, share and gas prices are unofficial copies. Reuse rights are uncertain, so this page shows returns only.</li></ul>
+  <p>Rules, code and trades: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/bill-support-split">bill-support-split folder</a>. A related test is on the <a href="../political-shocks/">political responses page</a>.</p></div>
+  <div class="sec-head" id="events"><h2>Events and sources</h2></div>
+  <details class="card"><summary>All events</summary><div class="scroll"><table class="t" id="ev"></table></div></details>
+</main>
+<script src="../site/research.js"></script>
+<script>
+R.load("results.json", d => {
+  R.dots("dots", [...d.legs, { name: "Gilts and bunds, support only", dots: d.support.dots }]);
+  R.table("tab", ["Leg", "Trades", "Won", "Average", "p", "Unseen average"], [...d.legs.map(r => [r.name, r.n, r.won + "%", R.sg(r.mean, 2) + "%", r.p.toFixed(2), R.sg(r.new, 2) + "%"]), ["Gilts and bunds, support events only", d.support.n, "", R.sg(d.support.mean, 2) + "%", d.support.p.toFixed(2), "not scored"]]);
+  R.events("ev", d.events, {});
+});
+</script>
+</body>
+</html>

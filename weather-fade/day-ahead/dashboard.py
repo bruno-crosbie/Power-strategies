@@ -103,7 +103,7 @@ def build(r: dict) -> str:
     cov = r["coverage"]
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day-ahead weather fade</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-{_style()}</head><body><main>
+{_style()}</head><body><script src="site/nav.js"></script><main>
 <p class="muted"><a href="index.html">All strategies</a> · <a href="weather-fade.html">Weather fade research</a> · <a href="weather-fade-forward.html">Forward weather fade</a></p>
 <h1>Day-ahead weather fade</h1>
 <p class="lead">This page tests whether the GB day-ahead auction over-prices extreme and uncertain wind forecasts. When the morning wind forecast

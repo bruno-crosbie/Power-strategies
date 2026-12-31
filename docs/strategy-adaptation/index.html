@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="adapt.css">
 <script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
-<body>
+<body><script src="../site/nav.js"></script>
 <header class="top"><div class="top-inner">
   <div class="brand"><span class="logo"></span>Strategy adaptation <small>· GB power</small></div>
-  <nav class="tabs jump" aria-label="Sections"><a href="#money">Income</a><a href="#update">Updating</a><a href="#ways-s">Ways to adapt</a><a href="#loss">Losses</a><a href="#overfit">Overfitting</a><a href="#interview">Interview</a><a href="#sources">Sources</a></nav>
+  <nav class="tabs jump" aria-label="Sections"><a href="#money">Income</a><a href="#update">Updating</a><a href="#ways-s">Ways to adapt</a><a href="#loss">Losses</a><a href="#overfit">Overfitting</a><a href="#questions">Questions</a><a href="#sources">Sources</a></nav>
   <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button><a class="iconbtn" href="../">← Dashboards</a></div>
 </div></header>
 <main>
@@ -106,7 +106,7 @@
   </div>
   <p class="find"><b>Answer.</b> More parameters can help when the signal is strong and a penalty is kept. That points to price-level forecasts, and probably wind and demand, which were not tested. It does not suit a small trading edge, where most of the variation is noise. Research on shares reached a similar view: a 2023 paper reported gains from very large models, and later papers traced those gains to simple momentum or to the historical average.</p>
 
-  <div class="sec-head" id="interview"><h2>Interview questions</h2></div>
+  <div class="sec-head" id="questions"><h2>Common questions</h2></div>
   <div class="card qa">
     <details open><summary>How often should a model be retrained?</summary><p>Often enough that its data describes the current market, which meant data less than about a year old for this trade. Weekly and yearly refits gave similar results. The length of history mattered more, and a 30-day memory lost money.</p></details>
     <details><summary>In which ways can a strategy adapt?</summary><p>By changing its memory, its weights, the choice between models, or the position size. On the market price, adjusting the weights daily cut forecast error by 8% to 9%. On the trade itself no method beat a weekly refit on one year of data, so the forecasts should adapt quickly and the trading rule slowly.</p></details>
@@ -124,7 +124,7 @@
     <li><b>Large model.</b> One layer of random neurons with fitted output weights. A network trained end to end could behave differently. Models were refitted every 30 days, or every 90 days for the one-year window, which was run only at the infinite limit.</li>
     <li><b>Data.</b> Elexon imbalance prices, market index prices, and wind and demand forecasts as published at the time.</li></ul>
     <p>Sources: <a href="https://uk.finance.yahoo.com/news/energy-trader-danske-commodities-posts-094150766.html">Danske Commodities 2022 and 2023</a>, <a href="https://danskecommodities.com/media/press/danske-commodities-delivered-solid-earnings-in-low-volatility-markets-during-2025">2025</a>; <a href="https://arxiv.org/pdf/2610.28075">traders without assets in GB imbalance</a>; <a href="https://www.freeths.co.uk/insights-events/legal-articles/2026/reformed-national-pricing-plan-five-key-takeaways/">April 2026 pricing plan</a>; <a href="https://arxiv.org/pdf/2207.04794">averaging memory lengths for electricity prices</a>; <a href="https://arxiv.org/pdf/2301.10090">drifting weights for demand, including Great Britain</a>; <a href="https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf">Kaminski and Lo on stop-losses</a>; <a href="https://economics.yale.edu/sites/default/files/2024-01/The%20Journal%20of%20Finance%20-%202023%20-%20KELLY%20-%20The%20Virtue%20of%20Complexity%20in%20Return%20Prediction%20%281%29.pdf">Kelly, Malamud and Zhou on very large models</a>; replies by <a href="https://bfi.uchicago.edu/wp-content/uploads/2025/08/BFI_WP_2025-104.pdf">Nagel</a> and in <a href="https://arxiv.org/pdf/2608.23761">a 2026 paper</a>.</p>
-    <p>Code, rules and results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/strategy-adaptation/adaptation">adaptation folder on GitHub</a>.</p></div>
+    <p>Code, rules and results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/adaptation">adaptation folder on GitHub</a>.</p></div>
 </main>
 <script src="js/app.js"></script>
 </body>

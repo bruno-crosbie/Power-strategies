@@ -6,7 +6,7 @@ Tests whether energy prices can be traded after a supply cut, a government rescu
 | Rule | Trades | Won | Average net | Development | Unseen | Random dates at least as good |
 |---|---|---|---|---|---|---|
 | Buy gas after a supply cut | 10 | 60% | +9.9% | +18.2% | -2.6% | 22% |
-| Sell gas after a rescue | 7 | 71% | -0.5% | -0.5% | -0.3% | 78% |
+| Sell gas after a rescue | 7 | 71% | -0.4% | -0.5% | -0.3% | 78% |
 | Sell crude after a stock release | 10 | 50% | -1.0% | -0.5% | -2.8% | 41% |
 | Oppose net zero news | 22 | 64% | +1.9% | +1.2% | +2.5% | 14% |
 | Sell taxed generators | 8 | 63% | 0.0% | -0.5% | +1.6% | 34% |

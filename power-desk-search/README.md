@@ -18,7 +18,7 @@ Some New England price files for 2019-20 list nodes twice and were double counte
 | `phase2/gb/`, `auctions_old/`, `newyork/`, `miso/`, `auctions_new/` | `FINDINGS.md` (full account), `PLAN.md` (fixed before scoring), code, `trials.csv`, `results/` |
 | `phase2/grade.py`, `phase2/book.py` | Evidence grades and the combined book after own price impact |
 | `live/` | Daily GB paper trade: `rules.md`, `live.py`, recorded orders |
-| `RULES.md`, `BRIEF.md`, `common/desk.py` | First-phase rules, analyst brief, guarded downloads and scorer |
+| `RULES.md`, `common/desk.py` | First-phase rules, guarded downloads and scorer |
 | `newyork/`, `gb/`, `newengland/`, `miso/`, `caiso_crr/` | First-phase `strategy.py` (frozen), `NOTES.md`, `trials.csv` |
 | `nextday/`, `transfer/`, `AUDIT.md` | Broker price study, New York rule in other markets, first audit |
 | `results/` | Profit series. No market prices are stored |
