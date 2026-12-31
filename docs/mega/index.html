@@ -41,6 +41,13 @@
   <div class="scroll"><table id="marks"><thead><tr><th>Mark</th><th>Result</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
 </section>
 
+<section id="live">
+  <h2>Live paper record</h2>
+  <p class="sub">Auction orders are recorded before the auction closes at 09:50 UK time. The revision is rebuilt after each day from forecasts by their publication time, so it is not recorded in advance. No order is sent.</p>
+  <p id="lvtext" aria-live="polite">No live orders have been recorded yet.</p>
+  <div id="lvbox" hidden><div class="card"><div class="key"><i class="a"></i>Auction and revision <i class="b"></i>Auction alone <i class="c"></i>All closed before settlement</div><svg id="lv" height="240" role="img" aria-label="Cumulative live paper profit"></svg></div></div>
+</section>
+
 <section>
   <h2>Size</h2>
   <p class="sub">Profit a year in 2025 and 2026, with the effect of the position on the auction and system prices included. Profit stops rising near 40 MW, and the Sharpe ratio falls with every step up in size.</p>
@@ -83,7 +90,7 @@
     <li><b>Regulation.</b> <a href="https://www.elexon.co.uk/elexondocuments/about/consultations/2026-consultations/elexons-response-to-nesos-reformed-national-pricing-call-for-input/">Elexon has proposed</a> that contracts of a trader with no physical assets must net to zero. Decisions are planned for 2027.</li>
     <li><b>Tail.</b> The system price can reach £6,000/MWh. 10 MW sold for four such hours would lose about £240,000. The rule makes no auction sales on the tightest 3% of days, but the revision may still sell.</li>
   </ul>
-  <p>Code, rules and all runs: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/mega-strategy/mega">mega/ in the repository</a>.</p>
+  <p>Code, rules and all runs: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/mega">mega/ in the repository</a>.</p>
 </section>
 </main>
 <div id="tip" role="status"></div>

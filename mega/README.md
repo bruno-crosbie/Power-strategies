@@ -23,6 +23,7 @@ price, one 10 MW limit. Page: `docs/mega/`. Rules fixed before any result: `RULE
 | `checks.py`, `round2.py` | attempts to break it; second version trained on all years since 2016 |
 | `test_leak.py` | scrambles later data and checks that decisions do not change |
 | `export.py` | data for the page |
+| `live/` | daily paper trade: rules, orders, rebuilt revisions and ledger, run by `.github/workflows/mega.yml` |
 
 `MEGA_DATA` holds the inputs. The older years also need `opsd/gb.parquet` and `ext/*.parquet`, and the optional inputs need `weather/`, `stack.parquet` and
 `remit.parquet` (see `table.py`).
@@ -33,3 +34,5 @@ python table.py new && python table.py old && python test_leak.py
 python study.py choose && python study.py score && python study.py older
 python checks.py && python round2.py && python export.py
 ```
+
+`python live/live.py --check` compares the daily job with the backtest on six past days: positions agree within rounding.
