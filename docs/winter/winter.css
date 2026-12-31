@@ -1,0 +1,37 @@
+/* Additions to ../lab/lab.css for the winter page. Model s1, operator s2, seen s3, limits: tight s4, very tight neg. */
+.brand .logo { background: conic-gradient(from 200deg, var(--s1), var(--s7), var(--s4), var(--s1)); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.sec-sub.flat { margin-left: 0; }
+select { width: 100%; }
+table.t td.nm, table.t th:first-child { font-family: var(--sans); text-align: left; }
+table.marks td { white-space: normal; }
+table.marks td.nm { min-width: 170px; font-weight: 600; }
+table.marks td.why { font-family: var(--sans); text-align: left; min-width: 280px; }
+table.marks th:last-child { text-align: left; }
+.prose li { margin-bottom: 8px; } .prose ul { padding-left: 18px; }
+.stepcard p { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
+.seg { flex-wrap: wrap; max-width: 100%; }
+.days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; }
+.days button { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 9px 2px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); min-width: 0; }
+.days button:hover { border-color: var(--border-2); } .days button:focus-visible { outline: 2px solid var(--s1); }
+.days button.on { border-color: var(--s1); box-shadow: inset 0 0 0 1px var(--s1); }
+.days .d { color: var(--muted); font-size: 11.5px; display: block; line-height: 1.35; }
+.days .p { font: 650 17px var(--mono); display: block; margin: 5px 0 6px; }
+.days .m { height: 5px; border-radius: 3px; background: var(--panel-2); margin: 0 7px; display: block; overflow: hidden; } .days .m i { display: block; height: 100%; background: var(--s4); }
+.fill { display: grid; grid-template-columns: minmax(118px, auto) 1fr 58px; gap: 8px 10px; align-items: center; font-size: 12.5px; }
+.fill .track { position: relative; height: 13px; background: var(--panel-2); border-radius: 3px; }
+.fill .track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; min-width: 2px; }
+.fill b { font: 600 12px var(--mono); text-align: right; }
+.fill .sum { font-weight: 650; }
+.chart.short { height: 190px; }
+details.tbl { margin-top: 10px; } details.tbl summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 900px) { .days { grid-template-columns: repeat(7, 1fr); } }
+@media (max-width: 700px) {
+  h1 { font-size: 25px; }
+  .days .p { font-size: 15px; } .days { gap: 4px; }
+  table.marks, table.marks tbody, table.marks tr, table.marks td { display: block; width: auto; text-align: left; }
+  table.marks thead { display: none; }
+  table.marks tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.marks td, table.marks td.nm, table.marks td.why { border: 0; padding: 2px 0; min-width: 0; }
+}
+.tag { white-space: nowrap; }
