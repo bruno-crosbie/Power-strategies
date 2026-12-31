@@ -44,3 +44,6 @@ Results are reported whichever way they fall. Ranges come from weather replays p
   2023, scored from January 2024 to October 2026 against last month's share and against a constant share.
 - Trading: weekly change in the forecast of end-March storage against the TTF front-month return over the next five trading days, November to
   March, winters 2021-22 on. A useful signal needs |t| above 3.2, the mark used elsewhere in this project.
+
+## Choice made on development (before the unseen winters were scored)
+V5 retained: average absolute error 60.9 TWh, against 81.8 for B1, 87.4 for B3 and 124.1 for B2. V1 71.5, V2 64.2, V3 66.2, V4 71.5.
