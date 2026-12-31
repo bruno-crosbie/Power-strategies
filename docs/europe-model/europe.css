@@ -1,0 +1,21 @@
+/* Additions to ../lab/lab.css and ../market-model/market.css for the linked European model. */
+:root { --s5: #8a6d5a; --s6: #c06c84; }
+.map svg { width: 100%; height: auto; display: block; max-height: 520px; }
+.map .node { cursor: pointer; }
+.map .node circle { fill: var(--panel-2); stroke: var(--axis); stroke-width: 1.5; }
+.map .node.on circle { stroke: var(--s1); stroke-width: 3; }
+.map text { fill: var(--text); font-family: var(--sans); text-anchor: middle; }
+.map text.p { font: 600 17px var(--mono); }
+.map text.d { font: 600 12px var(--mono); }
+.map text.f { font: 11px var(--mono); fill: var(--muted); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; }
+.map line { stroke: var(--s1); stroke-linecap: round; }
+.map line.dash { stroke: var(--panel); stroke-width: 1.6; stroke-dasharray: 3 13; animation: run 1.1s linear infinite; }
+.map line.shut { stroke: var(--axis); stroke-dasharray: 4 6; stroke-width: 1.5; }
+.map .up { fill: var(--neg); } .map .down { fill: var(--pos); }
+@keyframes run { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .map line.dash { animation: none; } }
+.togs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 6px; }
+.fill { grid-template-columns: minmax(120px, auto) 1fr 58px; }
+.fill .track i { background: var(--s1); }
+#wi-table tr.on td { background: var(--panel-2); }
+.togs label.tog { justify-content: flex-start; margin: 0; }

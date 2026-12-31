@@ -35,6 +35,7 @@ Power and gas trading strategies for Great Britain and the United States, built 
 | Page | What it does | Code |
 |---|---|---|
 | [European gas storage and LNG](https://bruno-crosbie.github.io/Power-strategies/eu-gas/) | End-of-winter storage forecast, the LNG needed and the 2027 refill | [`eu-gas/`](eu-gas/) |
+| [Linked European model](https://bruno-crosbie.github.io/Power-strategies/europe-model/) | Power prices in five countries solved together through their cables, tested on 2025 and 2026 | [`europe-model/`](europe-model/) |
 
 ## Research
 | Page | What it does | Code |
