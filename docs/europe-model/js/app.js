@@ -115,7 +115,7 @@
     let z = "GB"; $("te-zone").innerHTML = Z.map((k) => `<button data-v="${k}" class="${k === "GB" ? "on" : ""}">${NAME[k]}</button>`).join("");
     const ms = R.monthly.month.map((m) => Date.parse(m + "-15")), H = [...Array(24).keys()], line = (x, y, col, name, dash) => ({ type: "line", x, y, color: c(col), name, dash, width: 2.2 });
     const mo = new Plot("te-month", { xType: "time", yFmt: (v) => eur(v) }), ho = new Plot("te-hour", { xFmt: hf, tipHead: hf, yFmt: (v) => eur(v), xTickVals: [0, 6, 12, 18, 23] });
-    const fl = new Plot("te-flowc", { xType: "time", yFmt: (v) => num(v) }), de = new Plot("te-de", { xType: "time", yFmt: (v) => v.toFixed(0) });
+    const fl = new Plot("te-flowc", { xType: "time", yFmt: (v) => num(v) }), de = new Plot("te-de", { xType: "time", yFmt: (v) => v.toFixed(1) });
     const price = () => { const m = R.monthly[z], h = R.hour[z];
       mo.set([line(ms, m.real, "--s2", "Real"), line(ms, m.model, "--s1", "Linked model"), line(ms, m.cut, "--muted", "Cables fixed", [4, 4])]); ho.set([line(H, h.real, "--s2", "Real"), line(H, h.model, "--s1", "Linked model")]);
       legend("te-month-l", [["Real", c("--s2"), 1], ["Linked model", c("--s1"), 1], ["Cables fixed", c("--muted"), 1]]); legend("te-hour-l", [["Real", c("--s2"), 1], ["Linked model", c("--s1"), 1]]);
