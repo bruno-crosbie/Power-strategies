@@ -96,7 +96,7 @@ def fetch_demand(day):
     """Hourly California demand, wind and solar from the EIA grid monitor for the half-year of the day given."""
     half = f"{day.year}_{'Jan_Jun' if day.month < 7 else 'Jul_Dec'}"
     r = requests.get(EIA.format(half), timeout=300)
-    if r.status_code == 404:
+    if r.status_code == 404 or "html" in r.headers.get("Content-Type", ""):    # EIA answers a missing file with a web page
         raise NotReady(f"no EIA file for {half}")
     r.raise_for_status()
     d = pd.read_csv(io.BytesIO(r.content), low_memory=False, thousands=",")
