@@ -149,6 +149,7 @@ def main():
         for b in M.BOUNDS:
             x["flow_" + b], x["limit_" + b] = t["flow_" + b], t["lim_" + b]
         x["scot_wind_off_mw"], x["scot_all_off_mw"], x["gas_accepted_on_mw"] = t.wind_off, t.D3, 2 * t.up_gas
+        x.loc[t.up_gas.isna(), ["scot_wind_off_mw", "scot_all_off_mw"]] = float("nan")                      # not known yet
         x["gas_on_for_network_mw_est"] = t.D3 * d.gas_share.reindex(t.index.get_level_values(0)).to_numpy()
         fc = pd.concat([pd.read_parquet(DATA / f"pred_{g}.parquet") for g in ("dev", "test")]).tree
         x["forecast_off_mw"] = fc.reindex(x.index)
@@ -156,7 +157,7 @@ def main():
         x["flow_limit_forecast_known_at"] = (day - pd.Timedelta(hours=7)).tz_localize("Europe/London")   # 17:00 the day before
         x["actions_known_at"] = (day + pd.Timedelta(days=2)).tz_localize("Europe/London")
         Path(share).mkdir(parents=True, exist_ok=True)
-        x[x.scot_all_off_mw.notna()].reset_index().to_parquet(Path(share) / "half_hours.parquet", index=False)
+        x[x.scot_all_off_mw.notna() | x.flow_B6.notna()].reset_index().to_parquet(Path(share) / "half_hours.parquet", index=False)
         k = kinds()
         pd.DataFrame([(a, z, zones.ZONES[z], k.get(a, "")) for a, z in sorted(zones.unit_zone().items())], columns=["unit", "zone", "zone_name", "type"]).to_csv(Path(share) / "unit_zones.csv", index=False)
 

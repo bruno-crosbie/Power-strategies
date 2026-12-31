@@ -50,7 +50,7 @@
     $("ov-worth-s").textContent = `Saving in 2026 if a boundary could carry 100 MW more at all times, with everything else unchanged. "Decides" is the share of half-hours in which that boundary sets the amount switched off.`;
     table("ov-worth", ["Boundary", "Where", "Average limit, MW", "Day-ahead flow above limit", "Decides", "100 MW more saves, GWh", "Saves, £m a year"], [...B.map((b) => [b, WHERE[b], f(v.limit[b]), f(v.above[b] * 100) + "%", f(v.binding[b] * 100) + "%", f(v.plus100[b].mwh / 1e3), f(v.plus100[b].gbp / 1e6, 1)]), ["All six", "whole route", "", "", "", f(v.plus100.all.mwh / 1e3), f(v.plus100.all.gbp / 1e6)]]);
     left("ov-worth");
-    table("ov-top", ["Day", "Network cost, £m", "Switched off, GWh", "Replacement, £/MWh"], S.top.map((t) => [day(t.d), f(t.gbp / 1e6, 1), f(t.mwh / 1e3, 1), f(t.pg)]));
+    table("ov-top", ["Day", "Network cost, £m", "Wind switched off, GWh", "Replacement, £/MWh"], S.top.map((t) => [day(t.d), f(t.gbp / 1e6, 1), f(t.mwh / 1e3, 1), f(t.pg)]));
   };
 
   // ---------------------------------------------------------------- map replay
