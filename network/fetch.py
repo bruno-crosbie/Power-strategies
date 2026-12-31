@@ -56,7 +56,12 @@ def neso(packs=PACKS):
             if x["format"].upper() not in ("CSV", "XLSX"):
                 continue
             f = out / (re.sub(r"[^A-Za-z0-9]+", "_", x["name"]) + "." + x["format"].lower())
-            f.write_bytes(S.get(x["url"], timeout=300).content)
+            year = re.search(r"Demand_Data_(\d{4})", f.name)
+            if year and (int(year[1]) < START.year or (f.exists() and int(year[1]) < END.year)):          # old years are not used, and finished years do not change
+                continue
+            r = S.get(x["url"], timeout=300)
+            r.raise_for_status()
+            f.write_bytes(r.content)
             print(p, f.name, f.stat().st_size, flush=True)
 
 

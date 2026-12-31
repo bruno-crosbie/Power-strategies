@@ -1,0 +1,57 @@
+name: Network constraints daily run
+
+on:
+  schedule:
+    - cron: "47 16 * * *"    # after NESO's day-ahead flows and limits, seen at 16:12 UK. Several attempts, because scheduled jobs can start late
+    - cron: "47 18 * * *"
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: network
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: network/requirements.txt
+
+      - run: pip install -r network/requirements.txt
+
+      - name: Restore downloaded data
+        uses: actions/cache/restore@v4
+        with:
+          path: network/data
+          key: network-${{ github.run_id }}
+          restore-keys: network-
+
+      - name: Forecast tomorrow and score earlier days
+        working-directory: network
+        run: python live.py
+
+      - name: Keep downloaded data
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: network/data
+          key: network-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/network/data/live.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Network constraints $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 5; done
