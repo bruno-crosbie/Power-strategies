@@ -40,3 +40,13 @@ price 8 to 21 days earlier. This is a description of the market. It is not a for
    least four of five countries.
 
 Failures are reported with the passes.
+
+## Settings fixed on 2023 and 2024, before the test
+
+- Fit: 200 sampled days, weight of the pull towards engineering values 0.03, weight of flows 0.3. Four weightings were tried by fitting 2023 and
+  checking 2024. They were within 1.5% of each other.
+- Form: a rise in station offers when the system is tight, a season in the nuclear offer price and in cable capacity were added after the first check on 2024.
+- For mark 4 the model with fixed flows is refitted with the same settings, so that it is not penalised by parameters chosen for the linked one.
+  The fixed flows are the linked model's own averages by month and hour in the fit years, because hourly German border flows are not available.
+- For mark 5 French nuclear availability (highest output within two days either side) is used in both the real and the model response, because output
+  itself also reacts to price. The real response is a regression of weekly changes on both test years together.
