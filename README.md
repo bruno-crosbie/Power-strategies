@@ -29,6 +29,7 @@ Power and gas trading strategies for Great Britain and the United States, built 
 | Page | What it does | Code |
 |---|---|---|
 | [US power and gas](https://bruno-crosbie.github.io/Power-strategies/us/) | Seven power markets, and a California strategy paper traded daily | [`us-power/`](us-power/) |
+| [US gas balance](https://bruno-crosbie.github.io/Power-strategies/us/balance/) | Supply, demand by state, LNG exports and storage, with a storage outlook and weekly forecast | [`us-gas-balance/`](us-gas-balance/) |
 | [US gas storage forecast log](https://bruno-crosbie.github.io/Power-strategies/us-gas.html) | Weekly storage change forecast from weather before each EIA report | [`us-gas/`](us-gas/) |
 
 ## Research
