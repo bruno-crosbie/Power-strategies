@@ -23,6 +23,17 @@ LAG = 2                                                               # a full d
 FIRST = "2023-06-01"                                                  # the B4, B5 and B6 limits are all present from here
 
 
+def operator():
+    """NESO's wind, demand and solar forecasts as they stood at noon the day before, from the weather engine's files."""
+    eng = HERE.parent / "weather-engine" / "results"
+    w = pd.read_parquet(eng / "history2_noon.parquet")[["wind_op", "demand_op", "solar_op"]]
+    w.index = pd.to_datetime(w.index, utc=True)
+    v = pd.concat([pd.read_csv(f) for f in sorted((eng / "live").glob("*.csv"))])
+    v = v[(v.issue == "noon") & v.target.isin(["wind", "demand", "solar"])].drop_duplicates(["t", "target"], keep="last")
+    v = v.assign(t=pd.to_datetime(v.t, utc=True)).pivot(index="t", columns="target", values="op").rename(columns=lambda c: c + "_op")
+    return pd.concat([w, v[v.index > w.index.max()]])[["wind_op", "demand_op", "solar_op"]].astype(float)
+
+
 def load():
     """Half-hours with the published flows and limits, the operator's forecasts and the actual MW switched off north of each boundary."""
     t = pd.read_parquet(DATA / "table.parquet")
@@ -33,8 +44,7 @@ def load():
     t["wind_off"] = 2 * t[[f"dn_{z}_{k}" for _, z, k in cols if int(z) <= 3 and k == "wind"]].sum(axis=1)
     pay = [f"dng_{z}_{k}" for _, z, k in cols if int(z) <= 3]
     t["pay"] = t[pay].sum(axis=1)
-    w = pd.read_parquet(DATA / "history2_noon.parquet")[["wind_op", "demand_op", "solar_op"]]
-    w.index = pd.to_datetime(w.index, utc=True)
+    w = operator()
     loc = w.index.tz_convert("Europe/London")
     a = []
     for half in (0, 1):
