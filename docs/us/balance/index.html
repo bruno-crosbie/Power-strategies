@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US gas balance</title>
+<meta name="description" content="Model of US natural gas supply, demand and storage, with a storage outlook, state demand map, storm replay, what-if tool and test results.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../us.css">
+<style>
+.flow path.f{fill:none;stroke-opacity:.42}.flow path.d{fill:none;stroke:var(--bg);stroke-opacity:.75;stroke-dasharray:2 22;stroke-linecap:round;animation:run 1.4s linear infinite}
+@keyframes run{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.stop .flow path.d{animation-play-state:paused}
+.map svg{width:100%;height:auto;display:block}.map path{stroke:var(--bg);stroke-width:1;cursor:pointer}.map path.on{stroke:var(--ink);stroke-width:2.5}
+.lng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}.lng h4{margin:0;font-size:14px}.lng .chart{height:110px;margin:4px 0}.lng p{font-size:13px;color:var(--mut);margin:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mut);margin:4px 0 6px}.leg i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:4px}.leg i.sq{height:10px;border:0;vertical-align:-1px}
+#ramp2{width:150px;height:10px}
+.even{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:760px){.even,.wide{grid-template-columns:minmax(0,1fr)}.flow text{fill:var(--ink)!important}.lng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.flow path.d{animation:none}}
+</style></head><body><script src="../../site/nav.js"></script>
+<header class="band top"><div class="in">
+<div class="crumb"><a href="../">US power and gas</a> <span>·</span> <b>US gas balance</b> <span>·</span> <a href="../../us-gas.html">US gas storage forecast log</a></div>
+<h1 id="h1">US gas balance: supply, demand and storage</h1>
+<p class="lead" id="lead">Loading the latest figures.</p>
+</div></header>
+<nav class="scroll"><a href="#outlook">Outlook</a><a href="#flow">Flows</a><a href="#whatif">What if</a><a href="#map">States</a><a href="#parts">Each part</a><a href="#lng">LNG</a><a href="#storms">Storms</a><a href="#weekly">Weekly</a><a href="#test">Test</a><a href="#method">Method</a></nav>
+
+<section class="band" id="outlook"><div class="in">
+<h2>Where storage is heading</h2>
+<div class="figs" id="figs"></div>
+<div class="bar"><button id="wp" class="pri">Pause</button><input type="range" id="ws" aria-label="Weather year"><b id="wl" class="num"></b></div>
+<div class="leg"><span><i style="border-color:var(--ink)"></i>reported</span><span><i style="border-color:var(--da)"></i>central path</span><span><i style="border-color:var(--rt)"></i>with the weather of the year shown</span><span><i style="border-color:var(--grey)"></i>all other weather years</span><span><i class="sq" style="background:var(--grey);opacity:.35"></i>range of the last five years</span></div>
+<div class="chart" id="out" style="height:400px"></div>
+<p class="note">Working gas in the lower 48 states, Bcf. The central path starts at the latest reading and uses the withdrawals in EIA's outlook, because those had smaller errors than this model's in the test. The model then adds the effect of each year's weather since 1995.</p>
+<div class="two"><div><h3>What past winters showed</h3><ul>
+<li>71% of the modelled weather effect was still there at the end of March. Prices offset the rest by changing how much gas power stations burn.</li>
+<li>On average none of it was left by the following October (10 winters). Storage was refilled in full after cold winters.</li>
+<li>Knowing the weather would have cut the average January error for end-March storage from 244 to 131 Bcf.</li></ul></div>
+<div><h3>End-March storage: outlook made in December against outcome</h3><div class="leg"><span><i class="sq" style="background:var(--ink)"></i>outcome</span><span><i class="sq" style="background:var(--grey)"></i>EIA outlook</span><span><i class="sq" style="background:var(--da)"></i>EIA outlook with the actual weather</span></div><div class="chart" id="seas" style="height:250px"></div></div></div>
+</div></section>
+
+<section class="band alt" id="flow"><div class="in">
+<h2>Where the gas comes from and goes</h2>
+<div class="bar"><button id="fp" class="pri">Pause</button><input type="range" id="fs" aria-label="Month"><b id="fl" class="num"></b></div>
+<div class="chart flow" id="fc" style="height:470px"></div>
+<p class="say" id="fsay"></p>
+<p class="note">Average flow in each month, Bcf a day. Line width shows the size of the flow. The remainder is EIA's own statistical difference. In forecast months it also holds the correction towards normal storage.</p>
+</div></section>
+
+<section class="band" id="whatif"><div class="in">
+<h2>What if</h2>
+<div class="two"><div><div class="ctl">
+<label>Weather for the rest of winter <select id="qw"></select></label>
+<label>Dry gas output <output id="qpo"></output><input type="range" id="qp" min="-6" max="6" step="0.5" value="0"></label>
+<label>LNG plant out of service <select id="qt"></select></label>
+<label>Length of the outage <output id="qwo"></output><input type="range" id="qk" min="0" max="12" value="6"></label></div>
+<p class="say" id="qsay"></p>
+<p class="note">Changes last from now to the end of March. Their effect on storage is cut to 71%, the share measured for weather. Applying it to output and LNG changes is an assumption. The price effect is the average past pattern: storage 10% further below normal went with prices about 18% higher. Storage explained only about a third of price moves.</p></div>
+<div class="chart tall" id="qc"></div></div>
+</div></section>
+
+<section class="band alt" id="map"><div class="in">
+<h2>Demand by state</h2>
+<div class="pills" id="mm"></div>
+<div class="bar"><button id="mp" class="pri">Pause</button><input type="range" id="ms" aria-label="Month"><b id="ml" class="num"></b></div>
+<div class="two wide"><div><div class="map" id="mc"></div><div class="keys"><span id="ramp2"></span><span id="rampl"></span></div></div>
+<div><h3 id="mh" style="margin-top:0"></h3><div class="leg"><span><i style="border-color:var(--rt)"></i>homes and businesses</span><span><i style="border-color:var(--da)"></i>power stations</span><span><i style="border-color:var(--grey)"></i>industry</span></div><div class="chart" id="mt" style="height:250px"></div><p class="note" id="mn"></p></div></div>
+</div></section>
+
+<section class="band" id="parts"><div class="in">
+<h2>Each part of the balance</h2>
+<div class="pills" id="pp"></div>
+<div class="leg"><span><i style="border-color:var(--ink)"></i>reported by EIA</span><span><i style="border-color:var(--da)"></i>this model</span><span><i style="border-color:var(--rt);border-top-style:dashed"></i>EIA outlook</span></div>
+<div class="chart" id="pc" style="height:320px"></div>
+<p class="say" id="psay"></p>
+<p id="ptext"></p>
+</div></section>
+
+<section class="band alt" id="lng"><div class="in">
+<h2>LNG exports by plant</h2>
+<p id="lsay"></p>
+<div class="lng" id="lg"></div>
+<h3>Still being built</h3>
+<table class="stack"><thead><tr><th>Plant</th><th>Normal capacity, Bcf a day</th><th>Peak, Bcf a day</th><th>First LNG</th></tr></thead><tbody id="cap"></tbody></table>
+<p class="note">Exports are EIA monthly data. The dashed line is peak capacity. Capacity and dates come from <a href="https://www.eia.gov/naturalgas/U.S.liquefactioncapacity.xlsx">EIA's liquefaction capacity file</a> dated August 2025, so start dates may have moved.</p>
+</div></section>
+
+<section class="band" id="storms"><div class="in">
+<h2>Winter storms replayed</h2>
+<div class="bar"><label>Storm <select id="sv"></select></label><button id="sp" class="pri">Pause</button><input type="range" id="ss" aria-label="Day"><b id="sl" class="num"></b></div>
+<div class="two even"><div><div class="map" id="sm"></div><div class="keys"><span class="ramp"></span><span>20 °C colder to 20 °C warmer than normal</span></div></div>
+<div><div class="leg"><span><i class="sq" style="background:var(--rt)"></i>homes and businesses</span><span><i class="sq" style="background:var(--da)"></i>power stations</span></div><div class="chart" id="sc" style="height:280px"></div><p class="say" id="ssay"></p></div></div>
+<p class="note">Demand is estimated, Bcf a day. Heating demand comes from the state models, which are fitted on monthly data and probably understate the coldest days. Power demand comes from hourly plant output.</p>
+</div></section>
+
+<section class="band alt" id="weekly"><div class="in">
+<h2>Weekly storage forecast</h2>
+<p id="wsay"></p>
+<div class="leg"><span><i class="sq" style="background:var(--ink)"></i>reported change</span><span><i class="sq" style="background:var(--da)"></i>forecast</span><span><i style="border-color:var(--grey)"></i>five-year average</span></div>
+<div class="chart" id="wc" style="height:320px"></div>
+<h3>Live record</h3>
+<div class="scroll"><table id="wt"><thead><tr><th>Week ending</th><th>Made</th><th>Forecast</th><th>80% range</th><th>Five-year average</th><th>Reported</th><th>Error</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="wn">Forecasts are recorded in the repository before noon Eastern on the Wednesday before the report and never changed.</p>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>Test results</h2>
+<p>The rules were committed before scoring. Settings were chosen on earlier years. The weekly test covers 207 weeks from January 2023 to 18 December 2026. The monthly test covers forecasts made from January 2022 to September 2026, up to six months ahead.</p>
+<table class="stack"><thead><tr><th>Pass mark</th><th>Result</th><th></th></tr></thead><tbody id="tt"></tbody></table>
+<div class="two even"><div><h3>Average monthly error, Bcf a day</h3><div class="leg"><span><i class="sq" style="background:var(--da)"></i>this model</span><span><i class="sq" style="background:var(--grey)"></i>EIA outlook of the same month</span></div><div class="chart" id="tm" style="height:360px"></div></div>
+<div><h3>Average weekly error, Bcf</h3><div class="chart" id="tw" style="height:200px"></div>
+<p class="note">EIA's Short-Term Energy Outlook worked with first estimates of past months. This model was tested on figures as revised since. When EIA's forecasts are moved by those later revisions, its demand error falls from 3.38 to 3.13, close to the model's 3.01, and the model's lead in gas output disappears. The model's lead in total demand is not statistically clear (t 1.3).</p></div></div>
+<h3>Forecasts made on this page</h3>
+<div class="scroll"><table id="mlt"><thead><tr><th>Month</th><th>Made</th><th>Demand, model</th><th>Demand, EIA</th><th>Demand, actual</th><th>Withdrawal, model</th><th>Withdrawal, EIA</th><th>Withdrawal, actual</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="method"><div class="in">
+<h2>Method and limits</h2>
+<div class="two even"><div><h3>How each part is modelled</h3><ul>
+<li><b>Homes, businesses and power stations:</b> one regression for each of 48 states on its own heating and cooling degree days, with a trend and a seasonal shape, fitted on five years.</li>
+<li><b>Industry:</b> national regression on degree days weighted by industrial use.</li>
+<li><b>Output and LNG:</b> the growth in EIA's outlook, added to the latest reported level. A trend from past output did much worse in the years used for choosing settings.</li>
+<li><b>Freeze-offs:</b> output lost for each degree below a threshold in 11 producing states. It is fitted on monthly data and the February 2021 storm has a large weight.</li>
+<li><b>Mexico and Canada:</b> latest level moved by the usual seasonal change.</li>
+<li><b>Recent months:</b> EIA data are two months late. Weekly storage reports and daily power station output correct the model in between.</li>
+<li><b>Weekly forecast:</b> 60% a filter on modelled heating demand, plant burn, frozen wells and holidays, and 40% the <a href="../../us-gas.html">weather-only model</a>.</li></ul></div>
+<div><h3>Limits</h3><ul>
+<li>The model's own withdrawal forecast was worse than EIA's and slightly worse than the five-year average. It is not used for the storage path.</li>
+<li>The shares of weather effect that remain were measured on 10 or 11 years, with the same years used to report them.</li>
+<li>Weather years are applied to today's demand and output. They ignore the warming trend since 1995.</li>
+<li>In the weekly test the observed weather was used. A live forecast uses NOAA's GFS model for the last one to two weeks, which was off by 0.8 °C a day on average for a state.</li>
+<li>Gas prices are used only to measure price responses. None are shown, because reuse rights are unclear.</li></ul>
+<h3>Data</h3><p>EIA natural gas monthly and weekly data, Short-Term Energy Outlook and hourly grid monitor. NOAA nClimGrid-Daily and GFS. State outlines from the US Census Bureau. <span id="fresh"></span></p>
+<p><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/us-gas-balance">Code, rules and test files</a></p></div></div>
+<p class="note">Not financial advice.</p>
+</div></section>
+<div id="tip" role="status"></div>
+<script src="balance.js"></script></body></html>

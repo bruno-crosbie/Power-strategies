@@ -20,3 +20,5 @@ mega/data/
 .mega-live/
 !docs/power-desk/data/
 .gb-live/
+us-gas-balance/data/cache/
+!us-gas-balance/data/

@@ -1,0 +1,3 @@
+{"winter_share": 0.71, "summer_share": 0.5, "other_error_sd": {"march": {"months_ahead": [2, 3, 4, 5], "bcf": [79, 142, 197, 184]},
+ "october": {"months_ahead": [3, 5, 7, 9, 10, 11, 12], "bcf": [67, 149, 185, 210, 209, 212, 188]}},
+ "note": "Measured on EIA outlooks from 2015 to 2026, adjusted for actual weather"}
