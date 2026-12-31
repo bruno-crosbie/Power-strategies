@@ -30,15 +30,17 @@ def newest(noon, today, t, k, ready):
     return np.where(use, today, noon), use
 
 
-def fit(y, base, op, k, unit, hl=60, lam=.2, extra=None, lag=48):
+def fit(y, base, op, k, unit, hl=60, lam=.2, extra=None, lag=48, W0=None):
     """Correction to `base` from: operator minus base, the last two known misses of base, the miss of the operator, and any extra inputs.
-    Decaying ridge, refitted once a day on hours at least `lag` old. Returns forecast and expected size of error."""
+    Decaying ridge, refitted once a day on hours at least `lag` old. Returns forecast and expected size of error. With W0 nothing is fitted."""
     n = len(y)
     back = lambda x, a: np.r_[np.full(a, np.nan), x[:-a]]
     s = k + 1
     e = (y - base) / unit
     F = [(op - base) / unit, back(e, s), back(e, s + 1), back(e, s + 3), back((y - op) / unit, s)] + (extra or [])
     F = np.stack(F + [np.ones(n)], 1)
+    if W0 is not None:
+        return base + np.where(np.isfinite(F).all(1), np.nan_to_num(F) @ np.asarray(W0), np.nan) * unit, np.full(n, np.nan), W0
     good = np.isfinite(F).all(1) & np.isfinite(e)
     G, K = np.where(good[:, None], F, 0), F.shape[1]
     r = np.where(good, e, 0)
@@ -76,11 +78,14 @@ def bands(y, p, S, win=180, lag=48):
     return p[:, None] + Q * S[:, None]
 
 
-def sharpen(t, p, y, unit, X, start=300, lag=48):
-    """What the ridge leaves out: small trees on its past misses, refitted monthly on hours at least two days old."""
-    from lightgbm import LGBMRegressor
+def sharpen(t, p, y, unit, X, start=300, lag=48, trees=None):
+    """What the ridge leaves out: small trees on its past misses, refitted monthly on hours at least two days old.
+    Returns the forecast and the newest trees as text. With `trees` nothing is fitted."""
+    from lightgbm import Booster, LGBMRegressor
     e, X = (y - p) / unit, np.stack(np.broadcast_arrays(*X), 1).astype("f4")
-    out, good = p.copy(), np.isfinite(e)
+    if trees is not None:
+        return p + Booster(model_str=trees).predict(X) * unit, trees
+    out, good, text = p.copy(), np.isfinite(e), None
     for m in pd.date_range(t[0].replace(day=1).normalize(), t[-1], freq="MS"):
         old, now = (t < m - pd.Timedelta(hours=lag)) & good, (t >= m) & (t < m + pd.offsets.MonthBegin(1)) & np.isfinite(p)
         if old.sum() < start * 24 or not now.any():
@@ -88,15 +93,17 @@ def sharpen(t, p, y, unit, X, start=300, lag=48):
         f = LGBMRegressor(n_estimators=200, learning_rate=.03, num_leaves=15, min_child_samples=200, subsample=.5, subsample_freq=1, colsample_bytree=.5,
                           objective="l1", verbose=-1, n_jobs=JOBS, random_state=0).fit(X[old], e[old])
         out[now] = p[now] + f.predict(X[now]) * unit[now]
-    return out
+        text = f.booster_.model_to_string()
+    return out, text
 
 
-def run(h, noon, today, leads=LEADS, hl=120, ready=9, declared=None, regions=None):
+def run(h, noon, today, leads=LEADS, hl=120, ready=9, declared=None, regions=None, vint=None, fitted=None):
     """With `declared` (farms' own final notifications, hour x farm) and `regions` (a region number per farm) this is version 2: it also uses
     what farms declared for the hour that starts now, recent solar misses for demand, and trees. noon and today then need "solar" too.
+    `vint`: operator forecasts with publish times, read from disk if left out. `fitted`: parameters saved by an earlier run (quick.py), no fitting.
     h: hourly table. noon / today: dict target -> series of blends. Returns {lead: {target: frame}}."""
     t = h.index
-    vint = {"wind": market.load("windfor"), "demand": market.load("ndf")}
+    vint = vint or {"wind": market.load("windfor"), "demand": market.load("ndf")}
     out = {}
     late = lambda x, a: np.r_[np.full(a, np.nan), x[:-a]]
     if declared is not None:
@@ -127,13 +134,14 @@ def run(h, noon, today, leads=LEADS, hl=120, ready=9, declared=None, regions=Non
                     d = np.nan_to_num((h.solar.values - sun) / unit)
                     extra = [late(d, k + 1), late(d, k + 2)]
                     X += extra + [sun / unit, late(e, 48), late(e, 168), late((y - op[name]) / unit, k + 1), (local.dayofweek.values >= 5) * 1.]
-            p, S, w = fit(y, base, op[name], k, unit, hl, extra=extra)
+            fix, text = (fitted or {}).get(name, {}), None
+            p, S, w = fit(y, base, op[name], k, unit, hl, extra=extra, W0=fix.get("ridge"))
             if X is not None:
-                p = sharpen(t, p, y, unit, [p / unit, *X])
+                p, text = sharpen(t, p, y, unit, [p / unit, *X], trees=fix.get("trees"))
             if name == "wind":
                 p = np.clip(p, 0, unit * (1 if declared is None else 1.1))
             q = np.clip(bands(y, p, S), 0, None)
-            out[k][name] = dict(y=y, op=op[name], base=base, p=p, miss=S, q=q, weights=w)
+            out[k][name] = dict(y=y, op=op[name], base=base, p=p, miss=S, q=q, weights=w, trees=text)
         a, b = out[k]["demand"], out[k]["wind"]
         p = a["p"] - b["p"]
         S = np.sqrt(a["miss"] ** 2 + b["miss"] ** 2)

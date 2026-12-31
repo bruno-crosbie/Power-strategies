@@ -62,6 +62,7 @@ afterwards. Each run now starts the next one about 14 minutes later, using a 12 
 | `report.py`, `page_template.html` | build `docs/imbalance.html` |
 | `live.py` | one live step: decide the open half-hour, settle old ones, rebuild the page |
 | `solar_live.py` | the same live step for the version with solar inputs, kept in its own record |
+| `weather_live.py` | the same live step for the version with weather engine inputs, kept in its own record |
 | `solar_input.py`, `solar_checks.py`, `SOLAR_INPUT.md` | the solar study |
 | `solar_history.parquet` | solar inputs to November 2026, so the live job does not download the archives again |
 | `due.py` | tells the workflow whether a half-hour is waiting to be decided |

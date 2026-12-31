@@ -143,6 +143,9 @@ def main(version=1):
     S = lambda o: {n: nowcast.series(o[n], "p", fr.idx, fr.ok) for n in ("wind", "demand", "solar")}
     t_all = h[(h.index >= pd.Timestamp(first, tz="UTC")) & (h.index < pd.Timestamp(today, tz="UTC") + pd.Timedelta(days=2))]
     nc = nowcast.run(t_all, S(noon), S(tod), leads=tuple(range(2, 13)), **(dict(declared=units.declared(), regions=np.array(REGION)) if version == 2 else {}))
+    if version == 2:
+        import quick
+        quick.save(t_all, S(noon), S(tod), nc[2])
     base = tod if ready else noon
     parts += [rows(fr, base, n, [today - pd.Timedelta(days=k) for k in (2, 1, 0)]) for n in TARGETS]
     parts += [rows(fr, runs[best], n, tomorrow) for n in TARGETS]

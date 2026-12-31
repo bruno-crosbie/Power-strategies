@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 RESULTS = Path(__file__).resolve().parent / "results"
-BOOKS = [RESULTS / "live_trades.csv", RESULTS / "live_trades_solar.csv"]   # either model still to decide makes a run due
+BOOKS = [RESULTS / f"live_trades{x}.csv" for x in ("", "_solar", "_weather")]   # any model still to decide makes a run due
 
 
 def open_period(now: datetime) -> datetime:

@@ -39,6 +39,7 @@ provided the model decides after the issue time. Wind is output before curtailme
 | `study.py`, `integrate.py`, `export.py` | backtest, price checks, files for the page and for `history` |
 | `live.py` | scheduled run: refit, forecast, append to `results/live/` |
 | `engine.py` | the two calls above |
+| `quick.py` | the 2-hour forecast remade in seconds from the last full run, for the imbalance paper trade |
 | `RULES2.md` | version 2: rules, settings and result |
 | `farms.py`, `detail.py`, `farmwind.py` | version 2: 99 farms, 32 sunshine points, download and reading of the finer data |
 | `ukv.py`, `units.py` | version 2: Met Office 2 km model, output declared by each farm |
