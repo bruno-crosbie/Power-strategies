@@ -1,0 +1,12 @@
+pandas
+numpy
+scipy
+scikit-learn
+lightgbm
+pyarrow
+numba
+xarray
+zarr
+dask
+eccodes
+python-calamine

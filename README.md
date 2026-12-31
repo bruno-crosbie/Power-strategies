@@ -29,6 +29,7 @@ Power and gas trading strategies for Great Britain and the United States, built 
 | Page | What it does | Code |
 |---|---|---|
 | [US power and gas](https://bruno-crosbie.github.io/Power-strategies/us/) | Seven power markets, and a California strategy paper traded daily | [`us-power/`](us-power/) |
+| [Texas market model](https://bruno-crosbie.github.io/Power-strategies/texas/) | Supply stack from every plant and battery offer, tight days replayed, and shortage risk in 2027 | [`texas-model/`](texas-model/) |
 | [US gas storage forecast log](https://bruno-crosbie.github.io/Power-strategies/us-gas.html) | Weekly storage change forecast from weather before each EIA report | [`us-gas/`](us-gas/) |
 
 ## Europe
