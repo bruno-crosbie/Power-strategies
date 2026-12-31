@@ -1,4 +1,4 @@
-"""python study.py fit | score | whatif"""
+"""python study.py fit | score | again"""
 from __future__ import annotations
 
 import json
@@ -150,8 +150,8 @@ def plain(X, y):
     return b
 
 
-def score():
-    x, f = load(), predict()
+def score(again=False):
+    x, f = load(), pd.read_parquet(D / "test.parquet") if again else predict()
     x = x.reindex(f.index)
     out = {"prices": {}, "flows": {}, "years": {}}
     for z in Z:
@@ -202,7 +202,7 @@ def bump(year, col, gw):
 
 def whatif(x, f):
     """Response to 1 GW less French nuclear: weekly changes in reality, and the model."""
-    m = pd.concat([-(bump(y, "FR_nuc", -2.) / -2.) for y in RUNS])
+    m = pd.concat([bump(y, "FR_nuc", -2.) / 2. for y in RUNS])              # rise per GW lost
     c = {"nuc": x.FR_nuc, "Fg": x.Fg, "Fc": x.Fc, "be": x.BE_nuc, "run": x.FR_run + x.FR_res}
     for z in Z:
         c["l" + z] = x.GB_demand if z == "GB" else x[z + "_load"]
@@ -220,7 +220,7 @@ def whatif(x, f):
         G = np.linalg.inv(A.T @ A)
         V = G @ (A * e[:, None] ** 2).T @ A @ G * k.sum() / (k.sum() - A.shape[1])
         se = np.sqrt(V[1, 1])
-        out[z] = dict(real=float(-b[1]), low=float(-b[1] - 1.96 * se), high=float(-b[1] + 1.96 * se), model=float(-m[z].mean()), weeks=int(k.sum()))
+        out[z] = dict(real=float(-b[1]), low=float(-b[1] - 1.96 * se), high=float(-b[1] + 1.96 * se), model=float(m[z].mean()), weeks=int(k.sum()))
     return out
 
 
@@ -238,4 +238,4 @@ def show(o):
 
 
 if __name__ == "__main__":
-    {"fit": fit, "score": score}[sys.argv[1]]()
+    {"fit": fit, "score": score, "again": lambda: score(True)}[sys.argv[1]]()

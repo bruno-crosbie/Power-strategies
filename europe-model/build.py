@@ -4,7 +4,6 @@
 """
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import warnings
@@ -15,7 +14,6 @@ import pandas as pd
 warnings.filterwarnings("ignore", category=pd.errors.PerformanceWarning)
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
-sys.path.insert(0, str(ROOT.parent / "gb-model"))
 D = pd.Timedelta(days=1)
 Z = ["GB", "FR", "DE", "BE", "NL"]
 TZ = {"GB": "Europe/London", "FR": "Europe/Paris", "DE": "Europe/Berlin", "BE": "Europe/Brussels", "NL": "Europe/Amsterdam"}
