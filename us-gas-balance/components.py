@@ -179,7 +179,7 @@ def balancing(m, wx, weights, last, months, origin=None, window=60):
     return pd.Series(X(months, origin) @ ridge(X(ix, None), m.balancing[ix], 0.02), months)
 
 
-def forecast(m, states, wx, origin, months, known_weather=False, steo=None, gas_gen=None, keep=0.8, drawn=None, last=None, year=None):
+def forecast(m, states, wx, origin, months, known_weather=False, steo=None, gas_gen=None, keep=0.8, drawn=None, last=None, year=None, full=False):
     """Full balance for `months`, from data published by `origin`.
 
     The months between the last EIA month and the origin are also modelled, with their actual weather. Two things are already known about them:
@@ -198,7 +198,7 @@ def forecast(m, states, wx, origin, months, known_weather=False, steo=None, gas_
     out["power"] = by_state_predict(by_state_fit(states[3045], wx, last, cooling=True), wx, months, last, o, cooling=True).sum(axis=1)
     if gas_gen is not None and gas_gen.index[0] <= last - 11 * MONTH:
         rate = (m.power / gas_gen).loc[last - 11 * MONTH:last].mean()
-        miss = (gas_gen[recent] * rate - out.power[recent]).mean()
+        miss = (gas_gen.reindex(recent) * rate - out.power[recent]).mean()
         out["power"] += miss * np.where(ahead == 0, 1, keep ** ahead)
     w_ind, w_res = (states[c].loc[:last].iloc[-24:].mean() for c in (3035, 3010))
     out["ind"] = industrial(m, wx, w_ind, last, months, o)
@@ -224,11 +224,11 @@ def forecast(m, states, wx, origin, months, known_weather=False, steo=None, gas_
     out["withdrawal"] = out.total + out.lng + out.net_mx + out.other_exports - supply
     out["storage_correction"] = 0.0
     if drawn is not None:
-        miss = (drawn[recent] - out.withdrawal[recent]).mean()          # drawn: monthly change implied by the weekly reports
+        miss = (drawn.reindex(recent) - out.withdrawal[recent]).mean()          # drawn: monthly change implied by the weekly reports
         out["storage_correction"] = miss * np.where(ahead == 0, 1, keep ** ahead)
         out["withdrawal"] += out.storage_correction
     out.attrs["freeze_beta"] = beta
-    return out.loc[ask]
+    return out if full else out.loc[ask]          # full: also the months since the last EIA month
 
 
 def drawn_from_weekly(weekly):

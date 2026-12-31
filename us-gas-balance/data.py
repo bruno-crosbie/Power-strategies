@@ -103,8 +103,48 @@ def keys(prefix):
         token = "&continuation-token=" + requests.utils.quote(m[1], safe="")
 
 
-def state_temps(start="1994-01"):
-    """Daily mean and minimum temperature by state (C), NOAA nClimGrid-Daily. About a week behind."""
+FULL_NAMES = {      # the recent files spell these ten out; the older files shorten them
+    "New Hampshire": "NH", "New Jersey": "NJ", "New Mexico": "NM", "New York": "NY", "North Carolina": "NC", "North Dakota": "ND",
+    "Rhode Island": "RI", "South Carolina": "SC", "South Dakota": "SD", "West Virginia": "WV"}
+
+
+STATE_NAMES = [s.replace("_", " ") for s in (
+    "Alabama Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Idaho Illinois Indiana Iowa Kansas "
+    "Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada "
+    "New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island "
+    "South_Carolina South_Dakota Tennessee Texas Utah Vermont Virginia Washington West_Virginia Wisconsin Wyoming ").split()]
+
+
+def recent_files(start, code):
+    """The same series from the monthly files that NOAA updates every few days."""
+    first = pd.Timestamp(start + "-01")
+    recent = {}
+    for year in range(first.year, pd.Timestamp.now().year + 1):
+        for k in keys(f"access/averages/{year}/"):
+            m = re.search(r"(tavg|tmin)-(\d{6})-ste-(scaled|prelim)", k)
+            if m and pd.Timestamp(m[2] + "01") > first - pd.Timedelta(days=1) and (m[3] == "scaled" or m.groups()[:2] not in recent):
+                recent[m.groups()[:2]] = k
+    rows = []
+    for (var, month), k in recent.items():
+        for r in pd.read_csv(io.BytesIO(get(NCLIM + k)), header=None).itertuples(index=False):
+            rows += [(code.get(r[2].strip(), r[2].strip()), pd.Timestamp(month + "01") + pd.Timedelta(days=i), var, r[6 + i])
+                     for i in range(pd.Timestamp(month + "01").days_in_month)]
+    new = pd.DataFrame(rows, columns=["st", "date", "var", "x"])
+    return new
+
+
+def recent_temps(start):
+    names = dict(zip(STATE_NAMES, STATES)) | FULL_NAMES
+    new = recent_files(start, names)
+    pick = [new[new["var"] == v].pivot(index="date", columns="st", values="x") for v in ("tavg", "tmin")]
+    return [p.where(p > -60).reindex(columns=STATES).dropna(how="all") for p in pick]
+
+
+def state_temps(start="1994-01", codes=False):
+    """Daily mean and minimum temperature by state (C), NOAA nClimGrid-Daily. One to two weeks behind.
+    With `codes`, only the recent file set is read, for months from `start`."""
+    if codes:
+        return recent_temps(start)
     best = {}
     for k in keys("EpiNOAA/v1-0-0/csv/ste/"):
         m = re.search(r"/(\d{4})(\d{2})-(scaled|prelim)", k)
@@ -115,21 +155,10 @@ def state_temps(start="1994-01"):
         return pd.read_csv(io.BytesIO(get(NCLIM + k)), skipinitialspace=True)[["state_name", "postal_code", "date", "tavg", "tmin"]]
     with ThreadPoolExecutor(16) as pool:
         hist = pd.concat(pool.map(old, best.values()))
-    code = dict(zip(hist.state_name, hist.postal_code))
+    code = dict(zip(hist.state_name, hist.postal_code)) | FULL_NAMES
     hist["date"] = pd.to_datetime(hist.date)
     last = pd.Timestamp(int(max(best)[0]), int(max(best)[1]), 1)
-    recent = {}
-    for year in range(last.year, pd.Timestamp.now().year + 1):
-        for k in keys(f"access/averages/{year}/"):
-            m = re.search(r"(tavg|tmin)-(\d{6})-ste-(scaled|prelim)", k)
-            if m and pd.Timestamp(m[2] + "01") >= last and (m[3] == "scaled" or m.groups()[:2] not in recent):
-                recent[m.groups()[:2]] = k
-    rows = []
-    for (var, month), k in recent.items():
-        for r in pd.read_csv(io.BytesIO(get(NCLIM + k)), header=None).itertuples(index=False):
-            rows += [(code.get(r[2].strip(), r[2].strip()), pd.Timestamp(month + "01") + pd.Timedelta(days=i), var, r[6 + i])
-                     for i in range(pd.Timestamp(month + "01").days_in_month)]
-    new = pd.DataFrame(rows, columns=["st", "date", "var", "x"])
+    new = recent_files(last.strftime("%Y-%m"), code)
     out = []
     for var in ("tavg", "tmin"):
         a = hist.pivot_table(index="date", columns="postal_code", values=var)
