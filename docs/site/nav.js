@@ -7,6 +7,7 @@
       ["month-ahead.html", "Month-ahead weather fade"], ["weather-fade-day-ahead.html", "Day-ahead weather fade"], ["weather-fade-forward.html", "Forward weather fade"], ["lab/#portfolio", "Five-model paper book"]]],
     ["GB tools", [
       ["market-model/", "Market model"], ["weather/", "Weather engine"], ["plants/", "Power station profiles"], ["lab/", "Trading lab"], ["market-making/", "Market-making simulator"], ["terminal/", "Power terminal"]]],
+    ["Europe", [["hydro-nuclear/", "Hydro and nuclear"]]],
     ["US", [["us/", "US power and gas"], ["us-gas.html", "US gas storage forecast log"]]],
     ["Research", [
       ["power-desk/", "Power desk search, GB and US"], ["strategy-adaptation/", "How strategies adapt"], ["political-shocks/", "Political responses to price shocks"], ["bill-support/", "UK and EU bill support"],

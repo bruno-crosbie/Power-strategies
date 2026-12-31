@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French nuclear and European reservoirs</title>
+<meta name="description" content="Forecasts of French nuclear availability and Nordic and Alpine reservoir levels up to 26 weeks ahead, and what each does to power prices.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<link rel="stylesheet" href="hydro.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Hydro and nuclear <small>· supply weeks ahead</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#whatif">What if</a><a href="#nuclear">Nuclear</a><a href="#water">Reservoirs</a><a href="#weeks">Weeks</a><a href="#price">Prices</a><a href="#limits">Limits</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow">French reactors · Nordic and Alpine reservoirs</div>
+    <h1>Declared French nuclear availability is about 5 GW too high weeks ahead</h1>
+    <p class="lede">The reactor and reservoir forecasts both passed on unseen data from 2025 and 2026. Adding them to a price forecast did not improve it, and no trade passed. Current prices probably reflect most of the same information already.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Nuclear forecast miss</div><div class="v">1.9 GW</div><div class="d">5.3 GW for the declared figure, 4 to 13 weeks ahead</div></div>
+      <div class="kpi"><div class="l">Reservoir forecast</div><div class="v">12% better</div><div class="d">than the usual seasonal change, t 2.4</div></div>
+      <div class="kpi"><div class="l">Price forecast</div><div class="v">No gain</div><div class="d">France −0.8%, southern Norway +1.5%, t 0.3</div></div>
+      <div class="kpi"><div class="l">Trades passed</div><div class="v">0 of 3</div><div class="d">best t 0.6 after costs</div></div></div></div>
+
+  <div class="sec-head" id="whatif"><h2>What a shortage does to the price</h2></div>
+  <p class="sec-sub">Reactors can be switched off and reservoirs emptied. The bars show the average change in the weekly price. It opens on the latest reactor status and reservoir levels.</p>
+  <div class="grid wi"><div class="card"><div class="ctl">
+      <label for="sN">Norwegian reservoirs <output id="oN"></output></label><input type="range" id="sN" min="-15" max="25" step="0.5">
+      <label for="sS">Swedish reservoirs <output id="oS"></output></label><input type="range" id="sS" min="-6" max="8" step="0.2">
+      <label for="sA">Alpine reservoirs <output id="oA"></output></label><input type="range" id="sA" min="-4" max="5" step="0.1">
+      <label for="sG">Gas price <output id="oG"></output></label><input type="range" id="sG" min="15" max="150" step="1"></div>
+      <div class="row"><button class="btn" id="bNow">Latest levels</button><button class="btn" id="bDry">Dry year</button><button class="btn" id="bCor">Ten reactors off</button></div>
+      <h3 style="margin-top:16px">Price change against normal supply</h3><svg class="c" id="wbars" role="img" aria-label="Price change by country"></svg><p class="muted small" id="wnote"></p></div>
+    <div class="card"><div class="key"><span><i style="background:var(--s3)"></i>Reactors running</span><span><i style="background:var(--s2)"></i>Reactors off</span><span>Select a station to switch one reactor at a time</span></div><svg id="map" viewBox="40 60 300 420" role="group" aria-label="Map of Europe with French nuclear stations and reservoir levels"></svg></div></div>
+
+  <div class="sec-head" id="nuclear"><h2>French nuclear availability</h2></div>
+  <p class="sec-sub">Every outage notice since 2015 was read as it stood on each date. Press play to compare each declared outlook with what followed.</p>
+  <div class="card"><div class="key"><span><i class="ln" style="background:var(--s2)"></i>Declared by operators</span><span><i class="ln" style="background:var(--s1)"></i>Forecast, with 80% range</span><span><i class="ln" style="background:var(--text)"></i>Actual</span></div><svg class="c" id="fan" role="img" aria-label="Declared, forecast and actual nuclear availability"></svg>
+    <div class="play"><button class="btn" id="fplay">Play</button><input type="range" id="fs" min="0" aria-label="Date of the outlook"><b id="fd" class="mono"></b></div></div>
+  <div class="grid g-2" style="margin-top:14px"><div class="card"><h3>Average miss on unseen dates, GW</h3><div class="key"><span><i class="ln" style="background:var(--s2)"></i>Declared</span><span><i class="ln" style="background:var(--s3)"></i>Declared less its usual error</span><span><i class="ln" style="background:var(--s1)"></i>Reactor simulation</span></div><svg class="c" id="nmiss" role="img" aria-label="Average miss by weeks ahead"></svg></div>
+    <div class="card"><h3>Why the declared figure is too high, GW</h3><div class="key"><span><i style="background:var(--s1)"></i>Outages not yet announced</span><span><i style="background:var(--s4)"></i>Announced outages that move or overrun</span></div><svg class="c" id="why" role="img" aria-label="Two causes of the gap"></svg></div></div>
+  <div class="card" style="margin-top:14px"><h3 id="offh">Reactors with reduced output</h3><p class="muted small">The usual return is the middle outcome of similar past outages. One in ten ended after the late date.</p><div class="scroll"><table class="t" id="off"></table></div></div>
+
+  <div class="sec-head" id="water"><h2>Reservoirs</h2></div>
+  <p class="sec-sub">Snow is stored through winter and melts in spring. The forecast tracks the snow and runs it forward with the weather of each past year.</p>
+  <div class="card"><h3>A normal year in Norway</h3><svg id="yr" viewBox="0 0 900 300" role="img" aria-label="Animated mountain with snow, reservoir and turbine"></svg><div class="play"><button class="btn" id="yplay">Play</button><input type="range" id="ys" min="0" max="51" aria-label="Week of the year"><b id="yd" class="mono"></b></div></div>
+  <div class="card" style="margin-top:14px"><div class="row" id="ccs" role="group" aria-label="Country"></div><div class="key"><span><i style="background:var(--border-2)"></i>Range, 2015 to 2024</span><span><i class="ln" style="background:var(--muted)"></i>Average</span><span><i class="ln" style="background:var(--text)"></i>Actual</span><span><i class="ln" style="background:var(--s1)"></i>Forecast, with 80% range on the latest</span></div><svg class="c" id="lev" role="img" aria-label="Reservoir level and forecast"></svg>
+    <div class="play"><button class="btn" id="lplay">Play</button><input type="range" id="ls" min="0" aria-label="Date of the forecast"><b id="ld" class="mono"></b></div></div>
+  <div class="card" style="margin-top:14px"><h3>Average miss on unseen dates, 4 to 13 weeks ahead</h3><div class="scroll"><table class="t" id="htab"></table></div></div>
+
+  <div class="sec-head" id="weeks"><h2>Why these act over weeks</h2></div>
+  <p class="sec-sub">Share of a departure from normal that is still visible later. Wind and demand surprises are gone within about a week. Nuclear and reservoir shortages last for months.</p>
+  <div class="card"><svg class="c" id="mem" role="img" aria-label="Persistence of departures from normal"></svg></div>
+
+  <div class="sec-head" id="price"><h2>Effect on prices</h2></div>
+  <p class="sec-sub">Nuclear moves the French price. Reservoirs move the gap between Nordic or Austrian prices and the German price. Several other links did not hold in both periods.</p>
+  <div class="grid g-2"><div class="card"><h3>Southern Norway price, % of the German price</h3><p class="muted small">Each dot is one week, 2019 to 2026. Blue is before 2025, orange after.</p><svg class="c" id="scat" role="img" aria-label="Norwegian price against reservoir shortfall"></svg></div>
+    <div class="card"><h3>Did the effect hold?</h3><div class="scroll"><table class="t" id="eff"></table></div></div></div>
+  <div class="grid g-2" style="margin-top:14px"><div class="card"><h3>Change in price forecast miss, unseen dates</h3><div class="key"><span><i style="background:var(--s1)"></i>With both forecasts</span><span><i style="background:var(--s3)"></i>With nuclear known exactly</span></div><svg class="c" id="pf" role="img" aria-label="Improvement in price forecasts"></svg><p class="muted small">Positive is better. The green bars are a later check with perfect knowledge, so they show the most that a better nuclear forecast could add.</p></div>
+    <div class="card"><h3>Trades, held one week</h3><div class="scroll"><table class="t" id="tr"></table></div><p class="muted small">Profit is for one unit of position per week, after costs: £/MWh for the GB trades and €/MWh for gas. The mark was t above 2.</p></div></div>
+
+  <div class="sec-head" id="live"><h2>Weekly record</h2></div>
+  <p class="sec-sub" id="livet"></p>
+  <div class="sec-head" id="limits"><h2>Limits</h2></div>
+  <div class="card prose"><ul>
+    <li>No free French, German or Nordic forward prices were found. The trades were tested only on GB power and Dutch gas.</li>
+    <li>The reservoir test assumes station weather is available two days later. With the last eight weeks missing, the gain falls from 12% to 3% and is no longer significant. The weekly job has gaps of three to nine weeks in some countries and fills them with normal weather.</li>
+    <li>Swiss reservoir figures from the federal energy office stop on 27 September 2026.</li>
+    <li>The nuclear forecast is less certain 26 weeks ahead. In 2019 to 2024 the 80% range held 55% of outcomes at that distance, because corrosion repairs in 2022 had no precedent.</li>
+    <li>Prices from 2025 and 2026 had been used in other studies here, so the price tests are weaker evidence. The average error of the declared figure in those years was also seen before the test. It did not affect the choice of model.</li>
+    <li>About 20 versions of the price model were compared on earlier data. The rules, marks and models were fixed before the test.</li></ul></div>
+  <div class="card prose" style="margin-top:14px"><b>Sources</b><p>Outage notices: RTE, through the public collection jms-drn/euro_power_intel. Reservoirs: NVE (Norway), BFE (Switzerland) and energy-charts.info with ENTSO-E data (CC BY 4.0). Weather: NOAA GHCN-Daily. Map: Natural Earth. Prices: ENTSO-E and Elexon; only ratios and errors are shown. <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/hydro-nuclear">Code, rules and results</a>.</p></div>
+</main>
+<script src="../site/research.js"></script><script src="hydro.js"></script>
+</body></html>

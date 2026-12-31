@@ -25,6 +25,11 @@ Power and gas trading strategies for Great Britain and the United States, built 
 | [Market-making simulator](https://bruno-crosbie.github.io/Power-strategies/market-making/) | A market maker against an informed trader, settled at the real imbalance price | [`market-making/`](market-making/) |
 | [Power terminal](https://bruno-crosbie.github.io/Power-strategies/terminal/) | Simulated hourly quotes for day-ahead to week-ahead power and options | [`market-making/v2/`](market-making/v2/) |
 
+## Europe
+| Page | What it does | Code |
+|---|---|---|
+| [Hydro and nuclear](https://bruno-crosbie.github.io/Power-strategies/hydro-nuclear/) | French nuclear availability and reservoir levels up to 26 weeks ahead, and their effect on prices | [`hydro-nuclear/`](hydro-nuclear/) |
+
 ## United States
 | Page | What it does | Code |
 |---|---|---|
