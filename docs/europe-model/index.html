@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked European Power Model</title>
+<meta name="description" content="Power prices in Great Britain, France, Germany, Belgium and the Netherlands from each country's power stations and the cables between them. What-if changes and a 2025-26 test.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../market-model/market.css">
+<link rel="stylesheet" href="europe.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23338ced%22/%3E%3Cpath d=%22M4 4l8 3-7 5z%22 stroke=%22%23fff%22 stroke-width=%221.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Linked European Power Model</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">What if</button>
+    <button data-tab="method">How it works</button>
+    <button data-tab="test">Test results</button>
+    <button data-tab="stations">Stations</button>
+    <button data-tab="limits">Limits and sources</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock" hidden><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <h1>How a change in one country moves prices in the others</h1>
+  <p class="lede">Great Britain, France, Germany, Belgium and the Netherlands each have their own power stations. Power flows through the cables and borders towards the higher price until prices meet or the cable is full. The controls change one typical day and all five markets are solved again.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="ctl"><label for="wi-day">Typical day</label><select id="wi-day"></select><div class="hint" id="wi-src"></div></div>
+      <div class="presets" id="wi-presets"></div>
+      <div class="ctl"><label for="wi-nuclear">French nuclear <b id="wi-nuclear-v"></b></label><input type="range" id="wi-nuclear" min="-20" max="5" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-wind">Wind, all countries <b id="wi-wind-v"></b></label><input type="range" id="wi-wind" min="-90" max="50" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-cold">Temperature <b id="wi-cold-v"></b></label><input type="range" id="wi-cold" min="-3" max="8" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-gas">Gas price <b id="wi-gas-v"></b></label><input type="range" id="wi-gas" min="-50" max="150" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-carbon">EU carbon price <b id="wi-carbon-v"></b></label><input type="range" id="wi-carbon" min="-50" max="80" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-be">Belgian reactors, 2.1 GW</label><select id="wi-be"><option value="">As on the day</option><option value="open">Both running</option><option value="shut">Both closed</option></select></div>
+      <div class="ctl"><label for="wi-out">Station outage</label><select id="wi-out"></select></div>
+      <div class="ctl"><label>Cables and borders closed</label><div class="togs" id="wi-cut"></div></div>
+      <button class="btn small" id="wi-reset">Reset changes</button>
+    </div></div>
+    <div class="grid" style="align-content:start">
+      <div class="kpis" id="wi-kpis"></div>
+      <div class="flow-bar" style="margin:0"><button class="btn primary" id="wi-play">▶ Play the day</button><input type="range" id="wi-hour" min="0" max="23" step="1" value="17" aria-label="Hour of the day" style="flex:1;min-width:140px"><span class="flow-clock mono" id="wi-clock"></span></div>
+      <div class="grid g-2">
+        <div class="card map"><div class="card-h"><span class="t">Prices and flows in this hour</span><span class="s">€/MWh and GW, select a country</span></div><div id="wi-map"></div></div>
+        <div class="card"><div class="card-h"><span class="t">Average price over the day</span><span class="s">€/MWh</span></div><div class="scroll"><table class="t" id="wi-table"></table></div>
+          <div class="fill-h" id="wi-fill-h"></div><div class="fill" id="wi-fill"></div></div>
+      </div>
+      <div class="card"><div class="card-h"><span class="t" id="wi-price-t"></span><span class="s">select an hour for the detail</span></div>
+        <div class="chart"><canvas id="wi-price" aria-label="Price by hour, base and changed"></canvas></div><div class="legend" id="wi-price-l"></div></div>
+      <div class="grid g-2">
+        <div class="card"><div class="card-h"><span class="t">Supply curve in this hour</span><span class="s">€/MWh against GW, own plant only</span></div>
+          <div class="chart"><canvas id="wi-curve" aria-label="Supply curve"></canvas></div><div class="legend" id="wi-curve-l"></div></div>
+        <div class="card"><div class="card-h"><span class="t">Supply by source, changed day</span><span class="s">GW</span></div>
+          <div class="chart"><canvas id="wi-mix" aria-label="Supply by source and hour"></canvas></div><div class="legend" id="wi-mix-l"></div></div>
+      </div>
+      <p class="note">The GB stack here is a shorter version of the <a href="../market-model/">GB market model</a>, which holds each GB station and half-hour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-method">
+  <h1>How it works</h1>
+  <p class="lede" id="me-lede"></p>
+  <div class="grid g-3" id="me-steps"></div>
+  <div class="sec-head"><h2>Standard cases on 2026</h2></div>
+  <p class="sec-sub flat">Average price change in €/MWh when the same change is applied to every hour from January to November 2026.</p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="me-season"><button data-v="year" class="on">All hours</button><button data-v="winter">Winter</button><button data-v="summer">Summer</button></div></div><div class="scroll"><table class="t" id="me-cases"></table></div></div>
+  <div class="sec-head"><h2>Does a French nuclear outage move prices by the right amount?</h2></div>
+  <p class="sec-sub flat">Price rise in €/MWh for 1 GW less French nuclear, from week-to-week changes in 2025 and 2026 with demand, wind, solar and fuel prices held constant.</p>
+  <div class="card"><div class="scroll"><table class="t" id="me-real"></table></div><p class="note">Only the French effect can be told apart from zero in the real data. The Belgian figure agrees closely but its range includes zero. For GB the real estimate is negative and the model is positive, and both lie inside the range.</p></div>
+</section>
+
+<section class="tab" id="tab-test">
+  <h1>Test on 2025 and 2026</h1>
+  <p class="lede" id="te-lede"></p>
+  <div class="card"><div class="scroll"><table class="t marks" id="te-marks"></table></div></div>
+  <div class="sec-head"><h2>Average error by country, €/MWh</h2></div>
+  <div class="card"><div class="scroll"><table class="t" id="te-err"></table></div><p class="note" id="te-err-n"></p></div>
+  <div class="sec-head"><h2>Model price and real price</h2></div>
+  <div class="flow-bar"><div class="seg" id="te-zone"></div></div>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Monthly average, €/MWh</span></div><div class="chart"><canvas id="te-month" aria-label="Monthly prices"></canvas></div><div class="legend" id="te-month-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Average by hour of day (UTC), €/MWh</span></div><div class="chart"><canvas id="te-hour" aria-label="Prices by hour"></canvas></div><div class="legend" id="te-hour-l"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="card-h"><span class="t">Average by level of the real price, €/MWh</span></div><div class="scroll"><table class="t" id="te-level"></table></div></div>
+  <div class="sec-head"><h2>Flows</h2></div>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Monthly average flow, GW</span></div><select id="te-flow" aria-label="Border"></select><div class="chart" style="margin-top:10px"><canvas id="te-flowc" aria-label="Monthly flows"></canvas></div><div class="legend" id="te-flow-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Hourly flow against reality</span></div><div class="scroll"><table class="t" id="te-flowt"></table></div><p class="note">Daily rows: positive is into the first country named.</p></div>
+  </div>
+  <div class="sec-head"><h2>German power stations</h2></div>
+  <p class="sec-sub flat" id="te-de-p"></p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="te-fuel"><button data-v="gas" class="on">Gas</button><button data-v="hard coal">Hard coal</button><button data-v="lignite">Lignite</button></div></div><div class="chart"><canvas id="te-de" aria-label="German output by month"></canvas></div><div class="legend" id="te-de-l"></div></div>
+</section>
+
+<section class="tab" id="tab-stations">
+  <h1>Power stations in the model</h1>
+  <p class="lede">Continental stations of 100 MW and above. Running cost is the fuel and carbon cost at the November 2026 price level. It excludes the fitted additions for start-up and scarcity.</p>
+  <div class="card"><div class="controls row"><div class="ctl"><label for="st-zone">Country</label><select id="st-zone"></select></div><div class="ctl"><label for="st-fuel">Fuel</label><select id="st-fuel"></select></div></div>
+    <div class="scroll tallbox"><table class="t" id="st-table"></table></div></div>
+  <p class="note">French and Belgian nuclear stations are not listed because their output is set from published availability. GB stations are in the <a href="../market-model/#stations">GB market model</a>.</p>
+</section>
+
+<section class="tab" id="tab-limits">
+  <h1>Limits and sources</h1>
+  <div class="grid g-2">
+    <div class="card prose"><h3>Limits</h3><ul id="li-lim"></ul></div>
+    <div class="card prose"><h3>Sources</h3><ul id="li-src"></ul></div>
+  </div>
+</section>
+</main>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

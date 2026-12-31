@@ -6,7 +6,7 @@
       ["mega/", "Combined GB strategy"], ["battery/", "Battery optimiser"], ["imbalance.html", "Imbalance model"], ["remit.html", "Power station outages (REMIT)"],
       ["month-ahead.html", "Month-ahead weather fade"], ["weather-fade-day-ahead.html", "Day-ahead weather fade"], ["weather-fade-forward.html", "Forward weather fade"], ["lab/#portfolio", "Five-model paper book"]]],
     ["GB tools", [
-      ["market-model/", "Market model"], ["weather/", "Weather engine"], ["plants/", "Power station profiles"], ["lab/", "Trading lab"], ["market-making/", "Market-making simulator"], ["terminal/", "Power terminal"]]],
+      ["market-model/", "Market model"], ["europe-model/", "Linked European model"], ["weather/", "Weather engine"], ["plants/", "Power station profiles"], ["lab/", "Trading lab"], ["market-making/", "Market-making simulator"], ["terminal/", "Power terminal"]]],
     ["US", [["us/", "US power and gas"], ["us-gas.html", "US gas storage forecast log"]]],
     ["Research", [
       ["power-desk/", "Power desk search, GB and US"], ["strategy-adaptation/", "How strategies adapt"], ["political-shocks/", "Political responses to price shocks"], ["bill-support/", "UK and EU bill support"],
