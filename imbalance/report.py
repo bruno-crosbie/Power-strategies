@@ -90,23 +90,23 @@ def live(name="live_trades.csv"):
             "last_run": t.decided_at.max().strftime("%a %d %b %H:%M UTC")}
 
 
-def live_solar():
-    """Current model against the solar version, only on half-hours that both decided and that have settled."""
-    a, b = RESULTS / "live_trades.csv", RESULTS / "live_trades_solar.csv"
+def live_against(name, label):
+    """Current model against another version, only on half-hours that both decided and that have settled."""
+    a, b = RESULTS / "live_trades.csv", RESULTS / name
     if not a.exists() or not b.exists():
         return None
     s = pd.read_csv(b, parse_dates=["start"])
     if not len(s):
         return None
-    m = pd.read_csv(a, parse_dates=["start"]).merge(s, on="start", suffixes=("", "_solar")).dropna(subset=["pnl", "pnl_solar"])
+    m = pd.read_csv(a, parse_dates=["start"]).merge(s, on="start", suffixes=("", "_new")).dropna(subset=["pnl", "pnl_new"])
 
     def row(pos, pnl):
         n = int((pos != 0).sum())
         stress = pnl - pos.abs() * 0.5 * SLIPPAGE_STRESS
         return {"pnl": round(float(pnl.sum())), "stress": round(float(stress.sum())), "trades": n,
                 "hit": round(100 * float((pnl[pos != 0] > 0).mean())) if n else None}
-    return {"since": s.start.min().tz_convert("Europe/London").strftime("%d %b %Y %H:%M"), "n": int(len(m)), "recent": live("live_trades_solar.csv")["recent"][:10],
-            "rows": [{"label": "Current model", **row(m.pos, m.pnl)}, {"label": "With solar inputs", **row(m.pos_solar, m.pnl_solar)}]}
+    return {"since": s.start.min().tz_convert("Europe/London").strftime("%d %b %Y %H:%M"), "n": int(len(m)), "recent": live(name)["recent"][:10],
+            "rows": [{"label": "Current model", **row(m.pos, m.pnl)}, {"label": label, **row(m.pos_new, m.pnl_new)}]}
 
 
 def build():
@@ -120,7 +120,8 @@ def build():
     D = {"updated": datetime.now(timezone.utc).strftime("%a %d %b %Y %H:%M UTC"), "board": board, "rule": dec["rule"],
          "chosen": CHOSEN, "chosen_label": LABEL[CHOSEN], "headline": test[CHOSEN], "labels": LABEL,
          "curves": daily_curve(SURVIVORS), "test_start": str(VALID_END.date()), "costs": cost_curve(SURVIVORS),
-         "where": where_value(CHOSEN), "coefs": coefficients(), "live": live(), "live_solar": live_solar(),
+         "where": where_value(CHOSEN), "coefs": coefficients(), "live": live(), "live_solar": live_against("live_trades_solar.csv", "With solar inputs"),
+         "live_weather": live_against("live_trades_weather.csv", "With weather engine"),
          "cost": COST_PER_MWH, "stress": SLIPPAGE_STRESS, "max_mw": MAX_MW}
     html = TEMPLATE.replace("__DATA__", json.dumps(D))
     PAGE.write_text(html)
