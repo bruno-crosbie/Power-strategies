@@ -6,7 +6,7 @@ const show = (e, t) => { tip.textContent = t; tip.style.opacity = 1; const w = t
 const hide = () => { tip.style.opacity = 0; };
 const ticks = (a, b, n = 4) => { const r = (b - a) / n, m = 10 ** Math.floor(Math.log10(r)), s = [1, 2, 5, 10].find(x => x * m >= r) * m, o = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) o.push(v); return o; };
 const seg = (id, f) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; for (const x of $(id).children) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); } f(b.dataset.v); });
-let S, D, DAYS, per = "new", stage = 3, di = 0;
+let S, D, DAYS, LV = null, per = "new", stage = 3, di = 0;
 
 // frame with y grid; returns scales
 function frame(svg, lo, hi, n, fmt, L = 54) {
@@ -56,6 +56,20 @@ function dayView() {
       : `The remaining position is settled at the system price. Profit for the day: ${gbp(s(d.net))}.`;
 }
 
+function live() {
+  if (!LV || !LV.latest_orders) return;
+  const dt = v => new Date(v + "T12:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), b = LV.books, n = LV.dates.length;
+  $("lvtext").textContent = `First orders for ${dt(LV.first)}, latest for ${dt(LV.latest_orders)}. ` + (n ? `${n} ${n === 1 ? "day" : "days"} settled: ${gbp(b.both.net)} for auction and revision, ${gbp(b.auction.net)} for the auction alone, ${gbp(b.flat.net)} with every position closed before settlement.` + (LV.missed.length ? ` ${LV.missed.length} missed and counted as zero.` : "") + (n < 90 ? " This is too short to judge." : "") : "A day is settled about two days after delivery.");
+  $("lvbox").hidden = n < 2;
+  if (n < 2) return;
+  const cum = a => { let s = 0; return [0, ...a.map(v => s += v)]; }, C = ["both", "auction", "flat"].map(k => cum(b[k].daily)), all = C.flat(), svg = $("lv"), pad = Math.max(100, (Math.max(...all) - Math.min(...all)) * .05);
+  const f = frame(svg, Math.min(...all) - pad, Math.max(...all) + pad, n, v => gbp(v), 66), step = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(f.W / 130))));
+  const lab = LV.dates.map((v, i) => i % step ? "" : `<text x="${f.x(i + 1)}" y="${f.H - 4}" text-anchor="middle">${new Date(v + "T12:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</text>`).join("");
+  svg.innerHTML = f.g + line(C[2], f, "c") + line(C[1], f, "b") + line(C[0], f, "a") + lab;
+  svg.onpointermove = e => { const i = Math.max(1, Math.min(n, Math.round((e.clientX - svg.getBoundingClientRect().left - f.L) / (f.W - f.L - f.R) * n))); show(e, `${dt(LV.dates[i - 1])}\nBoth ${gbp(C[0][i])}\nAuction ${gbp(C[1][i])}\nClosed ${gbp(C[2][i])}`); };
+  svg.onpointerleave = hide;
+}
+
 function size() {
   const R = S.score.size.filter(r => r.period === "test"), i = +$("mw").value, r = R[i], svg = $("size");
   $("mwv").textContent = r.mw + " MW";
@@ -94,7 +108,8 @@ Promise.all(["summary", "daily", "days"].map(n => fetch(`data/${n}.json`).then(r
   $("mw").oninput = size;
   seg("per", v => { per = v; equity(); }); seg("stage", v => { stage = +v; dayView(); });
   fixed();
-  const draw = () => { equity(); dayView(); size(); };
+  const draw = () => { equity(); dayView(); live(); size(); };
+  fetch("data/live.json").then(r => r.ok ? r.json() : null).then(v => { LV = v; live(); }).catch(() => {});
   draw(); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; draw(); } });
 }).catch(e => { $("eqsub").textContent = "The data could not be loaded: " + e.message; });
 }

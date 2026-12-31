@@ -29,6 +29,7 @@ def inputs(day):
         if pd.Timestamp(p[-16:-8]) >= now().normalize() - pd.Timedelta(days=35):
             os.remove(p)
     S.fetch(S.FIRST_DATA, day, FOLDER)
+    S.solar_now(FOLDER)
     return S.table(FOLDER, day), W.final_price("2021-09-01", now().normalize() - pd.Timedelta(days=1), FOLDER)
 
 

@@ -8,7 +8,7 @@ Power and gas trading strategies for Great Britain and the United States, built 
 ## GB strategies
 | Page | What it does | Code |
 |---|---|---|
-| [Combined GB strategy](https://bruno-crosbie.github.io/Power-strategies/mega/) | Day-ahead auction orders, one revision within the day and one position limit | [`mega/`](mega/) |
+| [Combined GB strategy](https://bruno-crosbie.github.io/Power-strategies/mega/) | Day-ahead auction orders, one revision within the day and one position limit, with a daily paper trade | [`mega/`](mega/) |
 | [Battery optimiser](https://bruno-crosbie.github.io/Power-strategies/battery/) | Schedules a battery across the day-ahead, intraday, ancillary and balancing markets, and compares 27 locations | [`battery/`](battery/) |
 | [Imbalance model](https://bruno-crosbie.github.io/Power-strategies/imbalance.html) | Seven models compared, the best paper traded, with a [solar version](imbalance/SOLAR_INPUT.md) beside it | [`imbalance/`](imbalance/) |
 | [Power station outages](https://bruno-crosbie.github.io/Power-strategies/remit.html) | Nine variants on REMIT outage messages, two paper traded | [`remit/`](remit/) |

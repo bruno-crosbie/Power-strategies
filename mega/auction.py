@@ -10,7 +10,7 @@ run(data_dir, start, end)        {name: daily frame with gross, cost, mwh}, per 
 positions(data_dir, start, end)  the orders. Nothing in them uses the auction price of the day traded.
 All times inside are UTC. A delivery day runs 23:00 to 23:00 UK time, as in the auction.
 """
-import glob, json, os, sys, urllib.parse
+import glob, io, json, os, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 
@@ -23,6 +23,7 @@ DA_ID = "4f27eea5-7038-4f73-9740-e3e4ad47c26a"
 SOLAR_ID = {2021: "794107f5-8567-4b32-ae3a-6817fec73e5c", 2022: "07b0b42c-5152-4fc5-bcd1-e10ec8ec07de",
             2023: "26c9ef64-ce43-4e22-b984-ef013636aacb", 2024: "06abd00a-ef6b-488b-9b6d-5e08fdc0c890",
             2025: "fc13df13-2dad-4a1c-b9e3-4569efba4955", 2026: "31861619-0b86-47ba-bac2-d008a760af54"}
+NESO_PACKAGE = "https://api.neso.energy/api/3/action/package_show?id=embedded-wind-and-solar-forecasts"
 UK = "Europe/London"
 C_DA, C_MID = 0.50, 1.00      # pounds per MWh: auction leg into cash-out; intraday leg
 TH_A, TH_B = 2.0, 5.0         # smallest expected gain that is traded, pounds per MWh
@@ -92,10 +93,31 @@ def _vintage(name, col, boundary):
     return f
 
 
+def _solar_id(year):
+    """NESO opens each year's archive late (2026's on 31 March), so later years are looked up and the newest known one is the fallback."""
+    if year not in SOLAR_ID and year > max(SOLAR_ID):
+        r = json.loads(desk.get(NESO_PACKAGE, region="gb"))["result"]["resources"]
+        SOLAR_ID[year] = {x["name"]: x["id"] for x in r}.get(f"Embedded Solar and Wind Forecast Archive {year}", SOLAR_ID[max(SOLAR_ID)])
+    return SOLAR_ID.get(year)
+
+
+def solar_now(data_dir):
+    """The forecast in force, stamped with the time its file was published. Each new issue is kept: it is the only record until the archive opens."""
+    r = [x for x in json.loads(desk.get(NESO_PACKAGE, region="gb"))["result"]["resources"] if x["name"] == "Embedded Solar and Wind Forecast"][0]
+    pub = pd.Timestamp(r["last_modified"]).floor("s").as_unit("ns")
+    path = f"{data_dir}/solar_issue_{pub:%Y%m%dT%H%M%S}.parquet"
+    if not os.path.exists(path):
+        d = pd.read_csv(io.BytesIO(desk.get(f"https://api.neso.energy/datastore/dump/{r['id']}", region="gb")))
+        t = pd.to_datetime(d.DATE_GMT.str[:10] + " " + d.TIME_GMT.str[:5]) - pd.Timedelta(minutes=30)
+        o = pd.DataFrame({"pub": pub, "t": t.astype("datetime64[ns]"), "s": d.EMBEDDED_SOLAR_FORECAST.astype("float32"), "w": d.EMBEDDED_WIND_FORECAST.astype("float32")})
+        o[o.t < pub + pd.Timedelta(hours=60)].to_parquet(path)
+    return pub
+
+
 def _solar(a, b):
-    if a.year not in SOLAR_ID:
+    if _solar_id(a.year) is None:
         return None
-    q = (f'SELECT "DATE_GMT","TIME_GMT","EMBEDDED_WIND_FORECAST" AS w,"EMBEDDED_SOLAR_FORECAST" AS s,"Forecast_Datetime" AS p FROM "{SOLAR_ID[a.year]}" '
+    q = (f'SELECT "DATE_GMT","TIME_GMT","EMBEDDED_WIND_FORECAST" AS w,"EMBEDDED_SOLAR_FORECAST" AS s,"Forecast_Datetime" AS p FROM "{_solar_id(a.year)}" '
          f"WHERE \"Forecast_Datetime\">='{a:%Y-%m-%d}' AND \"Forecast_Datetime\"<='{b:%Y-%m-%d} 23:59' "
          f'AND "DATE_GMT"<"Forecast_Datetime"+INTERVAL \'40 hours\'')
     r = _json(NESO + urllib.parse.quote(q))["result"]["records"]
