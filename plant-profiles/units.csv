@@ -1,0 +1,331 @@
+u,ng,kind,name,party,mel,gsp,tlf
+2__ASTAT005,AG-ASTK05,BATTERY,STAT_A6,Statkraft Markets Gmbh,50,Eastern,0.0115024
+2__BCMRO002,BFSE03,BATTERY,2__BCMRO002,BGI Trading Limited,41,East Midlands,0.0120964
+2__BENDC006,BEND02,BATTERY,2__BENDC006,EPG Energy Limited,30,East Midlands,0.0120964
+2__BFLEX001,AG-BFLX01,BATTERY,2__BFLEX001,Flexitricity Limited,7,East Midlands,0.0120964
+2__BFLEX002,AG-BFLX02,BATTERY,2__BFLEX002,Flexitricity Limited,10,East Midlands,0.0092272
+2__BFLEX004,AG-BFLX04,BATTERY,2__BFLEX004,Flexitricity Limited,25,East Midlands,0.0120964
+2__BFSEN005,BFSE01,BATTERY,2__BFSENOK5,F & S Energy Ltd,44,East Midlands,0.0067476
+2__DUKPR001,AG-DUKP01,BATTERY,UKPR MANW,UK Power Reserve Limited,13,Merseyside North Wales,0.0020593
+2__DUKPR008,AG-DUKP08,BATTERY,2__DUKPR008,UK Power Reserve Limited,5,Merseyside North Wales,0.0020593
+2__EFLEX001,AG-EFLX01,BATTERY,2__EFLEX001,Flexitricity Limited,19,Midlands,0.0163921
+2__FANGE001,AG-FLIM01,BATTERY,2__FANGE001,Limejump Energy Limited,7,_F - Northern,-0.0077506
+2__FBPGM001,FBPG01,BATTERY,Wormald Green BESS,BP Gas Marketing Limited,33,Northern,-0.0124326
+2__FBPGM002,FBPG02,BATTERY,Hawthorn Pit BESS,BP Gas Marketing Limited,49,Northern,-0.0124326
+2__FCMRO002,FFSE01,BATTERY,2__FCMRO002,BGI Trading Limited,25,Northern,-0.0124326
+2__FCMRO004,FCAM01,BATTERY,2__FCMRO004,BGI Trading Limited,21,Northern,-0.0124326
+2__GANGE001,AG-GLIM01,BATTERY,2__GANGE001,Limejump Energy Limited,42,North Western,-0.0036375
+2__GFLEX008,AG-GFLX08,BATTERY,2__GFLEX008,Flexitricity Limited,30,North Western,-0.0036375
+2__GFLEX009,AG-GFLX09,BATTERY,2__GFLEX009,Flexitricity Limited,30,North Western,-0.0036375
+2__GFSEN005,GFSE01,BATTERY,2__GFSENOK5,F & S Energy Ltd,45,North Western,-0.0086334
+2__GFSEN006,GFSE02,BATTERY,2__GFSENOK6,F & S Energy Ltd,49,North Western,-0.0042063
+2__GLOND005,AG-GEDF05,BATTERY,EDF Aggregate Midlands 2,EDF Energy Customers Limited,20,North Western,-0.0036375
+2__GSTAT005,AG-GSTK05,BATTERY,STAT_G6,Statkraft Markets Gmbh,20,North Western,-0.0086334
+2__HANGE001,AG-HLIM01,BATTERY,2__HANGE001,Limejump Energy Limited,20,Southern,0.0302034
+2__HANGE002,AG-HLIM02,BATTERY,2__HANGE002,Limejump Energy Limited,40,Southern,0.0302034
+2__HANGE003,AG-HLIM03,BATTERY,2__HANGE003,Limejump Energy Limited,50,Southern,0.0302034
+2__HANGE004,AG-HLIM04,BATTERY,2__HANGE004,Limejump Energy Limited,50,Southern,0.0302034
+2__HCMRO002,HFSE02,BATTERY,2__HCMRO002,BGI Trading Limited,49,Southern,0.0302034
+2__HIMPO002,HSSE01,BATTERY,2__HIMPO002,SSE Energy Supply Limited,49,Southern,0.0302034
+2__HLOND002,AG-HEDF02,BATTERY,EDFE Aggregate S Eng 02,EDF Energy Customers Limited,49,Southern,0.0302034
+2__HSTAT001,AG-HSTK01,BATTERY,STAT_H2,Statkraft Markets Gmbh,50,Southern,0.0302034
+2__HSTAT002,AG-HSTK02,BATTERY,STAT_H3,Statkraft Markets Gmbh,50,Southern,0.0302034
+2__HSTAT004,AG-HSTK04,BATTERY,STAT_H5,Statkraft Markets Gmbh,4,Southern,0.0199799
+2__HSTAT007,AG-HSTK07,BATTERY,STAT_H8,Statkraft Markets Gmbh,39,Southern,0.0302034
+2__JUKPR001,AG-JUKP01,BATTERY,UKPR S East,UK Power Reserve Limited,10,South Eastern,0.0223501
+2__KSTAT006,AG-KSTK06,BATTERY,STAT_K7,Statkraft Markets Gmbh,20,South Wales,0.0162007
+2__LANGE001,AG-LLIM01,BATTERY,2__LANGE001,Limejump Energy Limited,29,South Western,0.0319089
+2__LANGE002,AG-LLIM02,BATTERY,2__LANGE002,Limejump Energy Limited,27,South Western,0.0319089
+2__LFLEX001,AG-LFLX01,BATTERY,2__LFLEX001,Flexitricity Limited,20,South Western,0.0319089
+2__MCMRO002,AG-MCAM01,BATTERY,2__MCMRO002,BGI Trading Limited,35,Yorkshire,-0.0050937
+2__MCMRO003,SWGTB-1,BATTERY,2__MCMRO003,BGI Trading Limited,49,Yorkshire,-0.0050937
+2__MFLEX002,AG-MFLX02,BATTERY,2__MFLEX002,Flexitricity Limited,49,Yorkshire,-0.0050937
+2__MSTAT001,AG-MSTK01,BATTERY,STAT_M2,Statkraft Markets Gmbh,50,Yorkshire,-0.0050937
+2__NCPPR001,BYBRB-1,BATTERY,Byers Brae,Octopus Energy Trading Limited,30,South Scotland,-0.0099306
+2__NFLEX001,AG-NFLX01,BATTERY,2__NFLEX001,Flexitricity Limited,49,South Scotland,-0.0164136
+2__NFLEX002,AG-NFLX02,BATTERY,2__NFLEX002,Flexitricity Limited,10,South Scotland,-0.0164136
+2__NFLEX009,AG-NFLX09,BATTERY,2__NFLEX009,Flexitricity Limited,49,South Scotland,-0.0164136
+2__NFSEN007,NFSE02,BATTERY,2__NFSENOK7,F & S Energy Ltd,30,SOUTH of SCOTLAND GSP,-0.0146251
+2__PFLEX001,AG-PFLX01,BATTERY,2__PFLEX001,Flexitricity Limited,49,North Scotland,-0.0494325
+2__PFLEX002,AG-PFLX02,BATTERY,2__PFLEX002,Flexitricity Limited,49,North Scotland,-0.0494325
+2__PLOND001,AG-PEDF01,BATTERY,EDFE Aggregate N Scot 1,EDF Energy Customers Limited,49,North Scotland,-0.0200357
+E_ARBRB-1,ARBRB-1,BATTERY,Arbroath Battery Storage,Octopus Energy Trading Limited,35,North Scotland,-0.0494325
+E_ARNKB-1,ARNKB-1,BATTERY,AR0006-BLOX,Octopus Energy Trading Limited,41,Midlands,0.0215123
+E_ARNKB-2,ARNKB-2,BATTERY,Hutton Battery Storage,Flexitricity Limited,10,Eastern,0.0115024
+E_BARNB-1,BARNB-1,BATTERY,Hunningley Stairfoot BESS,EDF Energy Customers Limited,39,Yorkshire,-0.0050937
+E_BERKB-2,BERKB-2,BATTERY,Berkeley BESS,EDF Energy Customers Limited,7,Midlands,0.0215123
+E_BLKPB-1,BLKPB-1,BATTERY,Blackpool,Conrad Energy (Trading) Ltd,25,North Western,-0.0036375
+E_BRETB-2,BRETB-2,BATTERY,Brentwood BESS,EDF Energy Customers Limited,8,Eastern,0.0115024
+E_BROFB-1,BROFB-1,BATTERY,Brook Farm BESS,EDF Energy Customers Limited,49,Eastern,0.0115024
+E_BROXB-1,BROXB-1,BATTERY,BroxburnBattery,ENGIE Power Limited,50,South Scotland,-0.0164136
+E_BURWB-1,BURWB-1,BATTERY,Burwell Weirs Drove BESS,Arenko Cleantech Limited,49,Eastern,0.0042196
+E_BURWB-2,BURWB-2,BATTERY,Burwell 1,EDF Energy Customers Limited,20,Eastern,0.0115024
+E_BURWB-3,BURWB-3,BATTERY,Burwell 2,EDF Energy Customers Limited,14,Eastern,0.0115024
+E_CATHB-1,CATHB-1,BATTERY,CathkinBattery,ENGIE Power Limited,50,South Scotland,-0.0164136
+E_CHAPB-1,CHAPB-1,BATTERY,Chapel Farm BESS,Tesla Motors Limited,49,Eastern,0.0115024
+E_CLAYB-1,CLAYB-1,BATTERY,ClayTye Farm 1 Battery Storage,Tesla Motors Limited,49,Eastern,0.0115024
+E_CLAYB-2,CLAYB-2,BATTERY,ClayTye Farm 2 Battery Storage,Tesla Motors Limited,49,Eastern,0.0115024
+E_CONTB-1,CONTB-1,BATTERY,Contego Battery,Tesla Motors Limited,34,South Eastern,0.0223501
+E_CRSSB-1,CRSSB-1,BATTERY,Carnegie Road 1,Arenko Cleantech Limited,20,Merseyside North Wales,0.0020593
+E_CUPAB-1,CUPAB-1,BATTERY,Coupar Battery Storage,Octopus Energy Trading Limited,40,North Scotland,-0.0494325
+E_CUXTB-1,CUXTB-1,BATTERY,Cuxton Energy Storage,Cuxton Energy Storage Limited,49,South Eastern,0.0223501
+E_DOLLB-1,DOLLB-1,BATTERY,Dollymans Storage,Dollymans Storage Limited,99,Eastern,0.0115024
+E_ERSKB-1,ERSKB-1,BATTERY,Erskine BESS,EDF Energy Customers Limited,19,South Scotland,-0.0164136
+E_FARNB-1,FARNB-1,BATTERY,Farnham BESS,Tesla Motors Limited,20,Southern,0.0302034
+E_GRCRB-1,GRCRB-1,BATTERY,Gerrards Cross BESS,FIELD GERRARDS CROSS LTD,18,Southern,0.0302034
+E_GRFLB-1,GRFLB-1,BATTERY,E_GRFLB-1,Conrad Energy (Trading) Ltd,36,Eastern,0.0115024
+E_HAWKB-1,HAWKB-1,BATTERY,HawkersHill  Battery,Tesla Motors Limited,20,Southern,0.0302034
+E_ILMEB-1,ILMEB-1,BATTERY,Ilmer Lane BESS,Tesla Motors Limited,49,Eastern,0.0115024
+E_JAMBB-1,JAMBB-1,BATTERY,Jamesfield 1 Battery Storage,Tesla Motors Limited,30,North Scotland,-0.0494325
+E_LITRB-1,LITRB-1,BATTERY,Little Raith BESS,Tesla Motors Limited,50,South Scotland,-0.0164136
+E_NEWPB-1,NEWPB-1,BATTERY,Newport BESS,Field Newport Ltd,20,South Wales,0.0250833
+E_NEWTB-1,NEWTB-1,BATTERY,Newton wood BESS,EDF Energy Customers Limited,23,East Midlands,0.0120964
+E_NTAWB-1,NTAWB-1,BATTERY,North Tawton BESS,EDF Energy Customers Limited,20,South Western,0.0319089
+E_OLDHB-1,OLDHB-1,BATTERY,Oldham BESS,Field Oldham Ltd,12,North Western,-0.0036375
+E_PETEM3,PETEM3,BATTERY,Peterborough Power 3,River Nene Power Limited,48,Eastern,0.0115024
+E_PILLB-1,PILLB-1,BATTERY,Pillswood 1 Battery Storage,BP Gas Marketing Limited,49,Yorkshire,-0.0050937
+E_PILLB-2,PILLB-2,BATTERY,Pillswood 2 Battery Storage,BP Gas Marketing Limited,49,Yorkshire,-0.0050937
+E_POTES-1,POTES-1,BATTERY,Port of Tyne Energy Storage,Arenko Cleantech Limited,35,Northern,-0.0124326
+E_ROARB-1,ROARB-1,BATTERY,Roaring Hill BESS,Tesla Motors Limited,49,South Scotland,-0.0164136
+E_ROOSB-1,ROOSB-1,BATTERY,Roosecote BESS,CBS ENERGY STORAGE ASSETS LTD,49,North Western,-0.0036375
+E_SHILB-1,SHILB-1,BATTERY,Shilton Lane BESS,Octopus Energy Trading Limited,40,South Scotland,-0.0164136
+E_SKELB-1,SKELB-1,BATTERY,Skelmersdale Battery,Tesla Motors Limited,49,North Western,-0.0036375
+E_STALB-1,STALB-1,BATTERY,KXP Immingham BESS,KXP Immingham Ltd,80,Yorkshire,-0.0050937
+E_THMRB-1,THMRB-1,BATTERY,Thame Road  BESS,Tesla Motors Limited,49,Eastern,0.0115024
+E_TOLLB-1,TOLLB-1,BATTERY,Tollgate Energy Storage,Tollgate Energy Storage Ltd,49,Eastern,0.0115024
+E_TORQB-1,TORQB-1,BATTERY,Torquay,Conrad Energy (Trading) Ltd,22,South Western,0.0319089
+E_WHTBB-1,WHTBB-1,BATTERY,Whitebirk BESS,Field Whitebirk Ltd,10,North Western,-0.0036375
+E_WOLVB-1,WOLVB-1,BATTERY,Wolverhampton West BESS,EDF Energy Customers Limited,49,Midlands,0.0215123
+T_BLHLB-1,BLHLB-1,BATTERY,T_BLHLB-1,ZENOBE BLACKHILLOCK LIMITED,49,,-0.0494325
+T_BLHLB-2,BLHLB-2,BATTERY,T_BLHLB-2,ZENOBE BLACKHILLOCK LIMITED,49,,-0.0494325
+T_BLHLB-3,BLHLB-3,BATTERY,T_BLHLB-3,ZENOBE BLACKHILLOCK LIMITED,52,,-0.0494325
+T_BLHLB-4,BLHLB-4,BATTERY,T_BLHLB-4,ZENOBE BLACKHILLOCK LIMITED,52,,-0.0494325
+T_BLPFB-1,BLPFB-1,BATTERY,Bulphan Fen Warley Green BESS,EDF Energy Customers Limited,31,,0.0115024
+T_BLWNB-1,BLWNB-1,BATTERY,Thornton Battery,Statkraft Markets Gmbh,200,,-0.0050937
+T_BREDB-1,BREDB-1,BATTERY,BREDBURY BESS,Pivoted Power LLP,49,,-0.0036375
+T_BUSTB-1,BUSTB-1,BATTERY,Pivot Power Bustleholme,Pivoted Power LLP,49,,0.0215123
+T_CAPNB-1,CAPNB-1,BATTERY,Capenhurst,HD888CAP Ltd,51,,0.0020593
+T_COALB-1,COALB-1,BATTERY,COALBURN1 BMU-1,Alcemi Storage Developments 4,100,,-0.0164136
+T_COALB-2,COALB-2,BATTERY,COALBURN1 BMU-2,Alcemi Storage Developments 4,100,,-0.0164136
+T_COALB-3,COALB-3,BATTERY,COALBURN1 BMU-3,Alcemi Storage Developments 4,100,,-0.0164136
+T_COALB-4,COALB-4,BATTERY,COALBURN1 BMU-4,Alcemi Storage Developments 4,96,,-0.0164136
+T_COALB-5,COALB-5,BATTERY,COALBURN1 BMU-5,Alcemi Storage Developments 4,100,,-0.0164136
+T_COVNB-1,COVNB-1,BATTERY,Pivot Power Coventry,Pivoted Power LLP,49,,0.0120964
+T_COWB-1,COWB-1,BATTERY,Cowley,Pivoted Power LLP,49,,0.0302034
+T_ENDRB-1,ENDRB-1,BATTERY,Enderby BESS,Flexitricity Limited,30,,0.0120964
+T_FERRB-1,FERRB-1,BATTERY,Ferrybridge BESS BMU-1,SSE BATTERY SALISBURY LIMITED,75,,-0.0050937
+T_FERRB-2,FERRB-2,BATTERY,Ferrybridge BESS BMU-2,SSE BATTERY SALISBURY LIMITED,75,,-0.0050937
+T_HRSTB-1,HRSTB-1,BATTERY,T_HRSTB-1,SP Renewables (UK) Limited,50,,-0.0164136
+T_KEMB-1,KEMB-1,BATTERY,Pivot Power Kemsley,EDF Energy Customers Limited,49,,0.0223501
+T_KILSB-1,KILSB-1,BATTERY,T_KILSB-1,ZENOBE KILMARNOCK SOUTH LTD,50,,-0.0164136
+T_KILSB-2,KILSB-2,BATTERY,T_KILSB-2,ZENOBE KILMARNOCK SOUTH LTD,30,,-0.0164136
+T_KILSB-3,KILSB-3,BATTERY,T_KILSB-3,ZENOBE KILMARNOCK SOUTH LTD,50,,-0.0164136
+T_KILSB-4,KILSB-4,BATTERY,T_KILSB-4,ZENOBE KILMARNOCK SOUTH LTD,51,,-0.0164136
+T_KILSB-5,KILSB-5,BATTERY,T_KILSB-5,ZENOBE KILMARNOCK SOUTH LTD,50,,-0.0164136
+T_KILSB-6,KILSB-6,BATTERY,T_KILSB-6,ZENOBE KILMARNOCK SOUTH LTD,51,,-0.0164136
+T_LARKB-1,LARKB-1,BATTERY,Larks Green Battery Storage,EDF Energy Customers Limited,49,,0.0319089
+T_LIONB-1,LIONB-1,BATTERY,Wilton BESS,Sembcorp (Wilton BESS) Ltd,50,,-0.0124326
+T_LIONB-2,LIONB-2,BATTERY,Wilton BESS,Sembcorp (Wilton BESS) Ltd,50,,-0.0124326
+T_LIONB-3,LIONB-3,BATTERY,Wilton BESS,Sembcorp (Wilton BESS) Ltd,50,,-0.0124326
+T_LKSDB-1,LKSDB-1,BATTERY,Lakeside  BESS,Lakeside Energy Storage Ltd,99,,-0.0050937
+T_MKFRB-1,MKFRB-1,BATTERY,Monk Fryston,HD777FRY Ltd,57,,-0.0050937
+T_NTRVB-1,NTRVB-1,BATTERY,Native River,Arenko Cleantech Limited,57,,0.0020593
+T_NURSB-1,NURSB-1,BATTERY,Nursling Battery Storage,EDF Energy Customers Limited,22,,0.0302034
+T_OCHLB-1,OCHLB-1,BATTERY,Ocker Hill,HD143OCK Ltd,57,,0.0215123
+T_PINFB-1,PINFB-1,BATTERY,T_PINFB-1,Zenobe Capenhurst Limited,25,,0.0020593
+T_PINFB-2,PINFB-2,BATTERY,T_PINFB-2,Zenobe Capenhurst Limited,26,,0.0020593
+T_PINFB-3,PINFB-3,BATTERY,T_PINFB-3,Zenobe Capenhurst Limited,25,,0.0020593
+T_PINFB-4,PINFB-4,BATTERY,T_PINFB-4,Zenobe Capenhurst Limited,25,,0.0020593
+T_RICHB-1,RICHB-1,BATTERY,Richborough Energy Park 1,Limejump Energy Limited,49,,0.0223501
+T_RICHB-2,RICHB-2,BATTERY,Richborough Energy Park 2,Limejump Energy Limited,48,,0.0223501
+T_SUNDB-1,SUNDB-1,BATTERY,SUNDON BESS,Pivoted Power LLP,49,,0.0115024
+T_TEBWB-1,TEBWB-1,BATTERY,Tebworth BESS Power Park,Arenko Cleantech Limited,35,,0.0115024
+T_THURB-1,THURB-1,BATTERY,T_THURB-1,THURROCK STORAGE LIMITED,100,,0.0115024
+T_THURB-2,THURB-2,BATTERY,T_THURB-2,THURROCK STORAGE LIMITED,70,,0.0115024
+T_THURB-3,THURB-3,BATTERY,T_THURB-3,THURROCK STORAGE LIMITED,100,,0.0115024
+T_TYLNB-1,TYLNB-1,BATTERY,Tye Lane BESS,Pivoted Power LLP,57,,0.0115024
+T_USKMB-2,USKMB-2,BATTERY,Uskmouth Battery Unit 2,E.ON UK Battery Storage,52,,0.0250833
+T_USKMB-3,USKMB-3,BATTERY,Uskmouth Battery Unit 3,E.ON UK Battery Storage,56,,0.0250833
+T_USKMB-4,USKMB-4,BATTERY,Uskmouth Battery Unit 4,UES Asset 1 Limited,52,,0.0250833
+T_USKMB-5,USKMB-5,BATTERY,Uskmouth Battery Unit 5,UES Asset 1 Limited,56,,0.0250833
+T_WBURB-41,WBURB-41,BATTERY,West Burton B Battery,West Burton B Limited,30,,0.0120964
+T_WBURB-43,WBURB-43,BATTERY,West Burton B Battery,West Burton B Limited,30,,0.0120964
+T_WHLWB-1,WHLWB-1,BATTERY,Whitelee 1 Battery,SP Renewables (UK) Limited,50,,-0.0164136
+T_WISHB-1,WISHB-1,BATTERY,Wishaw BESS,Zenobe Wishaw Limited,50,,-0.0164136
+T_WTGTB-1,WTGTB-1,BATTERY,Whitegate,HD144WHI Ltd,57,,-0.0036375
+V__AFEEL002,AG-EDF01C,BATTERY,V__AFEEL002,EDF Energy Limited,15,Eastern,0.0115024
+V__EFEEL400,RCKFB-1,BATTERY,V__EFEEL400,EDF Energy Limited,5,Midlands,0.0215123
+V__HFEEL002,MANNB-1,BATTERY,V__HFEEL002,EDF Energy Limited,22,Southern,0.0302034
+V__HFEEL400,WNCRB-1,BATTERY,V__HFEEL400,EDF Energy Limited,3,Southern,0.0302034
+V__PFEEL400,AG-EDF01P,BATTERY,V__PFEEL400,EDF Energy Limited,17,North Scotland,-0.0494325
+E_LYNE1,LNMTH-1,BIOMASS,LYNEMOUTH GENERATOR 1,EP UK INVESTMENTS LIMITED,132,Northern,-0.0124326
+E_LYNE2,LNMTH-2,BIOMASS,LYNEMOUTH GENERATOR 2,EP UK INVESTMENTS LIMITED,128,Northern,-0.0124326
+E_LYNE3,LNMTH-3,BIOMASS,LYNEMOUTH GENERATOR 3,EP UK INVESTMENTS LIMITED,131,Northern,-0.0124326
+E_MARK-1,MARK-1,BIOMASS,Rothes Bio-Plant CHP1,Edgware Energy Limited,54,South Scotland,-0.0164136
+T_DRAXX-1,DRAXX-1,BIOMASS,T_DRAXX-1,Drax Power Ltd,660,,-0.0050937
+T_DRAXX-2,DRAXX-2,BIOMASS,T_DRAXX-2,Drax Power Ltd,645,,-0.0050937
+T_DRAXX-3,DRAXX-3,BIOMASS,T_DRAXX-3,Drax Power Ltd,645,,-0.0050937
+T_DRAXX-4,DRAXX-4,BIOMASS,T_DRAXX-4,Drax Power Ltd,645,,-0.0050937
+T_TSREP-1,TSREP-1,BIOMASS,MGT TEESIDE TEESREP MAIN,MGT TEESSIDE LTD.,280,,-0.0124326
+T_WILCT-1,WILCT-1,BIOMASS,ETOL - Wilton Site,SembCorp Utilities (UK) Ltd,185,,-0.0124326
+E_BRGG-1,BRGG-1,CCGT,Glanford Brigg,CBS ENERGY STORAGE ASSETS LTD,99,Yorkshire,-0.0079685
+E_CORB-1,CORB-1,CCGT,CORBY POWER LIMITED,EP UK INVESTMENTS LIMITED,250,East Midlands,0.0120964
+E_FAWN-1,FAWN-1,CCGT,Fawley Cogen,ESSO Petroleum Company Ltd,145,Southern,0.0302034
+E_FELL-1,FELL-1,CCGT,E_FELL-1,NDA,12,North Western,-0.0036375
+E_GYAR-1,GYAR-1,CCGT,Great Yarmouth Power Limited,RWE Generation UK plc,413,Eastern,0.0115024
+E_KLYN-A-1,KLYN-A-1,CCGT,Kings Lynn A,RWE Generation UK plc,388,Eastern,0.0115024
+E_PETEM1,PETEM1,CCGT,Peterborough,River Nene Power Limited,240,Eastern,0.0115024
+E_SHOS-1,SHOS-1,CCGT,Shoreham Power Station,VPI Power Limited,450,South Eastern,0.0223501
+T_BAGE-1,BAGE-1,CCGT,BAGE-1,Baglan Operations Ltd,453,,0.0124353
+T_BAGE-2,BAGE-2,CCGT,BAGE-2,Baglan Operations Ltd,31,,0.0124353
+T_CARR-1,CARR-1,CCGT,Carrington Power Ltd - Unit 1,Carrington Power Ltd,448,,0.0020593
+T_CARR-2,CARR-2,CCGT,Carrington Power Ltd - Unit 2,Carrington Power Ltd,455,,0.0020593
+T_CDCL-1,CDCL-1,CCGT,T_CDCL-1,Uniper UK Limited,425,,0.0120964
+T_CNQPS-1,CNQPS-1,CCGT,T_CNQPS-1,Uniper UK Limited,350,,0.0020593
+T_CNQPS-2,CNQPS-2,CCGT,T_CNQPS-2,Uniper UK Limited,348,,0.0020593
+T_CNQPS-3,CNQPS-3,CCGT,T_CNQPS-3,Uniper UK Limited,350,,0.0020593
+T_CNQPS-4,CNQPS-4,CCGT,T_CNQPS-4,Uniper UK Limited,350,,0.0020593
+T_COSO-1,COSO-1,CCGT,Coryton Power Station,Coryton Energy Company Ltd,760,,0.0115024
+T_DAMC-1,DAMC-1,CCGT,Damhead Creek Ltd.,VPI Power Limited,800,,0.0223501
+T_DIDCB5,DIDCB5,CCGT,Didcot B main unit 5,RWE Generation UK plc,750,,0.0302034
+T_DIDCB6,DIDCB6,CCGT,Didcot B main unit 6,RWE Generation UK plc,698,,0.0302034
+T_EECL-1,EECL-1,CCGT,Enfield Energy Centre Ltd BMU1,Uniper UK Limited,442,,0.0307099
+T_GRAI-6,GRAI-6,CCGT,T_GRAI-6,Uniper UK Limited,436,,0.0223501
+T_GRAI-7,GRAI-7,CCGT,T_GRAI-7,Uniper UK Limited,437,,0.0223501
+T_GRAI-8,GRAI-8,CCGT,T_GRAI-8,Uniper UK Limited,437,,0.0223501
+T_GRMO-1,GRMO-1,CCGT,T_GRMO-1,Grangemouth CHP Ltd,142,,-0.0164136
+T_HUMR-1,HUMR-1,CCGT,HUMR-1,VPI Immingham LLP,1245,,-0.0050937
+T_KEAD-1,KEAD-1,CCGT,KGL CCGT 1,Keadby Generation Limited,735,,-0.0050937
+T_KEAD-2,KEAD-2,CCGT,Keadby-2 Main,Keadby Generation Limited,840,,-0.0050937
+T_KILLPG-1,KILLPG-1,CCGT,T_KILLPG-1,Uniper UK Limited,300,,-0.0050937
+T_KILLPG-2,KILLPG-2,CCGT,T_KILLPG-2,Uniper UK Limited,300,,-0.0050937
+T_LAGA-1,LAGA-1,CCGT,Langage Power Station,EP UK INVESTMENTS LIMITED,842,,0.0319089
+T_LBAR-1,LBAR-1,CCGT,Little Barford main unit 1,RWE Generation UK plc,730,,0.0115024
+T_MEDP-1,MEDP-1,CCGT,Medway Power,Medway Power Ltd,710,,0.0223501
+T_MRWD-1,MRWD-1,CCGT,Marchwood Power Ltd,Marchwood Power Limited,878,,0.0302034
+T_PEHE-1,PEHE-1,CCGT,Peterhead Block 1,SSE Thermal Generation,1180,,-0.0494325
+T_PEMB-11,PEMB-11,CCGT,Pembroke Unit 11,RWE Generation UK plc,449,,0.0250833
+T_PEMB-21,PEMB-21,CCGT,Pembroke Unit 21,RWE Generation UK plc,458,,0.0250833
+T_PEMB-31,PEMB-31,CCGT,Pembroke Unit 31,RWE Generation UK plc,447,,0.0250833
+T_PEMB-41,PEMB-41,CCGT,Pembroke Unit 41,RWE Generation UK plc,439,,0.0250833
+T_PEMB-51,PEMB-51,CCGT,Pembroke Unit 51,RWE Generation UK plc,447,,0.0250833
+T_ROCK-1,ROCK-1,CCGT,Rocksavage Power Station,Rocksavage Power Company Ltd,789,,0.0020593
+T_RYHPS-1,RYHPS-1,CCGT,T_RYHPS-1,VPI Power Limited,715,,0.0115024
+T_SCCL-1,SCCL-1,CCGT,Unit 1,SCCL,400,,-0.0050937
+T_SCCL-2,SCCL-2,CCGT,Unit 2,SCCL,400,,-0.0050937
+T_SCCL-3,SCCL-3,CCGT,Unit 3,SCCL,400,,-0.0050937
+T_SEAB-1,SEAB-1,CCGT,Seabank Power Module,Seabank Power Limited,796,,0.0319089
+T_SEAB-2,SEAB-2,CCGT,Seabank Power Module 2,Seabank Power Limited,390,,0.0319089
+T_SHBA-1,SHBA-1,CCGT,SOUTH HUMBER BANK P/S PHASE 1,EP UK INVESTMENTS LIMITED,816,,-0.0042872
+T_SHBA-2,SHBA-2,CCGT,SOUTH HUMBER BANK P/S PHASE 2,EP UK INVESTMENTS LIMITED,556,,-0.0050937
+T_SPLN-1,SPLN-1,CCGT,Spalding Power Station,Spalding Energy Company Ltd,944,,0.0120964
+T_STAY-1,STAY-1,CCGT,Staythorpe Unit 1,RWE Generation UK plc,440,,0.0120964
+T_STAY-2,STAY-2,CCGT,Staythorpe Unit 2,RWE Generation UK plc,441,,0.0120964
+T_STAY-3,STAY-3,CCGT,Staythorpe Unit 3,RWE Generation UK plc,440,,0.0120964
+T_STAY-4,STAY-4,CCGT,Staythorpe Unit 4,RWE Generation UK plc,441,,0.0120964
+T_SUTB-1,SUTB-1,CCGT,BMUid for Sutton Bridge Power,SUTTON BRIDGE POWER GENERATION,825,,0.0115024
+T_SVRP-10,SVRP-10,CCGT,Dong Energy Severn Power Ut 10,Severn Power Limited,406,,0.0250833
+T_SVRP-20,SVRP-20,CCGT,Dong Energy Severn Power Ut 20,Severn Power Limited,406,,0.0250833
+T_WBURB-1,WBURB-1,CCGT,West Burton B Unit 1,West Burton B Limited,442,,0.0120964
+T_WBURB-2,WBURB-2,CCGT,West Burton B Unit 2,West Burton B Limited,442,,0.0120964
+T_WBURB-3,WBURB-3,CCGT,West Burton B Unit 3,West Burton B Limited,435,,0.0120964
+T_DRAXX-5,DRAXX-5,COAL,T_DRAXX-5,Drax Power Ltd,645,,-0.0050937
+T_DRAXX-6,DRAXX-6,COAL,T_DRAXX-6,Drax Power Ltd,645,,-0.0050937
+T_FIDL-2,FIDL-2,COAL,Fiddler's Ferry 2,Keadby Generation Limited,450,,0.0028532
+T_FIDL-3,FIDL-3,COAL,Fiddler's Ferry 3,Keadby Generation Limited,450,,0.0028532
+T_FIDL-4,FIDL-4,COAL,Fiddler's Ferry 4,Keadby Generation Limited,450,,0.0028532
+T_RATS-1,RATS-1,COAL,T_RATS-1,Uniper UK Limited,500,,0.0092272
+T_RATS-2,RATS-2,COAL,T_RATS-2,Uniper UK Limited,500,,0.0092272
+T_RATS-3,RATS-3,COAL,T_RATS-3,Uniper UK Limited,500,,0.0092272
+T_RATS-4,RATS-4,COAL,T_RATS-4,Uniper UK Limited,500,,0.0092272
+T_WBUPS-1,WBUPS-1,COAL,West Burton Unit 01,EDF Energy (Thermal Generation,480,,0.0091936
+T_WBUPS-2,WBUPS-2,COAL,West Burton Unit 02,EDF Energy (Thermal Generation,492,,0.0091936
+T_WBUPS-3,WBUPS-3,COAL,West Burton Unit 03,EDF Energy (Thermal Generation,480,,0.0091936
+T_WBUPS-4,WBUPS-4,COAL,West Burton Unit 04,EDF Energy (Thermal Generation,480,,0.0091936
+2__AUKPR001,AG-AUKP01,ENGINE,UKPR East,UK Power Reserve Limited,20,Eastern,0.0115024
+2__AUKPR002,AG-AUKP02,ENGINE,2__AUKPR002,UK Power Reserve Limited,20,Eastern,0.0115024
+2__BUKPR001,AG-BUKP01,ENGINE,UKPR East Mids,UK Power Reserve Limited,60,East Midlands,0.0120964
+2__BUKPR002,AG-BUKP02,ENGINE,2__BUKPR002,UK Power Reserve Limited,20,East Midlands,0.0120964
+2__DUKPR002,AG-DUKP02,ENGINE,2__DUKPR002,UK Power Reserve Limited,20,Merseyside North Wales,0.0020593
+2__EUKPR001,AG-EUKP01,ENGINE,UKPR Mid,UK Power Reserve Limited,20,Midlands,0.0215123
+2__GUKPR001,AG-GUKP01,ENGINE,UKPR NW,UK Power Reserve Limited,20,North Western,-0.0036375
+2__HUKPR001,AG-HUKP01,ENGINE,2__HUKPR001,UK Power Reserve Limited,20,Southern,0.0302034
+2__KUKPR001,AG-KUKP01,ENGINE,UKPR S Wales,UK Power Reserve Limited,36,South Wales,0.0250833
+E_ALCOA-1,ALCOA-1,ENGINE,Alcoa,Conrad Energy (Trading) Ltd,40,South Wales,0.0250833
+E_BSPHM-1,BSPHM-1,ENGINE,Bispham,Conrad Energy (Trading) Ltd,20,North Western,-0.0036375
+E_CHTRY-1,CHTRY-1,ENGINE,Chatterley,Conrad Energy (Trading) Ltd,20,Midlands,0.0215123
+E_GOSHS-1,GOSHS-1,ENGINE,Goose House Lane,Conrad Energy (Trading) Ltd,20,North Western,-0.0036375
+E_MDLWH-1,MDLWH-1,ENGINE,Middlewich,Conrad Energy (Trading) Ltd,20,Merseyside North Wales,0.0020593
+E_MORFL-1,MORFL-1,ENGINE,Moorfield Drive,Conrad Energy (Trading) Ltd,20,North Western,-0.0036375
+E_PGBRKL,PGBRK-1,ENGINE,E_PGBRKL,Peak Gen Top Co Limited,20,Southern,0.0302034
+E_PGEXTR,PGEXT-1,ENGINE,E_PGEXTR,Peak Gen Top Co Limited,20,South Western,0.0319089
+E_PGHVNT,PGHVT-1,ENGINE,E_PGHVNT,Peak Gen Top Co Limited,20,Southern,0.0302034
+E_PGLLAN,PGLAN-1,ENGINE,E_PGLLAN,Peak Gen Top Co Limited,20,South Wales,0.0250833
+E_PGPETE,PGPET-1,ENGINE,Peakgen Power 2,Peak Gen Top Co Limited,20,Eastern,0.0115024
+E_RAKE-1,RAKE-1,ENGINE,Rake Lane,Conrad Energy (Trading) Ltd,20,North Western,-0.0036375
+E_RDFRD-1,RDFRD-1,ENGINE,Redfield Road,Conrad Energy (Trading) Ltd,20,East Midlands,0.0120964
+E_RDSCR-1,RDSCR-1,ENGINE,Redscar,Conrad Energy (Trading) Ltd,34,North Western,-0.0036375
+E_RHEI-1,RHEI-4,ENGINE,E_RHEI-1,Statkraft Markets Gmbh,50,Merseyside North Wales,0.0020593
+E_SUDME-1,SUDME-1,ENGINE,Sudmeadow,Conrad Energy (Trading) Ltd,39,Midlands,0.0215123
+T_HUMR-2,HUMR-2,ENGINE,HUMR-2,VPI Immingham Energy Park A,49,,-0.0050937
+T_HEYM11,HEYM11,NUCLEAR,Heysham 1 Generator 1,EDF Energy Nuclear Generation,510,,-0.0036375
+T_HEYM12,HEYM12,NUCLEAR,Heysham 1 Generator 2,EDF Energy Nuclear Generation,566,,-0.0036375
+T_HEYM27,HEYM27,NUCLEAR,Heysham 2 Generator 7,EDF Energy Nuclear Generation,655,,-0.0036375
+T_HEYM28,HEYM28,NUCLEAR,Heysham 2 Generator 8,EDF Energy Nuclear Generation,653,,-0.0036375
+T_HINB-7,HINB-7,NUCLEAR,Hinkley Point B Generator 7,EDF Energy Nuclear Generation,505,,0.0319089
+T_HINB-8,HINB-8,NUCLEAR,Hinkley Point B Generator 8,EDF Energy Nuclear Generation,500,,0.0319089
+T_HRTL-1,HRTL-1,NUCLEAR,Hartlepool Generator 1,EDF Energy Nuclear Generation,596,,-0.0124326
+T_HRTL-2,HRTL-2,NUCLEAR,Hartlepool Generator 2,EDF Energy Nuclear Generation,599,,-0.0124326
+T_HUNB-7,HUNB-7,NUCLEAR,Hunterston B Generator 7,EDF Energy Nuclear Generation,502,,-0.0070039
+T_HUNB-8,HUNB-8,NUCLEAR,Hunterston B Generator 8,EDF Energy Nuclear Generation,516,,-0.0070039
+T_SIZB-1,SIZB-1,NUCLEAR,Sizewell B Genrator 1,EDF Energy Nuclear Generation,604,,0.0115024
+T_SIZB-2,SIZB-2,NUCLEAR,Sizewell B Genrator 2,EDF Energy Nuclear Generation,603,,0.0115024
+T_TORN-1,TORN-1,NUCLEAR,Torness Generator 1,EDF Energy Nuclear Generation,645,,-0.0164136
+T_TORN-2,TORN-2,NUCLEAR,Torness Generator 2,EDF Energy Nuclear Generation,656,,-0.0164136
+E_BURGH-1,BURGH-1,OCGT,Burghfield Power Station,SSEPG (Operations) Ltd,45,Southern,0.0302034
+E_CHICK-1,CHICK-1,OCGT,Chickerell Power Station,SSEPG (Operations) Ltd,45,Southern,0.0302034
+E_COWE1,COWE1,OCGT,Cowes Main Unit 1,RWE Generation UK plc,70,Southern,0.0302034
+E_COWE2,COWE2,OCGT,Cowes Main Unit 2,RWE Generation UK plc,70,Southern,0.0302034
+E_CROYD-2,CROYD-2,OCGT,Croydon PS,Whitetower Energy Limited,46,South Eastern,0.0223501
+E_DERBY-1,DERBY-2,OCGT,DERBY,Whitetower Energy Limited,54,East Midlands,0.0120964
+E_DIDC1G,DIDC01G,OCGT,Didcot OCGT Unit 1,RWE Generation UK plc,25,Southern,0.0302034
+E_DIDC2G,DIDC02G,OCGT,Didcot OCGT Unit 2,RWE Generation UK plc,25,Southern,0.0302034
+E_DIDC3G,DIDC03G,OCGT,Didcot OCGT Unit 3,RWE Generation UK plc,25,Southern,0.0302034
+E_DIDC4G,DIDC04G,OCGT,Didcot OCGT Unit 4,RWE Generation UK plc,25,Southern,0.0302034
+E_EXETR-2,EXETR-2,OCGT,Exeter,Whitetower Energy Limited,45,South Western,0.0319089
+E_FDUN-1,FDUNT-1,OCGT,Fort Dunlop,Whitetower Energy Limited,90,Midlands,0.0215123
+E_TAYL2G,TAYL2G,OCGT,E_TAYL2G,Uniper UK Limited,68,London,0.0307099
+E_TAYL3G,TAYL3G,OCGT,E_TAYL3G,Uniper UK Limited,64,London,0.0307099
+E_THRNL-1,THRNL-1,OCGT,THORNHILL PS,Whitetower Energy Limited,38,Yorkshire,-0.0050937
+E_VKING-2,VKING-2,OCGT,Viking,Whitetower Energy Limited,46,Northern,-0.0124326
+T_DRAXX-10G,DRAXX-10G,OCGT,T_DRAXX-10G,Drax Power Ltd,32,,-0.0050937
+T_DRAXX-12G,DRAXX-12G,OCGT,T_DRAXX-12G,Drax Power Ltd,32,,-0.0050937
+T_DRAXX-9G,DRAXX-9G,OCGT,T_DRAXX-9G,Drax Power Ltd,32,,-0.0050937
+T_GRAI1G,GRAI1G,OCGT,T_GRAI1G,Uniper UK Limited,28,,0.0223501
+T_GRAI4G,GRAI4G,OCGT,T_GRAI4G,Uniper UK Limited,25,,0.0223501
+T_HIRWN-1,HIRWN-1,OCGT,Hirwaun 1,Hirwaun Power Limited,293,,0.0250833
+T_INDQ-1,INDQ-1,OCGT,Gas Turbine,Indian Queens Power Ltd,140,,0.0319089
+T_KEADGT-3,KEADGT-3,OCGT,KGL GT 3,Keadby Generation Limited,23,,-0.0050937
+T_LBAR-1G,LBAR-1G,OCGT,Little Barford OCGT,RWE Generation UK plc,15,,0.0115024
+T_RATSGT-2,RATSGT-2,OCGT,T_RATSGT-2,Uniper UK Limited,17,,0.0092272
+T_RATSGT-4,RATSGT-4,OCGT,T_RATSGT-4,Uniper UK Limited,17,,0.0092272
+T_RUGGT-6,RUGGT-6,OCGT,Rugeley B GT 06,Rugeley Power Generation Ltd,25,,0.0164376
+T_SEEL-1,SEEL-1,OCGT,Spalding Energy Expansion Ltd,Spalding Energy Expansion Ltd,300,,0.0120964
+T_WBUGT-1,WBUGT-1,OCGT,West Burton GT 01,EDF Energy (Thermal Generation,20,,0.0091936
+T_WBUGT-4,WBUGT-4,OCGT,West Burton GT 04,EDF Energy (Thermal Generation,20,,0.0091936
+T_CRUA-1,CRUA-1,PS,T_CRUA-1,Drax Pumped Storage Limited,120,,-0.0164136
+T_CRUA-2,CRUA-2,PS,T_CRUA-2,Drax Pumped Storage Limited,120,,-0.0164136
+T_CRUA-3,CRUA-3,PS,T_CRUA-3,Drax Pumped Storage Limited,100,,-0.0164136
+T_CRUA-4,CRUA-4,PS,T_CRUA-4,Drax Pumped Storage Limited,100,,-0.0164136
+T_DINO-1,DINO-1,PS,Dinorwig 1,First Hydro Company,300,,0.0020593
+T_DINO-2,DINO-2,PS,Dinorwig 2,First Hydro Company,300,,0.0020593
+T_DINO-3,DINO-3,PS,Dinorwig 3,First Hydro Company,300,,0.0020593
+T_DINO-4,DINO-4,PS,Dinorwig 4,First Hydro Company,300,,0.0020593
+T_DINO-5,DINO-5,PS,Dinorwig 5,First Hydro Company,300,,0.0020593
+T_DINO-6,DINO-6,PS,Dinorwig 6,First Hydro Company,300,,0.0020593
+T_FFES-1,FFES-1,PS,Ffestioniog 1,First Hydro Company,90,,0.0020593
+T_FFES-2,FFES-2,PS,Ffestioniog 2,First Hydro Company,90,,0.0020593
+T_FFES-3,FFES-3,PS,Ffestioniog 3,First Hydro Company,90,,0.0020593
+T_FFES-4,FFES-4,PS,Ffestioniog 4,First Hydro Company,90,,0.0020593
+T_FOYE-1,FOYE-1,PS,Foyers G1,SSE Generation Ltd,150,,-0.0494325
+T_FOYE-2,FOYE-2,PS,Foyers G2,SSE Generation Ltd,150,,-0.0494325

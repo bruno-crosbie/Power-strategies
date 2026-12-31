@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Power Station Profiles</title>
+<meta name="description" content="How each large power station and battery in Great Britain bids, runs, breaks down and reports its outages, from public Elexon records, 2019 to 2026.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="plants.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23d28e05%22/%3E%3Cpath d=%22M3 13V7l3 2V7l3 2V3h3v10z%22 fill=%22white%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Power Station Profiles <small>· public records, 2019 to 2026</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="stations">Stations</button>
+    <button data-tab="days">Tight days</button>
+    <button data-tab="stack">Offer stack</button>
+    <button data-tab="batteries">Batteries</button>
+    <button data-tab="notices">Outage notices</button>
+    <button data-tab="method">Method</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock"><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <div class="hero">
+    <div class="eyebrow">Great Britain · bids and offers · output · breakdowns · outage notices</div>
+    <h1>How each power station behaves</h1>
+    <p class="lede" id="ov-lede"></p>
+    <div class="pill-row"><button class="btn primary" data-goto="stations">Open a station profile →</button><button class="btn" data-goto="days">Replay a tight day</button><button class="btn" data-goto="notices">Outage notice scores</button></div>
+  </div>
+  <div class="kpis" id="ov-k" style="margin-top:14px"></div>
+  <div class="sec-head"><span class="step">1</span><h2>Offer price against spare capacity</h2></div>
+  <p class="sec-sub">Mark-up of combined-cycle gas units, offer price divided by estimated running cost, grouped by the national margin forecast 12 hours ahead. An idle unit's offer also has to recover its start cost.</p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="ov-q"><button data-v="within" class="on">Same unit against its usual</button><button data-v="p50">Multiple of cost, median</button><button data-v="p90">Multiple of cost, top tenth</button></div></div>
+    <div class="chart"><canvas id="ov-band"></canvas></div><div class="legend" id="ov-band-l"></div><p class="hint" id="ov-band-n"></p></div>
+  <div class="sec-head"><span class="step">2</span><h2>What the grid operator paid gas stations</h2></div>
+  <p class="sec-sub">Average price of accepted offers against the estimated running cost of the same energy. The gap covers start costs, wear and profit.</p>
+  <div class="grid g-2"><div class="card"><h3>Price paid and running cost, £/MWh</h3><div class="chart"><canvas id="ov-paid"></canvas></div><div class="legend" id="ov-paid-l"></div></div>
+    <div class="card"><h3>Accepted offers by year</h3><div class="scroll"><table class="t" id="ov-year"></table></div></div></div>
+  <div class="sec-head"><span class="step">3</span><h2>Stations paid most to run more</h2></div>
+  <p class="sec-sub">Total accepted offers since February 2019, all fuels. Select a row for the profile.</p>
+  <div class="card"><div class="scroll"><table class="t" id="ov-top"></table></div></div>
+  <div class="sec-head"><span class="step">4</span><h2>Findings</h2></div>
+  <div class="grid g-3" id="ov-find"></div>
+</section>
+
+<section class="tab" id="tab-stations">
+  <h1>Station profiles</h1>
+  <p class="lede">Each row is a station. Select one to see its running pattern, prices, income and outages.</p>
+  <div class="filters"><div class="chips" id="st-kind" role="group" aria-label="Fuel"></div><input id="st-q" type="search" placeholder="Find a station or company" aria-label="Find a station or company"></div>
+  <div class="card"><div class="scroll tallbox" id="st-box"><table class="t" id="st-tab"></table></div></div>
+  <div id="st-detail"></div>
+</section>
+
+<section class="tab" id="tab-days">
+  <h1>Replay of high-price days</h1>
+  <p class="lede">Each bar is a gas station. The outline is the most it could produce, the blue part its output, and the thin upright line its own schedule. Orange shows output bought by the grid operator above that schedule.</p>
+  <div class="card">
+    <div class="flow-bar"><div class="btns"><button class="btn primary" id="dy-play">▶ Play</button></div><div class="seg" id="dy-pick"></div><span class="flow-clock mono" id="dy-clock"></span></div>
+    <input type="range" id="dy-sp" min="1" max="48" value="33" aria-label="Half-hour">
+    <div class="kpis" id="dy-k" style="margin:10px 0"></div>
+    <div class="day-wrap"><canvas id="dy-c"></canvas></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px"><div class="card"><h3>System price and spare capacity</h3><div class="chart short"><canvas id="dy-p"></canvas></div><div class="legend" id="dy-l"></div></div>
+  <div class="card"><h3>Paid on the day</h3><div class="scroll"><table class="t" id="dy-t"></table></div></div></div>
+  <div class="sec-head"><h2>Stations left waiting on tight days</h2></div>
+  <p class="sec-sub">A tight day has a margin forecast under 5 GW in the evening peak. A waiting station was available for the whole peak but had not scheduled any output. This is allowed: a station has no duty to schedule itself. Ofgem reported 51, 23 and 30 tight days for the winters from 2022-23 to 2024-25 using its own copy of the forecasts.</p>
+  <div class="card"><div class="scroll"><table class="t" id="dy-w"></table></div></div>
+</section>
+
+<section class="tab" id="tab-stack">
+  <h1>Offer stack</h1>
+  <p class="lede">Gas stations in order of what they usually ask in the evening peak, since 2023, for a chosen fuel cost and national margin. The chart shows which station would be next, and at what price.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="ctl"><label>National margin</label><select id="sk-band"></select></div>
+      <div class="ctl"><label>Gas price <b id="sk-gas-v"></b></label><input type="range" id="sk-gas" min="10" max="150" step="1" value="60"></div>
+      <div class="ctl"><label>UK carbon price <b id="sk-co2-v"></b></label><input type="range" id="sk-co2" min="20" max="120" step="1" value="60"><div class="hint">£18/t Carbon Price Support is added.</div></div>
+      <div class="ctl"><label>Extra output needed <b id="sk-mw-v"></b></label><input type="range" id="sk-mw" min="200" max="16000" step="100" value="4000"></div>
+    </div><div class="kpis" id="sk-k" style="margin-top:12px"></div></div>
+    <div class="card"><div class="chart tall"><canvas id="sk-c"></canvas></div><div class="legend" id="sk-l"></div></div>
+  </div>
+  <p class="sec-sub" style="margin:12px 0 0">The stack assumes every station is available and idle capacity can start in time. Local network limits are ignored.</p>
+</section>
+
+<section class="tab" id="tab-batteries">
+  <h1>Batteries</h1>
+  <p class="lede" id="ba-lede"></p>
+  <div class="grid g-2"><div class="card"><h3>Energy discharged a day against price gap captured</h3><div class="chart"><canvas id="ba-sc"></canvas></div><p class="hint">Each dot is a site. Dot size follows power. Price gap is the average market index price when discharging minus when charging.</p></div>
+  <div class="card"><h3>How often a cheaper battery was passed over</h3><div class="chart"><canvas id="ba-sk"></canvas></div><p class="hint">Share of half-hours when the system was short, the battery had power to spare and its offer was at least £5/MWh under the final price, but no offer was accepted. Stored energy is not published, so some of these batteries may have been empty.</p></div></div>
+  <div class="card" style="margin-top:14px"><div class="scroll tallbox"><table class="t" id="ba-t"></table></div></div>
+</section>
+
+<section class="tab" id="tab-notices">
+  <h1>Outage notices</h1>
+  <p class="lede" id="no-lede"></p>
+  <div class="kpis" id="no-k"></div>
+  <div class="sec-head"><span class="step">1</span><h2>Return dates by company</h2></div>
+  <p class="sec-sub">Full unplanned outages of units of 100 MW or more. The first stated return is compared with the time the unit's declared limit recovered. Late means over 10% plus one hour longer than first stated. The company is the one registered for the unit today, so older outages may belong to a previous owner. Hirwaun is a new station with breakdowns recorded from October 2025, so its score covers a short period.</p>
+  <div class="card"><div class="scroll"><table class="t" id="no-c"></table></div></div>
+  <div class="grid g-2" style="margin-top:14px"><div class="card"><h3>Late returns before and after 2023</h3><div class="chart"><canvas id="no-p"></canvas></div><p class="hint">Each dot is a company with at least 30 outages. Dots near the diagonal kept the same habit.</p></div>
+  <div class="card"><h3>By stated cause</h3><div class="scroll"><table class="t" id="no-ca"></table></div></div></div>
+  <div class="sec-head"><span class="step">2</span><h2>Forecast of the real return time</h2></div>
+  <p class="sec-sub" id="no-ts"></p>
+  <div class="card"><div class="scroll"><table class="t" id="no-t"></table></div></div>
+  <div class="sec-head"><span class="step">3</span><h2>By station</h2></div>
+  <div class="card"><div class="scroll tallbox"><table class="t" id="no-s"></table></div></div>
+</section>
+
+<section class="tab" id="tab-method">
+  <div class="prose">
+  <h1>Method and limitations</h1>
+  <h2>Data</h2>
+  <p>All unit records are from the public Elexon Insights service: schedules, declared limits, bids and offers, accepted trades, metered output by unit, indicative cash flows, margin forecasts and outage messages. Metered output by unit starts in February 2019. Gas is the System Average Price published by the Office for National Statistics. UK carbon is the auction price from government market reports to 2025 and a monthly average from a secondary source for 2026. Carbon before May 2021 is an annual average of the EU price, so running costs for 2019 to early 2021 are less certain.</p>
+  <h2>Running cost</h2>
+  <p>Running cost = (gas + 0.184 × carbon) ÷ efficiency + £2.5/MWh. Efficiency is assumed by age: 45% for stations opened before 1998, 49% to 2007, 52% to 2018 and 57% after. Start cost is not included. <span id="me-sens"></span></p>
+  <p>Fawley, Fellside, Grangemouth and Immingham supply heat to industry, so their power offers do not follow running cost. They are left out of all price comparisons.</p>
+  <h2>Checks</h2>
+  <ul><li>Ofgem reported just over £19m paid to three gas stations on 8 January 2025, at £2,900 to £5,750/MWh for two and £600/MWh for the third. These records give £18.8m for Connah's Quay, Rye House and Sutton Bridge.</li>
+  <li>Elexon's volume record is missing for some trades that have a cash flow. Their volume is taken as cash divided by the first offer price.</li>
+  <li>The outage return test was scored twice. The first run read one message per outage, but some companies split an outage into several. The stated end now joins them. No model setting was changed.</li></ul>
+  <h2>Limitations</h2>
+  <ul><li>Day-ahead, forward and contract sales by company are not published. Only the balancing market and the schedule are visible.</li>
+  <li>A high offer is not evidence of wrongdoing. It can reflect start cost, wear, fuel limits, a planned outage or a wish not to run.</li>
+  <li>Accepted offers are income before fuel. They are not profit.</li>
+  <li>A trip is inferred when metered output falls from over 30% to under 5% of capacity within an hour while the schedule stays up and no accepted bid explains it. Some may be deliberate shutdowns.</li>
+  <li>Margins, habits and return times are descriptions of the past. No trade was tested on this page.</li></ul>
+  <p>Definitions and tests were fixed before the results were computed: <a href="https://github.com/bruno-crosbie/Power-strategies/blob/main/plant-profiles/RULES.md">RULES.md</a>. Contains BMRS data © Elexon Limited and public sector information licensed under the Open Government Licence v3.0.</p>
+  </div>
+</section>
+</main>
+<footer>Public data. Not financial advice.</footer>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/app.js"></script>
+</body></html>

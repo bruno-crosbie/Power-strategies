@@ -1,0 +1,37 @@
+{
+ "n": [
+  3897,
+  1043,
+  3151
+ ],
+ "chosen": [
+  5,
+  30,
+  160
+ ],
+ "unseen": {
+  "stated": {
+   "log_error": 0.92,
+   "median_hours": 5.1,
+   "within_25pct": 0.369
+  },
+  "one factor": {
+   "log_error": 0.92,
+   "median_hours": 5.4,
+   "within_25pct": 0.372,
+   "t_vs_stated": -0.21
+  },
+  "company factor": {
+   "log_error": 0.936,
+   "median_hours": 6.9,
+   "within_25pct": 0.333,
+   "t_vs_one_factor": -1.04
+  },
+  "trees": {
+   "log_error": 0.857,
+   "median_hours": 6.1,
+   "within_25pct": 0.347,
+   "t_vs_one_factor": 2.12
+  }
+ }
+}
