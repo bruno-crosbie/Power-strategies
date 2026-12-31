@@ -1,0 +1,3 @@
+Choice written 2026-12-26 02:28 UTC, before any 2022-2024 score of the masked books: A + 0.5 x constraint forecast book, all live nodes. Reason: highest t on 2018-2021 at $0.25 (7.4), at $0.35 (6.2) and after own impact (6.4); the second signal comes from different data (constraint files) than the first (node prices).
+Frozen 2026-12-26 02:44 UTC. sha256 of strategy.py: c87e3641f355e0590e7a419317d967e6061759ca306292f4d9cc6533826f43ee
+Re-frozen 2026-12-26 03:06 UTC after the repeatability fix, before any older-year or 2025-26 result. sha256: 1156895583c37f3160643bfdc11e9e13fbbebb0ef9aa2680583522ea4e45d114

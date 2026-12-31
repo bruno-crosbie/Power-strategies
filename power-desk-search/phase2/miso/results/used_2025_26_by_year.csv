@@ -1,0 +1,7 @@
+year,version,net,mwh,t,net_35c,net_per_mwh
+2025,frozen version,-134938.0,859806.0,-0.63,-220919.0,-0.157
+2026,frozen version,293577.0,919934.0,1.47,201584.0,0.319
+2025,node-price books alone,-96371.0,1.420089e+06,-0.48,-238380.0,-0.068
+2026,node-price books alone,629605.0,1.371237e+06,1.91,492482.0,0.459
+2025,constraint book alone,-1.061182e+06,1.222239e+06,-0.89,-1.183405e+06,-0.868
+2026,constraint book alone,-227357.0,1.623614e+06,-0.45,-389718.0,-0.14

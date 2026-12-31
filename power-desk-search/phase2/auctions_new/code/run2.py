@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,'/home/user/desk/phase2/auctions_new/src')
+from ver import *
+mk=T.Market('spp').load(day_cut='2021-12-31'); D=T.ne_data(mk); d=prep('spp/panel2_2021-12.parquet'); d=d[d.p12.notna()].reset_index(drop=True); d['nh']=d.nh.clip(lower=1)
+F,L='2015-06','2021-12'; m30=d.r30-d.ref-d.cost0; mar=.5*d.r30+.5*d.p12-d.ref-d.cost0; z=lambda v:v/(d.s12+.3); ne,sk,na,al=(d[c] for c in ('ne','nske','nae','nall'))
+report('P10 equivalent-path crowd>=6',book(d,D,(ne>=6),z(mar)),F,L,'holders counted over electrically equivalent paths')
+report('P11 crowd_eq>=6, recent>price',book(d,D,(ne>=6)&(m30>0),z(m30)),F,L)
+report('P12 crowd_eq>=6 ranked by crowd',book(d,D,(ne>=6),ne+z(mar).clip(-3,3)/10),F,L)
+report('P13 skilled crowd>=4',book(d,D,(sk>=4),z(mar)),F,L,'holders with own past t>1.5')
+report('P14 skilled crowd>=4, recent>price',book(d,D,(sk>=4)&(m30>0),z(m30)),F,L)
+report('P15 crowd_all>=8',book(d,D,(al>=8),z(mar)),F,L,'last month plus annual holders of the same month')
+report('P16 crowd_all>=8, recent>price',book(d,D,(al>=8)&(m30>0),z(m30)),F,L)
+report('P17 P11 top 20, 50 MW',book(d,D,(ne>=6)&(m30>0),z(m30),top=20,risk=10000.,cap=50.),F,L,'fewer, larger')
+report('P18 P16 top 20, 50 MW',book(d,D,(al>=8)&(m30>0),z(m30),top=20,risk=10000.,cap=50.),F,L,'fewer, larger')

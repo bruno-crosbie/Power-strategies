@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crack and spark spreads</title>
+<meta name="description" content="Tests of nine trading rules on crack and spark spreads, the yearly value of a GB gas plant, and the free data available.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Crack and spark spreads <small>· refining and gas plant margins</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#rules">Nine rules</a><a href="#profit">Rule that passed</a><a href="#plant">GB gas plant</a><a href="#data">Data</a><a href="#limits">Limits</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow">Crude · Petrol · Diesel · Gas · Power</div>
+    <h1>Buying a low refining margin passed, but it is not proven</h1>
+    <p class="lede">A crack spread is the margin from turning crude into petrol and diesel. A spark spread is the margin from turning gas into power. Nine rules were tested. One passed: buying the crack when it is below its one-year average.</p>
+    <div class="kpis"><div class="kpi"><div class="l">Rules passed</div><div class="v">1 of 9</div></div><div class="kpi"><div class="l">Unseen return</div><div class="v">2.3% a year</div><div class="d">after costs, at 4.1% volatility</div></div><div class="kpi"><div class="l">t-statistic</div><div class="v">2.16</div><div class="d">about 2.5 needed with nine rules</div></div><div class="kpi"><div class="l">Since April 2024</div><div class="v">Flat</div><div class="d">on spot prices, t 0.36</div></div></div></div>
+  <div class="sec-head" id="rules"><h2>Nine rules on unseen data</h2></div>
+  <p class="sec-sub">t-statistic after costs: average profit divided by its uncertainty. The dashed line is the mark of 2. The orange bar is the rule that passed.</p>
+  <div class="card"><svg class="c" id="bars" role="img" aria-label="Unseen t-statistic of nine rules"></svg></div>
+  <div class="sec-head" id="profit"><h2>The rule that passed</h2></div>
+  <p class="sec-sub">Sum of daily returns after costs, January 2013 to 5 April 2024. The free futures prices stop on that date.</p>
+  <div class="card"><div class="key"><span><i class="ln" style="background:var(--s2)"></i>Buy when low</span><span><i class="ln" style="background:var(--s1)"></i>Always hold the crack</span></div><svg class="c" id="line" role="img" aria-label="Cumulative return of two rules"></svg></div>
+  <div class="grid g-2 prose" style="margin-top:14px"><div class="card"><b>For</b><ul><li>Profit was positive in every calendar year except 2018 (−1.1%).</li><li>Averages from 125 to 500 days all gave a t-statistic between 1.96 and 2.40.</li><li>There is a physical reason. At low margins refiners cut runs, which supports the margin.</li></ul></div>
+  <div class="card"><b>Against</b><ul><li>The return above always holding the crack was 1.3% a year (t 1.37), and zero in training.</li><li>The profit came from petrol (t 2.04) and not from diesel (t 0.39).</li><li>Always holding made more in total, with larger falls.</li></ul></div></div>
+  <div class="sec-head" id="plant"><h2>What a GB gas plant earned</h2></div>
+  <p class="sec-sub">Income from 1 kW of 49.1% efficient plant sold day-ahead, with a £40/MW start cost. The average spread was negative from 2023, but the plant runs only in profitable hours. This is the value of owning a plant and not a trading edge.</p>
+  <div class="card scroll"><table class="t" id="tab"></table></div>
+  <div class="sec-head" id="data"><h2>Data</h2></div>
+  <div class="card prose"><ul><li><b>US Energy Information Administration:</b> crude, petrol and diesel futures to 5 April 2024, spot prices to December 2026, weekly refinery runs and stocks, next-day power at five to eight US hubs.</li><li><b>NESO and Elexon:</b> GB day-ahead auction prices from September 2021 and the within-day market index.</li><li><b>ONS:</b> GB gas price, daily average from 2018. <b>gov.uk:</b> UK carbon, yearly averages.</li><li><b>Not found free:</b> forward power prices for GB or Germany, which a true spark spread trade needs.</li></ul></div>
+  <div class="sec-head" id="limits"><h2>Limitations</h2></div>
+  <div class="card prose"><ul><li>The US power rule compares power with Henry Hub gas and not with the local gas price.</li><li>The GB rule uses a yearly average carbon price, part of which was not known at the time.</li><li>The crack uses US benchmarks only. European margins were not tested.</li></ul><p>Rules, code and results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/spreads">spreads folder</a>.</p></div>
+</main>
+<script src="../site/research.js"></script>
+<script>
+R.load("results.json", d => {
+  R.bars("bars", d.rules.map(r => ({ name: r.name, v: r.t, l: R.sg(r.t, 2), on: r.ok, tip: `<b>${R.esc(r.name)}</b><br>Unseen t ${R.sg(r.t, 2)}<br>Training t ${R.sg(r.train, 2)}` })), { mark: 2, markLabel: "2" });
+  R.lines("line", d.dates, [{ name: "Buy when low", v: d.low, c: "--s2" }, { name: "Always hold", v: d.hold, c: "--s1" }]);
+  R.table("tab", ["Year", "Income, £/kW", "Average clean spark spread, £/MWh", "Income from best 10% of days"], d.plant.map(r => [r[0] === "2026" ? "2026, to 14 December" : r[0], "£" + r[1], (r[2] < 0 ? "−£" : "£") + Math.abs(r[2]).toFixed(1), r[3] + "%"]));
+});
+</script>
+</body>
+</html>

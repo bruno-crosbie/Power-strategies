@@ -1,0 +1,123 @@
+name,period,mwh,net,net_per_mwh,t,sharpe,note
+oldinputs:nosol,2022-10-01 to 2025-12-31,11276,31535,2.8,3.53,2.11,forced-change check on search years
+oldinputs:nosol,2023-01-01 to 2025-12-31,9868,29661,3.01,3.89,2.55,same
+oldinputs:frozen,2022-10-01 to 2025-12-31,12047,30274,2.51,3.41,1.97,forced-change check on search years
+oldinputs:frozen,2023-01-01 to 2025-12-31,10659,33739,3.17,4.69,2.87,same
+oldinputs:card,2022-10-01 to 2025-12-31,11316,33125,2.93,3.86,2.31,forced-change check on search years
+oldinputs:card,2023-01-01 to 2025-12-31,9958,29036,2.92,4.07,2.58,same
+final settlement run,2023-01-01 to 2025-12-31,10659,31676,2.97,4.35,2.69,cash settled at best available run
+final settlement run USED,2026-01-01 to 2026-12-23,3833,14911,3.89,2.25,2.6,cash settled at best available run
+OLDER main,2017-10-01 to 2021-06-24,8594,21303,2.48,3.76,2.02,the planned single score
+OLDER with BSUoS,2017-10-01 to 2021-06-24,8594,-9046,-1.05,-1.57,-0.83,planned second line
+OLDER final settlement run,2017-10-01 to 2021-06-24,8594,20862,2.43,3.71,1.98,planned third line
+threshold 0,2023-01-01 to 2025-12-31,21914,39249,1.79,4.52,2.67,cheap variants
+threshold 0 USED,2026-01-01 to 2026-12-23,7191,12632,1.76,1.72,1.95,cheap variants
+threshold 1,2023-01-01 to 2025-12-31,15785,37082,2.35,4.6,2.76,cheap variants
+threshold 1 USED,2026-01-01 to 2026-12-23,5393,13343,2.47,1.89,2.13,cheap variants
+threshold 2,2023-01-01 to 2025-12-31,10659,33739,3.17,4.69,2.87,cheap variants
+threshold 2 USED,2026-01-01 to 2026-12-23,3833,15650,4.08,2.33,2.68,cheap variants
+threshold 3,2023-01-01 to 2025-12-31,6964,26980,3.87,4.3,2.67,cheap variants
+threshold 3 USED,2026-01-01 to 2026-12-23,2685,16318,6.08,2.61,3.03,cheap variants
+threshold 4,2023-01-01 to 2025-12-31,4395,20152,4.59,3.91,2.49,cheap variants
+threshold 4 USED,2026-01-01 to 2026-12-23,1784,13712,7.69,2.43,2.83,cheap variants
+threshold 5,2023-01-01 to 2025-12-31,2821,14301,5.07,3.3,2.06,cheap variants
+threshold 5 USED,2026-01-01 to 2026-12-23,1193,11313,9.48,2.31,2.63,cheap variants
+threshold 7,2023-01-01 to 2025-12-31,1109,6390,5.76,2.31,1.4,cheap variants
+threshold 7 USED,2026-01-01 to 2026-12-23,513,8015,15.62,2.16,2.27,cheap variants
+threshold 10,2023-01-01 to 2025-12-31,257,62,0.24,0.05,0.03,cheap variants
+threshold 10 USED,2026-01-01 to 2026-12-23,196,4832,24.62,1.57,1.57,cheap variants
+ridge only,2023-01-01 to 2025-12-31,12858,35554,2.77,4.94,2.91,cheap variants
+ridge only USED,2026-01-01 to 2026-12-23,4398,10617,2.41,1.9,1.92,cheap variants
+trees only,2023-01-01 to 2025-12-31,10337,17758,1.72,2.25,1.43,cheap variants
+trees only USED,2026-01-01 to 2026-12-23,3767,17129,4.55,2.4,2.95,cheap variants
+no size cut,2023-01-01 to 2025-12-31,12127,37342,3.08,4.8,2.89,cheap variants
+no size cut USED,2026-01-01 to 2026-12-23,4343,17688,4.07,2.38,2.64,cheap variants
+no tight-day rule,2023-01-01 to 2025-12-31,10812,31785,2.94,2.81,1.46,cheap variants
+no tight-day rule USED,2026-01-01 to 2026-12-23,3886,14513,3.73,2.13,2.43,cheap variants
+"exit MID, cost 1.5",2023-01-01 to 2025-12-31,10652,10519,0.99,2.17,1.41,cheap variants
+"exit MID, cost 1.5 USED",2026-01-01 to 2026-12-23,3828,6330,1.65,1.51,1.61,cheap variants
+"exit half MID, cost 1.0",2023-01-01 to 2025-12-31,10652,22258,2.09,3.84,2.42,cheap variants
+"exit half MID, cost 1.0 USED",2026-01-01 to 2026-12-23,3828,10945,2.86,2.05,2.29,cheap variants
+"exit MID, no cost",2023-01-01 to 2025-12-31,10652,26497,2.49,5.47,3.55,cheap variants
+"exit MID, no cost USED",2026-01-01 to 2026-12-23,3828,12072,3.15,2.82,3.04,cheap variants
+buys only,2023-01-01 to 2025-12-31,5580,17646,3.16,2.68,1.79,cheap variants
+buys only USED,2026-01-01 to 2026-12-23,1371,7057,5.15,1.36,1.86,cheap variants
+sells only,2023-01-01 to 2025-12-31,5079,16093,3.17,3.45,2.17,cheap variants
+sells only USED,2026-01-01 to 2026-12-23,2461,8593,3.49,1.68,1.92,cheap variants
+orders 7 days late,2023-01-01 to 2025-12-31,12157,311,0.03,0.02,0.01,cheap variants
+orders 7 days late USED,2026-01-01 to 2026-12-23,4293,10179,2.37,1.33,1.7,cheap variants
+orders 14 days late,2023-01-01 to 2025-12-31,12919,-9297,-0.72,-0.79,-0.42,cheap variants
+orders 14 days late USED,2026-01-01 to 2026-12-23,4336,9499,2.19,1.53,1.56,cheap variants
+orders 28 days late,2023-01-01 to 2025-12-31,13090,13638,1.04,1.6,1.0,cheap variants
+orders 28 days late USED,2026-01-01 to 2026-12-23,4583,3708,0.81,0.61,0.65,cheap variants
+always sell,2023-01-01 to 2025-12-31,23374,-7247,-0.31,-0.42,-0.27,cheap variants
+always sell USED,2026-01-01 to 2026-12-23,7668,-7211,-0.94,-0.76,-0.96,cheap variants
+band 0.1 round last week,2023-01-01 to 2025-12-31,13288,2674,0.2,0.22,0.12,cheap variants
+band 0.1 round last week USED,2026-01-01 to 2026-12-23,4433,-1636,-0.37,-0.23,-0.27,cheap variants
+band 0.2 round last week,2023-01-01 to 2025-12-31,7866,3533,0.45,0.32,0.17,cheap variants
+band 0.2 round last week USED,2026-01-01 to 2026-12-23,2663,-2537,-0.95,-0.42,-0.46,cheap variants
+OLDER diag exit mid cost 1.5,2017-10-01 to 2021-06-24,8457,15798,1.87,6.64,3.5,diagnostic after the score
+OLDER diag exit mid cost 0.0,2017-10-01 to 2021-06-24,8457,28483,3.37,11.25,6.22,diagnostic after the score
+OLDER diag orders 7 days late,2017-10-01 to 2021-06-24,9684,12073,1.25,2.17,1.07,placebo
+OLDER diag orders 14 days late,2017-10-01 to 2021-06-24,10168,11316,1.11,1.83,0.96,placebo
+OLDER diag always sell,2017-10-01 to 2021-06-24,27692,-405,-0.01,-0.04,-0.02,naive
+abl_wind,2023-01-01 to 2025-12-31,10616,33330,3.14,4.63,2.91,input removed or setting moved
+abl_demand,2023-01-01 to 2025-12-31,10696,31124,2.91,4.24,2.67,input removed or setting moved
+abl_all_forecasts,2023-01-01 to 2025-12-31,9373,18777,2.0,2.32,1.51,input removed or setting moved
+abl_calendar,2023-01-01 to 2025-12-31,10133,33523,3.31,4.42,2.89,input removed or setting moved
+"frozen, final price 1MW",2023-01-01 to 2025-12-31,10659,31676,2.97,4.35,2.69,improved versions
+"frozen, final price 1MW USED",2026-01-01 to 2026-12-23,3833,14911,3.89,2.25,2.6,improved versions
+"frozen, final price 10MW",2023-01-01 to 2025-12-31,106590,238300,2.24,3.29,2.03,improved versions
+"frozen, final price 10MW USED",2026-01-01 to 2026-12-23,38326,119917,3.13,1.82,2.1,improved versions
+version A 1MW,2023-01-01 to 2025-12-31,10075,30717,3.05,4.48,2.76,improved versions
+version A 1MW USED,2026-01-01 to 2026-12-23,3238,12586,3.89,2.35,2.53,improved versions
+version A 10MW,2023-01-01 to 2025-12-31,100748,243301,2.41,3.58,2.2,improved versions
+version A 10MW USED,2026-01-01 to 2026-12-23,32381,106429,3.29,1.99,2.15,improved versions
+abl_wind,2023-01-01 to 2025-12-31,10616,33330,3.14,4.63,2.91,input removed or setting moved
+abl_demand,2023-01-01 to 2025-12-31,10696,31124,2.91,4.24,2.67,input removed or setting moved
+abl_all_forecasts,2023-01-01 to 2025-12-31,9373,18777,2.0,2.32,1.51,input removed or setting moved
+abl_solar_embedded,2023-01-01 to 2025-12-31,9868,29661,3.01,3.89,2.55,input removed or setting moved
+abl_this_morning,2023-01-01 to 2025-12-31,10698,34067,3.18,4.7,2.92,input removed or setting moved
+abl_calendar,2023-01-01 to 2025-12-31,10133,33523,3.31,4.42,2.89,input removed or setting moved
+abl_generation_mix,2023-01-01 to 2025-12-31,10594,33679,3.18,4.77,2.88,input removed or setting moved
+abl_own_price,2023-01-01 to 2025-12-31,10946,23633,2.16,3.11,1.95,input removed or setting moved
+"A part: curve only, old size cut 1MW",2023-01-01 to 2025-12-31,9064,29006,3.2,4.49,2.8,improved versions
+"A part: curve only, old size cut 1MW USED",2026-01-01 to 2026-12-23,3343,14868,4.45,2.37,2.76,improved versions
+"A part: curve only, old size cut 10MW",2023-01-01 to 2025-12-31,90644,239140,2.64,3.73,2.32,improved versions
+"A part: curve only, old size cut 10MW USED",2026-01-01 to 2026-12-23,33429,127773,3.82,2.05,2.38,improved versions
+"A part: risk size only, all or nothing at 2 1MW",2023-01-01 to 2025-12-31,11789,32895,2.79,4.37,2.64,improved versions
+"A part: risk size only, all or nothing at 2 1MW USED",2026-01-01 to 2026-12-23,3726,12394,3.33,2.21,2.37,improved versions
+"A part: risk size only, all or nothing at 2 10MW",2023-01-01 to 2025-12-31,117886,231154,1.96,3.08,1.86,improved versions
+"A part: risk size only, all or nothing at 2 10MW USED",2026-01-01 to 2026-12-23,37259,95984,2.58,1.72,1.84,improved versions
+A part: final-price target only 1MW,2023-01-01 to 2025-12-31,10602,31370,2.96,4.44,2.71,improved versions
+A part: final-price target only 1MW USED,2026-01-01 to 2026-12-23,3831,14785,3.86,2.28,2.6,improved versions
+A part: final-price target only 10MW,2023-01-01 to 2025-12-31,106020,234909,2.22,3.35,2.04,improved versions
+A part: final-price target only 10MW USED,2026-01-01 to 2026-12-23,38308,118692,3.1,1.84,2.1,improved versions
+abl_wind,2023-01-01 to 2025-12-31,10616,33330,3.14,4.63,2.91,input removed or setting moved
+abl_demand,2023-01-01 to 2025-12-31,10696,31124,2.91,4.24,2.67,input removed or setting moved
+abl_all_forecasts,2023-01-01 to 2025-12-31,9373,18777,2.0,2.32,1.51,input removed or setting moved
+abl_solar_embedded,2023-01-01 to 2025-12-31,9868,29661,3.01,3.89,2.55,input removed or setting moved
+abl_this_morning,2023-01-01 to 2025-12-31,10698,34067,3.18,4.7,2.92,input removed or setting moved
+abl_two_days_back,2023-01-01 to 2025-12-31,10795,32892,3.05,4.74,2.85,input removed or setting moved
+abl_past_auction_price,2023-01-01 to 2025-12-31,10463,28634,2.74,4.23,2.52,input removed or setting moved
+abl_calendar,2023-01-01 to 2025-12-31,10133,33523,3.31,4.42,2.89,input removed or setting moved
+abl_generation_mix,2023-01-01 to 2025-12-31,10594,33679,3.18,4.77,2.88,input removed or setting moved
+abl_own_price,2023-01-01 to 2025-12-31,10946,23633,2.16,3.11,1.95,input removed or setting moved
+train365,2023-01-01 to 2025-12-31,12843,24208,1.88,2.97,1.91,input removed or setting moved
+train730,2023-01-01 to 2025-12-31,11314,32702,2.89,4.41,2.67,input removed or setting moved
+version B 1MW,2023-01-01 to 2025-12-31,12301,40797,3.32,6.03,3.41,improved versions
+version B 1MW USED,2026-01-01 to 2026-12-23,3903,10956,2.81,2.14,2.25,improved versions
+version B 10MW,2023-01-01 to 2025-12-31,123012,318051,2.59,4.74,2.67,improved versions
+version B 10MW USED,2026-01-01 to 2026-12-23,39033,84537,2.17,1.65,1.74,improved versions
+abl_wind,2023-01-01 to 2025-12-31,10616,33330,3.14,4.63,2.91,input removed or setting moved
+abl_demand,2023-01-01 to 2025-12-31,10696,31124,2.91,4.24,2.67,input removed or setting moved
+abl_all_forecasts,2023-01-01 to 2025-12-31,9373,18777,2.0,2.32,1.51,input removed or setting moved
+abl_solar_embedded,2023-01-01 to 2025-12-31,9868,29661,3.01,3.89,2.55,input removed or setting moved
+abl_this_morning,2023-01-01 to 2025-12-31,10698,34067,3.18,4.7,2.92,input removed or setting moved
+abl_two_days_back,2023-01-01 to 2025-12-31,10795,32892,3.05,4.74,2.85,input removed or setting moved
+abl_past_auction_price,2023-01-01 to 2025-12-31,10463,28634,2.74,4.23,2.52,input removed or setting moved
+abl_calendar,2023-01-01 to 2025-12-31,10133,33523,3.31,4.42,2.89,input removed or setting moved
+abl_generation_mix,2023-01-01 to 2025-12-31,10594,33679,3.18,4.77,2.88,input removed or setting moved
+abl_own_price,2023-01-01 to 2025-12-31,10946,23633,2.16,3.11,1.95,input removed or setting moved
+train365,2023-01-01 to 2025-12-31,12843,24208,1.88,2.97,1.91,input removed or setting moved
+train730,2023-01-01 to 2025-12-31,11314,32702,2.89,4.41,2.67,input removed or setting moved

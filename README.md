@@ -1,63 +1,55 @@
-# UK power paper trading
+# Power Strategies
 
-Three GB power trading strategies, backtested on 12 months of Elexon data and paper-traded live for 10 days.
+Power and gas trading strategies for Great Britain and the United States, built on public data, backtested and paper traded.
 **No real money. Not financial advice.**
 
-**Live dashboard:** https://bruno-crosbie.github.io/Power-strategies/
+**Website:** https://bruno-crosbie.github.io/Power-strategies/
 
-**Interactive Trading Lab:** https://bruno-crosbie.github.io/Power-strategies/lab/ - watch the models train, price a single trade, and move every parameter yourself. All maths runs in the browser on exported real data (`lab/`).
+## GB strategies
+| Page | What it does | Code |
+|---|---|---|
+| [Combined GB strategy](https://bruno-crosbie.github.io/Power-strategies/mega/) | Day-ahead auction orders, one revision within the day and one position limit | [`mega/`](mega/) |
+| [Battery optimiser](https://bruno-crosbie.github.io/Power-strategies/battery/) | Schedules a battery across the day-ahead, intraday, ancillary and balancing markets, and compares 27 locations | [`battery/`](battery/) |
+| [Imbalance model](https://bruno-crosbie.github.io/Power-strategies/imbalance.html) | Seven models compared, the best paper traded, with a [solar version](imbalance/SOLAR_INPUT.md) beside it | [`imbalance/`](imbalance/) |
+| [Power station outages](https://bruno-crosbie.github.io/Power-strategies/remit.html) | Nine variants on REMIT outage messages, two paper traded | [`remit/`](remit/) |
+| [Weather fade](https://bruno-crosbie.github.io/Power-strategies/weather-fade.html) | Whether prices react too strongly to weather, from day-ahead to quarter-ahead | [`weather-fade/`](weather-fade/) |
+| [Five-model paper book](https://bruno-crosbie.github.io/Power-strategies/lab/#portfolio) | The live models as one book, with a weight search and a walk-forward check | [`portfolio/`](portfolio/) |
 
-**Portfolio:** https://bruno-crosbie.github.io/Power-strategies/lab/#portfolio - the five live models run as one book, with adjustable weights and date ranges, a weight search under a drawdown limit and a walk-forward check (`portfolio/`).
+## GB market tools
+| Page | What it does | Code |
+|---|---|---|
+| [Market model](https://bruno-crosbie.github.io/Power-strategies/market-model/) | Supply stack that gives a price for each hour, tested on 2025 and 2026 | [`gb-model/`](gb-model/) |
+| [Weather engine](https://bruno-crosbie.github.io/Power-strategies/weather/) | Wind, solar and demand forecasts corrected daily, with a range and a confidence score other models can read | [`weather-engine/`](weather-engine/) |
+| [Power station profiles](https://bruno-crosbie.github.io/Power-strategies/plants/) | How 242 stations and batteries bid, run and break down, and a score of outage notices | [`plant-profiles/`](plant-profiles/) |
+| [Trading lab](https://bruno-crosbie.github.io/Power-strategies/lab/) | The strategies step by step in the browser, with settings that can be changed | [`lab/`](lab/) |
+| [Market-making simulator](https://bruno-crosbie.github.io/Power-strategies/market-making/) | A market maker against an informed trader, settled at the real imbalance price | [`market-making/`](market-making/) |
+| [Power terminal](https://bruno-crosbie.github.io/Power-strategies/terminal/) | Simulated hourly quotes for day-ahead to week-ahead power and options | [`market-making/v2/`](market-making/v2/) |
 
-## Market-making simulator
-The [`market-making/`](market-making/) folder has a market maker that quotes every half-hour of GB power against an informed
-trader and simulated customers, settled at the real imbalance price. Page:
-https://bruno-crosbie.github.io/Power-strategies/market-making/
+## United States
+| Page | What it does | Code |
+|---|---|---|
+| [US power and gas](https://bruno-crosbie.github.io/Power-strategies/us/) | Seven power markets, and a California strategy paper traded daily | [`us-power/`](us-power/) |
+| [US gas storage forecast log](https://bruno-crosbie.github.io/Power-strategies/us-gas.html) | Weekly storage change forecast from weather before each EIA report | [`us-gas/`](us-gas/) |
 
-The GB power terminal quotes day-ahead, weekend and week-ahead power and weekly options, with new quotes every hour ([`market-making/v2/`](market-making/v2/)):
-https://bruno-crosbie.github.io/Power-strategies/terminal/
+## Research
+| Page | What it does | Code |
+|---|---|---|
+| [Power desk search](https://bruno-crosbie.github.io/Power-strategies/power-desk/) | Rules for GB and five US markets, and a daily paper trade of the GB auction rule | [`power-desk-search/`](power-desk-search/) |
+| [How strategies adapt](https://bruno-crosbie.github.io/Power-strategies/strategy-adaptation/) | Retraining, losses and very large models | [`adaptation/`](adaptation/) |
+| [Crack and spark spreads](https://bruno-crosbie.github.io/Power-strategies/spreads/) | Nine rules, one narrow pass | [`spreads/`](spreads/) |
+| [Political responses to price shocks](https://bruno-crosbie.github.io/Power-strategies/political-shocks/) | Five rules, none passed | [`policy-shocks/`](policy-shocks/) |
+| [UK and EU bill support](https://bruno-crosbie.github.io/Power-strategies/bill-support/) | Event study, main trade failed | [`bill-support-split/`](bill-support-split/) |
+| [Failed research](https://bruno-crosbie.github.io/Power-strategies/failed-research/) | 35 failed ideas and two not settled | [`failed-research/`](failed-research/) |
 
-## GB weather engine
-The [`weather-engine/`](weather-engine/) folder corrects GB wind, solar and demand forecasts daily, and gives each hour a range and a confidence
-score that other models can read. Page: https://bruno-crosbie.github.io/Power-strategies/weather/
+Two studies have no page: [`solar-check/`](solar-check/) (satellite sunlight did not improve on NESO's solar forecast) and
+[`french-nuclear/`](french-nuclear/) (river heat did not predict French nuclear cuts).
 
-## GB battery optimiser
-The [`battery/`](battery/) folder forecasts prices and schedules a battery across the day-ahead, intraday, ancillary and balancing
-markets, compares 27 locations and checks the result against real batteries. Page: https://bruno-crosbie.github.io/Power-strategies/battery/
+## Adding a page
+Put `<script src="../site/nav.js"></script>` straight after `<body>`, add the page to the list in `docs/site/nav.js`, and add a card to `docs/index.html`.
+Generated pages carry the tag in their template. `site/build_research.py` writes the data of the spreads, political and bill support pages.
 
-## US gas storage forecast log
-The [`us-gas/`](us-gas/) folder forecasts the weekly change in US gas storage from weather, before each EIA report, and scores it
-afterwards. Page: https://bruno-crosbie.github.io/Power-strategies/us-gas.html
-
-## Failed research
-The [`failed-research/`](failed-research/) folder holds the rules, code and results of 35 trading ideas that failed and two that are not settled, and
-the page lists each one with the step that failed. Page: https://bruno-crosbie.github.io/Power-strategies/failed-research/
-
-## Weather fade research
-The [`weather-fade/`](weather-fade/) folder tests whether forward power and gas prices lean too hard on the
-weather, at week-ahead, month-ahead and quarter-ahead horizons. Write-up:
-https://bruno-crosbie.github.io/Power-strategies/weather-fade.html
-
-## Imbalance strategy (swarm)
-The [`imbalance/`](imbalance/) folder pits seven models against each other on 2024 to 2026 Elexon data, keeps the one that survives a locked
-2026 test, and paper-trades it live every 30 minutes. Dashboard: https://bruno-crosbie.github.io/Power-strategies/imbalance.html
-
-## REMIT outage strategy (swarm)
-The [`remit/`](remit/) folder trades GB power on REMIT outage messages. Nine variants built by competing agents were trained on
-2021 to 2023 Elexon data and ranked on 2024; two survivors paper-trade live, updated every 3 hours. Dashboard:
-https://bruno-crosbie.github.io/Power-strategies/remit.html
-
-## Live solar check (cut)
-The [`solar-check/`](solar-check/) folder tests whether satellite sunlight by 11:00 improves on NESO's afternoon solar forecast.
-It did not on 2025, so no strategy was built from it.
-
-## Solar input to the imbalance model
-Adding NESO's solar forecast and Sheffield Solar's output estimate raised 2026 paper profit in the backtest. That
-version is now paper traded live next to the current model, with its own record. Write-up: [`imbalance/SOLAR_INPUT.md`](imbalance/SOLAR_INPUT.md)
-
-## French nuclear and river heat (cut)
-The [`french-nuclear/`](french-nuclear/) folder tests whether river heat predicts French nuclear cuts and moves GB prices. The forecast
-failed on 2023 and 2024, so no strategy was built from it.
+# First 10-day tracker
+The rest of this file describes the first test, which ended in October 2026. Its record is kept at https://bruno-crosbie.github.io/Power-strategies/tracker.html
 
 ## How a trade works
 Each trade is 1 MW for one half-hour settlement period, entered at the Elexon market index price (MID) and settled at the
@@ -76,5 +68,5 @@ published before the period's gate closure (60 min before it starts).
 - `strategies.py` – the three strategies and their parameter grids
 - `fetch_history.py`, `backtest.py` – download a year of data, pick settings on Oct–Jun, test on Jul–Oct → `results/backtest.json`
 - `live.py` – one live step: decide the next tradeable half-hour, settle old trades, rebuild the dashboard
-- `report.py` – builds `results/dashboard.html` and `docs/index.html`
+- `report.py` – builds `results/dashboard.html` and `docs/tracker.html`
 - `.github/workflows/paper-trade.yml` – runs `live.py` every 30 minutes on GitHub Actions and commits the results

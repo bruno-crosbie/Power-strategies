@@ -5,3 +5,4 @@ date,status,stand_aside,mwh,profit,always_mwh,always_profit,made_at_utc,note
 2026-12-29,scored,False,800.0,348.32,2396.5,7336.26,2026-12-28T16:39Z,Newest demand or real-time prices were not published in time
 2026-12-30,missed,,,,,,,No offers before the market closed
 2026-12-31,missed,,,,,,,No offers before the market closed
+2027-01-01,missed,,,,,,,No offers before the market closed

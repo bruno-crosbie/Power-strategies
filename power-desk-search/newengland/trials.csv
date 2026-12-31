@@ -1,0 +1,355 @@
+name,period,net_per_mwh_or_monthly_net_dollars,t
+"all recent, no limit, 5MW",2020-04..2023-12,0.0431,1.8
+"all recent, no limit, 5MW",2024,0.021,1.0
+"all recent, no limit, risk",2020-04..2023-12,0.0074,1.16
+"all recent, no limit, risk",2024,-0.0007,-0.04
+"all, limit 0, risk",2020-04..2023-12,-0.0172,-0.97
+"all, limit 0, risk",2024,-0.0346,-0.66
+"all, limit 5, risk",2020-04..2023-12,-0.0065,-0.61
+"all, limit 5, risk",2024,-0.0128,-0.46
+"all, limit 20, risk",2020-04..2023-12,-0.0018,-0.21
+"all, limit 20, risk",2024,-0.0043,-0.21
+"m12>10, limit 0.25*m12",2020-04..2023-12,0.0453,4.02
+"m12>10, limit 0.25*m12",2024,0.0091,0.19
+"m12>10, limit 0.5*m12",2020-04..2023-12,0.0662,3.97
+"m12>10, limit 0.5*m12",2024,0.0381,0.88
+"m12>10, limit 0.75*m12",2020-04..2023-12,0.0804,4.23
+"m12>10, limit 0.75*m12",2024,0.0469,0.96
+"m12>10, limit 1*m12",2020-04..2023-12,0.0869,4.19
+"m12>10, limit 1*m12",2024,0.0495,1.07
+"m12>10, limit min(0.25*m12,20)",2020-04..2023-12,0.0383,3.38
+"m12>10, limit min(0.25*m12,20)",2024,0.0088,0.18
+"m12>10, limit min(0.5*m12,20)",2020-04..2023-12,0.0477,3.09
+"m12>10, limit min(0.5*m12,20)",2024,0.0287,0.65
+"m12>10,neg12=0,lim .5",2020-04..2023-12,0.0761,3.77
+"m12>10,neg12=0,lim .5",2024,0.0683,1.49
+"m12>10,neg12<=.17,lim .5",2020-04..2023-12,0.0771,4.07
+"m12>10,neg12<=.17,lim .5",2024,0.0528,1.34
+"sp, lim p1+.5|p1|+5",2020-04..2023-12,0.0283,4.35
+"sp, lim p1+.5|p1|+5",2024,0.0305,2.25
+"sp, no limit",2020-04..2023-12,0.0291,3.77
+"sp, no limit",2024,0.0293,2.0
+"sp, m12>0 lim .5m12",2020-04..2023-12,0.0635,4.31
+"sp, m12>0 lim .5m12",2024,0.0855,1.69
+"sp, l1, no limit",2020-04..2023-12,0.0272,3.39
+"sp, l1, no limit",2024,0.0269,2.47
+"sp, lim 20",2020-04..2023-12,0.0186,4.58
+"sp, lim 20",2024,0.0254,2.33
+wf s1 no lim,2020-10..2023-12,0.0234,2.77
+wf s1 no lim,2024,0.0279,2.91
+wf s1 lim,2020-10..2023-12,0.0231,3.84
+wf s1 lim,2024,0.0281,3.5
+wf s3 lim,2020-10..2023-12,0.0232,3.5
+wf s3 lim,2024,0.0276,2.81
+wf s6 lim,2020-10..2023-12,0.0182,2.16
+wf s6 lim,2024,0.0305,2.25
+wf s6 tight p1+5,2020-10..2023-12,0.0117,1.39
+wf s6 tight p1+5,2024,0.0264,2.03
+wf s6 lim p1*1.25+2,2020-10..2023-12,0.0141,1.66
+wf s6 lim p1*1.25+2,2024,0.028,2.14
+wf s6 lim 2x+10,2020-10..2023-12,0.0203,2.46
+wf s6 lim 2x+10,2024,0.0299,2.2
+wf bp only lim,2020-10..2023-12,0.0126,2.54
+wf bp only lim,2024,-0.0007,-0.1
+wf bp no lim,2020-10..2023-12,0.011,1.98
+wf bp no lim,2024,-0.0015,-0.22
+wf s6|bp lim,2020-10..2023-12,0.0174,2.29
+wf s6|bp lim,2024,0.0203,2.84
+wf nsm>=2,2020-10..2023-12,0.0278,3.33
+wf nsm>=2,2024,0.0339,2.49
+wf nsm>=3,2020-10..2023-12,0.0295,2.51
+wf nsm>=3,2024,0.0366,2.84
+"not s, all, lim",2020-10..2023-12,0.004,0.58
+"not s, all, lim",2024,-0.0251,-0.64
+s6 & m12>0,2020-10..2023-12,0.0335,3.06
+s6 & m12>0,2024,0.0365,2.0
+s6 & m12>p1,2020-10..2023-12,0.0139,0.95
+s6 & m12>p1,2024,0.0447,2.66
+s6 & m12<=p1,2020-10..2023-12,0.0248,2.17
+s6 & m12<=p1,2024,0.0065,0.6
+"s6 & m12>p1, L=.75m12",2020-10..2023-12,0.0174,1.01
+"s6 & m12>p1, L=.75m12",2024,0.0467,2.65
+B hist rule,2020-10..2023-12,0.0844,3.67
+B hist rule,2024,0.0606,1.35
+union,2020-10..2023-12,0.0301,3.1
+union,2024,0.0305,2.0
+"s6 lim, |p1|<=30",2020-10..2023-12,0.0086,1.31
+"s6 lim, |p1|<=30",2024,0.0247,2.03
+"s6 lim, |p1|>30",2020-10..2023-12,0.1233,2.47
+"s6 lim, |p1|>30",2024,0.103,3.19
+s6 on,2020-10..2023-12,0.0327,3.54
+s6 on,2024,0.0437,1.9
+s6 off,2020-10..2023-12,0.0043,0.3
+s6 off,2024,0.0146,2.16
+"s6 clus top1 lim(0.5, 5)",2020-10..2023-12,0.0247,3.24
+"s6 clus top1 lim(0.5, 5)",2024,0.0201,3.14
+"s6 clus top1 lim(1, 10)",2020-10..2023-12,0.0252,3.32
+"s6 clus top1 lim(1, 10)",2024,0.0184,2.88
+"s6 clus top2 lim(0.5, 5)",2020-10..2023-12,0.021,3.16
+"s6 clus top2 lim(0.5, 5)",2024,0.0169,2.63
+"s6 clus top2 lim(1, 10)",2020-10..2023-12,0.022,3.39
+"s6 clus top2 lim(1, 10)",2024,0.0155,2.51
+"s6 clus top3 lim(0.5, 5)",2020-10..2023-12,0.0184,2.85
+"s6 clus top3 lim(0.5, 5)",2024,0.0149,2.38
+"s6 clus top3 lim(1, 10)",2020-10..2023-12,0.0197,3.08
+"s6 clus top3 lim(1, 10)",2024,0.0138,2.23
+"s6 clus top5 lim(0.5, 5)",2020-10..2023-12,0.0168,2.53
+"s6 clus top5 lim(0.5, 5)",2024,0.0123,1.96
+"s6 clus top5 lim(1, 10)",2020-10..2023-12,0.0182,2.78
+"s6 clus top5 lim(1, 10)",2024,0.0113,1.78
+s6 clus2 slag1,2020-10..2023-12,0.0236,3.57
+s6 clus2 slag1,2024,0.0275,3.64
+s6 clus2 slag<=3,2020-10..2023-12,0.0247,2.82
+s6 clus2 slag<=3,2024,0.0219,2.89
+s6 clus2 m12>0,2020-10..2023-12,0.0272,3.51
+s6 clus2 m12>0,2024,0.022,1.86
+s6 clus2 m12>10,2020-10..2023-12,0.0787,2.64
+s6 clus2 m12>10,2024,0.0384,1.16
+s6 clus2 min12>-50,2020-10..2023-12,0.0238,3.3
+s6 clus2 min12>-50,2024,0.0186,2.44
+H clus top1 lim0.5m12,2020-10..2023-12,0.0805,4.48
+H clus top1 lim0.5m12,2024,0.0545,2.65
+H clus top1 lim0.75m12,2020-10..2023-12,0.0924,4.01
+H clus top1 lim0.75m12,2024,0.0532,2.8
+H clus top1 lim1m12,2020-10..2023-12,0.0918,4.05
+H clus top1 lim1m12,2024,0.0537,3.08
+H clus top2 lim0.5m12,2020-10..2023-12,0.069,3.96
+H clus top2 lim0.5m12,2024,0.0496,2.13
+H clus top2 lim0.75m12,2020-10..2023-12,0.0823,3.57
+H clus top2 lim0.75m12,2024,0.0464,2.24
+H clus top2 lim1m12,2020-10..2023-12,0.0822,3.63
+H clus top2 lim1m12,2024,0.0499,2.79
+H clus top3 lim0.5m12,2020-10..2023-12,0.0603,3.44
+H clus top3 lim0.5m12,2024,0.0403,1.65
+H clus top3 lim0.75m12,2020-10..2023-12,0.0751,3.25
+H clus top3 lim0.75m12,2024,0.0383,1.81
+H clus top3 lim1m12,2020-10..2023-12,0.0748,3.3
+H clus top3 lim1m12,2024,0.0432,2.35
+S1+H1,2020-10..2023-12,0.0365,4.42
+S1+H1,2024,0.0263,4.02
+"S(slag1,J2)+H1",2020-10..2023-12,0.0419,4.87
+"S(slag1,J2)+H1",2024,0.0336,4.48
+S(min12>-50)+H1,2020-10..2023-12,0.0391,4.47
+S(min12>-50)+H1,2024,0.0275,3.44
+S(m12>0)+H1,2020-10..2023-12,0.052,4.21
+S(m12>0)+H1,2024,0.0359,2.96
+S(slag1 double)+H1,2020-10..2023-12,0.0361,4.55
+S(slag1 double)+H1,2024,0.0284,4.42
+S1+H1 sdfloor40,2020-10..2023-12,0.0394,4.38
+S1+H1 sdfloor40,2024,0.0276,4.25
+S1+H1 sdfloor80,2020-10..2023-12,0.0459,3.96
+S1+H1 sdfloor80,2024,0.0297,4.57
+S1+H1 cap5,2020-10..2023-12,0.0439,4.19
+S1+H1 cap5,2024,0.0292,4.51
+S1+H1 cap20,2020-10..2023-12,0.0325,4.36
+S1+H1 cap20,2024,0.0232,4.29
+S1+2H1,2020-10..2023-12,0.0452,4.71
+S1+2H1,2024,0.0311,4.2
+rank0-2 slag<=6 J1,2020-10..2023-12,0.0247,3.24
+rank0-2 slag<=6 J1,2024,0.0201,3.16
+rank0-2 slag1 J1,2020-10..2023-12,0.0283,3.72
+rank0-2 slag1 J1,2024,0.0288,4.38
+rank2-4 slag<=6 J1,2020-10..2023-12,0.012,2.92
+rank2-4 slag<=6 J1,2024,0.0091,1.72
+rank2-4 slag1 J1,2020-10..2023-12,0.0121,3.15
+rank2-4 slag1 J1,2024,0.0193,4.33
+rank4-8 slag<=6 J1,2020-10..2023-12,0.0168,2.97
+rank4-8 slag<=6 J1,2024,-0.0111,-0.54
+rank4-8 slag1 J1,2020-10..2023-12,0.0194,2.03
+rank4-8 slag1 J1,2024,-0.0163,-0.55
+rank0-3 slag<=6 J1,2020-10..2023-12,0.0215,3.29
+rank0-3 slag<=6 J1,2024,0.0137,2.39
+rank0-3 slag1 J1,2020-10..2023-12,0.0209,3.89
+rank0-3 slag1 J1,2024,0.033,4.68
+rank0-4 slag<=6 J1,2020-10..2023-12,0.0205,3.31
+rank0-4 slag<=6 J1,2024,0.0122,2.79
+rank0-4 slag1 J1,2020-10..2023-12,0.0201,4.03
+rank0-4 slag1 J1,2024,0.0251,5.58
+virt neutral node-hub W30 thr1.0 c1.1,2020..2023,-0.179,-1.3
+virt neutral node-hub W30 thr1.0 c1.1,2024,-0.093,-0.39
+virt neutral node-hub W30 thr2.0 c1.1,2020..2023,0.309,1.75
+virt neutral node-hub W30 thr2.0 c1.1,2024,-0.023,-0.11
+virt neutral node-hub W90 thr1.0 c1.1,2020..2023,-0.118,-1.28
+virt neutral node-hub W90 thr1.0 c1.1,2024,-0.248,-1.6
+virt neutral node-hub W90 thr2.0 c1.1,2020..2023,0.857,3.74
+virt neutral node-hub W90 thr2.0 c1.1,2024,0.536,1.46
+virt neutral node-hub W365 thr1.0 c1.1,2020..2023,0.131,0.87
+virt neutral node-hub W365 thr1.0 c1.1,2024,-0.249,-0.99
+virt neutral node-hub W365 thr2.0 c1.1,2020..2023,1.171,2.48
+virt neutral node-hub W365 thr2.0 c1.1,2024,0.585,1.09
+virt neutral W90 thr1 top10,2020..2023,-0.047,-0.6
+virt neutral W90 thr1 top10,2024,-0.153,-1.07
+virt neutral W365 thr1 top10,2020..2023,0.323,2.3
+virt neutral W365 thr1 top10,2024,-0.11,-0.41
+virt INC only outright W30 thr1 top20 c.6,2020..2023,0.943,3.22
+virt INC only outright W30 thr1 top20 c.6,2024,2.466,3.16
+virt INC only outright W90 thr1 top20 c.6,2020..2023,0.965,2.56
+virt INC only outright W90 thr1 top20 c.6,2024,2.422,2.67
+virt INC only outright W365 thr1 top20 c.6,2020..2023,1.574,3.54
+virt INC only outright W365 thr1 top20 c.6,2024,1.38,2.04
+virt INC outright W365 thr2 top20,2020..2023,2.513,3.59
+virt INC outright W365 thr2 top20,2024,2.642,2.67
+BP shadow top3,2020-10..2024,0.0355,3.94
+BP shadow top2,2020-10..2024,0.0355,3.94
+BP hist rule,2020-10..2024,0.1405,3.37
+BP shadow top3 rerun,2020-10..2024,0.0355,3.94
+base prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",4052,2.64
+base prompt shadow,2024 (monthly net $),8120,4.14
+base prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",7253,3.27
+base prompt history,2024 (monthly net $),3942,2.05
+base forward,"2020-10..2023-12 (monthly net $, not per MWh)",10840,2.08
+base forward,2024 (monthly net $),16857,2.37
+base prompt,"2020-10..2023-12 (monthly net $, not per MWh)",11305,3.43
+base prompt,2024 (monthly net $),12063,3.66
+base all,"2020-10..2023-12 (monthly net $, not per MWh)",22145,3.3
+base all,2024 (monthly net $),28920,3.18
+top3 prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",3424,2.53
+top3 prompt shadow,2024 (monthly net $),7652,3.92
+top3 prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",7253,3.27
+top3 prompt history,2024 (monthly net $),3942,2.05
+top3 forward,"2020-10..2023-12 (monthly net $, not per MWh)",9847,2.04
+top3 forward,2024 (monthly net $),16857,2.37
+top3 prompt,"2020-10..2023-12 (monthly net $, not per MWh)",10677,3.43
+top3 prompt,2024 (monthly net $),11594,3.37
+top3 all,"2020-10..2023-12 (monthly net $, not per MWh)",20524,3.29
+top3 all,2024 (monthly net $),28452,3.18
+top2 prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",3706,2.82
+top2 prompt shadow,2024 (monthly net $),5646,3.57
+top2 prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",7253,3.27
+top2 prompt history,2024 (monthly net $),3942,2.05
+top2 forward,"2020-10..2023-12 (monthly net $, not per MWh)",9841,2.04
+top2 forward,2024 (monthly net $),16857,2.37
+top2 prompt,"2020-10..2023-12 (monthly net $, not per MWh)",10959,3.54
+top2 prompt,2024 (monthly net $),9588,3.33
+top2 all,"2020-10..2023-12 (monthly net $, not per MWh)",20801,3.33
+top2 all,2024 (monthly net $),26446,3.03
+cap5 prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",2580,2.28
+cap5 prompt shadow,2024 (monthly net $),4581,3.79
+cap5 prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",6158,3.19
+cap5 prompt history,2024 (monthly net $),3229,2.31
+cap5 forward,"2020-10..2023-12 (monthly net $, not per MWh)",7067,1.91
+cap5 forward,2024 (monthly net $),9576,2.28
+cap5 prompt,"2020-10..2023-12 (monthly net $, not per MWh)",8738,3.12
+cap5 prompt,2024 (monthly net $),7810,3.77
+cap5 all,"2020-10..2023-12 (monthly net $, not per MWh)",15805,3.03
+cap5 all,2024 (monthly net $),17386,3.3
+cap20 prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",5012,2.69
+cap20 prompt shadow,2024 (monthly net $),10183,4.56
+cap20 prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",7533,3.23
+cap20 prompt history,2024 (monthly net $),3786,1.83
+cap20 forward,"2020-10..2023-12 (monthly net $, not per MWh)",13012,2.07
+cap20 forward,2024 (monthly net $),20794,2.28
+cap20 prompt,"2020-10..2023-12 (monthly net $, not per MWh)",12545,3.51
+cap20 prompt,2024 (monthly net $),13969,3.93
+cap20 all,"2020-10..2023-12 (monthly net $, not per MWh)",25556,3.36
+cap20 all,2024 (monthly net $),34763,3.14
+corr9 prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",8342,2.45
+corr9 prompt shadow,2024 (monthly net $),15559,2.43
+corr9 prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",14902,3.23
+corr9 prompt history,2024 (monthly net $),9808,1.95
+corr9 forward,"2020-10..2023-12 (monthly net $, not per MWh)",11595,1.79
+corr9 forward,2024 (monthly net $),21977,2.26
+corr9 prompt,"2020-10..2023-12 (monthly net $, not per MWh)",23243,3.33
+corr9 prompt,2024 (monthly net $),25367,2.56
+corr9 all,"2020-10..2023-12 (monthly net $, not per MWh)",34838,3.5
+corr9 all,2024 (monthly net $),47344,3.19
+corr5 prompt shadow,"2020-10..2023-12 (monthly net $, not per MWh)",3016,2.26
+corr5 prompt shadow,2024 (monthly net $),5991,3.78
+corr5 prompt history,"2020-10..2023-12 (monthly net $, not per MWh)",4503,3.28
+corr5 prompt history,2024 (monthly net $),2021,1.79
+corr5 forward,"2020-10..2023-12 (monthly net $, not per MWh)",5725,1.58
+corr5 forward,2024 (monthly net $),14156,2.33
+corr5 prompt,"2020-10..2023-12 (monthly net $, not per MWh)",7519,3.24
+corr5 prompt,2024 (monthly net $),8013,3.3
+corr5 all,"2020-10..2023-12 (monthly net $, not per MWh)",13244,2.87
+corr5 all,2024 (monthly net $),22169,3.01
+forward history rule,"2020-10..2023-12 (monthly net $, not per MWh)",42055,3.73
+forward history rule,2024 (monthly net $),28378,2.95
+"forward history rule, paid same month last year","2020-10..2023-12 (monthly net $, not per MWh)",33783,3.47
+"forward history rule, paid same month last year",2024 (monthly net $),21415,2.38
+forward shadow+history,"2020-10..2023-12 (monthly net $, not per MWh)",52895,3.28
+forward shadow+history,2024 (monthly net $),45235,2.78
+prompt + 0.25 (forward shadow+history),"2020-10..2023-12 (monthly net $, not per MWh)",24528,4.26
+prompt + 0.25 (forward shadow+history),2024 (monthly net $),23371,3.61
+prompt + 0.5 (forward shadow+history),"2020-10..2023-12 (monthly net $, not per MWh)",37752,4.03
+prompt + 0.5 (forward shadow+history),2024 (monthly net $),34680,3.37
+prompt + 1 (forward shadow+history),"2020-10..2023-12 (monthly net $, not per MWh)",64199,3.74
+prompt + 1 (forward shadow+history),2024 (monthly net $),57298,3.14
+[actual] prompt,"2020-10..2023-12 (monthly net $, not per MWh)",17663,4.79
+[actual] prompt,2024 (monthly net $),15679,4.57
+[actual] fwd shadow x1 accNone MW2070,"2020-10..2023-12 (monthly net $, not per MWh)",24170,3.14
+[actual] fwd shadow x1 accNone MW2070,2024 (monthly net $),27886,3.12
+[actual] fwd hist x1 accNone MW981,"2020-10..2023-12 (monthly net $, not per MWh)",69989,4.19
+[actual] fwd hist x1 accNone MW981,2024 (monthly net $),36921,3.05
+[actual] prompt+fwd hist x1 accNone,"2020-10..2023-12 (monthly net $, not per MWh)",87652,4.78
+[actual] prompt+fwd hist x1 accNone,2024 (monthly net $),52600,3.61
+[actual] fwd shadow x0.5 accNone MW1035,"2020-10..2023-12 (monthly net $, not per MWh)",11027,2.94
+[actual] fwd shadow x0.5 accNone MW1035,2024 (monthly net $),12825,3.05
+[actual] fwd hist x0.5 accNone MW490,"2020-10..2023-12 (monthly net $, not per MWh)",33544,4.04
+[actual] fwd hist x0.5 accNone MW490,2024 (monthly net $),17118,3.0
+[actual] prompt+fwd hist x0.5 accNone,"2020-10..2023-12 (monthly net $, not per MWh)",51207,5.01
+[actual] prompt+fwd hist x0.5 accNone,2024 (monthly net $),32797,3.92
+[actual] fwd shadow x1 acc10 MW1548,"2020-10..2023-12 (monthly net $, not per MWh)",21245,3.32
+[actual] fwd shadow x1 acc10 MW1548,2024 (monthly net $),25772,3.36
+[actual] fwd hist x1 acc10 MW793,"2020-10..2023-12 (monthly net $, not per MWh)",57094,4.49
+[actual] fwd hist x1 acc10 MW793,2024 (monthly net $),29391,3.18
+[actual] prompt+fwd hist x1 acc10,"2020-10..2023-12 (monthly net $, not per MWh)",74757,5.27
+[actual] prompt+fwd hist x1 acc10,2024 (monthly net $),45070,3.82
+[actual] fwd shadow x0.5 acc5 MW772,"2020-10..2023-12 (monthly net $, not per MWh)",9662,3.1
+[actual] fwd shadow x0.5 acc5 MW772,2024 (monthly net $),12021,3.29
+[actual] fwd hist x0.5 acc5 MW381,"2020-10..2023-12 (monthly net $, not per MWh)",24335,4.38
+[actual] fwd hist x0.5 acc5 MW381,2024 (monthly net $),13573,3.13
+[actual] prompt+fwd hist x0.5 acc5,"2020-10..2023-12 (monthly net $, not per MWh)",41998,5.69
+[actual] prompt+fwd hist x0.5 acc5,2024 (monthly net $),29252,4.09
+[base] prompt,"2020-10..2023-12 (monthly net $, not per MWh)",11305,3.43
+[base] prompt,2024 (monthly net $),12063,3.66
+[base] fwd shadow x1 accNone MW2070,"2020-10..2023-12 (monthly net $, not per MWh)",10840,2.08
+[base] fwd shadow x1 accNone MW2070,2024 (monthly net $),16857,2.37
+[base] fwd hist x1 accNone MW981,"2020-10..2023-12 (monthly net $, not per MWh)",42055,3.73
+[base] fwd hist x1 accNone MW981,2024 (monthly net $),28378,2.95
+[base] prompt+fwd hist x1 accNone,"2020-10..2023-12 (monthly net $, not per MWh)",53359,4.29
+[base] prompt+fwd hist x1 accNone,2024 (monthly net $),40440,3.42
+[base] fwd shadow x0.5 accNone MW1035,"2020-10..2023-12 (monthly net $, not per MWh)",4354,1.72
+[base] fwd shadow x0.5 accNone MW1035,2024 (monthly net $),7306,2.2
+[base] fwd hist x0.5 accNone MW490,"2020-10..2023-12 (monthly net $, not per MWh)",19538,3.53
+[base] fwd hist x0.5 accNone MW490,2024 (monthly net $),12845,2.87
+[base] prompt+fwd hist x0.5 accNone,"2020-10..2023-12 (monthly net $, not per MWh)",30842,4.33
+[base] prompt+fwd hist x0.5 accNone,2024 (monthly net $),24908,3.59
+[base] fwd shadow x1 acc10 MW1548,"2020-10..2023-12 (monthly net $, not per MWh)",8934,2.2
+[base] fwd shadow x1 acc10 MW1548,2024 (monthly net $),15469,2.57
+[base] fwd hist x1 acc10 MW793,"2020-10..2023-12 (monthly net $, not per MWh)",32409,4.13
+[base] fwd hist x1 acc10 MW793,2024 (monthly net $),24164,3.09
+[base] prompt+fwd hist x1 acc10,"2020-10..2023-12 (monthly net $, not per MWh)",43714,4.92
+[base] prompt+fwd hist x1 acc10,2024 (monthly net $),36226,3.56
+[base] fwd shadow x0.5 acc5 MW772,"2020-10..2023-12 (monthly net $, not per MWh)",3514,1.8
+[base] fwd shadow x0.5 acc5 MW772,2024 (monthly net $),6893,2.43
+[base] fwd hist x0.5 acc5 MW381,"2020-10..2023-12 (monthly net $, not per MWh)",12875,3.86
+[base] fwd hist x0.5 acc5 MW381,2024 (monthly net $),11056,3.03
+[base] prompt+fwd hist x0.5 acc5,"2020-10..2023-12 (monthly net $, not per MWh)",24179,4.97
+[base] prompt+fwd hist x0.5 acc5,2024 (monthly net $),23118,3.66
+[severe] prompt,"2020-10..2023-12 (monthly net $, not per MWh)",6009,1.9
+[severe] prompt,2024 (monthly net $),5554,1.72
+[severe] fwd shadow x1 accNone MW2070,"2020-10..2023-12 (monthly net $, not per MWh)",5280,1.13
+[severe] fwd shadow x1 accNone MW2070,2024 (monthly net $),7033,1.33
+[severe] fwd hist x1 accNone MW981,"2020-10..2023-12 (monthly net $, not per MWh)",24519,2.74
+[severe] fwd hist x1 accNone MW981,2024 (monthly net $),9756,2.16
+[severe] prompt+fwd hist x1 accNone,"2020-10..2023-12 (monthly net $, not per MWh)",30528,2.99
+[severe] prompt+fwd hist x1 accNone,2024 (monthly net $),15310,2.25
+[severe] fwd shadow x0.5 accNone MW1035,"2020-10..2023-12 (monthly net $, not per MWh)",1570,0.69
+[severe] fwd shadow x0.5 accNone MW1035,2024 (monthly net $),2384,0.97
+[severe] fwd hist x0.5 accNone MW490,"2020-10..2023-12 (monthly net $, not per MWh)",10868,2.45
+[severe] fwd hist x0.5 accNone MW490,2024 (monthly net $),3590,1.8
+[severe] prompt+fwd hist x0.5 accNone,"2020-10..2023-12 (monthly net $, not per MWh)",16877,2.77
+[severe] prompt+fwd hist x0.5 accNone,2024 (monthly net $),9144,1.98
+[severe] fwd shadow x1 acc10 MW1548,"2020-10..2023-12 (monthly net $, not per MWh)",3922,1.08
+[severe] fwd shadow x1 acc10 MW1548,2024 (monthly net $),6373,1.5
+[severe] fwd hist x1 acc10 MW793,"2020-10..2023-12 (monthly net $, not per MWh)",17693,2.81
+[severe] fwd hist x1 acc10 MW793,2024 (monthly net $),8228,2.26
+[severe] prompt+fwd hist x1 acc10,"2020-10..2023-12 (monthly net $, not per MWh)",23702,3.21
+[severe] prompt+fwd hist x1 acc10,2024 (monthly net $),13782,2.23
+[severe] fwd shadow x0.5 acc5 MW772,"2020-10..2023-12 (monthly net $, not per MWh)",1050,0.6
+[severe] fwd shadow x0.5 acc5 MW772,2024 (monthly net $),2375,1.2
+[severe] fwd hist x0.5 acc5 MW381,"2020-10..2023-12 (monthly net $, not per MWh)",6678,2.43
+[severe] fwd hist x0.5 acc5 MW381,2024 (monthly net $),3648,2.13
+[severe] prompt+fwd hist x0.5 acc5,"2020-10..2023-12 (monthly net $, not per MWh)",12687,2.93
+[severe] prompt+fwd hist x0.5 acc5,2024 (monthly net $),9202,2.01

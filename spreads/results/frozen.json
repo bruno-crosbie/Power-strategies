@@ -1,0 +1,94 @@
+{
+ "A": {
+  "version": "250d buy only",
+  "train_t": 1.146,
+  "all_versions": {
+   "250d both": -1.482,
+   "250d buy only": 1.146,
+   "500d both": -1.831,
+   "500d buy only": 0.751,
+   "season both": -2.173,
+   "season buy only": 0.243
+  }
+ },
+ "B": {
+  "version": "level by product",
+  "train_t": -1.4,
+  "all_versions": {
+   "level 3-2-1": -2.449,
+   "level by product": -1.4,
+   "4wk change 3-2-1": -1.824,
+   "4wk change by product": -1.988
+  }
+ },
+ "C": {
+  "version": "seasonal 20d",
+  "train_t": 0.655,
+  "all_versions": {
+   "raw 20d": 0.359,
+   "seasonal 20d": 0.655,
+   "raw 60d": -0.664,
+   "seasonal 60d": -0.06
+  }
+ },
+ "D": {
+  "version": "stocks",
+  "train_t": 1.436,
+  "all_versions": {
+   "stocks": 1.436,
+   "curve": -0.925,
+   "both": 0.481,
+   "gap reversal": 0.221
+  }
+ },
+ "E": {
+  "version": "250d",
+  "train_t": 1.144,
+  "all_versions": {
+   "60d": 0.204,
+   "120d": 0.524,
+   "250d": 1.144,
+   "average": 0.81
+  }
+ },
+ "F": {
+  "version": "4wk",
+  "train_t": -0.203,
+  "all_versions": {
+   "1wk": -0.856,
+   "4wk": -0.203,
+   "13wk": -0.414
+  }
+ },
+ "I": {
+  "version": "always long",
+  "train_t": 2.289,
+  "all_versions": {
+   "always long": 2.289
+  }
+ },
+ "G": {
+  "version": "0% sell only",
+  "train_t": 0.713,
+  "all_versions": {
+   "0% sell only": 0.713,
+   "0% two-way": -0.247,
+   "10% sell only": 0.697,
+   "10% two-way": -0.006,
+   "25% sell only": 0.698,
+   "25% two-way": 0.422
+  }
+ },
+ "H": {
+  "version": "GBP40 two-way",
+  "train_t": 1.863,
+  "all_versions": {
+   "GBP10 two-way": 1.547,
+   "GBP10 buy only": -2.269,
+   "GBP20 two-way": 1.725,
+   "GBP20 buy only": -1.962,
+   "GBP40 two-way": 1.863,
+   "GBP40 buy only": -1.621
+  }
+ }
+}

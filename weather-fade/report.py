@@ -236,7 +236,7 @@ def build_report():
     toc = "".join(f"<a href='#{k}'>{esc(r['name'])}</a>" for k, r in res.items())
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energy Strategy Lab</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<style>{CSS}</style></head><body><main>
+<style>{CSS}</style></head><body><script src="site/nav.js"></script><main>
 <h1>Energy Strategy Lab</h1><p class="muted">Six paper-trading strategies across UK power, NBP gas and crude oil · built {pd.Timestamp.now().strftime('%d %b %Y %H:%M')} · not financial advice</p>
 <div class="card"><h3 style="margin-top:0">Definitions</h3><ul>
 <li><b>Paper trading only.</b> No real money is used. Trades are simulated on historical prices after an allowance for trading costs.</li>
