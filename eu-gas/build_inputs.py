@@ -38,7 +38,7 @@ def main():
     one = f[f.run == f.day].set_index("day")["mean"]
     both = pd.concat([one, d.temp], axis=1, keys=["g", "o"]).dropna()
     b = both.cov().iloc[0, 1] / both.g.var(); c0 = both.o.mean() - b * both.g.mean()
-    print("GFS fit: slope %.3f, offset %.2f, error %.2f C, n %d" % (b, c0, (both.o - b * both.g - c0).std(), len(both)))
+    print("GFS fit: slope %.5f, offset %.5f, error %.2f C, n %d" % (b, c0, (both.o - b * both.g - c0).std(), len(both)))
     f["temp"] = (c0 + b * f["mean"]).round(3)
     d["temp"] = d.temp.fillna((c0 + b * one).round(3)); d["wind"] = d.wind.where(d.wind.notna(), d.wind[d.index.month == 12].mean())
     d.loc["1991":].round(4).to_csv(OUT / "daily.csv", index_label="day")

@@ -1,0 +1,7 @@
+.split { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 26px; } .ctl { display: flex; flex-direction: column; gap: 15px; }
+.ctl label { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13px; } .ctl label output { font: 600 13px var(--mono); } .ctl input[type=range] { grid-column: 1/-1; width: 100%; accent-color: var(--s1); margin: 0; height: 22px; }
+.ctl label.ck { grid-template-columns: auto 1fr; align-items: start; } .ctl input[type=checkbox] { accent-color: var(--s1); width: 17px; height: 17px; margin: 1px 4px 0 0; }
+.ctl .btn { align-self: flex-start; } .ctl.one { flex-direction: row; margin-bottom: 10px; } .res { font-size: 15px; line-height: 1.5; margin-bottom: 14px; } .res b { font: 650 24px var(--mono); letter-spacing: -.02em; }
+.res small { display: block; color: var(--muted); font-size: 13px; } #wbal { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+.seg { display: flex; flex-wrap: wrap; gap: 5px; } .kpi .d { white-space: normal; } #checks li { margin: 7px 0; } input:focus-visible, .chip:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .ctl input[type=range] { height: 30px; } }
