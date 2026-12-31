@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Gas Balance</title>
+<meta name="description" content="Daily model of the UK gas system: heating, power station and industrial demand against Norwegian and UK fields, LNG, storage and pipelines. What-if tool, winter risk and test results.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../market-model/market.css">
+<link rel="stylesheet" href="gas.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23e76624%22/%3E%3Cpath d=%22M8 3c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-3 4-7z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>UK Gas Balance</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">What if</button>
+    <button data-tab="history">Five years</button>
+    <button data-tab="stocks">Storage and LNG</button>
+    <button data-tab="winter">This winter</button>
+    <button data-tab="price">Prices</button>
+    <button data-tab="test">Test results</button>
+    <button data-tab="method">How it works</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock" hidden><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <h1>Is the UK short of gas?</h1>
+  <p class="lede">Homes, power stations and industry draw gas every day. UK and Norwegian fields give a steady amount. LNG, storage and the pipelines to Belgium and the Netherlands cover the rest. The sliders change one day and the model rebalances it.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="ctl"><label for="wi-day">Gas day</label><select id="wi-day"></select><div class="hint" id="wi-src"></div></div>
+      <div class="presets" id="wi-presets"></div>
+      <div class="ctl"><label for="wi-temp">Temperature <b id="wi-temp-v"></b></label><input type="range" id="wi-temp" min="-10" max="8" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-wind">Wind power <b id="wi-wind-v"></b></label><input type="range" id="wi-wind" min="-12" max="10" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-nor">Norway, Langeled pipeline <b id="wi-nor-v"></b></label><input type="range" id="wi-nor" min="-100" max="0" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-ukcs">Other UK and Norwegian fields <b id="wi-ukcs-v"></b></label><input type="range" id="wi-ukcs" min="-50" max="20" step="5" value="0"></div>
+      <div class="ctl"><label for="wi-tank">LNG in tanks <b id="wi-tank-v"></b></label><input type="range" id="wi-tank" min="0" max="150" step="5" value="100"></div>
+      <div class="ctl"><label for="wi-store">Gas in storage <b id="wi-store-v"></b></label><input type="range" id="wi-store" min="0" max="150" step="5" value="100"></div>
+      <label class="tog"><input type="checkbox" id="wi-cont"> Continent sends nothing</label>
+      <button class="btn small" id="wi-reset">Reset changes</button>
+    </div></div>
+    <div class="grid" style="align-content:start">
+      <div class="callout" id="wi-verdict" aria-live="polite"></div>
+      <div class="kpis" id="wi-kpis"></div>
+      <div class="grid g-2">
+        <div class="card"><div class="card-h"><span class="t">Gas flows on this day</span><span class="s">million cubic metres</span></div><div id="wi-map"></div><div class="legend" id="wi-map-l"></div></div>
+        <div class="card"><div class="card-h"><span class="t">Supply and demand</span><span class="s">million cubic metres</span></div><div class="chart tall"><canvas id="wi-stack" aria-label="Supply and demand, before and after"></canvas></div><div class="card-h" style="margin-top:14px"><span class="t">What covers the change</span></div><div id="wi-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-history">
+  <h1>Five years of the gas balance</h1>
+  <p class="lede" id="hi-lede"></p>
+  <div class="card"><div class="flow-bar"><div class="seg" id="hi-view"><button data-v="supply" class="on">Supply by source</button><button data-v="demand">Demand by use</button></div><div class="seg" id="hi-span"><button data-v="5" class="on">All years</button><button data-v="1">Last 12 months</button></div></div>
+    <div class="chart tall"><canvas id="hi-chart" aria-label="Daily gas balance"></canvas></div><div class="legend" id="hi-chart-l"></div></div>
+  <div class="sec-head"><h2>Totals by gas year</h2></div>
+  <p class="sec-sub flat">October to September, billion cubic metres.</p>
+  <div class="card"><div class="scroll"><table class="t" id="hi-table"></table></div></div>
+  <div class="sec-head"><h2>Demand against temperature</h2></div>
+  <p class="sec-sub flat">Each mark is one day. Heating follows temperature closely. Power station use does not, because it depends on the wind.</p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Homes and businesses</span><span class="s">million cubic metres a day, by °C</span></div><div class="chart"><canvas id="hi-heat" aria-label="Local demand by temperature"></canvas></div></div>
+    <div class="card"><div class="card-h"><span class="t">Power stations</span><span class="s">million cubic metres a day, by GW of wind</span></div><div class="chart"><canvas id="hi-power" aria-label="Power station demand by wind output"></canvas></div></div>
+  </div>
+  <div class="sec-head"><h2>Which power stations burn the gas</h2></div>
+  <p class="sec-sub flat" id="hi-st-p"></p>
+  <div class="card"><div class="scroll tallbox"><table class="t" id="hi-stations"></table></div></div>
+</section>
+
+<section class="tab" id="tab-stocks">
+  <h1>Storage and LNG</h1>
+  <p class="lede" id="sk-lede"></p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Gas in storage by year</span><span class="s">million cubic metres</span></div><div class="chart"><canvas id="sk-years" aria-label="Storage stock by year"></canvas></div><div class="legend" id="sk-years-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">LNG in tanks, last 12 months</span><span class="s">million cubic metres of gas</span></div><div class="chart"><canvas id="sk-tanks" aria-label="LNG tank stock"></canvas></div><div class="legend" id="sk-tanks-l"></div></div>
+  </div>
+  <div class="sec-head"><h2>Each site today</h2></div>
+  <p class="sec-sub flat">Days at full rate is today's stock divided by the most the site can send out in a day.</p>
+  <div class="card"><div class="scroll"><table class="t" id="sk-sites"></table></div></div>
+</section>
+
+<section class="tab" id="tab-winter">
+  <h1>The rest of this winter</h1>
+  <p class="lede" id="wn-lede"></p>
+  <div class="kpis" id="wn-kpis"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Gas in storage</span><span class="s">million cubic metres</span></div><div class="flow-bar"><div class="seg" id="wn-case"></div></div><div class="chart"><canvas id="wn-stock" aria-label="Range of storage stock to the end of March"></canvas></div><div class="legend" id="wn-stock-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Spare supply each day</span><span class="s">million cubic metres</span></div><div class="chart" style="height:322px"><canvas id="wn-margin" aria-label="Range of spare supply"></canvas></div><div class="legend" id="wn-margin-l"></div></div>
+  </div>
+  <div class="sec-head"><h2>What would make it tight</h2></div>
+  <p class="sec-sub flat">A day is tight when spare supply falls below 72 million cubic metres, the largest single loss that National Gas plans for.</p>
+  <div class="card"><div class="scroll"><table class="t" id="wn-cases"></table></div></div>
+  <div class="sec-head"><h2>This winter with the weather of each past winter</h2></div>
+  <div class="card"><div class="card-h"><span class="t">Lowest spare supply on any day</span><span class="s">million cubic metres, middle of the runs for each year</span></div><div class="chart"><canvas id="wn-years" aria-label="Lowest margin by weather year"></canvas></div></div>
+  <div class="sec-head"><h2>Would it have worked before?</h2></div>
+  <p class="sec-sub flat">The same method, started on 1 November of three earlier winters with only what was known then. The line is what happened.</p>
+  <div class="grid g-3" id="wn-check"></div>
+</section>
+
+<section class="tab" id="tab-price">
+  <h1>What tightness does to prices</h1>
+  <p class="lede" id="pr-lede"></p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Gas price move by size of surprise</span><span class="s">% on the day</span></div><div class="chart"><canvas id="pr-sur" aria-label="Gas price move by surprise"></canvas></div><p class="note" id="pr-sur-n"></p></div>
+    <div class="card"><div class="card-h"><span class="t">UK gas price against its usual gap to Europe</span><span class="s">%, by share of flexible supply in use</span></div><div class="chart"><canvas id="pr-gap" aria-label="UK gas price premium by use of flexible supply"></canvas></div><p class="note" id="pr-gap-n"></p></div>
+  </div>
+    <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Gas price and power price</span><span class="s">£/MWh, weekly average</span></div><div class="chart"><canvas id="pr-both" aria-label="Gas and power price"></canvas></div><div class="legend" id="pr-both-l"></div></div>
+  <div class="sec-head"><h2>Effect on each price</h2></div>
+  <div class="card"><div class="scroll"><table class="t marks" id="pr-table"></table></div></div>
+</section>
+
+<section class="tab" id="tab-test">
+  <h1>Test on 15 months the model had not seen</h1>
+  <p class="lede" id="te-lede"></p>
+  <div class="card"><div class="scroll"><table class="t marks" id="te-marks"></table></div></div>
+  <div class="sec-head"><h2>Demand forecast made the afternoon before</h2></div>
+  <div class="card"><div class="flow-bar"><div class="seg" id="te-view"><button data-v="demand" class="on">Total demand</button><button data-v="call">Gas needed from LNG, storage and the continent</button></div></div><div class="chart tall"><canvas id="te-chart" aria-label="Forecast and actual"></canvas></div><div class="legend" id="te-chart-l"></div></div>
+  <div class="sec-head"><h2>Average error of each part</h2></div>
+  <p class="sec-sub flat">Million cubic metres a day. Last known value is the metered flow of two days before, which is the newest figure out when the forecast is made.</p>
+  <div class="card"><div class="scroll"><table class="t" id="te-parts"></table></div></div>
+</section>
+
+<section class="tab" id="tab-method">
+  <h1>How it works</h1>
+  <div class="grid g-3" id="me-steps"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card prose"><h3>Limits</h3><ul id="me-limits"></ul></div>
+    <div class="card prose"><h3>Sources</h3><ul>
+      <li>National Gas Transmission data portal: metered flows, demand, stocks, linepack, weather index and forecasts. <a href="https://data.nationalgas.com">data.nationalgas.com</a></li>
+      <li>National Gas <a href="https://www.nationalgas.com/sites/default/files/documents/Gas%20Winter%20Outlook%202025.pdf">Winter Outlook 2025</a> and <a href="https://www.nationalgas.com/sites/default/files/documents/Gas%20Winter%20Review%202026.pdf">Winter Review 2026</a>: supply capability and largest single loss.</li>
+      <li>Office for National Statistics: daily gas price (System Average Price). Open Government Licence v3.0.</li>
+      <li>Elexon Insights: generation by fuel, national temperature, market index price. Contains BMRS data © Elexon Limited copyright and database right 2026.</li>
+      <li>NOAA GHCN-Daily: temperature at ten British stations since 1975.</li>
+      <li>Weather engine in this repository: wind, solar and power demand forecasts.</li>
+      <li>Map outline: Natural Earth, public domain.</li>
+    </ul><p><a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/gas-balance">Code and rules</a></p></div>
+  </div>
+</section>
+</main>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/balance.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

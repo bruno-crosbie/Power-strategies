@@ -1,0 +1,17 @@
+/* Additions for the gas balance page. Colours: Norway s1, UK fields grey, LNG s3, storage s7, continent s4, demand s2. */
+#wi-map svg { width: 100%; height: auto; display: block; }
+#wi-map .land { fill: var(--panel-2); stroke: var(--border-2); stroke-width: 1; }
+#wi-map .land.gb { fill: color-mix(in srgb, var(--muted) 22%, var(--panel)); }
+#wi-map text { font: 12px var(--sans); fill: var(--muted); }
+#wi-map text.v { font: 600 13px var(--mono); fill: var(--text); }
+#wi-map .flow { fill: none; stroke-linecap: round; opacity: .35; }
+#wi-map .dash { fill: none; stroke-linecap: round; stroke-dasharray: 2 14; animation: gasflow 1.2s linear infinite; }
+@keyframes gasflow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { #wi-map .dash { animation: none; } }
+.callout.bad { border-color: var(--neg); }
+.callout.good { border-color: var(--pos); }
+#wi-verdict b { font-size: 15px; }
+.flow-bar { margin-bottom: 10px; }
+.mini-t { font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+.sw-i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+@media (max-width: 700px) { #wi-map text { font-size: 15px; } #wi-map text.v { font-size: 16px; } }
