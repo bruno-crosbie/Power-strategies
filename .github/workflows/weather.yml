@@ -53,6 +53,13 @@ jobs:
         continue-on-error: true
         run: python live.py 2
 
+      - name: Hand the fit to the imbalance model
+        if: hashFiles('weather-engine/data/state/fitted.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: weather-engine/data/state
+          key: weather-state-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"

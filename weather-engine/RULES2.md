@@ -44,3 +44,15 @@ the 8 points. The version was scored as it stood and has not been changed since.
 - Demand at noon did not improve: 645 against 642 MW (t -1.4). At 09:00 it was worse, 702 against 697 (t -2.0).
 - Price check B with version 2 inputs, same rule and threshold: GBP 89.5k against 67.6k with version 1 and 54.1k without weather, 2025 and 2026.
   The entry price is the market index, and the prices had been used before.
+
+## Freshness of the inputs to the imbalance trade, checked 31 December 2026 before going live
+
+The model of price check B was trained on gaps known 2 hours ahead and then given older ones, 2025 and 2026, 50 MW. No setting was chosen from this.
+
+| Age of the gap, hours ahead | none | 2 | 3 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|
+| Profit, GBP thousand | 54 | 90 | 81 | 59 | 60 | 66 | 63 |
+| t of the gain | | 2.9 | 1.9 | 0.3 | 0.3 | 0.6 | 0.4 |
+
+The gain needs inputs no older than about 3 hours. A full run several times a day is not enough, so `quick.py` remakes the 2-hour forecast before every
+decision. `imbalance/weather_live.py` keeps the paper record in `imbalance/results/live_trades_weather.csv`.

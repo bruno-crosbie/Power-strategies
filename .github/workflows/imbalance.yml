@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       started: ${{ steps.clock.outputs.started }}
+      weather: ${{ steps.weather.outputs.due }}
     steps:
       - id: clock
         run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
@@ -66,12 +67,37 @@ jobs:
         working-directory: imbalance
         run: python solar_live.py
 
+      - name: Restore the weather engine's last fit
+        if: steps.gate.outputs.due == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: weather-engine/data/state
+          key: weather-state-none
+          restore-keys: weather-state-
+
+      - name: Same step for the weather version
+        if: steps.gate.outputs.due == 'true'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          (cd weather-engine && python quick.py) || true
+          cd imbalance && python weather_live.py
+
+      - name: Is a new weather run needed?       # GitHub's cron can be hours late. Asked again only every two hours if a run fails
+        id: weather
+        if: always()
+        run: |
+          made=$(python3 -c "import json; print(json.load(open('docs/weather/data/latest.json'))['made'])")
+          age=$(( ($(date +%s) - $(date -d "$made" +%s)) / 60 ))
+          echo "due=$([ $age -ge 120 ] && [ $(( age % 120 )) -lt 20 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
       - name: Save results
         if: always() && steps.gate.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add imbalance/results/live_trades.csv imbalance/results/live_trades_solar.csv docs/imbalance.html
+          [ -f imbalance/results/live_trades_weather.csv ] && git add imbalance/results/live_trades_weather.csv
           git diff --cached --quiet && exit 0
           git commit -m "Imbalance paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done
@@ -90,6 +116,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STARTED: ${{ needs.run.outputs.started }}
+          WEATHER: ${{ needs.run.outputs.weather }}
         run: |
           waited=$(( $(date +%s) - ${STARTED:-$(date +%s)} ))
           if [ "$waited" -lt 600 ]; then      # without the timer the chain would spin non-stop
@@ -99,3 +126,6 @@ jobs:
           gh workflow run imbalance.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
           # the terminal's hourly quotes use this chain as their clock; a failure here must not stop it
           gh workflow run terminal.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
+          if [ "$WEATHER" = "true" ]; then
+            gh workflow run weather.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
+          fi
