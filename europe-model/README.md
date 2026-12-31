@@ -38,6 +38,18 @@ Average price change over January to November 2026, €/MWh:
 | All German lignite closed | +2.0 | +3.7 | +26.5 | +10.4 | +12.4 |
 | Demand 5% higher everywhere | +7.2 | +12.0 | +8.6 | +12.1 | +8.7 |
 
+### Station output against official records
+
+Added after the test with `official.py`. The gas, coal and lignite output was not used in the fit. Belgian nuclear is an input built from outage dates.
+
+| Average GW (hourly correlation) | Model 2025 | Real 2025 | Model 2026 | Real 2026 |
+|---|---|---|---|---|
+| Belgium, gas | 1.81 | 1.7 (0.83) | 2.18 | 2.19 (0.74) |
+| Belgium, nuclear | 2.5 | 2.58 (0.94) | 0.74 | 0.81 (0.99) |
+| Germany, gas | 7.87 | 6.91 (0.94) | 6.94 | 6.91 (0.89) |
+| Germany, hard coal | 2.36 | 3.21 (0.84) | 3.49 | 3.54 (0.65) |
+| Germany, lignite | 7.49 | 7.67 (0.89) | 9.19 | 7.85 (0.8) |
+
 ## Method
 
 1. Wind, solar, nuclear, run-of-river hydro and heat-led gas plant are taken off demand.
@@ -56,7 +68,8 @@ The parameters are pulled towards engineering values and fitted on 2023-24 for t
 - Fixed border capacities replace the hourly grid calculation (flow-based coupling).
 - Prices in surrounding countries come from regressions and do not react to an outage in the five.
 - Flows from France to Italy and Switzerland and from GB to Ireland are poorly described (daily correlation 0.20 to 0.28).
-- Belgian and Dutch reactor availability is built from published outage dates. Two return dates of Borssele are approximate.
+- Belgian and Dutch reactor availability is built from published outage dates. Official Belgian output differs by 0.19 GW on average in 2025, 0.07 in 2026 and
+  about 0.45 in the fit years. Two return dates of Borssele are approximate and Dutch output has not been checked.
 - Dutch solar is estimated from Belgian and German output. EU carbon is a quarterly average.
 - Prices for 2025 and 2026 were already used in other studies in this repository.
 
@@ -70,6 +83,7 @@ The parameters are pulled towards engineering values and fitted on 2023-24 for t
 | `model.py` | stacks, links, solver and fit |
 | `study.py` | `fit`, `score` and `again` |
 | `checks.py` | station output, price levels and the 2026 Belgian closure |
+| `official.py` | downloads Elia and SMARD output and compares it with the model |
 | `export.py` | files for the page |
 | `results/` | parameters, scores and checks |
 
@@ -77,7 +91,7 @@ Run: `pip install -r requirements.txt`, `python ../gb-model/fetch.py`, then `bui
 
 ## Raw data
 
-There is no download script. ENTSO-E, SMARD, Elia and NED could not be reached from the build machine, so public copies were used. Files go in `data/raw/`,
+There is no download script. ENTSO-E, SMARD, Elia and NED could not be reached when the model was built, so public copies were used. Files go in `data/raw/`,
 which is not in the repository because the price data and some copies have no licence to republish.
 
 | File | Source |

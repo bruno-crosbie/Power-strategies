@@ -97,9 +97,10 @@
     <div class="card"><div class="card-h"><span class="t">Monthly average flow, GW</span></div><select id="te-flow" aria-label="Border"></select><div class="chart" style="margin-top:10px"><canvas id="te-flowc" aria-label="Monthly flows"></canvas></div><div class="legend" id="te-flow-l"></div></div>
     <div class="card"><div class="card-h"><span class="t">Hourly flow against reality</span></div><div class="scroll"><table class="t" id="te-flowt"></table></div><p class="note">Daily rows: positive is into the first country named.</p></div>
   </div>
-  <div class="sec-head"><h2>German power stations</h2></div>
-  <p class="sec-sub flat" id="te-de-p"></p>
-  <div class="card"><div class="flow-bar"><div class="seg" id="te-fuel"><button data-v="gas" class="on">Gas</button><button data-v="hard coal">Hard coal</button><button data-v="lignite">Lignite</button></div></div><div class="chart"><canvas id="te-de" aria-label="German output by month"></canvas></div><div class="legend" id="te-de-l"></div></div>
+  <div class="sec-head"><h2>Power station output</h2></div>
+  <p class="sec-sub flat">Average GW in the model and in official records. The gas, coal and lignite output was not used in the fit. Belgian nuclear is an input built from published outage dates.</p>
+  <div class="card"><div class="scroll"><table class="t" id="te-off"></table></div></div>
+  <div class="card" style="margin-top:16px"><div class="flow-bar"><div class="seg" id="te-fuel"></div></div><div class="chart"><canvas id="te-de" aria-label="Output by month"></canvas></div><div class="legend" id="te-de-l"></div></div>
 </section>
 
 <section class="tab" id="tab-stations">
