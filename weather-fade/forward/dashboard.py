@@ -45,7 +45,7 @@ def build() -> str:
     p = b["periods"]
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forward weather fade</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-{_style()}</head><body><main>
+{_style()}</head><body><script src="site/nav.js"></script><main>
 <p class="muted"><a href="index.html">All strategies</a> · <a href="weather-fade-day-ahead.html">Day-ahead weather fade</a> ·
 <a href="weather-fade.html">Weather fade research</a></p>
 <h1>Forward weather fade: variants against real quotes</h1>

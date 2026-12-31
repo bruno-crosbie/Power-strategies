@@ -1,0 +1,22 @@
+group,version,gross_mw,net_k,net_per_mwh,t,t_2018_21,t_2022_24,t_35c
+frozen,frozen version,115,4507,0.641,9.97,7.26,6.94,8.41
+input removed,node-price books removed,166,5649,0.555,6.73,5.17,4.33,5.51
+input removed,constraint forecast removed,173,4729,0.445,8.22,5.88,5.87,6.38
+input removed,real-time constraints removed from the forecast,119,4355,0.598,9.12,7.0,5.97,7.59
+input removed,day-ahead constraints removed from the forecast,121,3425,0.461,6.69,5.01,4.54,5.23
+input removed,model replaced by the 30-day mean,102,2500,0.401,6.67,4.94,4.59,5.01
+delay,constraint files 1 days late,116,4298,0.605,9.42,6.56,6.91,7.86
+delay,constraint files 3 days late,116,3718,0.522,7.8,6.08,4.98,6.3
+delay,constraint files 7 days late,117,3414,0.477,7.3,4.65,6.1,5.77
+setting,constraint weight 0.25,133,4449,0.545,9.28,6.59,6.66,7.58
+setting,constraint weight 1.0,102,4489,0.715,9.25,6.94,6.16,7.95
+setting,constraint weight 2.0,105,4567,0.707,7.97,6.04,5.22,6.84
+setting,"smallest order 2.0 per 1,000 MW",191,5658,0.483,10.02,7.28,7.0,7.94
+setting,"smallest order 6.0 per 1,000 MW",67,3088,0.754,9.27,6.49,6.79,8.05
+setting,"smallest order 10.0 per 1,000 MW",18,1064,0.943,5.92,5.15,3.17,5.31
+delay,node prices 8 days old,114,4415,0.629,9.83,7.08,6.94,8.27
+delay,node prices 14 days old,114,4349,0.621,10.19,7.52,6.92,8.54
+setting,"refit every sixth day, not every second",115,4446,0.631,9.55,7.09,6.47,8.04
+input removed,dead-node mask removed from the node-price books,113,4436,0.64,9.64,6.67,7.09,8.13
+setting,"shift factors: shrinkage 3e+05, 60 days",117,4722,0.658,10.18,7.47,7.02,8.63
+setting,"shift factors: shrinkage 1e+05, 30 days",116,4618,0.651,10.11,7.36,7.03,8.56

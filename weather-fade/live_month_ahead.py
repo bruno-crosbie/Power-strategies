@@ -241,7 +241,7 @@ main{{max-width:1100px;margin:0 auto;padding:22px 16px 50px}}h1{{font-size:24px;
 .muted{{color:var(--muted);font-size:13px}}table{{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto}}
 th,td{{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}}th{{color:var(--muted);font-weight:500}}
 a{{color:var(--accent)}}.btn{{display:inline-block;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}}
-.pos{{color:var(--pos)}}.neg{{color:var(--neg)}}.warn{{background:var(--warn);color:var(--warnt);border-radius:8px;padding:10px 14px}}.chart{{position:relative;height:260px}}</style></head><body><main>
+.pos{{color:var(--pos)}}.neg{{color:var(--neg)}}.warn{{background:var(--warn);color:var(--warnt);border-radius:8px;padding:10px 14px}}.chart{{position:relative;height:260px}}</style></head><body><script src="site/nav.js"></script><main>
 <h1>Month-ahead weather fade: live</h1>
 <div class="muted">Updated {pd.Timestamp.now(tz='UTC').strftime('%a %d %b %Y %H:%M')} UTC · <a href="index.html">dashboard</a> · <a href="weather-fade.html">research write-up</a></div>
 {f'<div class="card warn"><b>Needs attention</b><ul>{err}</ul></div>' if err else ''}

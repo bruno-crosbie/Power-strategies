@@ -1,0 +1,751 @@
+method,cap,impact_case,charges,period,fee_per_mwh,net,per_mwh,t,mwh_day,sharpe,worst
+cap only,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.234,693897,1.376,4.82,460,2.98,-36465
+cap only,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,219802,1.353,2.94,445,3.18,-20021
+cap only,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,51774,0.439,0.83,330,0.81,-18892
+cap only,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,271576,0.969,2.75,388,2.04,-20021
+cap only,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,965473,1.23,5.51,432,2.63,-36465
+cap only,5,none,"published fee, no guarantee charge",2022-24,0.121,751060,1.489,5.17,460,3.22,-36374
+cap only,5,none,"published fee, no guarantee charge",2025,0.187,227627,1.401,3.03,445,3.3,-19985
+cap only,5,none,"published fee, no guarantee charge",2026,0.212,54479,0.462,0.87,330,0.85,-18870
+cap only,5,none,"published fee, no guarantee charge",2025-26,0.197,282106,1.006,2.85,388,2.12,-19985
+cap only,5,none,"published fee, no guarantee charge",2022-26,0.148,1033166,1.316,5.85,432,2.81,-36374
+cap only,5,none,"published fee + guarantee, upstate units except North",2022-24,0.206,708444,1.404,4.9,460,3.04,-36374
+cap only,5,none,"published fee + guarantee, upstate units except North",2025,0.21,223780,1.377,2.98,445,3.24,-19985
+cap only,5,none,"published fee + guarantee, upstate units except North",2026,0.3,44129,0.374,0.7,330,0.68,-18870
+cap only,5,none,"published fee + guarantee, upstate units except North",2025-26,0.248,267909,0.956,2.69,388,2.0,-19985
+cap only,5,none,"published fee + guarantee, upstate units except North",2022-26,0.221,976352,1.244,5.54,432,2.66,-36374
+cap only,5,none,"published fee + guarantee, upstate units",2022-24,0.32,650781,1.29,4.51,460,2.8,-36374
+cap only,5,none,"published fee + guarantee, upstate units",2025,0.451,184612,1.136,2.55,445,2.7,-19985
+cap only,5,none,"published fee + guarantee, upstate units",2026,0.545,15149,0.128,0.21,330,0.22,-22936
+cap only,5,none,"published fee + guarantee, upstate units",2025-26,0.491,199761,0.712,1.91,388,1.47,-22936
+cap only,5,none,"published fee + guarantee, upstate units",2022-26,0.381,850542,1.084,4.75,432,2.3,-36374
+cap only,5,none,"published fee + guarantee, every unit",2022-24,1.019,298266,0.591,2.11,460,1.28,-37005
+cap only,5,none,"published fee + guarantee, every unit",2025,1.085,81668,0.503,1.04,445,1.16,-19985
+cap only,5,none,"published fee + guarantee, every unit",2026,0.881,-24382,-0.207,-0.33,330,-0.36,-22936
+cap only,5,none,"published fee + guarantee, every unit",2025-26,0.999,57286,0.204,0.53,388,0.41,-22936
+cap only,5,none,"published fee + guarantee, every unit",2022-26,1.012,355552,0.453,2.0,432,0.96,-37005
+cap only,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.234,595599,1.181,4.26,460,2.57,-37636
+cap only,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,190678,1.174,2.6,445,2.78,-20121
+cap only,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,32453,0.275,0.51,330,0.51,-19400
+cap only,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,223130,0.796,2.27,388,1.68,-20121
+cap only,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,818729,1.043,4.78,432,2.24,-37636
+cap only,5,middle,"published fee, no guarantee charge",2022-24,0.121,652762,1.294,4.63,460,2.82,-37545
+cap only,5,middle,"published fee, no guarantee charge",2025,0.187,198502,1.222,2.7,445,2.9,-20086
+cap only,5,middle,"published fee, no guarantee charge",2026,0.212,35157,0.298,0.55,330,0.55,-19379
+cap only,5,middle,"published fee, no guarantee charge",2025-26,0.197,233660,0.833,2.37,388,1.76,-20086
+cap only,5,middle,"published fee, no guarantee charge",2022-26,0.148,886422,1.129,5.14,432,2.42,-37545
+cap only,5,middle,"published fee + guarantee, upstate units except North",2022-24,0.206,610146,1.21,4.34,460,2.64,-37545
+cap only,5,middle,"published fee + guarantee, upstate units except North",2025,0.21,194656,1.198,2.65,445,2.84,-20086
+cap only,5,middle,"published fee + guarantee, upstate units except North",2026,0.3,24807,0.21,0.38,330,0.38,-19379
+cap only,5,middle,"published fee + guarantee, upstate units except North",2025-26,0.248,219463,0.783,2.21,388,1.64,-20086
+cap only,5,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,829609,1.057,4.81,432,2.27,-37545
+cap only,5,middle,"published fee + guarantee, upstate units",2022-24,0.32,552483,1.095,3.93,460,2.39,-37545
+cap only,5,middle,"published fee + guarantee, upstate units",2025,0.451,155488,0.957,2.17,445,2.29,-20086
+cap only,5,middle,"published fee + guarantee, upstate units",2026,0.545,-4172,-0.035,-0.06,330,-0.06,-23445
+cap only,5,middle,"published fee + guarantee, upstate units",2025-26,0.491,151316,0.54,1.44,388,1.11,-23445
+cap only,5,middle,"published fee + guarantee, upstate units",2022-26,0.381,703799,0.897,3.99,432,1.91,-37545
+cap only,5,middle,"published fee + guarantee, every unit",2022-24,1.019,199968,0.396,1.44,460,0.86,-38175
+cap only,5,middle,"published fee + guarantee, every unit",2025,1.085,52544,0.323,0.67,445,0.75,-20086
+cap only,5,middle,"published fee + guarantee, every unit",2026,0.881,-43703,-0.371,-0.58,330,-0.64,-23445
+cap only,5,middle,"published fee + guarantee, every unit",2025-26,0.999,8840,0.032,0.08,388,0.06,-23445
+cap only,5,middle,"published fee + guarantee, every unit",2022-26,1.012,208808,0.266,1.18,432,0.56,-38175
+whole book scaled,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,343187,1.708,5.37,183,3.5,-10922
+whole book scaled,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,140645,1.875,3.54,205,4.15,-10693
+whole book scaled,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,31325,0.586,0.8,150,0.77,-15044
+whole book scaled,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,171970,1.338,3.03,178,2.28,-15044
+whole book scaled,5,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,515157,1.564,6.02,181,2.96,-15044
+whole book scaled,5,none,"published fee, no guarantee charge",2022-24,0.123,365720,1.82,5.66,183,3.72,-10888
+whole book scaled,5,none,"published fee, no guarantee charge",2025,0.187,144276,1.924,3.62,205,4.25,-10679
+whole book scaled,5,none,"published fee, no guarantee charge",2026,0.212,32567,0.609,0.83,150,0.8,-15033
+whole book scaled,5,none,"published fee, no guarantee charge",2025-26,0.197,176844,1.376,3.11,178,2.34,-15033
+whole book scaled,5,none,"published fee, no guarantee charge",2022-26,0.152,542563,1.647,6.3,181,3.11,-15033
+whole book scaled,5,none,"published fee + guarantee, upstate units except North",2022-24,0.205,349302,1.739,5.44,183,3.56,-10888
+whole book scaled,5,none,"published fee + guarantee, upstate units except North",2025,0.211,142477,1.9,3.57,205,4.2,-10679
+whole book scaled,5,none,"published fee + guarantee, upstate units except North",2026,0.297,27992,0.523,0.7,150,0.68,-15033
+whole book scaled,5,none,"published fee + guarantee, upstate units except North",2025-26,0.247,170470,1.327,2.98,178,2.24,-15033
+whole book scaled,5,none,"published fee + guarantee, upstate units except North",2022-26,0.221,519772,1.578,6.03,181,2.98,-15033
+whole book scaled,5,none,"published fee + guarantee, upstate units",2022-24,0.313,327580,1.631,5.13,183,3.35,-10888
+whole book scaled,5,none,"published fee + guarantee, upstate units",2025,0.464,123450,1.646,3.29,205,3.7,-10679
+whole book scaled,5,none,"published fee + guarantee, upstate units",2026,0.583,12694,0.237,0.27,150,0.29,-17141
+whole book scaled,5,none,"published fee + guarantee, upstate units",2025-26,0.514,136144,1.06,2.25,178,1.74,-17141
+whole book scaled,5,none,"published fee + guarantee, upstate units",2022-26,0.391,463723,1.408,5.26,181,2.62,-17141
+whole book scaled,5,none,"published fee + guarantee, every unit",2022-24,1.004,188726,0.939,3.06,183,1.92,-11125
+whole book scaled,5,none,"published fee + guarantee, every unit",2025,1.131,73437,0.979,1.92,205,2.2,-10679
+whole book scaled,5,none,"published fee + guarantee, every unit",2026,0.91,-4790,-0.09,-0.1,150,-0.11,-17141
+whole book scaled,5,none,"published fee + guarantee, every unit",2025-26,1.039,68647,0.534,1.14,178,0.88,-17141
+whole book scaled,5,none,"published fee + guarantee, every unit",2022-26,1.018,257373,0.781,2.98,181,1.45,-17141
+whole book scaled,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,310147,1.544,5.0,183,3.18,-11213
+whole book scaled,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,126815,1.691,3.28,205,3.78,-10767
+whole book scaled,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,23413,0.438,0.59,150,0.57,-15335
+whole book scaled,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,150228,1.169,2.66,178,1.99,-15335
+whole book scaled,5,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,460375,1.398,5.48,181,2.66,-15335
+whole book scaled,5,middle,"published fee, no guarantee charge",2022-24,0.123,332680,1.656,5.31,183,3.41,-11179
+whole book scaled,5,middle,"published fee, no guarantee charge",2025,0.187,130446,1.739,3.36,205,3.89,-10753
+whole book scaled,5,middle,"published fee, no guarantee charge",2026,0.212,24655,0.461,0.62,150,0.6,-15324
+whole book scaled,5,middle,"published fee, no guarantee charge",2025-26,0.197,155102,1.207,2.75,178,2.06,-15324
+whole book scaled,5,middle,"published fee, no guarantee charge",2022-26,0.152,487782,1.481,5.77,181,2.81,-15324
+whole book scaled,5,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,316263,1.574,5.07,183,3.25,-11179
+whole book scaled,5,middle,"published fee + guarantee, upstate units except North",2025,0.211,128647,1.715,3.32,205,3.83,-10753
+whole book scaled,5,middle,"published fee + guarantee, upstate units except North",2026,0.297,20081,0.375,0.5,150,0.48,-15324
+whole book scaled,5,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,148728,1.157,2.61,178,1.96,-15324
+whole book scaled,5,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,464990,1.412,5.5,181,2.67,-15324
+whole book scaled,5,middle,"published fee + guarantee, upstate units",2022-24,0.313,294540,1.466,4.75,183,3.03,-11179
+whole book scaled,5,middle,"published fee + guarantee, upstate units",2025,0.464,109620,1.462,2.99,205,3.32,-10753
+whole book scaled,5,middle,"published fee + guarantee, upstate units",2026,0.583,4782,0.089,0.1,150,0.11,-17432
+whole book scaled,5,middle,"published fee + guarantee, upstate units",2025-26,0.514,114402,0.89,1.88,178,1.46,-17432
+whole book scaled,5,middle,"published fee + guarantee, upstate units",2022-26,0.391,408942,1.241,4.7,181,2.32,-17432
+whole book scaled,5,middle,"published fee + guarantee, every unit",2022-24,1.004,155686,0.775,2.59,183,1.59,-11416
+whole book scaled,5,middle,"published fee + guarantee, every unit",2025,1.131,59607,0.795,1.57,205,1.8,-10753
+whole book scaled,5,middle,"published fee + guarantee, every unit",2026,0.91,-12702,-0.237,-0.27,150,-0.29,-17432
+whole book scaled,5,middle,"published fee + guarantee, every unit",2025-26,1.039,46905,0.365,0.77,178,0.6,-17432
+whole book scaled,5,middle,"published fee + guarantee, every unit",2022-26,1.018,202591,0.615,2.37,181,1.15,-17432
+cap only,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1252061,1.435,5.01,796,3.25,-56340
+cap only,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,404853,1.399,3.05,793,3.41,-29019
+cap only,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,86309,0.404,0.72,598,0.69,-37332
+cap only,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,491162,0.977,2.72,697,2.01,-37332
+cap only,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1743223,1.268,5.63,756,2.77,-56340
+cap only,10,none,"published fee, no guarantee charge",2022-24,0.121,1351106,1.549,5.35,796,3.5,-56181
+cap only,10,none,"published fee, no guarantee charge",2025,0.187,418856,1.447,3.14,793,3.52,-28960
+cap only,10,none,"published fee, no guarantee charge",2026,0.212,91238,0.427,0.77,598,0.73,-37293
+cap only,10,none,"published fee, no guarantee charge",2025-26,0.197,510095,1.014,2.82,697,2.09,-37293
+cap only,10,none,"published fee, no guarantee charge",2022-26,0.149,1861201,1.353,5.97,756,2.95,-56181
+cap only,10,none,"published fee + guarantee, upstate units except North",2022-24,0.206,1277067,1.464,5.08,796,3.32,-56181
+cap only,10,none,"published fee + guarantee, upstate units except North",2025,0.21,411974,1.423,3.09,793,3.46,-28960
+cap only,10,none,"published fee + guarantee, upstate units except North",2026,0.299,72662,0.34,0.6,598,0.58,-37293
+cap only,10,none,"published fee + guarantee, upstate units except North",2025-26,0.248,484636,0.964,2.66,697,1.97,-37293
+cap only,10,none,"published fee + guarantee, upstate units except North",2022-26,0.222,1761703,1.281,5.65,756,2.79,-56181
+cap only,10,none,"published fee + guarantee, upstate units",2022-24,0.32,1177937,1.35,4.7,796,3.06,-56181
+cap only,10,none,"published fee + guarantee, upstate units",2025,0.456,340934,1.178,2.66,793,2.9,-28960
+cap only,10,none,"published fee + guarantee, upstate units",2026,0.556,17893,0.084,0.13,598,0.13,-44901
+cap only,10,none,"published fee + guarantee, upstate units",2025-26,0.498,358827,0.714,1.85,697,1.43,-44901
+cap only,10,none,"published fee + guarantee, upstate units",2022-26,0.385,1536764,1.117,4.83,756,2.42,-56181
+cap only,10,none,"published fee + guarantee, every unit",2022-24,1.026,562178,0.644,2.31,796,1.46,-57282
+cap only,10,none,"published fee + guarantee, every unit",2025,1.102,153983,0.532,1.11,793,1.28,-28960
+cap only,10,none,"published fee + guarantee, every unit",2026,0.888,-53039,-0.248,-0.38,598,-0.4,-44901
+cap only,10,none,"published fee + guarantee, every unit",2025-26,1.011,100944,0.201,0.51,697,0.4,-44901
+cap only,10,none,"published fee + guarantee, every unit",2022-26,1.02,663123,0.482,2.11,756,1.04,-57282
+cap only,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,970711,1.113,4.09,796,2.55,-59369
+cap only,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,319708,1.105,2.49,793,2.73,-29344
+cap only,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,30944,0.145,0.25,598,0.25,-38785
+cap only,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,350652,0.697,1.95,697,1.44,-38785
+cap only,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1321363,0.961,4.43,756,2.12,-59369
+cap only,10,middle,"published fee, no guarantee charge",2022-24,0.121,1069756,1.226,4.47,796,2.8,-59209
+cap only,10,middle,"published fee, no guarantee charge",2025,0.187,333711,1.153,2.6,793,2.84,-29285
+cap only,10,middle,"published fee, no guarantee charge",2026,0.212,35874,0.168,0.29,598,0.29,-38745
+cap only,10,middle,"published fee, no guarantee charge",2025-26,0.197,369585,0.735,2.05,697,1.52,-38745
+cap only,10,middle,"published fee, no guarantee charge",2022-26,0.149,1439341,1.047,4.79,756,2.3,-59209
+cap only,10,middle,"published fee + guarantee, upstate units except North",2022-24,0.206,995717,1.141,4.17,796,2.61,-59209
+cap only,10,middle,"published fee + guarantee, upstate units except North",2025,0.21,326829,1.129,2.54,793,2.79,-29285
+cap only,10,middle,"published fee + guarantee, upstate units except North",2026,0.299,17298,0.081,0.14,598,0.14,-38745
+cap only,10,middle,"published fee + guarantee, upstate units except North",2025-26,0.248,344126,0.684,1.9,697,1.4,-38745
+cap only,10,middle,"published fee + guarantee, upstate units except North",2022-26,0.222,1339843,0.974,4.45,756,2.14,-59209
+cap only,10,middle,"published fee + guarantee, upstate units",2022-24,0.32,896587,1.028,3.76,796,2.35,-59209
+cap only,10,middle,"published fee + guarantee, upstate units",2025,0.456,255789,0.884,2.04,793,2.2,-29285
+cap only,10,middle,"published fee + guarantee, upstate units",2026,0.556,-37472,-0.176,-0.25,598,-0.28,-46354
+cap only,10,middle,"published fee + guarantee, upstate units",2025-26,0.498,218317,0.434,1.12,697,0.87,-46354
+cap only,10,middle,"published fee + guarantee, upstate units",2022-26,0.385,1114904,0.811,3.6,756,1.76,-59209
+cap only,10,middle,"published fee + guarantee, every unit",2022-24,1.026,280828,0.322,1.2,796,0.73,-60310
+cap only,10,middle,"published fee + guarantee, every unit",2025,1.102,68838,0.238,0.5,793,0.58,-29285
+cap only,10,middle,"published fee + guarantee, every unit",2026,0.888,-108403,-0.508,-0.74,598,-0.81,-46354
+cap only,10,middle,"published fee + guarantee, every unit",2025-26,1.011,-39566,-0.079,-0.2,697,-0.16,-46354
+cap only,10,middle,"published fee + guarantee, every unit",2022-26,1.02,241263,0.175,0.78,756,0.38,-60310
+whole book scaled,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,691052,1.704,5.4,370,3.54,-20156
+whole book scaled,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,275564,1.819,3.59,415,4.1,-21583
+whole book scaled,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,62857,0.58,0.83,303,0.79,-31031
+whole book scaled,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,338421,1.303,3.09,360,2.3,-31031
+whole book scaled,10,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1029473,1.547,6.1,366,3.0,-31031
+whole book scaled,10,none,"published fee, no guarantee charge",2022-24,0.123,736565,1.816,5.7,370,3.77,-20088
+whole book scaled,10,none,"published fee, no guarantee charge",2025,0.187,282897,1.867,3.67,415,4.21,-21554
+whole book scaled,10,none,"published fee, no guarantee charge",2026,0.212,65361,0.603,0.86,303,0.83,-31009
+whole book scaled,10,none,"published fee, no guarantee charge",2025-26,0.197,348258,1.34,3.17,360,2.36,-31009
+whole book scaled,10,none,"published fee, no guarantee charge",2022-26,0.152,1084823,1.63,6.39,366,3.16,-31009
+whole book scaled,10,none,"published fee + guarantee, upstate units except North",2022-24,0.205,703369,1.734,5.47,370,3.61,-20088
+whole book scaled,10,none,"published fee + guarantee, upstate units except North",2025,0.211,279249,1.843,3.62,415,4.15,-21554
+whole book scaled,10,none,"published fee + guarantee, upstate units except North",2026,0.297,56123,0.518,0.73,303,0.7,-31009
+whole book scaled,10,none,"published fee + guarantee, upstate units except North",2025-26,0.247,335373,1.291,3.03,360,2.26,-31009
+whole book scaled,10,none,"published fee + guarantee, upstate units except North",2022-26,0.221,1038742,1.561,6.11,366,3.02,-31009
+whole book scaled,10,none,"published fee + guarantee, upstate units",2022-24,0.313,659483,1.626,5.16,370,3.39,-20088
+whole book scaled,10,none,"published fee + guarantee, upstate units",2025,0.463,240974,1.59,3.33,415,3.64,-21554
+whole book scaled,10,none,"published fee + guarantee, upstate units",2026,0.581,25371,0.234,0.28,303,0.3,-35234
+whole book scaled,10,none,"published fee + guarantee, upstate units",2025-26,0.512,266345,1.025,2.27,360,1.75,-35234
+whole book scaled,10,none,"published fee + guarantee, upstate units",2022-26,0.391,925828,1.391,5.33,366,2.66,-35234
+whole book scaled,10,none,"published fee + guarantee, every unit",2022-24,1.005,378801,0.934,3.07,370,1.94,-20561
+whole book scaled,10,none,"published fee + guarantee, every unit",2025,1.128,140244,0.926,1.88,415,2.12,-21554
+whole book scaled,10,none,"published fee + guarantee, every unit",2026,0.908,-10028,-0.093,-0.11,303,-0.12,-35234
+whole book scaled,10,none,"published fee + guarantee, every unit",2025-26,1.036,130216,0.501,1.11,360,0.86,-35234
+whole book scaled,10,none,"published fee + guarantee, every unit",2022-26,1.017,509017,0.765,2.99,366,1.46,-35234
+whole book scaled,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,583665,1.439,4.78,370,3.02,-21034
+whole book scaled,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,231067,1.525,3.14,415,3.49,-21827
+whole book scaled,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,37595,0.347,0.48,303,0.47,-31847
+whole book scaled,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,268663,1.034,2.47,360,1.83,-31847
+whole book scaled,10,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,852328,1.281,5.21,366,2.5,-31847
+whole book scaled,10,middle,"published fee, no guarantee charge",2022-24,0.123,629178,1.551,5.1,370,3.25,-20966
+whole book scaled,10,middle,"published fee, no guarantee charge",2025,0.187,238401,1.574,3.23,415,3.6,-21798
+whole book scaled,10,middle,"published fee, no guarantee charge",2026,0.212,40099,0.37,0.52,303,0.5,-31825
+whole book scaled,10,middle,"published fee, no guarantee charge",2025-26,0.197,278500,1.072,2.56,360,1.9,-31825
+whole book scaled,10,middle,"published fee, no guarantee charge",2022-26,0.152,907678,1.364,5.51,366,2.66,-31825
+whole book scaled,10,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,595983,1.469,4.85,370,3.09,-20966
+whole book scaled,10,middle,"published fee + guarantee, upstate units except North",2025,0.211,234753,1.549,3.18,415,3.55,-21798
+whole book scaled,10,middle,"published fee + guarantee, upstate units except North",2026,0.297,30862,0.285,0.39,303,0.38,-31825
+whole book scaled,10,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,265614,1.022,2.42,360,1.79,-31825
+whole book scaled,10,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,861597,1.295,5.23,366,2.52,-31825
+whole book scaled,10,middle,"published fee + guarantee, upstate units",2022-24,0.313,552097,1.361,4.52,370,2.87,-20966
+whole book scaled,10,middle,"published fee + guarantee, upstate units",2025,0.463,196477,1.297,2.8,415,3.01,-21798
+whole book scaled,10,middle,"published fee + guarantee, upstate units",2026,0.581,110,0.001,0.0,303,0.0,-36050
+whole book scaled,10,middle,"published fee + guarantee, upstate units",2025-26,0.512,196587,0.757,1.67,360,1.29,-36050
+whole book scaled,10,middle,"published fee + guarantee, upstate units",2022-26,0.391,748684,1.125,4.4,366,2.16,-36050
+whole book scaled,10,middle,"published fee + guarantee, every unit",2022-24,1.005,271415,0.669,2.28,370,1.4,-21440
+whole book scaled,10,middle,"published fee + guarantee, every unit",2025,1.128,95747,0.632,1.3,415,1.46,-21798
+whole book scaled,10,middle,"published fee + guarantee, every unit",2026,0.908,-35290,-0.326,-0.38,303,-0.41,-36050
+whole book scaled,10,middle,"published fee + guarantee, every unit",2025-26,1.036,60458,0.233,0.51,360,0.4,-36050
+whole book scaled,10,middle,"published fee + guarantee, every unit",2022-26,1.017,331872,0.499,1.97,366,0.95,-36050
+cap only,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1744193,1.509,5.18,1054,3.44,-69061
+cap only,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,555488,1.423,3.13,1069,3.57,-32896
+cap only,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,121487,0.419,0.71,812,0.67,-54107
+cap only,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,676975,0.995,2.71,942,2.01,-54107
+cap only,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2421168,1.319,5.75,1010,2.87,-69061
+cap only,15,none,"published fee, no guarantee charge",2022-24,0.122,1875235,1.623,5.51,1054,3.69,-68845
+cap only,15,none,"published fee, no guarantee charge",2025,0.187,574378,1.472,3.23,1069,3.69,-32817
+cap only,15,none,"published fee, no guarantee charge",2026,0.212,128183,0.442,0.75,812,0.71,-54053
+cap only,15,none,"published fee, no guarantee charge",2025-26,0.197,702562,1.033,2.8,942,2.08,-54053
+cap only,15,none,"published fee, no guarantee charge",2022-26,0.15,2577797,1.404,6.08,1010,3.05,-68845
+cap only,15,none,"published fee + guarantee, upstate units except North",2022-24,0.206,1777285,1.538,5.25,1054,3.51,-68845
+cap only,15,none,"published fee + guarantee, upstate units except North",2025,0.21,565091,1.448,3.18,1069,3.63,-32817
+cap only,15,none,"published fee + guarantee, upstate units except North",2026,0.298,103114,0.356,0.59,812,0.56,-54053
+cap only,15,none,"published fee + guarantee, upstate units except North",2025-26,0.248,668204,0.982,2.65,942,1.96,-54053
+cap only,15,none,"published fee + guarantee, upstate units except North",2022-26,0.222,2445490,1.332,5.77,1010,2.89,-68845
+cap only,15,none,"published fee + guarantee, upstate units",2022-24,0.318,1647713,1.426,4.89,1054,3.26,-68845
+cap only,15,none,"published fee + guarantee, upstate units",2025,0.459,468144,1.199,2.75,1069,3.05,-32817
+cap only,15,none,"published fee + guarantee, upstate units",2026,0.561,26832,0.093,0.13,812,0.14,-64548
+cap only,15,none,"published fee + guarantee, upstate units",2025-26,0.503,494976,0.728,1.84,942,1.42,-64548
+cap only,15,none,"published fee + guarantee, upstate units",2022-26,0.387,2142689,1.167,4.94,1010,2.51,-68845
+cap only,15,none,"published fee + guarantee, every unit",2022-24,1.024,832671,0.72,2.55,1054,1.64,-70341
+cap only,15,none,"published fee + guarantee, every unit",2025,1.113,212696,0.545,1.16,1069,1.36,-32817
+cap only,15,none,"published fee + guarantee, every unit",2026,0.892,-68952,-0.238,-0.34,812,-0.36,-64548
+cap only,15,none,"published fee + guarantee, every unit",2025-26,1.019,143744,0.211,0.52,942,0.41,-64548
+cap only,15,none,"published fee + guarantee, every unit",2022-26,1.022,976415,0.532,2.28,1010,1.14,-70341
+cap only,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1244787,1.077,3.97,1054,2.49,-74433
+cap only,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,399253,1.023,2.37,1069,2.62,-33572
+cap only,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,22734,0.078,0.13,812,0.12,-56886
+cap only,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,421986,0.62,1.7,942,1.25,-56886
+cap only,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1666773,0.908,4.16,1010,1.99,-74433
+cap only,15,middle,"published fee, no guarantee charge",2022-24,0.122,1375830,1.19,4.35,1054,2.75,-74217
+cap only,15,middle,"published fee, no guarantee charge",2025,0.187,418143,1.071,2.47,1069,2.74,-33494
+cap only,15,middle,"published fee, no guarantee charge",2026,0.212,29429,0.102,0.16,812,0.16,-56832
+cap only,15,middle,"published fee, no guarantee charge",2025-26,0.197,447573,0.658,1.8,942,1.33,-56832
+cap only,15,middle,"published fee, no guarantee charge",2022-26,0.15,1823402,0.993,4.52,1010,2.18,-74217
+cap only,15,middle,"published fee + guarantee, upstate units except North",2022-24,0.206,1277880,1.106,4.05,1054,2.56,-74217
+cap only,15,middle,"published fee + guarantee, upstate units except North",2025,0.21,408856,1.048,2.41,1069,2.68,-33494
+cap only,15,middle,"published fee + guarantee, upstate units except North",2026,0.298,4360,0.015,0.02,812,0.02,-56832
+cap only,15,middle,"published fee + guarantee, upstate units except North",2025-26,0.248,413216,0.607,1.65,942,1.22,-56832
+cap only,15,middle,"published fee + guarantee, upstate units except North",2022-26,0.222,1691095,0.921,4.18,1010,2.01,-74217
+cap only,15,middle,"published fee + guarantee, upstate units",2022-24,0.318,1148307,0.994,3.65,1054,2.3,-74217
+cap only,15,middle,"published fee + guarantee, upstate units",2025,0.459,311909,0.799,1.89,1069,2.06,-33494
+cap only,15,middle,"published fee + guarantee, upstate units",2026,0.561,-71922,-0.248,-0.33,812,-0.37,-67327
+cap only,15,middle,"published fee + guarantee, upstate units",2025-26,0.503,239987,0.353,0.88,942,0.69,-67327
+cap only,15,middle,"published fee + guarantee, upstate units",2022-26,0.387,1388295,0.756,3.32,1010,1.63,-74217
+cap only,15,middle,"published fee + guarantee, every unit",2022-24,1.024,333266,0.288,1.07,1054,0.66,-75713
+cap only,15,middle,"published fee + guarantee, every unit",2025,1.113,56461,0.145,0.31,1069,0.36,-33494
+cap only,15,middle,"published fee + guarantee, every unit",2026,0.892,-167706,-0.578,-0.78,812,-0.86,-67327
+cap only,15,middle,"published fee + guarantee, every unit",2025-26,1.019,-111245,-0.164,-0.39,942,-0.31,-67327
+cap only,15,middle,"published fee + guarantee, every unit",2022-26,1.022,222021,0.121,0.53,1010,0.26,-75713
+whole book scaled,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1030736,1.688,5.42,557,3.52,-33828
+whole book scaled,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,416093,1.826,3.61,624,4.14,-31010
+whole book scaled,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,92551,0.567,0.84,457,0.8,-42879
+whole book scaled,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,508643,1.301,3.13,542,2.34,-42879
+whole book scaled,15,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1539380,1.537,6.15,551,3.01,-42879
+whole book scaled,15,none,"published fee, no guarantee charge",2022-24,0.123,1099252,1.8,5.72,557,3.74,-33726
+whole book scaled,15,none,"published fee, no guarantee charge",2025,0.187,427124,1.874,3.69,624,4.24,-30967
+whole book scaled,15,none,"published fee, no guarantee charge",2026,0.212,96319,0.59,0.87,457,0.83,-42845
+whole book scaled,15,none,"published fee, no guarantee charge",2025-26,0.197,523443,1.338,3.22,542,2.41,-42845
+whole book scaled,15,none,"published fee, no guarantee charge",2022-26,0.152,1622695,1.62,6.43,551,3.17,-42845
+whole book scaled,15,none,"published fee + guarantee, upstate units except North",2022-24,0.205,1049309,1.718,5.49,557,3.59,-33726
+whole book scaled,15,none,"published fee + guarantee, upstate units except North",2025,0.211,421636,1.85,3.65,624,4.19,-30967
+whole book scaled,15,none,"published fee + guarantee, upstate units except North",2026,0.297,82419,0.505,0.73,457,0.71,-42845
+whole book scaled,15,none,"published fee + guarantee, upstate units except North",2025-26,0.247,504055,1.289,3.07,542,2.3,-42845
+whole book scaled,15,none,"published fee + guarantee, upstate units except North",2022-26,0.221,1553364,1.551,6.16,551,3.03,-42845
+whole book scaled,15,none,"published fee + guarantee, upstate units",2022-24,0.313,983379,1.61,5.18,557,3.37,-33726
+whole book scaled,15,none,"published fee + guarantee, upstate units",2025,0.463,364166,1.598,3.35,624,3.68,-30967
+whole book scaled,15,none,"published fee + guarantee, upstate units",2026,0.581,36175,0.222,0.27,457,0.29,-49223
+whole book scaled,15,none,"published fee + guarantee, upstate units",2025-26,0.512,400341,1.024,2.3,542,1.78,-49223
+whole book scaled,15,none,"published fee + guarantee, upstate units",2022-26,0.39,1383721,1.381,5.36,551,2.67,-49223
+whole book scaled,15,none,"published fee + guarantee, every unit",2022-24,1.005,560740,0.918,3.06,557,1.91,-34431
+whole book scaled,15,none,"published fee + guarantee, every unit",2025,1.128,212600,0.933,1.9,624,2.15,-30967
+whole book scaled,15,none,"published fee + guarantee, every unit",2026,0.907,-17108,-0.105,-0.13,457,-0.14,-49223
+whole book scaled,15,none,"published fee + guarantee, every unit",2025-26,1.036,195492,0.5,1.13,542,0.87,-49223
+whole book scaled,15,none,"published fee + guarantee, every unit",2022-26,1.017,756232,0.755,2.99,551,1.46,-49223
+whole book scaled,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,814072,1.333,4.56,557,2.82,-35659
+whole book scaled,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,326754,1.434,2.99,624,3.32,-31516
+whole book scaled,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,41823,0.256,0.36,457,0.36,-44530
+whole book scaled,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,368576,0.942,2.3,542,1.7,-44530
+whole book scaled,15,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1182648,1.181,4.92,551,2.34,-44530
+whole book scaled,15,middle,"published fee, no guarantee charge",2022-24,0.123,882587,1.445,4.89,557,3.05,-35557
+whole book scaled,15,middle,"published fee, no guarantee charge",2025,0.187,337785,1.482,3.09,624,3.43,-31473
+whole book scaled,15,middle,"published fee, no guarantee charge",2026,0.212,45591,0.279,0.4,457,0.39,-44497
+whole book scaled,15,middle,"published fee, no guarantee charge",2025-26,0.197,383375,0.98,2.38,542,1.77,-44497
+whole book scaled,15,middle,"published fee, no guarantee charge",2022-26,0.152,1265963,1.264,5.23,551,2.5,-44497
+whole book scaled,15,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,832644,1.364,4.64,557,2.88,-35557
+whole book scaled,15,middle,"published fee + guarantee, upstate units except North",2025,0.211,332297,1.458,3.03,624,3.37,-31473
+whole book scaled,15,middle,"published fee + guarantee, upstate units except North",2026,0.297,31691,0.194,0.27,457,0.27,-44497
+whole book scaled,15,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,363988,0.931,2.24,542,1.67,-44497
+whole book scaled,15,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,1196632,1.195,4.94,551,2.36,-44497
+whole book scaled,15,middle,"published fee + guarantee, upstate units",2022-24,0.313,766714,1.256,4.29,557,2.66,-35557
+whole book scaled,15,middle,"published fee + guarantee, upstate units",2025,0.463,274827,1.206,2.64,624,2.82,-31473
+whole book scaled,15,middle,"published fee + guarantee, upstate units",2026,0.581,-14553,-0.089,-0.11,457,-0.12,-50874
+whole book scaled,15,middle,"published fee + guarantee, upstate units",2025-26,0.512,260274,0.666,1.49,542,1.16,-50874
+whole book scaled,15,middle,"published fee + guarantee, upstate units",2022-26,0.39,1026989,1.025,4.09,551,1.99,-50874
+whole book scaled,15,middle,"published fee + guarantee, every unit",2022-24,1.005,344075,0.563,1.97,557,1.18,-36262
+whole book scaled,15,middle,"published fee + guarantee, every unit",2025,1.128,123261,0.541,1.12,624,1.26,-31473
+whole book scaled,15,middle,"published fee + guarantee, every unit",2026,0.907,-67836,-0.416,-0.49,457,-0.54,-50874
+whole book scaled,15,middle,"published fee + guarantee, every unit",2025-26,1.036,55425,0.142,0.31,542,0.25,-50874
+whole book scaled,15,middle,"published fee + guarantee, every unit",2022-26,1.017,399500,0.399,1.61,551,0.77,-50874
+cap only,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,2130093,1.547,5.26,1256,3.46,-90226
+cap only,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,707044,1.494,3.21,1297,3.67,-43412
+cap only,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,167106,0.475,0.77,985,0.73,-69329
+cap only,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,874149,1.06,2.78,1143,2.05,-69329
+cap only,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,3004243,1.364,5.85,1211,2.89,-90226
+cap only,20,none,"published fee, no guarantee charge",2022-24,0.122,2285988,1.66,5.59,1256,3.71,-89975
+cap only,20,none,"published fee, no guarantee charge",2025,0.187,729950,1.542,3.3,1297,3.79,-43316
+cap only,20,none,"published fee, no guarantee charge",2026,0.212,175228,0.498,0.8,985,0.76,-69263
+cap only,20,none,"published fee, no guarantee charge",2025-26,0.197,905178,1.097,2.88,1143,2.13,-69263
+cap only,20,none,"published fee, no guarantee charge",2022-26,0.15,3191166,1.449,6.16,1211,3.06,-89975
+cap only,20,none,"published fee + guarantee, upstate units except North",2022-24,0.206,2169954,1.576,5.33,1256,3.53,-89975
+cap only,20,none,"published fee + guarantee, upstate units except North",2025,0.21,718680,1.518,3.25,1297,3.73,-43316
+cap only,20,none,"published fee + guarantee, upstate units except North",2026,0.298,144922,0.412,0.66,985,0.62,-69263
+cap only,20,none,"published fee + guarantee, upstate units except North",2025-26,0.248,863601,1.047,2.73,1143,2.01,-69263
+cap only,20,none,"published fee + guarantee, upstate units except North",2022-26,0.222,3033555,1.378,5.86,1211,2.9,-89975
+cap only,20,none,"published fee + guarantee, upstate units",2022-24,0.317,2017049,1.465,4.98,1256,3.29,-89975
+cap only,20,none,"published fee + guarantee, upstate units",2025,0.46,600326,1.268,2.85,1297,3.16,-43316
+cap only,20,none,"published fee + guarantee, upstate units",2026,0.566,50622,0.144,0.2,985,0.21,-81964
+cap only,20,none,"published fee + guarantee, upstate units",2025-26,0.506,650948,0.789,1.93,1143,1.48,-81964
+cap only,20,none,"published fee + guarantee, upstate units",2022-26,0.388,2667997,1.212,5.04,1211,2.53,-89975
+cap only,20,none,"published fee + guarantee, every unit",2022-24,1.02,1049144,0.762,2.68,1256,1.7,-91713
+cap only,20,none,"published fee + guarantee, every unit",2025,1.118,289043,0.611,1.29,1297,1.5,-43316
+cap only,20,none,"published fee + guarantee, every unit",2026,0.895,-65068,-0.185,-0.25,985,-0.27,-81964
+cap only,20,none,"published fee + guarantee, every unit",2025-26,1.023,223975,0.271,0.65,1143,0.51,-81964
+cap only,20,none,"published fee + guarantee, every unit",2022-26,1.021,1273119,0.578,2.44,1211,1.2,-91713
+cap only,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1405941,1.021,3.79,1256,2.32,-97684
+cap only,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,470674,0.994,2.27,1297,2.51,-44705
+cap only,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,21826,0.062,0.1,985,0.09,-74123
+cap only,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,492501,0.597,1.58,1143,1.16,-74123
+cap only,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1898442,0.862,3.91,1211,1.84,-97684
+cap only,20,middle,"published fee, no guarantee charge",2022-24,0.122,1561836,1.134,4.17,1256,2.57,-97432
+cap only,20,middle,"published fee, no guarantee charge",2025,0.187,493581,1.043,2.37,1297,2.63,-44609
+cap only,20,middle,"published fee, no guarantee charge",2026,0.212,29948,0.085,0.13,985,0.13,-74056
+cap only,20,middle,"published fee, no guarantee charge",2025-26,0.197,523529,0.635,1.68,1143,1.23,-74056
+cap only,20,middle,"published fee, no guarantee charge",2022-26,0.15,2085365,0.947,4.27,1211,2.02,-97432
+cap only,20,middle,"published fee + guarantee, upstate units except North",2022-24,0.206,1445802,1.05,3.87,1256,2.39,-97432
+cap only,20,middle,"published fee + guarantee, upstate units except North",2025,0.21,482310,1.019,2.31,1297,2.57,-44609
+cap only,20,middle,"published fee + guarantee, upstate units except North",2026,0.298,-358,-0.001,-0.0,985,-0.0,-74056
+cap only,20,middle,"published fee + guarantee, upstate units except North",2025-26,0.248,481953,0.584,1.53,1143,1.13,-74056
+cap only,20,middle,"published fee + guarantee, upstate units except North",2022-26,0.222,1927755,0.875,3.94,1211,1.86,-97432
+cap only,20,middle,"published fee + guarantee, upstate units",2022-24,0.317,1292897,0.939,3.47,1256,2.14,-97432
+cap only,20,middle,"published fee + guarantee, upstate units",2025,0.46,363957,0.769,1.8,1297,1.96,-44609
+cap only,20,middle,"published fee + guarantee, upstate units",2026,0.566,-94657,-0.269,-0.35,985,-0.38,-86757
+cap only,20,middle,"published fee + guarantee, upstate units",2025-26,0.506,269299,0.326,0.78,1143,0.61,-86757
+cap only,20,middle,"published fee + guarantee, upstate units",2022-26,0.388,1562197,0.709,3.08,1211,1.49,-97432
+cap only,20,middle,"published fee + guarantee, every unit",2022-24,1.02,324992,0.236,0.88,1256,0.53,-99171
+cap only,20,middle,"published fee + guarantee, every unit",2025,1.118,52673,0.111,0.23,1297,0.28,-44609
+cap only,20,middle,"published fee + guarantee, every unit",2026,0.895,-210347,-0.598,-0.77,985,-0.84,-86757
+cap only,20,middle,"published fee + guarantee, every unit",2025-26,1.023,-157674,-0.191,-0.45,1143,-0.35,-86757
+cap only,20,middle,"published fee + guarantee, every unit",2022-26,1.021,167318,0.076,0.33,1211,0.16,-99171
+whole book scaled,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1380988,1.701,5.41,741,3.55,-40554
+whole book scaled,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,554919,1.83,3.58,831,4.11,-42402
+whole book scaled,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,119718,0.552,0.79,608,0.77,-59592
+whole book scaled,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,674637,1.297,3.06,720,2.3,-59592
+whole book scaled,20,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2055625,1.543,6.09,733,3.01,-59592
+whole book scaled,20,none,"published fee, no guarantee charge",2022-24,0.123,1472100,1.813,5.71,741,3.77,-40417
+whole book scaled,20,none,"published fee, no guarantee charge",2025,0.187,569594,1.879,3.67,831,4.22,-42345
+whole book scaled,20,none,"published fee, no guarantee charge",2026,0.212,124730,0.575,0.82,608,0.8,-59548
+whole book scaled,20,none,"published fee, no guarantee charge",2025-26,0.197,694324,1.335,3.14,720,2.37,-59548
+whole book scaled,20,none,"published fee, no guarantee charge",2022-26,0.152,2166424,1.626,6.37,733,3.16,-59548
+whole book scaled,20,none,"published fee + guarantee, upstate units except North",2022-24,0.205,1405675,1.731,5.48,741,3.61,-40417
+whole book scaled,20,none,"published fee + guarantee, upstate units except North",2025,0.211,562294,1.855,3.62,831,4.16,-42345
+whole book scaled,20,none,"published fee + guarantee, upstate units except North",2026,0.297,106238,0.49,0.69,608,0.67,-59548
+whole book scaled,20,none,"published fee + guarantee, upstate units except North",2025-26,0.247,668532,1.285,3.0,720,2.26,-59548
+whole book scaled,20,none,"published fee + guarantee, upstate units except North",2022-26,0.221,2074207,1.557,6.1,733,3.02,-59548
+whole book scaled,20,none,"published fee + guarantee, upstate units",2022-24,0.313,1318006,1.623,5.17,741,3.39,-40417
+whole book scaled,20,none,"published fee + guarantee, upstate units",2025,0.463,485763,1.602,3.32,831,3.65,-42345
+whole book scaled,20,none,"published fee + guarantee, upstate units",2026,0.581,44693,0.206,0.25,608,0.27,-68024
+whole book scaled,20,none,"published fee + guarantee, upstate units",2025-26,0.512,530456,1.02,2.25,720,1.75,-68024
+whole book scaled,20,none,"published fee + guarantee, upstate units",2022-26,0.391,1848462,1.388,5.3,733,2.66,-68024
+whole book scaled,20,none,"published fee + guarantee, every unit",2022-24,1.004,756180,0.931,3.07,741,1.94,-41361
+whole book scaled,20,none,"published fee + guarantee, every unit",2025,1.128,284078,0.937,1.89,831,2.14,-42345
+whole book scaled,20,none,"published fee + guarantee, every unit",2026,0.908,-26172,-0.121,-0.15,608,-0.16,-68024
+whole book scaled,20,none,"published fee + guarantee, every unit",2025-26,1.036,257907,0.496,1.09,720,0.85,-68024
+whole book scaled,20,none,"published fee + guarantee, every unit",2022-26,1.017,1014086,0.761,2.97,733,1.46,-68024
+whole book scaled,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1024795,1.262,4.32,741,2.67,-43634
+whole book scaled,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,406736,1.342,2.8,831,3.09,-43414
+whole book scaled,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,36776,0.17,0.23,608,0.23,-62711
+whole book scaled,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,443512,0.853,2.03,720,1.52,-62711
+whole book scaled,20,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1468307,1.102,4.55,733,2.17,-62711
+whole book scaled,20,middle,"published fee, no guarantee charge",2022-24,0.123,1115908,1.374,4.66,741,2.9,-43498
+whole book scaled,20,middle,"published fee, no guarantee charge",2025,0.187,421410,1.39,2.89,831,3.2,-43357
+whole book scaled,20,middle,"published fee, no guarantee charge",2026,0.212,41789,0.193,0.26,608,0.26,-62667
+whole book scaled,20,middle,"published fee, no guarantee charge",2025-26,0.197,463199,0.891,2.12,720,1.59,-62667
+whole book scaled,20,middle,"published fee, no guarantee charge",2022-26,0.152,1579106,1.185,4.86,733,2.33,-62667
+whole book scaled,20,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,1049482,1.292,4.4,741,2.74,-43498
+whole book scaled,20,middle,"published fee + guarantee, upstate units except North",2025,0.211,414111,1.366,2.84,831,3.14,-43357
+whole book scaled,20,middle,"published fee + guarantee, upstate units except North",2026,0.297,23296,0.107,0.14,608,0.15,-62667
+whole book scaled,20,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,437407,0.841,1.98,720,1.49,-62667
+whole book scaled,20,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,1486889,1.116,4.57,733,2.19,-62667
+whole book scaled,20,middle,"published fee + guarantee, upstate units",2022-24,0.313,961813,1.184,4.05,741,2.51,-43498
+whole book scaled,20,middle,"published fee + guarantee, upstate units",2025,0.463,337579,1.114,2.43,831,2.59,-43357
+whole book scaled,20,middle,"published fee + guarantee, upstate units",2026,0.581,-38248,-0.176,-0.2,608,-0.23,-71143
+whole book scaled,20,middle,"published fee + guarantee, upstate units",2025-26,0.512,299331,0.576,1.25,720,0.99,-71143
+whole book scaled,20,middle,"published fee + guarantee, upstate units",2022-26,0.391,1261144,0.947,3.74,733,1.83,-71143
+whole book scaled,20,middle,"published fee + guarantee, every unit",2022-24,1.004,399987,0.493,1.72,741,1.04,-44442
+whole book scaled,20,middle,"published fee + guarantee, every unit",2025,1.128,135895,0.448,0.92,831,1.04,-43357
+whole book scaled,20,middle,"published fee + guarantee, every unit",2026,0.908,-109113,-0.503,-0.57,608,-0.64,-71143
+whole book scaled,20,middle,"published fee + guarantee, every unit",2025-26,1.036,26782,0.051,0.11,720,0.09,-71143
+whole book scaled,20,middle,"published fee + guarantee, every unit",2022-26,1.017,426768,0.32,1.27,733,0.62,-71143
+cap only,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,2473126,1.593,5.32,1417,3.5,-97695
+cap only,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,841810,1.553,3.31,1485,3.87,-53198
+cap only,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,205993,0.513,0.8,1126,0.76,-84987
+cap only,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,1047802,1.11,2.86,1307,2.12,-84987
+cap only,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,3520928,1.41,5.93,1373,2.93,-97695
+cap only,25,none,"published fee, no guarantee charge",2022-24,0.122,2648610,1.706,5.64,1417,3.74,-97420
+cap only,25,none,"published fee, no guarantee charge",2025,0.187,868040,1.602,3.41,1485,3.99,-53089
+cap only,25,none,"published fee, no guarantee charge",2026,0.212,215273,0.536,0.84,1126,0.79,-84911
+cap only,25,none,"published fee, no guarantee charge",2025-26,0.197,1083313,1.148,2.95,1307,2.19,-84911
+cap only,25,none,"published fee, no guarantee charge",2022-26,0.15,3731923,1.495,6.24,1373,3.1,-97420
+cap only,25,none,"published fee + guarantee, upstate units except North",2022-24,0.206,2518467,1.622,5.38,1417,3.57,-97420
+cap only,25,none,"published fee + guarantee, upstate units except North",2025,0.21,855098,1.578,3.35,1485,3.93,-53089
+cap only,25,none,"published fee + guarantee, upstate units except North",2026,0.298,180829,0.45,0.7,1126,0.66,-84911
+cap only,25,none,"published fee + guarantee, upstate units except North",2025-26,0.248,1035928,1.098,2.8,1307,2.08,-84911
+cap only,25,none,"published fee + guarantee, upstate units except North",2022-26,0.222,3554395,1.424,5.95,1373,2.95,-97420
+cap only,25,none,"published fee + guarantee, upstate units",2022-24,0.316,2346967,1.512,5.05,1417,3.33,-97420
+cap only,25,none,"published fee + guarantee, upstate units",2025,0.461,719219,1.327,2.98,1485,3.36,-53089
+cap only,25,none,"published fee + guarantee, upstate units",2026,0.57,71384,0.178,0.23,1126,0.25,-99464
+cap only,25,none,"published fee + guarantee, upstate units",2025-26,0.507,790603,0.838,2.01,1307,1.55,-99464
+cap only,25,none,"published fee + guarantee, upstate units",2022-26,0.389,3137570,1.257,5.14,1373,2.58,-99464
+cap only,25,none,"published fee + guarantee, every unit",2022-24,1.018,1258037,0.81,2.81,1417,1.78,-99319
+cap only,25,none,"published fee + guarantee, every unit",2025,1.12,361953,0.668,1.42,1485,1.67,-53089
+cap only,25,none,"published fee + guarantee, every unit",2026,0.898,-60403,-0.15,-0.2,1126,-0.21,-99464
+cap only,25,none,"published fee + guarantee, every unit",2025-26,1.026,301550,0.319,0.76,1307,0.59,-99464
+cap only,25,none,"published fee + guarantee, every unit",2022-26,1.021,1559588,0.625,2.6,1373,1.28,-99464
+cap only,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1529572,0.985,3.63,1417,2.2,-106637
+cap only,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,519342,0.958,2.2,1485,2.46,-55082
+cap only,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,13683,0.034,0.05,1126,0.05,-91904
+cap only,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,533026,0.565,1.47,1307,1.08,-91904
+cap only,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2062598,0.826,3.71,1373,1.74,-106637
+cap only,25,middle,"published fee, no guarantee charge",2022-24,0.122,1705056,1.098,4.01,1417,2.45,-106362
+cap only,25,middle,"published fee, no guarantee charge",2025,0.187,545573,1.007,2.31,1485,2.58,-54973
+cap only,25,middle,"published fee, no guarantee charge",2026,0.212,22964,0.057,0.08,1126,0.08,-91828
+cap only,25,middle,"published fee, no guarantee charge",2025-26,0.197,568537,0.602,1.57,1307,1.15,-91828
+cap only,25,middle,"published fee, no guarantee charge",2022-26,0.15,2273592,0.911,4.06,1373,1.91,-106362
+cap only,25,middle,"published fee + guarantee, upstate units except North",2022-24,0.206,1574913,1.014,3.72,1417,2.27,-106362
+cap only,25,middle,"published fee + guarantee, upstate units except North",2025,0.21,532631,0.983,2.25,1485,2.52,-54973
+cap only,25,middle,"published fee + guarantee, upstate units except North",2026,0.298,-11480,-0.029,-0.04,1126,-0.04,-91828
+cap only,25,middle,"published fee + guarantee, upstate units except North",2025-26,0.248,521151,0.552,1.42,1307,1.05,-91828
+cap only,25,middle,"published fee + guarantee, upstate units except North",2022-26,0.222,2096064,0.84,3.73,1373,1.76,-106362
+cap only,25,middle,"published fee + guarantee, upstate units",2022-24,0.316,1403413,0.904,3.32,1417,2.02,-106362
+cap only,25,middle,"published fee + guarantee, upstate units",2025,0.461,396752,0.732,1.73,1485,1.9,-54973
+cap only,25,middle,"published fee + guarantee, upstate units",2026,0.57,-120925,-0.301,-0.37,1126,-0.41,-106381
+cap only,25,middle,"published fee + guarantee, upstate units",2025-26,0.507,275826,0.292,0.69,1307,0.54,-106381
+cap only,25,middle,"published fee + guarantee, upstate units",2022-26,0.389,1679239,0.673,2.88,1373,1.39,-106381
+cap only,25,middle,"published fee + guarantee, every unit",2022-24,1.018,314483,0.203,0.75,1417,0.45,-108261
+cap only,25,middle,"published fee + guarantee, every unit",2025,1.12,39486,0.073,0.16,1485,0.18,-54973
+cap only,25,middle,"published fee + guarantee, every unit",2026,0.898,-252712,-0.629,-0.78,1126,-0.86,-106381
+cap only,25,middle,"published fee + guarantee, every unit",2025-26,1.026,-213226,-0.226,-0.52,1307,-0.41,-106381
+cap only,25,middle,"published fee + guarantee, every unit",2022-26,1.021,101257,0.041,0.17,1373,0.08,-108261
+whole book scaled,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1716193,1.691,5.41,926,3.48,-62638
+whole book scaled,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,696099,1.837,3.6,1038,4.13,-53157
+whole book scaled,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,154181,0.569,0.81,759,0.78,-74428
+whole book scaled,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,850281,1.308,3.09,900,2.31,-74428
+whole book scaled,25,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2566474,1.542,6.1,916,2.98,-74428
+whole book scaled,25,none,"published fee, no guarantee charge",2022-24,0.123,1830051,1.803,5.71,926,3.7,-62467
+whole book scaled,25,none,"published fee, no guarantee charge",2025,0.187,714442,1.886,3.68,1038,4.23,-53086
+whole book scaled,25,none,"published fee, no guarantee charge",2026,0.212,160447,0.592,0.85,759,0.81,-74372
+whole book scaled,25,none,"published fee, no guarantee charge",2025-26,0.197,874890,1.346,3.17,900,2.38,-74372
+whole book scaled,25,none,"published fee, no guarantee charge",2022-26,0.152,2704941,1.625,6.39,916,3.13,-74372
+whole book scaled,25,none,"published fee + guarantee, upstate units except North",2022-24,0.205,1747067,1.721,5.48,926,3.54,-62467
+whole book scaled,25,none,"published fee + guarantee, upstate units except North",2025,0.211,705311,1.862,3.63,1038,4.18,-53086
+whole book scaled,25,none,"published fee + guarantee, upstate units except North",2026,0.297,137326,0.507,0.72,759,0.69,-74372
+whole book scaled,25,none,"published fee + guarantee, upstate units except North",2025-26,0.247,842637,1.296,3.03,900,2.27,-74372
+whole book scaled,25,none,"published fee + guarantee, upstate units except North",2022-26,0.221,2589704,1.555,6.12,916,2.99,-74372
+whole book scaled,25,none,"published fee + guarantee, upstate units",2022-24,0.313,1637377,1.613,5.17,926,3.33,-62467
+whole book scaled,25,none,"published fee + guarantee, upstate units",2025,0.463,609640,1.609,3.34,1038,3.67,-53086
+whole book scaled,25,none,"published fee + guarantee, upstate units",2026,0.581,60478,0.223,0.27,759,0.29,-84930
+whole book scaled,25,none,"published fee + guarantee, upstate units",2025-26,0.512,670118,1.031,2.28,900,1.76,-84930
+whole book scaled,25,none,"published fee + guarantee, upstate units",2022-26,0.391,2307495,1.386,5.32,916,2.64,-84930
+whole book scaled,25,none,"published fee + guarantee, every unit",2022-24,1.004,935256,0.922,3.06,926,1.89,-63648
+whole book scaled,25,none,"published fee + guarantee, every unit",2025,1.129,357398,0.943,1.91,1038,2.15,-53086
+whole book scaled,25,none,"published fee + guarantee, every unit",2026,0.907,-28084,-0.104,-0.13,759,-0.13,-84930
+whole book scaled,25,none,"published fee + guarantee, every unit",2025-26,1.037,329314,0.507,1.12,900,0.87,-84930
+whole book scaled,25,none,"published fee + guarantee, every unit",2022-26,1.017,1264570,0.76,2.98,916,1.44,-84930
+whole book scaled,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1190666,1.173,4.09,926,2.45,-67170
+whole book scaled,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,476412,1.257,2.65,1038,2.91,-54736
+whole book scaled,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,33819,0.125,0.17,759,0.17,-78844
+whole book scaled,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,510231,0.785,1.88,900,1.39,-78844
+whole book scaled,25,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1700896,1.022,4.27,916,1.99,-78844
+whole book scaled,25,middle,"published fee, no guarantee charge",2022-24,0.123,1304523,1.285,4.44,926,2.68,-67000
+whole book scaled,25,middle,"published fee, no guarantee charge",2025,0.187,494755,1.306,2.75,1038,3.02,-54665
+whole book scaled,25,middle,"published fee, no guarantee charge",2026,0.212,40084,0.148,0.2,759,0.2,-78789
+whole book scaled,25,middle,"published fee, no guarantee charge",2025-26,0.197,534840,0.823,1.97,900,1.46,-78789
+whole book scaled,25,middle,"published fee, no guarantee charge",2022-26,0.152,1839363,1.105,4.59,916,2.15,-78789
+whole book scaled,25,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,1221540,1.204,4.17,926,2.52,-67000
+whole book scaled,25,middle,"published fee + guarantee, upstate units except North",2025,0.211,485624,1.282,2.69,1038,2.96,-54665
+whole book scaled,25,middle,"published fee + guarantee, upstate units except North",2026,0.297,16963,0.063,0.08,759,0.08,-78789
+whole book scaled,25,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,502587,0.773,1.83,900,1.36,-78789
+whole book scaled,25,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,1724126,1.036,4.29,916,2.01,-78789
+whole book scaled,25,middle,"published fee + guarantee, upstate units",2022-24,0.313,1111849,1.095,3.81,926,2.29,-67000
+whole book scaled,25,middle,"published fee + guarantee, upstate units",2025,0.463,389953,1.029,2.26,1038,2.4,-54665
+whole book scaled,25,middle,"published fee + guarantee, upstate units",2026,0.581,-59885,-0.221,-0.25,759,-0.28,-89347
+whole book scaled,25,middle,"published fee + guarantee, upstate units",2025-26,0.512,330068,0.508,1.11,900,0.87,-89347
+whole book scaled,25,middle,"published fee + guarantee, upstate units",2022-26,0.391,1441917,0.866,3.45,916,1.66,-89347
+whole book scaled,25,middle,"published fee + guarantee, every unit",2022-24,1.004,409729,0.404,1.43,926,0.84,-68181
+whole book scaled,25,middle,"published fee + guarantee, every unit",2025,1.129,137711,0.363,0.75,1038,0.84,-54665
+whole book scaled,25,middle,"published fee + guarantee, every unit",2026,0.907,-148447,-0.548,-0.62,759,-0.69,-89347
+whole book scaled,25,middle,"published fee + guarantee, every unit",2025-26,1.037,-10736,-0.017,-0.04,900,-0.03,-89347
+whole book scaled,25,middle,"published fee + guarantee, every unit",2022-26,1.017,398993,0.24,0.96,916,0.46,-89347
+cap only,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,2748182,1.623,5.38,1545,3.5,-112537
+cap only,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,965317,1.609,3.37,1644,3.94,-69167
+cap only,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,238092,0.538,0.82,1240,0.78,-100936
+cap only,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,1203408,1.154,2.91,1444,2.18,-100936
+cap only,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,3951591,1.445,6.0,1505,2.95,-112537
+cap only,30,none,"published fee, no guarantee charge",2022-24,0.122,2939192,1.736,5.69,1545,3.73,-112240
+cap only,30,none,"published fee, no guarantee charge",2025,0.187,994356,1.657,3.46,1644,4.06,-69047
+cap only,30,none,"published fee, no guarantee charge",2026,0.212,248310,0.561,0.86,1240,0.82,-100852
+cap only,30,none,"published fee, no guarantee charge",2025-26,0.197,1242666,1.192,3.0,1444,2.25,-100852
+cap only,30,none,"published fee, no guarantee charge",2022-26,0.151,4181858,1.529,6.3,1505,3.11,-112240
+cap only,30,none,"published fee + guarantee, upstate units except North",2022-24,0.206,2798099,1.653,5.44,1545,3.56,-112240
+cap only,30,none,"published fee + guarantee, upstate units except North",2025,0.211,979916,1.633,3.41,1644,4.0,-69047
+cap only,30,none,"published fee + guarantee, upstate units except North",2026,0.297,210666,0.476,0.72,1240,0.69,-100852
+cap only,30,none,"published fee + guarantee, upstate units except North",2025-26,0.247,1190582,1.142,2.86,1444,2.14,-100852
+cap only,30,none,"published fee + guarantee, upstate units except North",2022-26,0.221,3988681,1.458,6.01,1505,2.97,-112240
+cap only,30,none,"published fee + guarantee, upstate units",2022-24,0.315,2612018,1.543,5.12,1545,3.33,-112240
+cap only,30,none,"published fee + guarantee, upstate units",2025,0.462,829190,1.382,3.06,1644,3.44,-69047
+cap only,30,none,"published fee + guarantee, upstate units",2026,0.572,88886,0.201,0.26,1240,0.28,-116999
+cap only,30,none,"published fee + guarantee, upstate units",2025-26,0.509,918076,0.881,2.07,1444,1.61,-116999
+cap only,30,none,"published fee + guarantee, upstate units",2022-26,0.389,3530095,1.291,5.21,1505,2.6,-116999
+cap only,30,none,"published fee + guarantee, every unit",2022-24,1.015,1427752,0.843,2.9,1545,1.81,-114292
+cap only,30,none,"published fee + guarantee, every unit",2025,1.123,432582,0.721,1.53,1644,1.78,-69047
+cap only,30,none,"published fee + guarantee, every unit",2026,0.899,-55914,-0.126,-0.16,1240,-0.17,-116999
+cap only,30,none,"published fee + guarantee, every unit",2025-26,1.028,376667,0.361,0.85,1444,0.66,-116999
+cap only,30,none,"published fee + guarantee, every unit",2022-26,1.02,1804419,0.66,2.71,1505,1.32,-116999
+cap only,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1602308,0.947,3.5,1545,2.08,-122713
+cap only,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,556222,0.927,2.12,1644,2.35,-71703
+cap only,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,-1365,-0.003,-0.0,1240,-0.0,-109639
+cap only,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,554857,0.532,1.36,1444,1.01,-109639
+cap only,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2157165,0.789,3.51,1505,1.63,-122713
+cap only,30,middle,"published fee, no guarantee charge",2022-24,0.122,1793318,1.059,3.88,1545,2.32,-122416
+cap only,30,middle,"published fee, no guarantee charge",2025,0.187,585261,0.975,2.22,1644,2.47,-71584
+cap only,30,middle,"published fee, no guarantee charge",2026,0.212,8853,0.02,0.03,1240,0.03,-109554
+cap only,30,middle,"published fee, no guarantee charge",2025-26,0.197,594114,0.57,1.45,1444,1.08,-109554
+cap only,30,middle,"published fee, no guarantee charge",2022-26,0.151,2387433,0.873,3.86,1505,1.8,-122416
+cap only,30,middle,"published fee + guarantee, upstate units except North",2022-24,0.206,1652225,0.976,3.58,1545,2.14,-122416
+cap only,30,middle,"published fee + guarantee, upstate units except North",2025,0.211,570821,0.951,2.16,1644,2.41,-71584
+cap only,30,middle,"published fee + guarantee, upstate units except North",2026,0.297,-28790,-0.065,-0.09,1240,-0.09,-109554
+cap only,30,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,542030,0.52,1.31,1444,0.98,-109554
+cap only,30,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,2194256,0.802,3.54,1505,1.65,-122416
+cap only,30,middle,"published fee + guarantee, upstate units",2022-24,0.315,1466145,0.866,3.19,1545,1.9,-122416
+cap only,30,middle,"published fee + guarantee, upstate units",2025,0.462,420096,0.7,1.65,1644,1.79,-71584
+cap only,30,middle,"published fee + guarantee, upstate units",2026,0.572,-150571,-0.34,-0.41,1240,-0.46,-125701
+cap only,30,middle,"published fee + guarantee, upstate units",2025-26,0.509,269525,0.259,0.6,1444,0.47,-125701
+cap only,30,middle,"published fee + guarantee, upstate units",2022-26,0.389,1735670,0.635,2.68,1505,1.29,-125701
+cap only,30,middle,"published fee + guarantee, every unit",2022-24,1.015,281878,0.167,0.62,1545,0.36,-124468
+cap only,30,middle,"published fee + guarantee, every unit",2025,1.123,23487,0.039,0.08,1644,0.1,-71584
+cap only,30,middle,"published fee + guarantee, every unit",2026,0.899,-295371,-0.667,-0.8,1240,-0.89,-125701
+cap only,30,middle,"published fee + guarantee, every unit",2025-26,1.028,-271884,-0.261,-0.59,1444,-0.47,-125701
+cap only,30,middle,"published fee + guarantee, every unit",2022-26,1.02,9994,0.004,0.02,1505,0.01,-125701
+whole book scaled,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,2042356,1.674,5.4,1113,3.45,-78984
+whole book scaled,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,837059,1.839,3.62,1247,4.16,-61830
+whole book scaled,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,191175,0.587,0.86,913,0.82,-91684
+whole book scaled,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,1028234,1.316,3.16,1082,2.35,-91684
+whole book scaled,30,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,3070590,1.535,6.15,1101,2.98,-91684
+whole book scaled,30,none,"published fee, no guarantee charge",2022-24,0.123,2179204,1.787,5.7,1113,3.67,-78778
+whole book scaled,30,none,"published fee, no guarantee charge",2025,0.187,859096,1.887,3.71,1247,4.27,-61744
+whole book scaled,30,none,"published fee, no guarantee charge",2026,0.212,198700,0.61,0.89,913,0.85,-91618
+whole book scaled,30,none,"published fee, no guarantee charge",2025-26,0.197,1057796,1.354,3.24,1082,2.41,-91618
+whole book scaled,30,none,"published fee, no guarantee charge",2022-26,0.152,3236999,1.618,6.43,1101,3.13,-91618
+whole book scaled,30,none,"published fee + guarantee, upstate units except North",2022-24,0.205,2079436,1.705,5.47,1113,3.52,-78778
+whole book scaled,30,none,"published fee + guarantee, upstate units except North",2025,0.211,848116,1.863,3.66,1247,4.21,-61744
+whole book scaled,30,none,"published fee + guarantee, upstate units except North",2026,0.297,170937,0.525,0.76,913,0.72,-91618
+whole book scaled,30,none,"published fee + guarantee, upstate units except North",2025-26,0.247,1019053,1.305,3.1,1082,2.31,-91618
+whole book scaled,30,none,"published fee + guarantee, upstate units except North",2022-26,0.221,3098490,1.549,6.16,1101,2.99,-91618
+whole book scaled,30,none,"published fee + guarantee, upstate units",2022-24,0.313,1947600,1.597,5.16,1113,3.3,-78778
+whole book scaled,30,none,"published fee + guarantee, upstate units",2025,0.463,733157,1.61,3.37,1247,3.7,-61744
+whole book scaled,30,none,"published fee + guarantee, upstate units",2026,0.58,78588,0.241,0.3,913,0.31,-104275
+whole book scaled,30,none,"published fee + guarantee, upstate units",2025-26,0.512,811745,1.039,2.33,1082,1.79,-104275
+whole book scaled,30,none,"published fee + guarantee, upstate units",2022-26,0.391,2759345,1.379,5.36,1101,2.64,-104275
+whole book scaled,30,none,"published fee + guarantee, every unit",2022-24,1.005,1103616,0.905,3.03,1113,1.86,-80200
+whole book scaled,30,none,"published fee + guarantee, every unit",2025,1.128,430392,0.945,1.92,1247,2.17,-61744
+whole book scaled,30,none,"published fee + guarantee, every unit",2026,0.907,-27785,-0.085,-0.11,913,-0.11,-104275
+whole book scaled,30,none,"published fee + guarantee, every unit",2025-26,1.036,402608,0.515,1.16,1082,0.89,-104275
+whole book scaled,30,none,"published fee + guarantee, every unit",2022-26,1.017,1506224,0.753,2.99,1101,1.44,-104275
+whole book scaled,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1318286,1.081,3.84,1113,2.27,-85059
+whole book scaled,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,533765,1.172,2.51,1247,2.74,-64012
+whole book scaled,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,25727,0.079,0.11,913,0.11,-97651
+whole book scaled,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,559491,0.716,1.74,1082,1.28,-97651
+whole book scaled,30,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,1877777,0.938,3.99,1101,1.84,-97651
+whole book scaled,30,middle,"published fee, no guarantee charge",2022-24,0.123,1455134,1.193,4.2,1113,2.5,-84854
+whole book scaled,30,middle,"published fee, no guarantee charge",2025,0.187,555801,1.221,2.61,1247,2.85,-63926
+whole book scaled,30,middle,"published fee, no guarantee charge",2026,0.212,33252,0.102,0.14,913,0.14,-97585
+whole book scaled,30,middle,"published fee, no guarantee charge",2025-26,0.197,589053,0.754,1.83,1082,1.35,-97585
+whole book scaled,30,middle,"published fee, no guarantee charge",2022-26,0.152,2044187,1.022,4.32,1101,2.0,-97585
+whole book scaled,30,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,1355366,1.111,3.93,1113,2.33,-84854
+whole book scaled,30,middle,"published fee + guarantee, upstate units except North",2025,0.211,544822,1.197,2.55,1247,2.79,-63926
+whole book scaled,30,middle,"published fee + guarantee, upstate units except North",2026,0.297,5489,0.017,0.02,913,0.02,-97585
+whole book scaled,30,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,550311,0.705,1.7,1082,1.25,-97585
+whole book scaled,30,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,1905677,0.952,4.02,1101,1.86,-97585
+whole book scaled,30,middle,"published fee + guarantee, upstate units",2022-24,0.313,1223530,1.003,3.56,1113,2.11,-84854
+whole book scaled,30,middle,"published fee + guarantee, upstate units",2025,0.463,429863,0.944,2.1,1247,2.23,-63926
+whole book scaled,30,middle,"published fee + guarantee, upstate units",2026,0.58,-86860,-0.267,-0.31,913,-0.34,-110242
+whole book scaled,30,middle,"published fee + guarantee, upstate units",2025-26,0.512,343002,0.439,0.97,1082,0.76,-110242
+whole book scaled,30,middle,"published fee + guarantee, upstate units",2022-26,0.391,1566532,0.783,3.17,1101,1.51,-110242
+whole book scaled,30,middle,"published fee + guarantee, every unit",2022-24,1.005,379546,0.311,1.12,1113,0.65,-86275
+whole book scaled,30,middle,"published fee + guarantee, every unit",2025,1.128,127098,0.279,0.58,1247,0.65,-63926
+whole book scaled,30,middle,"published fee + guarantee, every unit",2026,0.907,-193233,-0.593,-0.69,913,-0.76,-110242
+whole book scaled,30,middle,"published fee + guarantee, every unit",2025-26,1.036,-66135,-0.085,-0.18,1082,-0.15,-110242
+whole book scaled,30,middle,"published fee + guarantee, every unit",2022-26,1.017,313411,0.157,0.63,1101,0.3,-110242
+cap only,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,3137541,1.655,5.4,1730,3.49,-120837
+cap only,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,1191316,1.723,3.49,1894,4.06,-92528
+cap only,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,287580,0.573,0.86,1406,0.83,-126307
+cap only,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,1478896,1.239,3.05,1653,2.29,-126307
+cap only,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,4616437,1.494,6.09,1699,2.98,-126307
+cap only,40,none,"published fee, no guarantee charge",2022-24,0.123,3350812,1.767,5.7,1730,3.71,-120513
+cap only,40,none,"published fee, no guarantee charge",2025,0.187,1224781,1.772,3.58,1894,4.17,-92394
+cap only,40,none,"published fee, no guarantee charge",2026,0.212,299177,0.596,0.9,1406,0.86,-126208
+cap only,40,none,"published fee, no guarantee charge",2025-26,0.197,1523958,1.277,3.14,1653,2.36,-126208
+cap only,40,none,"published fee, no guarantee charge",2022-26,0.151,4874771,1.578,6.38,1699,3.15,-126208
+cap only,40,none,"published fee + guarantee, upstate units except North",2022-24,0.205,3194400,1.685,5.47,1730,3.55,-120513
+cap only,40,none,"published fee + guarantee, upstate units except North",2025,0.211,1208070,1.747,3.53,1894,4.11,-92394
+cap only,40,none,"published fee + guarantee, upstate units except North",2026,0.297,256561,0.511,0.76,1406,0.73,-126208
+cap only,40,none,"published fee + guarantee, upstate units except North",2025-26,0.247,1464631,1.227,3.0,1653,2.25,-126208
+cap only,40,none,"published fee + guarantee, upstate units except North",2022-26,0.221,4659031,1.508,6.1,1699,3.0,-126208
+cap only,40,none,"published fee + guarantee, upstate units",2022-24,0.314,2988253,1.576,5.15,1730,3.33,-120513
+cap only,40,none,"published fee + guarantee, upstate units",2025,0.463,1033775,1.495,3.21,1894,3.58,-92394
+cap only,40,none,"published fee + guarantee, upstate units",2026,0.577,116050,0.231,0.29,1406,0.31,-145056
+cap only,40,none,"published fee + guarantee, upstate units",2025-26,0.511,1149825,0.963,2.22,1653,1.72,-145056
+cap only,40,none,"published fee + guarantee, upstate units",2022-26,0.39,4138078,1.339,5.3,1699,2.64,-145056
+cap only,40,none,"published fee + guarantee, every unit",2022-24,1.01,1669108,0.88,2.98,1730,1.85,-122754
+cap only,40,none,"published fee + guarantee, every unit",2025,1.128,573695,0.83,1.72,1894,1.98,-92394
+cap only,40,none,"published fee + guarantee, every unit",2026,0.903,-48055,-0.096,-0.12,1406,-0.13,-145056
+cap only,40,none,"published fee + guarantee, every unit",2025-26,1.034,525640,0.44,1.01,1653,0.79,-145056
+cap only,40,none,"published fee + guarantee, every unit",2022-26,1.019,2194748,0.71,2.87,1699,1.4,-145056
+cap only,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1642895,0.867,3.2,1730,1.87,-132813
+cap only,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,614839,0.889,1.98,1894,2.17,-96336
+cap only,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,-36841,-0.073,-0.1,1406,-0.1,-138872
+cap only,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,577998,0.484,1.2,1653,0.9,-138872
+cap only,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2220892,0.719,3.16,1699,1.45,-138872
+cap only,40,middle,"published fee, no guarantee charge",2022-24,0.123,1856166,0.979,3.59,1730,2.11,-132489
+cap only,40,middle,"published fee, no guarantee charge",2025,0.187,648304,0.938,2.08,1894,2.28,-96202
+cap only,40,middle,"published fee, no guarantee charge",2026,0.212,-25244,-0.05,-0.07,1406,-0.07,-138773
+cap only,40,middle,"published fee, no guarantee charge",2025-26,0.197,623059,0.522,1.3,1653,0.97,-138773
+cap only,40,middle,"published fee, no guarantee charge",2022-26,0.151,2479226,0.803,3.5,1699,1.62,-138773
+cap only,40,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,1699754,0.897,3.29,1730,1.93,-132489
+cap only,40,middle,"published fee + guarantee, upstate units except North",2025,0.211,631593,0.914,2.03,1894,2.22,-96202
+cap only,40,middle,"published fee + guarantee, upstate units except North",2026,0.297,-67861,-0.135,-0.19,1406,-0.19,-138773
+cap only,40,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,563732,0.472,1.16,1653,0.87,-138773
+cap only,40,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,2263486,0.733,3.19,1699,1.48,-138773
+cap only,40,middle,"published fee + guarantee, upstate units",2022-24,0.314,1493607,0.788,2.9,1730,1.7,-132489
+cap only,40,middle,"published fee + guarantee, upstate units",2025,0.463,457298,0.661,1.51,1894,1.63,-96202
+cap only,40,middle,"published fee + guarantee, upstate units",2026,0.577,-208372,-0.415,-0.48,1406,-0.55,-157621
+cap only,40,middle,"published fee + guarantee, upstate units",2025-26,0.511,248926,0.209,0.47,1653,0.37,-157621
+cap only,40,middle,"published fee + guarantee, upstate units",2022-26,0.39,1742533,0.564,2.34,1699,1.12,-157621
+cap only,40,middle,"published fee + guarantee, every unit",2022-24,1.01,174462,0.092,0.34,1730,0.2,-134730
+cap only,40,middle,"published fee + guarantee, every unit",2025,1.128,-2782,-0.004,-0.01,1894,-0.01,-96202
+cap only,40,middle,"published fee + guarantee, every unit",2026,0.903,-372477,-0.742,-0.86,1406,-0.98,-157621
+cap only,40,middle,"published fee + guarantee, every unit",2025-26,1.034,-375259,-0.314,-0.69,1653,-0.56,-157621
+cap only,40,middle,"published fee + guarantee, every unit",2022-26,1.019,-200797,-0.065,-0.27,1699,-0.13,-157621
+whole book scaled,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,2732292,1.68,5.41,1484,3.48,-99381
+whole book scaled,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,1116415,1.839,3.61,1663,4.15,-82649
+whole book scaled,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,248036,0.571,0.83,1217,0.8,-120245
+whole book scaled,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,1364451,1.31,3.13,1442,2.34,-120245
+whole book scaled,40,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,4096743,1.536,6.13,1467,2.99,-120245
+whole book scaled,40,none,"published fee, no guarantee charge",2022-24,0.123,2914740,1.792,5.71,1484,3.7,-99108
+whole book scaled,40,none,"published fee, no guarantee charge",2025,0.187,1145792,1.888,3.7,1663,4.26,-82534
+whole book scaled,40,none,"published fee, no guarantee charge",2026,0.212,258070,0.594,0.87,1217,0.83,-120156
+whole book scaled,40,none,"published fee, no guarantee charge",2025-26,0.197,1403862,1.348,3.21,1442,2.4,-120156
+whole book scaled,40,none,"published fee, no guarantee charge",2022-26,0.152,4318601,1.619,6.41,1467,3.14,-120156
+whole book scaled,40,none,"published fee + guarantee, upstate units except North",2022-24,0.205,2781742,1.711,5.47,1484,3.54,-99108
+whole book scaled,40,none,"published fee + guarantee, upstate units except North",2025,0.211,1131161,1.864,3.65,1663,4.2,-82534
+whole book scaled,40,none,"published fee + guarantee, upstate units except North",2026,0.297,221051,0.509,0.73,1217,0.7,-120156
+whole book scaled,40,none,"published fee + guarantee, upstate units except North",2025-26,0.247,1352213,1.298,3.07,1442,2.3,-120156
+whole book scaled,40,none,"published fee + guarantee, upstate units except North",2022-26,0.221,4133955,1.55,6.14,1467,3.0,-120156
+whole book scaled,40,none,"published fee + guarantee, upstate units",2022-24,0.313,2606123,1.603,5.16,1484,3.32,-99108
+whole book scaled,40,none,"published fee + guarantee, upstate units",2025,0.463,977947,1.611,3.35,1663,3.69,-82534
+whole book scaled,40,none,"published fee + guarantee, upstate units",2026,0.581,97910,0.225,0.28,1217,0.29,-137065
+whole book scaled,40,none,"published fee + guarantee, upstate units",2025-26,0.512,1075856,1.033,2.31,1442,1.78,-137065
+whole book scaled,40,none,"published fee + guarantee, upstate units",2022-26,0.39,3681979,1.38,5.34,1467,2.65,-137065
+whole book scaled,40,none,"published fee + guarantee, every unit",2022-24,1.004,1480994,0.911,3.04,1484,1.88,-101000
+whole book scaled,40,none,"published fee + guarantee, every unit",2025,1.128,574227,0.946,1.92,1663,2.17,-82534
+whole book scaled,40,none,"published fee + guarantee, every unit",2026,0.907,-43928,-0.101,-0.12,1217,-0.13,-137065
+whole book scaled,40,none,"published fee + guarantee, every unit",2025-26,1.036,530299,0.509,1.14,1442,0.88,-137065
+whole book scaled,40,none,"published fee + guarantee, every unit",2022-26,1.017,2011293,0.754,2.98,1467,1.44,-137065
+whole book scaled,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1534893,0.944,3.41,1484,2.0,-108876
+whole book scaled,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,618981,1.02,2.19,1663,2.38,-86197
+whole book scaled,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,-23148,-0.053,-0.07,1217,-0.07,-130795
+whole book scaled,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,595833,0.572,1.38,1442,1.02,-130795
+whole book scaled,40,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2130726,0.799,3.41,1467,1.57,-130795
+whole book scaled,40,middle,"published fee, no guarantee charge",2022-24,0.123,1717340,1.056,3.78,1484,2.23,-108603
+whole book scaled,40,middle,"published fee, no guarantee charge",2025,0.187,648358,1.068,2.29,1663,2.49,-86083
+whole book scaled,40,middle,"published fee, no guarantee charge",2026,0.212,-13114,-0.03,-0.04,1217,-0.04,-130706
+whole book scaled,40,middle,"published fee, no guarantee charge",2025-26,0.197,635244,0.61,1.47,1442,1.09,-130706
+whole book scaled,40,middle,"published fee, no guarantee charge",2022-26,0.152,2352584,0.882,3.74,1467,1.73,-130706
+whole book scaled,40,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,1584343,0.974,3.5,1484,2.06,-108603
+whole book scaled,40,middle,"published fee + guarantee, upstate units except North",2025,0.211,633727,1.044,2.24,1663,2.43,-86083
+whole book scaled,40,middle,"published fee + guarantee, upstate units except North",2026,0.297,-50132,-0.115,-0.15,1217,-0.16,-130706
+whole book scaled,40,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,583595,0.56,1.33,1442,0.99,-130706
+whole book scaled,40,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,2167938,0.813,3.44,1467,1.59,-130706
+whole book scaled,40,middle,"published fee + guarantee, upstate units",2022-24,0.313,1408723,0.866,3.12,1484,1.83,-108603
+whole book scaled,40,middle,"published fee + guarantee, upstate units",2025,0.463,480513,0.792,1.76,1663,1.86,-86083
+whole book scaled,40,middle,"published fee + guarantee, upstate units",2026,0.581,-173274,-0.399,-0.45,1217,-0.51,-147615
+whole book scaled,40,middle,"published fee + guarantee, upstate units",2025-26,0.512,307238,0.295,0.64,1442,0.51,-147615
+whole book scaled,40,middle,"published fee + guarantee, upstate units",2022-26,0.39,1715961,0.643,2.6,1467,1.24,-147615
+whole book scaled,40,middle,"published fee + guarantee, every unit",2022-24,1.004,283595,0.174,0.63,1484,0.37,-110495
+whole book scaled,40,middle,"published fee + guarantee, every unit",2025,1.128,76793,0.127,0.26,1663,0.29,-86083
+whole book scaled,40,middle,"published fee + guarantee, every unit",2026,0.907,-315112,-0.725,-0.82,1217,-0.92,-147615
+whole book scaled,40,middle,"published fee + guarantee, every unit",2025-26,1.036,-238319,-0.229,-0.49,1442,-0.39,-147615
+whole book scaled,40,middle,"published fee + guarantee, every unit",2022-26,1.017,45276,0.017,0.07,1467,0.03,-147615
+cap only,50,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,3423344,1.685,5.41,1854,3.49,-119538
+cap only,50,none,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,1391978,1.835,3.61,2078,4.14,-104232
+cap only,50,none,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,310860,0.573,0.83,1520,0.8,-151277
+cap only,50,none,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,1702838,1.309,3.12,1802,2.33,-151277
+cap only,50,none,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,5126182,1.538,6.12,1833,2.99,-151277
+cap only,50,none,"published fee, no guarantee charge",2022-24,0.123,3651304,1.797,5.71,1854,3.71,-119196
+cap only,50,none,"published fee, no guarantee charge",2025,0.187,1428689,1.884,3.69,2078,4.25,-104089
+cap only,50,none,"published fee, no guarantee charge",2026,0.212,323397,0.596,0.87,1520,0.83,-151166
+cap only,50,none,"published fee, no guarantee charge",2025-26,0.197,1752087,1.347,3.2,1802,2.4,-151166
+cap only,50,none,"published fee, no guarantee charge",2022-26,0.152,5403391,1.621,6.41,1833,3.15,-151166
+cap only,50,none,"published fee + guarantee, upstate units except North",2022-24,0.205,3485112,1.715,5.47,1854,3.56,-119196
+cap only,50,none,"published fee + guarantee, upstate units except North",2025,0.211,1410410,1.86,3.64,2078,4.19,-104089
+cap only,50,none,"published fee + guarantee, upstate units except North",2026,0.297,277142,0.511,0.73,1520,0.7,-151166
+cap only,50,none,"published fee + guarantee, upstate units except North",2025-26,0.247,1687553,1.297,3.06,1802,2.29,-151166
+cap only,50,none,"published fee + guarantee, upstate units except North",2022-26,0.221,5172664,1.552,6.13,1833,3.01,-151166
+cap only,50,none,"published fee + guarantee, upstate units",2022-24,0.313,3265606,1.607,5.16,1854,3.34,-119196
+cap only,50,none,"published fee + guarantee, upstate units",2025,0.463,1218920,1.607,3.35,2078,3.68,-104089
+cap only,50,none,"published fee + guarantee, upstate units",2026,0.581,123249,0.227,0.28,1520,0.3,-172299
+cap only,50,none,"published fee + guarantee, upstate units",2025-26,0.512,1342169,1.031,2.3,1802,1.78,-172299
+cap only,50,none,"published fee + guarantee, upstate units",2022-26,0.391,4607775,1.382,5.34,1833,2.65,-172299
+cap only,50,none,"published fee + guarantee, every unit",2022-24,1.005,1859795,0.915,3.05,1854,1.89,-121561
+cap only,50,none,"published fee + guarantee, every unit",2025,1.128,714471,0.942,1.91,2078,2.16,-104089
+cap only,50,none,"published fee + guarantee, every unit",2026,0.907,-53988,-0.099,-0.12,1520,-0.13,-172299
+cap only,50,none,"published fee + guarantee, every unit",2025-26,1.036,660483,0.508,1.13,1802,0.88,-172299
+cap only,50,none,"published fee + guarantee, every unit",2022-26,1.017,2520278,0.756,2.98,1833,1.45,-172299
+cap only,50,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-24,0.235,1652534,0.813,2.98,1854,1.73,-132482
+cap only,50,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025,0.235,666441,0.879,1.91,2078,2.06,-109295
+cap only,50,middle,"first-phase fees ($0.30 supply, $0.17 load)",2026,0.235,-89082,-0.164,-0.22,1520,-0.22,-167272
+cap only,50,middle,"first-phase fees ($0.30 supply, $0.17 load)",2025-26,0.235,577359,0.444,1.06,1802,0.79,-167272
+cap only,50,middle,"first-phase fees ($0.30 supply, $0.17 load)",2022-26,0.235,2229892,0.669,2.87,1833,1.32,-167272
+cap only,50,middle,"published fee, no guarantee charge",2022-24,0.123,1880494,0.926,3.37,1854,1.96,-132140
+cap only,50,middle,"published fee, no guarantee charge",2025,0.187,703152,0.927,2.01,2078,2.17,-109152
+cap only,50,middle,"published fee, no guarantee charge",2026,0.212,-76545,-0.141,-0.19,1520,-0.19,-167161
+cap only,50,middle,"published fee, no guarantee charge",2025-26,0.197,626607,0.482,1.15,1802,0.86,-167161
+cap only,50,middle,"published fee, no guarantee charge",2022-26,0.152,2507101,0.752,3.21,1833,1.48,-167161
+cap only,50,middle,"published fee + guarantee, upstate units except North",2022-24,0.205,1714301,0.844,3.08,1854,1.8,-132140
+cap only,50,middle,"published fee + guarantee, upstate units except North",2025,0.211,684873,0.903,1.95,2078,2.11,-109152
+cap only,50,middle,"published fee + guarantee, upstate units except North",2026,0.297,-122800,-0.226,-0.29,1520,-0.3,-167161
+cap only,50,middle,"published fee + guarantee, upstate units except North",2025-26,0.247,562073,0.432,1.02,1802,0.76,-167161
+cap only,50,middle,"published fee + guarantee, upstate units except North",2022-26,0.221,2276374,0.683,2.9,1833,1.34,-167161
+cap only,50,middle,"published fee + guarantee, upstate units",2022-24,0.313,1494795,0.736,2.69,1854,1.57,-132140
+cap only,50,middle,"published fee + guarantee, upstate units",2025,0.463,493383,0.651,1.45,2078,1.53,-109152
+cap only,50,middle,"published fee + guarantee, upstate units",2026,0.581,-276693,-0.51,-0.56,1520,-0.64,-188294
+cap only,50,middle,"published fee + guarantee, upstate units",2025-26,0.512,216690,0.167,0.36,1802,0.28,-188294
+cap only,50,middle,"published fee + guarantee, upstate units",2022-26,0.391,1711485,0.513,2.08,1833,0.99,-188294
+cap only,50,middle,"published fee + guarantee, every unit",2022-24,1.005,88985,0.044,0.16,1854,0.09,-134506
+cap only,50,middle,"published fee + guarantee, every unit",2025,1.128,-11066,-0.015,-0.03,2078,-0.03,-109152
+cap only,50,middle,"published fee + guarantee, every unit",2026,0.907,-453930,-0.836,-0.92,1520,-1.05,-188294
+cap only,50,middle,"published fee + guarantee, every unit",2025-26,1.036,-464997,-0.357,-0.75,1802,-0.61,-188294
+cap only,50,middle,"published fee + guarantee, every unit",2022-26,1.017,-376012,-0.113,-0.45,1833,-0.22,-188294

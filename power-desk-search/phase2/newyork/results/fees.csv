@@ -1,0 +1,13 @@
+charges,period,cost_per_mwh,net,per_mwh,t,mwh_day,sharpe,worst
+"first-phase charges ($0.30, $0.17)",2025-2026,0.235,1702871,1.309,3.12,1802,2.33,-151277
+"first-phase charges ($0.30, $0.17)",2025,0.235,1391978,1.835,3.61,2078,4.14,-104232
+"first-phase charges ($0.30, $0.17)",2026,0.235,310893,0.573,0.83,1520,0.8,-151277
+"published rate + $0.02 FERC, no guarantee charge",2025-2026,0.197,1752120,1.347,3.2,1802,2.4,-151166
+"published rate + $0.02 FERC, no guarantee charge",2025,0.187,1428689,1.884,3.69,2078,4.25,-104089
+"published rate + $0.02 FERC, no guarantee charge",2026,0.212,323430,0.596,0.87,1520,0.83,-151166
+"same + guarantee, units outside NYC and Long Island",2025-2026,0.512,1342201,1.032,2.3,1802,1.78,-172299
+"same + guarantee, units outside NYC and Long Island",2025,0.463,1218920,1.607,3.35,2078,3.68,-104089
+"same + guarantee, units outside NYC and Long Island",2026,0.581,123281,0.227,0.28,1520,0.3,-172299
+"same + guarantee, every internal unit (ceiling)",2025-2026,1.036,660515,0.508,1.13,1802,0.88,-172299
+"same + guarantee, every internal unit (ceiling)",2025,1.128,714471,0.942,1.91,2078,2.16,-104089
+"same + guarantee, every internal unit (ceiling)",2026,0.907,-53956,-0.099,-0.12,1520,-0.13,-172299

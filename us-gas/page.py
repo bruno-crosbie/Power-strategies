@@ -73,7 +73,7 @@ main{max-width:1100px;margin:0 auto;padding:22px 16px 50px}h1{font-size:24px;mar
 .big{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}.muted{color:var(--muted);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;white-space:nowrap}th{color:var(--muted);font-weight:500}
-a{color:var(--accent)}.chart{position:relative;height:300px}</style></head><body><main>
+a{color:var(--accent)}.chart{position:relative;height:300px}</style></head><body><script src="site/nav.js"></script><main>
 <h1>US gas storage forecast log</h1>
 <div class="muted">Updated __UPDATED__ · <a href="us/">US power and gas</a> · <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/us-gas">code and log</a></div>
 <div class="card"><h2>Current forecast</h2>__CURRENT__<p class="muted">Weekly change in Lower 48 working gas, as reported by the US Energy Information Administration (EIA). A negative value is a withdrawal from storage. Bcf is billion cubic feet.</p></div>
