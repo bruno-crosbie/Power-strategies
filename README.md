@@ -19,6 +19,7 @@ Power and gas trading strategies for Great Britain and the United States, built 
 | Page | What it does | Code |
 |---|---|---|
 | [Market model](https://bruno-crosbie.github.io/Power-strategies/market-model/) | Supply stack that gives a price for each hour, tested on 2025 and 2026 | [`gb-model/`](gb-model/) |
+| [Network constraints](https://bruno-crosbie.github.io/Power-strategies/network/) | When Scottish wind is switched off and what it costs, with a map, what-if controls and a daily forecast | [`network/`](network/) |
 | [Weather engine](https://bruno-crosbie.github.io/Power-strategies/weather/) | Wind, solar and demand forecasts corrected daily, with a range and a confidence score other models can read | [`weather-engine/`](weather-engine/) |
 | [Power station profiles](https://bruno-crosbie.github.io/Power-strategies/plants/) | How 242 stations and batteries bid, run and break down, and a score of outage notices | [`plant-profiles/`](plant-profiles/) |
 | [Trading lab](https://bruno-crosbie.github.io/Power-strategies/lab/) | The strategies step by step in the browser, with settings that can be changed | [`lab/`](lab/) |

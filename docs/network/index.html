@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Network Constraints</title>
+<meta name="description" content="When Scottish wind is switched off, where the network is full, and what it costs. Six-boundary model scored on 2026, replays by half-hour, what-if controls and a daily forecast.">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../market-model/market.css">
+<link rel="stylesheet" href="network.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23e76624%22/%3E%3Cpath d=%22M8 2v12M3 6h10M3 10h10%22 stroke=%22%23fff%22 stroke-width=%221.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>GB Network Constraints</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="on">Summary</button>
+    <button data-tab="map">Replay on the map</button>
+    <button data-tab="whatif">What if</button>
+    <button data-tab="forecast">Forecast and test</button>
+    <button data-tab="farms">Wind farms</button>
+    <button data-tab="method">Method and limits</button>
+  </nav>
+  <div class="top-right">
+    <button id="lock" hidden><span id="lock-txt"></span></button>
+    <button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <a class="iconbtn" href="../">← Dashboards</a>
+  </div>
+</div></header>
+<main>
+
+<section class="tab on" id="tab-overview">
+  <h1>When Scottish wind is switched off, and what it costs</h1>
+  <p class="lede">Scotland often produces more power than the lines to the south can carry. The system operator (NESO) then switches generators off in Scotland and switches gas stations on further south. Both actions are paid for by consumers.</p>
+  <div class="kpis" id="ov-kpis"></div>
+  <div class="sec-head"><h2>Cost by month since 2017</h2></div>
+  <p class="sec-sub flat">Published by NESO. Network cost is the "thermal" category: lines that would otherwise carry more than their limit. The other categories are voltage, inertia and the largest single loss.</p>
+  <div class="card"><div class="chart"><canvas id="ov-cost" aria-label="Constraint cost by month"></canvas></div><div class="legend" id="ov-cost-l"></div></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Where the network cost goes, £m</span><span class="s">Scotland only, scaled to NESO's total</span></div><div class="scroll"><table class="t" id="ov-split"></table></div><p class="note" id="ov-split-n"></p></div>
+    <div class="card"><div class="card-h"><span class="t">Wind switched off across GB, GWh a month</span></div><div class="chart"><canvas id="ov-wind" aria-label="Wind switched off by month"></canvas></div></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">When it happens, 2026</span><span class="s">average MW of Scottish wind off, by month and hour</span></div><div id="ov-heat"></div></div>
+    <div class="card"><div class="card-h"><span class="t">How it grows with wind, 2026</span><span class="s">average GW</span></div><div class="chart"><canvas id="ov-curve" aria-label="Wind switched off against wind declared"></canvas></div><p class="note">Horizontal: output declared by Scottish wind farms. Vertical: output switched off. Half-hours grouped by GW.</p></div>
+  </div>
+  <div class="sec-head"><h2>What each boundary is worth</h2></div>
+  <p class="sec-sub flat" id="ov-worth-s"></p>
+  <div class="card"><div class="scroll"><table class="t" id="ov-worth"></table></div></div>
+  <div class="sec-head"><h2>Ten dearest days since June 2023</h2></div>
+  <div class="card"><div class="scroll"><table class="t" id="ov-top"></table></div></div>
+</section>
+
+<section class="tab" id="tab-map">
+  <h1>Replay on the map</h1>
+  <p class="lede">Each circle is a wind farm, sized by its declared output. The orange part is switched off. Boundary lines turn orange when the day-ahead flow is above the limit.</p>
+  <div class="grid map-grid">
+    <div class="card"><div class="mapbox"><canvas id="mp-map" aria-label="Map of wind farms and network boundaries"></canvas></div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><div class="btns" id="mp-days"></div>
+        <div class="flow-bar" style="margin:14px 0 0"><button class="btn primary" id="mp-play">▶ Play</button><input type="range" id="mp-t" min="0" max="47" value="24" aria-label="Half-hour" style="flex:1;min-width:120px"><b class="mono" id="mp-clock"></b></div></div>
+      <div class="kpis" id="mp-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Flow against limit at each boundary</span><span class="s">day ahead, MW</span></div><div id="mp-bars"></div></div>
+      <div class="card"><div class="card-h"><span class="t">Through the day, GW</span></div><div class="chart short"><canvas id="mp-day" aria-label="Wind switched off and gas switched on through the day"></canvas></div><div class="legend" id="mp-day-l"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-whatif">
+  <h1>What if the network, the wind or the gas price changed?</h1>
+  <p class="lede">The model re-solves every hour of the chosen year in the browser. Results are changes against the same model without changes, applied to the actual total.</p>
+  <div class="grid g-side">
+    <div class="card"><div class="controls">
+      <div class="ctl"><label>Weather and flows of</label><div class="seg" id="wi-year"><button data-v="2026" class="on">2026</button><button data-v="2025">2025</button></div></div>
+      <div class="presets" id="wi-presets"></div>
+      <label class="tog"><input type="checkbox" id="wi-e2"> Peterhead to Drax cable, 2 GW (EGL2)</label>
+      <label class="tog"><input type="checkbox" id="wi-e1"> Torness to Durham cable, 2 GW (EGL1)</label>
+      <div class="ctl"><label for="wi-b4">Highlands lines, B2 to B5 <b id="wi-b4-v"></b></label><input type="range" id="wi-b4" min="0" max="4000" step="100" value="0"></div>
+      <div class="ctl"><label for="wi-b6">Border and north England, B6 to B7a <b id="wi-b6-v"></b></label><input type="range" id="wi-b6" min="0" max="4000" step="100" value="0"></div>
+      <div class="ctl"><label for="wi-wn">Wind north of B4 <b id="wi-wn-v"></b></label><input type="range" id="wi-wn" min="-3" max="10" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-ws">Wind in South Scotland <b id="wi-ws-v"></b></label><input type="range" id="wi-ws" min="-3" max="10" step="0.5" value="0"></div>
+      <div class="ctl"><label for="wi-dm">New steady demand in the north <b id="wi-dm-v"></b></label><input type="range" id="wi-dm" min="0" max="4000" step="100" value="0"></div>
+      <div class="ctl"><label for="wi-bt">New storage in the north, 8 hours <b id="wi-bt-v"></b></label><input type="range" id="wi-bt" min="0" max="4000" step="100" value="0"></div>
+      <div class="ctl"><label for="wi-gp">Price of replacement power <b id="wi-gp-v"></b></label><input type="range" id="wi-gp" min="-60" max="100" step="5" value="0"></div>
+      <button class="btn small" id="wi-reset">Reset changes</button>
+    </div></div>
+    <div class="grid" style="align-content:start">
+      <div class="kpis" id="wi-kpis"></div>
+      <div class="card"><div class="card-h"><span class="t">Switched off by month, TWh</span></div><div class="chart"><canvas id="wi-month" aria-label="Energy switched off by month"></canvas></div><div class="legend" id="wi-month-l"></div></div>
+      <div class="card"><div class="card-h"><span class="t">Which boundary decides</span><span class="s">share of the energy switched off, by tightest boundary</span></div><div id="wi-tight"></div></div>
+      <p class="note">New cables and lines are assumed to add their full rating at every boundary they cross, at all times. Real gains are smaller, because the network must also survive the loss of any one circuit. The cost of building is not included. Storage charges when output would be switched off and discharges when every boundary has room.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-forecast">
+  <h1>Forecast and test</h1>
+  <p class="lede" id="fc-made"></p>
+  <div class="kpis" id="fc-kpis"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t" id="fc-day-t">Next day by half-hour, GW</span></div><div class="chart"><canvas id="fc-day" aria-label="Forecast by half-hour"></canvas></div><div class="legend" id="fc-day-l"></div></div>
+    <div class="card"><div class="card-h"><span class="t">Last 30 known days and the next six, GWh a day</span></div><div class="chart"><canvas id="fc-ahead" aria-label="Recent days and outlook"></canvas></div><div class="legend" id="fc-ahead-l"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Live record</span><span class="s">forecasts saved the evening before</span></div><div class="scroll"><table class="t" id="fc-led"></table></div></div>
+  <div class="sec-head"><h2>Test on 2026, scored once</h2></div>
+  <p class="sec-sub flat">Settings were chosen on 2025 and the rules were written before any 2026 error was calculated. Models were refitted each month on earlier data.</p>
+  <div class="card"><div class="scroll"><table class="t marks" id="fc-marks"></table></div></div>
+  <div class="card" style="margin-top:14px"><div class="flow-bar"><div class="seg" id="fc-view"><button data-v="mwh" class="on">Energy, GWh a day</button><button data-v="gbp">Cost, £m a day</button></div><div class="seg" id="fc-yr"><button data-v="2026" class="on">2026 test</button><button data-v="2025">2025 (settings chosen here)</button></div></div>
+    <div class="chart tall"><canvas id="fc-ts" aria-label="Forecast and actual by day"></canvas></div><div class="legend" id="fc-ts-l"></div></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Average error, next day, 2026</span></div><div class="scroll"><table class="t" id="fc-err"></table></div></div>
+    <div class="card"><div class="card-h"><span class="t">Average error by days ahead, 2026, GWh a day</span></div><div class="chart"><canvas id="fc-lead" aria-label="Error by lead"></canvas></div><div class="legend" id="fc-lead-l"></div></div>
+  </div>
+  <div class="sec-head"><h2>NESO's own monthly cost forecasts</h2></div>
+  <p class="sec-sub flat">Network and voltage cost, £m. NESO publishes a 24-month forecast each month. The comparison starts in May 2026 because earlier forecasts are no longer published.</p>
+  <div class="card"><div class="chart"><canvas id="fc-neso" aria-label="NESO forecast against outturn"></canvas></div><div class="legend" id="fc-neso-l"></div></div>
+</section>
+
+<section class="tab" id="tab-farms">
+  <h1>Which wind farms are switched off</h1>
+  <p class="lede" id="fa-lede"></p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">By part of Scotland, 2026</span></div><div class="scroll"><table class="t" id="fa-zone"></table></div></div>
+    <div class="card"><div class="card-h"><span class="t">Does "cheapest first" describe the choice?</span></div><div class="scroll"><table class="t" id="fa-who"></table></div><p class="note" id="fa-who-n"></p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="scroll tallbox"><table class="t" id="fa-table"></table></div></div>
+  <p class="note">2026 covers 1 January to 30 December here, eight days more than the cost figures on the summary. Declared output is not collected for farms in the rest of GB. Payments are what NESO paid the farm for each MWh switched off. A negative figure means the farm paid NESO, which happens when the wholesale price already earned is higher than the farm's bid. Figures are Elexon's indicative values and may be revised.</p>
+</section>
+
+<section class="tab" id="tab-method">
+  <h1>Method and limits</h1>
+  <div class="grid g-3" id="me-steps"></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card prose"><h3>Checks</h3><ul id="me-checks"></ul></div>
+    <div class="card prose"><h3>Limits</h3><ul id="me-limits"></ul></div>
+  </div>
+  <div class="card prose" style="margin-top:14px"><h3>Sources</h3><ul>
+    <li>NESO Data Portal: day-ahead constraint flows and limits, thermal constraint costs, constraint breakdown, wind reductions, 24-month limits and cost forecast, demand, boundary map. Supported by National Energy SO Open Data.</li>
+    <li>Elexon Insights API: declared output, bid prices, accepted volumes and payments by unit, metered output. Contains BMRS data © Elexon Limited copyright and database right.</li>
+    <li>ECMWF ensemble wind forecasts through dynamical.org, CC BY 4.0.</li>
+    <li>Code and rules: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/network">network/</a> in the repository.</li></ul></div>
+</section>
+</main>
+<script src="../lab/js/plot.js"></script>
+<script src="../lab/js/common.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
