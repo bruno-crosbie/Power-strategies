@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European gas storage and LNG</title>
+<meta name="description" content="Forecast of EU gas storage at the end of winter, the LNG needed to get there, and the 2027 refill, replayed on eight past winters.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<link rel="stylesheet" href="page.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>European gas <small>· storage and LNG</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#winter">Winter</a><a href="#refill">2027 refill</a><a href="#supply">Supply</a><a href="#countries">Countries</a><a href="#asia">Asia</a><a href="#test">Test</a><a href="#limits">Limits</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow" id="asof">EU gas balance</div>
+    <h1 id="h1">EU gas storage at the end of winter</h1>
+    <p class="lede" id="lede"></p>
+    <div class="kpis" id="kpis"></div></div>
+
+  <div class="sec-head" id="winter"><h2>Storage to the end of March</h2></div>
+  <p class="sec-sub">Move the sliders to change the rest of the winter. The band is the 80% range from past weather and past model errors. It was too wide in testing.</p>
+  <div class="card"><div class="split">
+    <div class="ctl" id="wctl"></div>
+    <div><div class="res" id="wres" aria-live="polite"></div>
+      <div class="key"><span><i class="ln" style="background:var(--text)"></i>This winter</span><span><i class="ln" style="background:var(--s2)"></i>Forecast</span><span><i class="ln" style="background:var(--s1)"></i>With slider changes</span><span><i class="ln" style="background:var(--border-2)"></i>Ten earlier winters</span></div>
+      <svg class="c" id="fan" role="img" aria-label="EU storage by day, October to March, with the forecast range"></svg></div>
+  </div></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">LNG needed to end March at a given level</span><span class="s">TWh a day</span></div><div class="scroll"><table class="t" id="need"></table></div><p class="note" id="neednote"></p></div>
+    <div class="card"><div class="card-h"><span class="t">Forecasts from other organisations</span><span class="s">% full, end of March 2027</span></div><svg class="c" id="others" role="img" aria-label="End of March forecasts from other organisations"></svg><p class="note">Each organisation defines Europe and storage capacity slightly differently. ENTSOG aims for 30% in its reference case. Sources: <a href="https://www.baringa.com/en/industries/energy-resources/oil-gas-petrochemicals/european-winter-gas-outlook-2026-27/">Baringa</a>, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/europes-natural-gas-outlook-for-the-upcoming-winter-2026-2027-20261120.html">Federal Reserve</a>, <a href="https://www.iea.org/files/42bb838f-d20d-4815-8554-32146033967d/GlobalGasSecurityReview2026.pdf">IEA</a>, <a href="https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/11/Insight-186-Gas-Market-Winter-Outlook-2026-27.pdf">Oxford Energy</a>, <a href="https://www.woodmac.com/news/opinion/need-to-know-gas-in-winter-2026-27/">Wood Mackenzie</a>, <a href="https://www.entsog.eu/sites/default/files/2026-10/SO0072-26_Winter%20Supply%20Outlook%202026-27.pdf">ENTSOG</a>.</p></div>
+  </div>
+
+  <div class="sec-head" id="refill"><h2>LNG needed to refill in summer 2027</h2></div>
+  <p class="sec-sub">April to October. LNG needed is gas injected into storage plus the call: demand and exports less pipelines and EU production.</p>
+  <div class="card"><div class="split">
+    <div class="ctl" id="rctl"></div>
+    <div><div class="res" id="rres" aria-live="polite"></div><svg class="c" id="lng" role="img" aria-label="LNG used each summer and needed in 2027"></svg><div class="res" id="wbal" aria-live="polite"></div></div>
+  </div></div>
+  <p class="note" style="max-width:90ch">The EU target for 2027 is 90%, met at any time from 1 October to 1 December, with up to 10 points of deviation in difficult conditions. World supply growth in 2027 is forecast between 15 and 66 million tonnes, and growth in Asian demand at about 20 (<a href="https://www.bairdmaritime.com/shipping/tankers/gas/global-lng-prices-to-stay-elevated-in-2027-despite-new-supply">Reuters, 22 December 2026</a>). Seven twelfths of each is counted here. Demand growth outside Europe and Asia is left out.</p>
+
+  <div class="sec-head" id="supply"><h2>Where the gas came from</h2></div>
+  <p class="sec-sub">Average TWh a day. Bars above zero add up to EU consumption plus gas put into storage, which is shown below zero.</p>
+  <div class="card"><div class="key" id="skey"></div><svg class="c" id="stack" role="img" aria-label="Monthly EU gas supply by source since 2021"></svg>
+    <details><summary>Show as a table by quarter</summary><div class="scroll"><table class="t" id="stab"></table></div></details></div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card"><div class="card-h"><span class="t">Winter demand at normal weather</span><span class="s">TWh, October to March</span></div><svg class="c" id="dem" role="img" aria-label="Weather-corrected EU winter gas demand"></svg><p class="note" id="demnote"></p></div>
+    <div class="card"><div class="card-h"><span class="t">Can storage meet a very cold day?</span><span class="s">TWh a day</span></div><svg class="c" id="cold" role="img" aria-label="Largest storage draw seen at each storage level"></svg><p class="note" id="coldnote"></p></div>
+  </div>
+
+  <div class="sec-head" id="countries"><h2>Countries at the end of March</h2></div>
+  <p class="sec-sub">Each country is given its usual share of the EU fall. This was only slightly better than its own five-year average fall in testing (7.8 points error against 8.2), so country figures are a guide.</p>
+  <div class="card"><div class="key"><span><i style="background:var(--s1)"></i>Now</span><span><i style="background:var(--s2)"></i>Forecast, 31 March</span><span><i class="hol" style="border-color:var(--muted)"></i>Five-year average, 31 March</span></div><svg class="c" id="ctry" role="img" aria-label="Storage by country now and at the end of March"></svg></div>
+
+  <div class="sec-head" id="asia"><h2>Competition with Asia</h2></div>
+  <p class="sec-sub">US LNG cargoes by destination, TWh a month. Most US cargoes can change destination, so they show which region is outbidding the other.</p>
+  <div class="card"><div class="key"><span><i class="ln" style="background:var(--s1)"></i>Europe, with the UK and Türkiye</span><span><i class="ln" style="background:var(--s2)"></i>Asia</span></div><svg class="c" id="us" role="img" aria-label="US LNG exports to Europe and Asia by month"></svg><p class="note" id="usnote"></p></div>
+
+  <div class="sec-head" id="test"><h2>Replay of eight past winters</h2></div>
+  <p class="sec-sub">Each winter was forecast at the start of five months using only data from before that date. The version was chosen on the first four winters and scored once on the last four.</p>
+  <div class="grid g-2">
+    <div class="card"><div class="card-h"><span class="t">Average error, last four winters</span><span class="s">TWh of storage on 31 March</span></div><svg class="c" id="err" role="img" aria-label="Average error of the model and three simple rules"></svg><div class="scroll"><table class="t" id="marks"></table></div></div>
+    <div class="card"><div class="card-h"><span class="t">Forecast and outcome</span><span class="s">% full on 31 March</span></div><div class="ctl one" id="mctl"></div><div class="key"><span><i style="background:var(--s2)"></i>Forecast and 80% range</span><span><i class="hol" style="border-color:var(--text)"></i>Outcome</span></div><svg class="c" id="rep" role="img" aria-label="Forecast and outcome by winter"></svg></div>
+  </div>
+  <div class="card prose" style="margin-top:14px"><b>Other checks</b><ul id="checks"></ul></div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><span class="t">Forecast log for this winter</span><span class="s">Not edited once recorded</span></div><div class="scroll"><table class="t" id="log"></table></div></div>
+
+  <div class="sec-head" id="limits"><h2>Limitations</h2></div>
+  <div class="card prose"><ul>
+    <li>The balance is for the EU as a whole. Pipeline limits between countries are not modelled.</li>
+    <li>Storage is run down by a fixed rule. In practice low storage raises prices, which cuts demand and draws in LNG. The model leaves this out, so very low outcomes are less likely than shown.</li>
+    <li>The storage range is wider than it should be. All 20 unseen outcomes fell inside a range meant to hold 16.</li>
+    <li>The loss of Russian LNG is taken from cargoes unloaded in January to November 2026 (<a href="https://oskarhallgrimsson.substack.com/p/eu-russian-lng-ban-yamal-2027">14.2 million tonnes</a>). How much is replaced is not forecast.</li>
+    <li>The 2027 refill uses the average call of 2025 and 2026. A hot summer, low wind or Norwegian outages would raise it.</li>
+    <li>A similar public model was read before testing, so the last four winters were not fully unknown.</li></ul>
+    <b>Data</b><ul><li><b>Storage and LNG send-out:</b> GIE AGSI+ and ALSI. <b>Pipelines:</b> ENTSOG. <b>Consumption:</b> Eurostat. All read through public copies on GitHub.</li><li><b>Weather:</b> Open-Meteo from 1991, extended with NOAA GFS. <b>US cargoes:</b> US Energy Information Administration.</li></ul>
+    <p>Rules, code and results: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/eu-gas">eu-gas folder</a>.</p></div>
+</main>
+<footer>Research only. Not financial advice. <a href="https://github.com/bruno-crosbie/Power-strategies">Code on GitHub</a></footer>
+<script src="../site/research.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

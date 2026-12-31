@@ -1,0 +1,40 @@
+name: EU gas storage forecast
+
+on:
+  schedule:
+    - cron: "41 19 * * *"    # daily, after the storage and pipeline copies have been refreshed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eu-gas
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: eu-gas/requirements.txt
+
+      - run: pip install -r eu-gas/requirements.txt
+
+      - name: Update the data and record the forecast
+        run: python eu-gas/update.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eu-gas/data docs/eu-gas/data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "EU gas storage forecast $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

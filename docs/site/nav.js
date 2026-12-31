@@ -8,6 +8,7 @@
     ["GB tools", [
       ["market-model/", "Market model"], ["weather/", "Weather engine"], ["plants/", "Power station profiles"], ["lab/", "Trading lab"], ["market-making/", "Market-making simulator"], ["terminal/", "Power terminal"]]],
     ["US", [["us/", "US power and gas"], ["us-gas.html", "US gas storage forecast log"]]],
+    ["Europe", [["eu-gas/", "European gas storage and LNG"]]],
     ["Research", [
       ["power-desk/", "Power desk search, GB and US"], ["strategy-adaptation/", "How strategies adapt"], ["political-shocks/", "Political responses to price shocks"], ["bill-support/", "UK and EU bill support"],
       ["spreads/", "Crack and spark spreads"], ["weather-fade.html", "Weather fade research"], ["failed-research/", "Failed research"], ["tracker.html", "First 10-day tracker"]]],
