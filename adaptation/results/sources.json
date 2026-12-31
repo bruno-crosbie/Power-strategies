@@ -1,0 +1,346 @@
+{
+ "rules": [
+  {
+   "name": "Always long (buy MID, settle SIP)",
+   "years": [
+    {
+     "year": 2022,
+     "pnl": 405732,
+     "per_mwh": 0.93
+    },
+    {
+     "year": 2023,
+     "pnl": 25190,
+     "per_mwh": 0.06
+    },
+    {
+     "year": 2024,
+     "pnl": -530971,
+     "per_mwh": -1.21
+    },
+    {
+     "year": 2025,
+     "pnl": -109820,
+     "per_mwh": -0.25
+    },
+    {
+     "year": 2026,
+     "pnl": -117370,
+     "per_mwh": -0.28
+    }
+   ],
+   "early": {
+    "pnl": 430922,
+    "sharpe": 0.44,
+    "dd": 959385,
+    "per_mwh": 0.49,
+    "mwh": 873250,
+    "r2": -14.6
+   },
+   "later": {
+    "pnl": -758160,
+    "sharpe": -0.84,
+    "dd": 1068286,
+    "per_mwh": -0.59,
+    "mwh": 1292400,
+    "r2": -56.655
+   },
+   "later_cost3": {
+    "pnl": -3342960,
+    "sharpe": -3.72,
+    "dd": 3485071,
+    "per_mwh": -2.59,
+    "mwh": 1292400,
+    "r2": -56.655
+   }
+  },
+  {
+   "name": "Usual shape of the day (28-day median)",
+   "years": [
+    {
+     "year": 2022,
+     "pnl": 1325144,
+     "per_mwh": 4.7
+    },
+    {
+     "year": 2023,
+     "pnl": 324914,
+     "per_mwh": 1.51
+    },
+    {
+     "year": 2024,
+     "pnl": -17318,
+     "per_mwh": -0.18
+    },
+    {
+     "year": 2025,
+     "pnl": 136078,
+     "per_mwh": 1.39
+    },
+    {
+     "year": 2026,
+     "pnl": 117363,
+     "per_mwh": 1.36
+    }
+   ],
+   "early": {
+    "pnl": 1650058,
+    "sharpe": 2.15,
+    "dd": 163804,
+    "per_mwh": 3.32,
+    "mwh": 497229,
+    "r2": -11.535
+   },
+   "later": {
+    "pnl": 236124,
+    "sharpe": 1.03,
+    "dd": 38523,
+    "per_mwh": 0.84,
+    "mwh": 281947,
+    "r2": -5.677
+   },
+   "later_cost3": {
+    "pnl": -327771,
+    "sharpe": -1.43,
+    "dd": 382808,
+    "per_mwh": -1.16,
+    "mwh": 281947,
+    "r2": -5.677
+   }
+  },
+  {
+   "name": "Last 2 h spread continues",
+   "years": [
+    {
+     "year": 2022,
+     "pnl": 1472760,
+     "per_mwh": 4.14
+    },
+    {
+     "year": 2023,
+     "pnl": 224007,
+     "per_mwh": 0.73
+    },
+    {
+     "year": 2024,
+     "pnl": 71124,
+     "per_mwh": 0.3
+    },
+    {
+     "year": 2025,
+     "pnl": 535213,
+     "per_mwh": 2.3
+    },
+    {
+     "year": 2026,
+     "pnl": 202687,
+     "per_mwh": 0.88
+    }
+   ],
+   "early": {
+    "pnl": 1696766,
+    "sharpe": 2.27,
+    "dd": 145239,
+    "per_mwh": 2.57,
+    "mwh": 661358,
+    "r2": -99.262
+   },
+   "later": {
+    "pnl": 809024,
+    "sharpe": 1.02,
+    "dd": 110746,
+    "per_mwh": 1.15,
+    "mwh": 701855,
+    "r2": -107.98
+   },
+   "later_cost3": {
+    "pnl": -594685,
+    "sharpe": -0.75,
+    "dd": 664035,
+    "per_mwh": -0.85,
+    "mwh": 701855,
+    "r2": -107.98
+   }
+  },
+  {
+   "name": "Last known system length continues",
+   "years": [
+    {
+     "year": 2022,
+     "pnl": 920182,
+     "per_mwh": 3.63
+    },
+    {
+     "year": 2023,
+     "pnl": 109075,
+     "per_mwh": 0.46
+    },
+    {
+     "year": 2024,
+     "pnl": -36721,
+     "per_mwh": -0.15
+    },
+    {
+     "year": 2025,
+     "pnl": 282194,
+     "per_mwh": 1.22
+    },
+    {
+     "year": 2026,
+     "pnl": 257720,
+     "per_mwh": 1.16
+    }
+   ],
+   "early": {
+    "pnl": 1029258,
+    "sharpe": 2.11,
+    "dd": 141258,
+    "per_mwh": 2.09,
+    "mwh": 492421,
+    "r2": -13.755
+   },
+   "later": {
+    "pnl": 503194,
+    "sharpe": 1.15,
+    "dd": 99869,
+    "per_mwh": 0.73,
+    "mwh": 691297,
+    "r2": -55.128
+   },
+   "later_cost3": {
+    "pnl": -879399,
+    "sharpe": -2.01,
+    "dd": 960711,
+    "per_mwh": -1.27,
+    "mwh": 691297,
+    "r2": -55.128
+   }
+  },
+  {
+   "name": "Ridge model, 365 days, weekly refit",
+   "years": [
+    {
+     "year": 2022,
+     "pnl": 1390968,
+     "per_mwh": 10.53
+    },
+    {
+     "year": 2023,
+     "pnl": 310434,
+     "per_mwh": 5.83
+    },
+    {
+     "year": 2024,
+     "pnl": 8504,
+     "per_mwh": 2.1
+    },
+    {
+     "year": 2025,
+     "pnl": 25070,
+     "per_mwh": 7.76
+    },
+    {
+     "year": 2026,
+     "pnl": 30037,
+     "per_mwh": 8.76
+    }
+   ],
+   "early": {
+    "pnl": 1701402,
+    "sharpe": 4.94,
+    "dd": 53397,
+    "per_mwh": 9.18,
+    "mwh": 185355,
+    "r2": 1.164
+   },
+   "later": {
+    "pnl": 63611,
+    "sharpe": 1.73,
+    "dd": 5910,
+    "per_mwh": 5.94,
+    "mwh": 10715,
+    "r2": 0.379
+   },
+   "later_cost3": {
+    "pnl": 42182,
+    "sharpe": 1.18,
+    "dd": 8351,
+    "per_mwh": 3.94,
+    "mwh": 10715,
+    "r2": 0.379
+   }
+  }
+ ],
+ "conc": {
+  "trades": 16911,
+  "total": 1765013,
+  "top1": 864842,
+  "top5": 2266312,
+  "bottom1": -764313,
+  "hit": 58.1
+ },
+ "side": {
+  "system short": {
+   "pnl": 1513460,
+   "share_hh": 48.3
+  },
+  "system long": {
+   "pnl": 251553,
+   "share_hh": 51.6
+  },
+  "|NIV| above 500 MWh": {
+   "pnl": 519176,
+   "share_hh": 10.8
+  },
+  "|NIV| below 200 MWh": {
+   "pnl": 477233,
+   "share_hh": 55.9
+  },
+  "bought (long)": 1124893,
+  "sold (short)": 640120
+ },
+ "year_market": [
+  {
+   "year": 2021,
+   "abs_spread": 50.9,
+   "sd": 130.4,
+   "abs_niv": 226,
+   "autocorr": 0.048
+  },
+  {
+   "year": 2022,
+   "abs_spread": 56.4,
+   "sd": 93.2,
+   "abs_niv": 244,
+   "autocorr": 0.117
+  },
+  {
+   "year": 2023,
+   "abs_spread": 31.8,
+   "sd": 42.9,
+   "abs_niv": 228,
+   "autocorr": 0.059
+  },
+  {
+   "year": 2024,
+   "abs_spread": 19.6,
+   "sd": 26.1,
+   "abs_niv": 225,
+   "autocorr": 0.039
+  },
+  {
+   "year": 2025,
+   "abs_spread": 20.3,
+   "sd": 49.9,
+   "abs_niv": 227,
+   "autocorr": 0.35
+  },
+  {
+   "year": 2026,
+   "abs_spread": 21.9,
+   "sd": 31.3,
+   "abs_niv": 232,
+   "autocorr": 0.083
+  }
+ ]
+}
