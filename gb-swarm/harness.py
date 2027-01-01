@@ -20,7 +20,8 @@ os.makedirs(OUT, exist_ok=True)
 MW, FULL = 10, 5
 # period -> table, first day positions are needed, first and last scored day
 PERIODS = {"design": ("new", "2022-09-01", "2022-10-01", "2024-12-31"), "older": ("old", "2017-10-01", "2017-10-01", "2020-09-30"),
-           "check": ("new", "2022-09-01", "2025-01-01", "2026-12-23")}
+           "check": ("new", "2022-09-01", "2025-01-01", "2026-12-23"),
+           "second": ("old", "2020-10-01", "2020-10-01", "2021-06-23")}            # needs the longer older table of second.py
 OUTCOMES = ["sip", "mid", "niv", "nimp", "gas", "windo", "dem"]
 
 

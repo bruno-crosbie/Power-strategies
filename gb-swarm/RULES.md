@@ -48,3 +48,7 @@ days count as zero. First reading after 60 days, verdict after 12 months. The mo
 - **Fill test added.** Two builders found that the market index is flatter inside four-hour blocks than hourly prices, as an index with block trades in it would be. All results are therefore also shown
   with the fill set to the auction price plus the block's mean move ("block fill"). Extra mark 5: the final model must stay positive in both years on block fill.
 - The builders tried about 400 settings in total, and most saw 2024 while choosing, so design figures are optimistic.
+
+## Outcome, added after the scores
+Final model on 2025 to 2026: mark 1 met, mark 2 failed, mark 3 failed, mark 4 met, mark 5 met. It is rejected. The forward test therefore runs `long_memory`, the one selected model that passed the
+single-model mark, with a four-hour revision (`entries/long_memory_block`). This is a change from the forward test planned above, made with the scores seen. Rules: `live/rules.md`.

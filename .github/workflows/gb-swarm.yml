@@ -1,0 +1,62 @@
+name: Long-memory GB paper trade
+
+on:
+  schedule:
+    - cron: "52 * * * *"    # GitHub starts only a few of these a day, hours late. A run waits for the order window itself.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # to start the next run when one has waited five hours
+
+concurrency:
+  group: gb-swarm
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      MEGA_LIVE: ${{ github.workspace }}/.gb-swarm-live
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: gb-swarm/live/requirements.txt
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: .gb-swarm-live
+          key: gb-swarm-live-${{ github.run_id }}
+          restore-keys: gb-swarm-live-
+
+      - run: pip install -r gb-swarm/live/requirements.txt
+
+      - name: Score finished days and record the next auction orders
+        id: trade
+        run: python -u gb-swarm/live/live.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gb-swarm/live docs/gb-swarm/data/live.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Long-memory GB paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .gb-swarm-live
+          key: gb-swarm-live-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Start the next run
+        if: steps.trade.outputs.again == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gb-swarm.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

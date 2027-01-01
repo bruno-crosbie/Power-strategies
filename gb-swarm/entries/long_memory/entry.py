@@ -121,9 +121,13 @@ def auction(H, k, start, end, B, src, c=A):
     return dict(ix=ix, aux=T[1][T[6] > 0].loc[ix], P=np.mean(list(P.values()), axis=0))
 
 
-def revise(H, k, qa, start, end, B, src, c=R):
+def expected(H, k, start, end, B, src, c=R):
+    """Expected system price minus index, GBP/MWh: half the reference forecast, half this one."""
     T = stack(setup_b, H, past(k, src))
     ix, P = walk(T, c, start, end, False)
     e = pd.Series(np.mean(list(P.values()), axis=0)[:, 0], ix).reindex(H.index)
-    e = (e.fillna(B["e2"]) + B["e2"].reindex(H.index)) / 2                # half the reference forecast, half this one
-    return M.join(qa, e, 5, B["size"].reindex(H.index))
+    return (e.fillna(B["e2"]) + B["e2"].reindex(H.index)) / 2
+
+
+def revise(H, k, qa, start, end, B, src):
+    return M.join(qa, expected(H, k, start, end, B, src), 5, B["size"].reindex(H.index))

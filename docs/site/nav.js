@@ -3,7 +3,7 @@
   const me = document.currentScript, base = new URL("../", me.src);
   const MENU = [
     ["GB strategies", [
-      ["mega/", "Combined GB strategy"], ["battery/", "Battery optimiser"], ["imbalance.html", "Imbalance model"], ["remit.html", "Power station outages (REMIT)"],
+      ["mega/", "Combined GB strategy"], ["gb-swarm/", "Ten-model test"], ["battery/", "Battery optimiser"], ["imbalance.html", "Imbalance model"], ["remit.html", "Power station outages (REMIT)"],
       ["month-ahead.html", "Month-ahead weather fade"], ["weather-fade-day-ahead.html", "Day-ahead weather fade"], ["weather-fade-forward.html", "Forward weather fade"], ["lab/#portfolio", "Five-model paper book"]]],
     ["GB tools", [
       ["market-model/", "Market model"], ["weather/", "Weather engine"], ["plants/", "Power station profiles"], ["lab/", "Trading lab"], ["market-making/", "Market-making simulator"], ["terminal/", "Power terminal"]]],
