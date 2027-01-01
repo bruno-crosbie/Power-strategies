@@ -75,7 +75,8 @@ def load(name):
 
 
 def positions(m, H, k, start, end, B):
-    """B must come from the same table H."""
+    """B comes from the same table and may be longer than H."""
+    B = {x: (v.reindex(H.index) if isinstance(v, pd.Series) else v) for x, v in B.items()}
     O = m.auction(H, k, start, end, B, SRC) if hasattr(m, "auction") else None
     qa = B["qa"] if O is None else fill(O, H)
     q2 = m.revise(H, k, qa, start, end, B, SRC) if hasattr(m, "revise") else M.join(qa, B["e2"], FULL, B["size"])

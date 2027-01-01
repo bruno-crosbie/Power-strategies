@@ -1,0 +1,4 @@
+time,code,note,period,net,per_mwh,t,sharpe,drawdown,double_cost,fill1worse,no_best5,half1,half2,gain,t_gain,corr,mixed_sharpe,mwh,by_year
+02:54,becd6087,"A hl1460 ridge+gbm+et; B hl730 vol-scaled, half reference e2",design,391312,2.52,5.37,3.96,-22710,272460,309140,333786,299788,91524,37956,0.84,0.83,3.86,155533,"{2022: 100296, 2023: 217407, 2024: 73609}"
+02:59,352b138e,"same, size aligned to the trimmed old table",design,391312,2.52,5.37,3.96,-22710,272460,309140,333786,299788,91524,37956,0.84,0.83,3.86,155533,"{2022: 100296, 2023: 217407, 2024: 73609}"
+03:01,352b138e,"same, size aligned to the trimmed old table",older,246028,2.26,9.01,6.17,-11256,165809,194587,225525,180609,65419,-26593,-4.41,0.98,6.16,108997,"{2017: 30459, 2018: 129623, 2019: 61163, 2020: 24782}"

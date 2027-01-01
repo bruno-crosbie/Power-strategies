@@ -39,3 +39,12 @@ discussion.
 ## Forward test
 The final model and the reference are paper traded side by side on the same hours. Orders are written before the 09:50 auction close and never edited. Missed
 days count as zero. First reading after 60 days, verdict after 12 months. The model is stopped at a loss of GBP 50,000 from the highest point.
+
+## Added after the design runs and before any 2025 to 2026 score
+- **The keep rule was too easy.** Own impact grows with the square of volume, so the reference at half size with nothing added already has a Sharpe ratio of 4.33 and 2.74 in the two
+  halves, against 4.11 and 2.50 at full size. A model is now kept only if its mixture beats the half-size reference in both halves.
+- **Kept:** `long_memory`, `niv_density`, `gas_link`, `shape`, `analogue`. **Cut:** `continent`, `network`, `sizing`, `fleet` (mixture below the half-size reference) and `flat_index` (loses money
+  in 2017 to 2020). Largest correlation between kept models 0.94. The choice is in `kept.json`.
+- **Fill test added.** Two builders found that the market index is flatter inside four-hour blocks than hourly prices, as an index with block trades in it would be. All results are therefore also shown
+  with the fill set to the auction price plus the block's mean move ("block fill"). Extra mark 5: the final model must stay positive in both years on block fill.
+- The builders tried about 400 settings in total, and most saw 2024 while choosing, so design figures are optimistic.

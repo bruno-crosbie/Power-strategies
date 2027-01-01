@@ -1,0 +1,5 @@
+time,code,note,period,net,per_mwh,t,sharpe,drawdown,double_cost,fill1worse,no_best5,half1,half2,gain,t_gain,corr,mixed_sharpe,mwh,by_year
+02:36,2e240551,"fixed volume shape 3-8, hold to settlement, pooled training",design,248587,8.14,2.47,2.15,-28459,233315,248587,129798,204624,43963,-104769,-0.86,0.01,4.03,30544,"{2022: 180611, 2023: 42736, 2024: 25240}"
+02:36,2e240551,"fixed volume shape 3-8, hold to settlement, pooled training",older,87474,4.51,4.29,2.53,-15780,77769,87474,76219,91178,-3704,-185148,-6.53,0.3,5.78,19410,"{2017: 21748, 2018: 59542, 2019: 16771, 2020: -10587}"
+02:43,a692c932,"same, volume scaled down in expensive hours",design,196878,7.56,2.41,2.17,-22441,183852,196878,106386,173958,22920,-156478,-1.46,0.03,4.12,26051,"{2022: 150924, 2023: 35698, 2024: 10256}"
+02:43,a692c932,"same, volume scaled down in expensive hours",older,66757,4.31,4.97,3.07,-8230,59009,66757,58293,67720,-963,-205865,-7.61,0.31,6.3,15496,"{2017: 15660, 2018: 45112, 2019: 11323, 2020: -5339}"
