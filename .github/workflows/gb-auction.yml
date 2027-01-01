@@ -27,6 +27,8 @@ jobs:
       WAIT: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}      # a run that queued behind another must see what that one saved
 
       - uses: actions/setup-python@v5
         with:
@@ -52,4 +54,10 @@ jobs:
           git add power-desk-search/live docs/power-desk/data/live.json
           git diff --cached --quiet && exit 0
           git commit -m "GB auction paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::Results were not saved"
+          exit 1

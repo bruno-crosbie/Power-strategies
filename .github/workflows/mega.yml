@@ -27,6 +27,8 @@ jobs:
         run: gh workflow run gb-auction.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
 
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}      # a run that queued behind another must see what that one saved
 
       - uses: actions/setup-python@v5
         with:
@@ -47,13 +49,20 @@ jobs:
         run: python -u mega/live/live.py
 
       - name: Save results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mega/live docs/mega/data/live.json
           git diff --cached --quiet && exit 0
           git commit -m "Combined GB paper trade $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::Results were not saved"
+          exit 1
 
       - uses: actions/cache/save@v4
         if: always()
@@ -62,7 +71,7 @@ jobs:
           key: mega-live-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Start the next run
-        if: steps.trade.outputs.again == 'true'
+        if: always() && steps.trade.outputs.again == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run mega.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
