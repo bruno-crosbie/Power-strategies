@@ -7,6 +7,7 @@ import importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = f"{HERE}/../.."
 os.environ.setdefault("MEGA_LIVE", f"{HERE}/../data/live")
+os.environ.setdefault("SWARM_OUT", f"{os.environ['MEGA_LIVE']}/out")       # the study folder does not exist on a hosted machine
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "LIGHTGBM_NUM_THREADS"):
     os.environ.setdefault(v, "1")
 sys.path[:0] = [f"{ROOT}/mega", f"{HERE}/.."]
