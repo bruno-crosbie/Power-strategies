@@ -1,0 +1,471 @@
+{
+ "older|reference|auction only": {
+  "net": 174222,
+  "t": 4.48,
+  "sharpe": 2.94,
+  "drawdown": -20486,
+  "double_cost": 140863,
+  "half1": 152023,
+  "half2": 22199,
+  "by_year": {
+   "2017": 30364,
+   "2018": 107741,
+   "2019": 42998,
+   "2020": -6882
+  },
+  "per_mwh": 2.61,
+  "no_best5": 147632
+ },
+ "older|reference|hourly revision, index fill": {
+  "net": 272621,
+  "t": 8.83,
+  "sharpe": 6.07,
+  "drawdown": -11524,
+  "double_cost": 179420,
+  "half1": 201900,
+  "half2": 70721,
+  "by_year": {
+   "2017": 32162,
+   "2018": 147712,
+   "2019": 63770,
+   "2020": 28977
+  },
+  "per_mwh": 2.15,
+  "no_best5": 248007
+ },
+ "older|reference|hourly revision, block fill": {
+  "net": 149737,
+  "t": 5.3,
+  "sharpe": 3.53,
+  "drawdown": -10725,
+  "double_cost": 56168,
+  "half1": 121667,
+  "half2": 28070,
+  "by_year": {
+   "2017": 22372,
+   "2018": 90704,
+   "2019": 26693,
+   "2020": 9968
+  },
+  "per_mwh": 1.18,
+  "no_best5": 126353
+ },
+ "older|long_memory|auction only": {
+  "net": 154005,
+  "t": 4.28,
+  "sharpe": 2.77,
+  "drawdown": -20863,
+  "double_cost": 125227,
+  "half1": 136668,
+  "half2": 17337,
+  "by_year": {
+   "2017": 28868,
+   "2018": 96227,
+   "2019": 39012,
+   "2020": -10102
+  },
+  "per_mwh": 2.68,
+  "no_best5": 130670
+ },
+ "older|long_memory|hourly revision, index fill": {
+  "net": 246028,
+  "t": 9.01,
+  "sharpe": 6.17,
+  "drawdown": -11256,
+  "double_cost": 165809,
+  "half1": 180609,
+  "half2": 65419,
+  "by_year": {
+   "2017": 30459,
+   "2018": 129623,
+   "2019": 61163,
+   "2020": 24782
+  },
+  "per_mwh": 2.26,
+  "no_best5": 225525
+ },
+ "older|long_memory|hourly revision, block fill": {
+  "net": 136475,
+  "t": 5.57,
+  "sharpe": 3.7,
+  "drawdown": -10159,
+  "double_cost": 55959,
+  "half1": 108176,
+  "half2": 28299,
+  "by_year": {
+   "2017": 20884,
+   "2018": 78878,
+   "2019": 28298,
+   "2020": 8414
+  },
+  "per_mwh": 1.25,
+  "no_best5": 117916
+ },
+ "older|long_memory|block revision, block fill": {
+  "net": 163325,
+  "t": 4.99,
+  "sharpe": 3.2,
+  "drawdown": -16511,
+  "double_cost": 98613,
+  "half1": 139983,
+  "half2": 23342,
+  "by_year": {
+   "2017": 27290,
+   "2018": 98851,
+   "2019": 37402,
+   "2020": -218
+  },
+  "per_mwh": 1.75,
+  "no_best5": 142878
+ },
+ "design|reference|auction only": {
+  "net": 138166,
+  "t": 1.73,
+  "sharpe": 1.21,
+  "drawdown": -70072,
+  "double_cost": 95828,
+  "half1": 63555,
+  "half2": 74610,
+  "by_year": {
+   "2022": -34916,
+   "2023": 102611,
+   "2024": 70471
+  },
+  "per_mwh": 1.63,
+  "no_best5": 76064
+ },
+ "design|reference|hourly revision, index fill": {
+  "net": 353356,
+  "t": 4.74,
+  "sharpe": 3.37,
+  "drawdown": -26234,
+  "double_cost": 226924,
+  "half1": 273847,
+  "half2": 79509,
+  "by_year": {
+   "2022": 81626,
+   "2023": 195569,
+   "2024": 76161
+  },
+  "per_mwh": 2.09,
+  "no_best5": 290270
+ },
+ "design|reference|hourly revision, block fill": {
+  "net": 290593,
+  "t": 3.92,
+  "sharpe": 2.76,
+  "drawdown": -29824,
+  "double_cost": 164120,
+  "half1": 240390,
+  "half2": 50203,
+  "by_year": {
+   "2022": 74476,
+   "2023": 165568,
+   "2024": 50549
+  },
+  "per_mwh": 1.72,
+  "no_best5": 226114
+ },
+ "design|long_memory|auction only": {
+  "net": 130302,
+  "t": 1.77,
+  "sharpe": 1.2,
+  "drawdown": -49319,
+  "double_cost": 93622,
+  "half1": 56680,
+  "half2": 73622,
+  "by_year": {
+   "2022": -8704,
+   "2023": 81331,
+   "2024": 57675
+  },
+  "per_mwh": 1.78,
+  "no_best5": 74855
+ },
+ "design|long_memory|hourly revision, index fill": {
+  "net": 391312,
+  "t": 5.37,
+  "sharpe": 3.96,
+  "drawdown": -22710,
+  "double_cost": 272460,
+  "half1": 299788,
+  "half2": 91524,
+  "by_year": {
+   "2022": 100296,
+   "2023": 217407,
+   "2024": 73609
+  },
+  "per_mwh": 2.52,
+  "no_best5": 333786
+ },
+ "design|long_memory|hourly revision, block fill": {
+  "net": 314800,
+  "t": 4.41,
+  "sharpe": 3.23,
+  "drawdown": -22727,
+  "double_cost": 195925,
+  "half1": 258463,
+  "half2": 56337,
+  "by_year": {
+   "2022": 92399,
+   "2023": 180019,
+   "2024": 42382
+  },
+  "per_mwh": 2.02,
+  "no_best5": 257460
+ },
+ "design|long_memory|block revision, block fill": {
+  "net": 263129,
+  "t": 3.44,
+  "sharpe": 2.52,
+  "drawdown": -32978,
+  "double_cost": 156153,
+  "half1": 192497,
+  "half2": 70632,
+  "by_year": {
+   "2022": 66868,
+   "2023": 145926,
+   "2024": 50335
+  },
+  "per_mwh": 1.83,
+  "no_best5": 208121
+ },
+ "second|reference|auction only": {
+  "net": 23649,
+  "t": 0.68,
+  "sharpe": 0.78,
+  "drawdown": -31380,
+  "double_cost": 17652,
+  "half1": 23602,
+  "half2": 47,
+  "by_year": {
+   "2020": -4092,
+   "2021": 27741
+  },
+  "per_mwh": 1.97,
+  "no_best5": -5077
+ },
+ "second|reference|hourly revision, index fill": {
+  "net": 100579,
+  "t": 3.47,
+  "sharpe": 4.83,
+  "drawdown": -8019,
+  "double_cost": 74524,
+  "half1": 47202,
+  "half2": 53376,
+  "by_year": {
+   "2020": 10135,
+   "2021": 90443
+  },
+  "per_mwh": 3.14,
+  "no_best5": 66158
+ },
+ "second|reference|hourly revision, block fill": {
+  "net": 23824,
+  "t": 1.18,
+  "sharpe": 1.47,
+  "drawdown": -14894,
+  "double_cost": -2342,
+  "half1": -11227,
+  "half2": 35052,
+  "by_year": {
+   "2020": -3655,
+   "2021": 27480
+  },
+  "per_mwh": 0.74,
+  "no_best5": 5780
+ },
+ "second|long_memory|auction only": {
+  "net": 23977,
+  "t": 0.71,
+  "sharpe": 0.84,
+  "drawdown": -30003,
+  "double_cost": 19035,
+  "half1": 25052,
+  "half2": -1074,
+  "by_year": {
+   "2020": -651,
+   "2021": 24629
+  },
+  "per_mwh": 2.43,
+  "no_best5": -3332
+ },
+ "second|long_memory|hourly revision, index fill": {
+  "net": 105202,
+  "t": 3.67,
+  "sharpe": 5.45,
+  "drawdown": -6757,
+  "double_cost": 82055,
+  "half1": 48735,
+  "half2": 56467,
+  "by_year": {
+   "2020": 11936,
+   "2021": 93265
+  },
+  "per_mwh": 3.75,
+  "no_best5": 72666
+ },
+ "second|long_memory|hourly revision, block fill": {
+  "net": 32697,
+  "t": 1.97,
+  "sharpe": 2.31,
+  "drawdown": -8257,
+  "double_cost": 9457,
+  "half1": -3639,
+  "half2": 36336,
+  "by_year": {
+   "2020": -697,
+   "2021": 33394
+  },
+  "per_mwh": 1.16,
+  "no_best5": 16319
+ },
+ "second|long_memory|block revision, block fill": {
+  "net": 77271,
+  "t": 2.05,
+  "sharpe": 3.02,
+  "drawdown": -12400,
+  "double_cost": 56176,
+  "half1": 40208,
+  "half2": 37063,
+  "by_year": {
+   "2020": 4047,
+   "2021": 73224
+  },
+  "per_mwh": 2.97,
+  "no_best5": 34501
+ },
+ "check|reference|auction only": {
+  "net": 171116,
+  "t": 2.88,
+  "sharpe": 2.16,
+  "drawdown": -24762,
+  "double_cost": 140198,
+  "half1": 67042,
+  "half2": 104073,
+  "by_year": {
+   "2025": 67009,
+   "2026": 104107
+  },
+  "per_mwh": 2.77,
+  "no_best5": 104616
+ },
+ "check|reference|hourly revision, index fill": {
+  "net": 166503,
+  "t": 3.09,
+  "sharpe": 2.26,
+  "drawdown": -25675,
+  "double_cost": 80119,
+  "half1": 55417,
+  "half2": 111086,
+  "by_year": {
+   "2025": 55627,
+   "2026": 110876
+  },
+  "per_mwh": 1.42,
+  "no_best5": 109483
+ },
+ "check|reference|hourly revision, block fill": {
+  "net": 121128,
+  "t": 2.26,
+  "sharpe": 1.66,
+  "drawdown": -26765,
+  "double_cost": 34710,
+  "half1": 34806,
+  "half2": 86321,
+  "by_year": {
+   "2025": 35045,
+   "2026": 86082
+  },
+  "per_mwh": 1.03,
+  "no_best5": 65309
+ },
+ "check|long_memory|auction only": {
+  "net": 168602,
+  "t": 2.83,
+  "sharpe": 2.3,
+  "drawdown": -21173,
+  "double_cost": 142744,
+  "half1": 49165,
+  "half2": 119436,
+  "by_year": {
+   "2025": 48952,
+   "2026": 119650
+  },
+  "per_mwh": 3.26,
+  "no_best5": 101536
+ },
+ "check|long_memory|hourly revision, index fill": {
+  "net": 192667,
+  "t": 3.67,
+  "sharpe": 2.82,
+  "drawdown": -22540,
+  "double_cost": 118418,
+  "half1": 52131,
+  "half2": 140536,
+  "by_year": {
+   "2025": 52216,
+   "2026": 140450
+  },
+  "per_mwh": 1.92,
+  "no_best5": 137160
+ },
+ "check|long_memory|hourly revision, block fill": {
+  "net": 138470,
+  "t": 2.66,
+  "sharpe": 2.07,
+  "drawdown": -23881,
+  "double_cost": 64195,
+  "half1": 27247,
+  "half2": 111223,
+  "by_year": {
+   "2025": 27363,
+   "2026": 111107
+  },
+  "per_mwh": 1.38,
+  "no_best5": 84941
+ },
+ "check|long_memory|block revision, block fill": {
+  "net": 133568,
+  "t": 2.39,
+  "sharpe": 1.89,
+  "drawdown": -26086,
+  "double_cost": 66188,
+  "half1": 21320,
+  "half2": 112248,
+  "by_year": {
+   "2025": 21531,
+   "2026": 112037
+  },
+  "per_mwh": 1.43,
+  "no_best5": 76301
+ },
+ "pooled|auction only": {
+  "gain": -2186,
+  "t_gain": -0.11,
+  "net": 192579,
+  "t": 2.8,
+  "sharpe": 1.89
+ },
+ "pooled|hourly revision, index fill": {
+  "gain": 30787,
+  "t_gain": 1.77,
+  "net": 297868,
+  "t": 4.97,
+  "sharpe": 3.38
+ },
+ "pooled|hourly revision, block fill": {
+  "gain": 26215,
+  "t_gain": 1.51,
+  "net": 171167,
+  "t": 3.13,
+  "sharpe": 2.06
+ },
+ "pooled|block revision, block fill": {
+  "gain": 65886,
+  "t_gain": 1.4,
+  "net": 210839,
+  "t": 3.12,
+  "sharpe": 2.19
+ }
+}

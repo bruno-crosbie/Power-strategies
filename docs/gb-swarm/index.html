@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-model test of GB power trading</title>
+<meta name="description" content="Ten competing models for one GB power trade, scored on prices withheld from their builders. One beat the present strategy and is paper traded.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="stylesheet" href="../site/research.css">
+<script>try { const t = localStorage.getItem("lab-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><script src="../site/nav.js"></script>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo"></span>Ten-model test <small>· GB power, 10 MW</small></div>
+  <nav class="tabs jump" aria-label="Sections"><a href="#models">Ten models</a><a href="#profit">Retained model</a><a href="#fill">Trade prices</a><a href="#live">Live record</a><a href="#limits">Limits</a></nav>
+  <div class="top-right"><button class="iconbtn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button></div>
+</div></header>
+<main>
+  <div class="hero"><div class="eyebrow">Day-ahead auction · One revision within the day · System price</div>
+    <h1>One of ten models beat the present GB strategy, by a small margin</h1>
+    <p class="lede">Ten models were built for the same trade on data to December 2024, then scored once on 2025 and 2026. The retained model learns the auction from every year since 2016. At trade prices that could be achieved with four-hour products, it made £134,000 in the two years at 10 MW.</p>
+    <div class="kpis"><div class="kpi"><div class="l">Profit, 2025 to 2026</div><div class="v">£134,000</div><div class="d">10 MW, after costs, four-hour trades</div></div><div class="kpi"><div class="l">Sharpe ratio</div><div class="v">1.89</div><div class="d">return for the risk taken, t 2.39</div></div><div class="kpi"><div class="l">Largest fall</div><div class="v">£26,000</div><div class="d">from a previous high</div></div><div class="kpi"><div class="l">Oct 2020 to Jun 2021</div><div class="v">£77,000</div><div class="d">months not used to build it, t 2.05</div></div></div></div>
+
+  <div class="sec-head" id="models"><h2>Ten models on withheld prices</h2></div>
+  <p class="sec-sub">Sharpe ratio, January 2025 to 23 December 2026, hourly trades at the market index. The dashed line is the present combined strategy, 2.26. The orange bar is the retained model.</p>
+  <div class="card"><svg class="c" id="bars" role="img" aria-label="Sharpe ratio of each model in 2025 and 2026"></svg></div>
+  <div class="grid g-2 prose" style="margin-top:14px"><div class="card"><b>Findings</b><ul><li>Five models were selected on the earlier data. Their average with the present strategy was the planned final model. It had a Sharpe ratio of 2.16, below the present 2.26, so it was rejected.</li><li>Four of the five selected models did worse than on the earlier data and below or level with the present strategy.</li><li>The long-memory model passed the mark set in advance for a single model (t of 2.8 with ten compared). Its t was 3.67.</li></ul></div>
+  <div class="card"><b>Inputs that added nothing</b><ul><li>Continental auction prices, northern network limits and station behaviour gave the same trades as before.</li><li>Gas system forecasts helped on the earlier data and not in 2025 and 2026.</li><li>Trading only the shape of the day lost money.</li></ul></div></div>
+  <details class="card" style="margin-top:14px"><summary>All results as a table</summary><div class="scroll"><table class="t" id="tab"></table></div></details>
+
+  <div class="sec-head" id="profit"><h2>The retained model</h2></div>
+  <p class="sec-sub">Cumulative profit in £ thousand at 10 MW, after costs and own price impact. Both lines use the harsher trade price explained below.</p>
+  <div class="card"><div class="key"><span><i class="ln" style="background:var(--s2)"></i>Retained model, four-hour trades, harsher price</span><span><i class="ln" style="background:var(--s1)"></i>Present strategy, harsher price</span></div><svg class="c" id="line" role="img" aria-label="Cumulative profit 2025 to 2026"></svg></div>
+  <p class="sec-sub" style="margin-top:22px">Profit by year, four-hour trades. 2017 and 2022 cover October to December only. 2021 covers January to 23 June. July 2021 to September 2022 was not scored.</p>
+  <div class="card"><svg class="c" id="years" role="img" aria-label="Profit by year"></svg></div>
+
+  <div class="sec-head" id="fill"><h2>Effect of the trade price</h2></div>
+  <p class="sec-sub">The market index includes two-hour and four-hour trades, so it is flatter within a block than hourly prices. Hourly trades at the index therefore look better than they could be. The harsher price is the auction price plus the average move of the block.</p>
+  <div class="card scroll"><table class="t" id="fills"></table></div>
+
+  <div class="sec-head" id="live"><h2>Live paper record</h2></div>
+  <p class="sec-sub">Auction orders are recorded before the auction closes at 09:50 UK time. Revisions are rebuilt after each day from forecasts by their publication time. No order is sent.</p>
+  <div class="card scroll"><p id="lv" style="margin:0" aria-live="polite">No live orders have been recorded yet.</p><table class="t" id="lvt" hidden></table></div>
+
+  <div class="sec-head" id="limits"><h2>Limitations</h2></div>
+  <div class="card prose"><ul><li>The gain over the present strategy is not proven. At the same hourly trade price it was £31,000 over the two later periods, with a t of 1.77.</li><li>The 2025 and 2026 prices had been used by earlier studies on this site. The model builders did not receive them, but findings from those studies were known.</li><li>The four-hour version was added after the 2025 and 2026 scores, because of the trade price problem. Its settings were not tuned.</li><li>Most of the 2025 to 2026 profit came in 2026: £112,000 of £134,000.</li><li>A rule that stops traders without physical assets from holding open positions would end this trade. Such a rule is under discussion.</li><li>About 400 settings were tried on the earlier data, so results to December 2024 are optimistic.</li></ul><p>Rules, code and all runs: <a href="https://github.com/bruno-crosbie/Power-strategies/tree/main/gb-swarm">gb-swarm folder</a>. Reference: <a href="../mega/">combined GB strategy</a>.</p></div>
+</main>
+<script src="../site/research.js"></script>
+<script>
+const gbp = v => (v < 0 ? "−£" : "£") + Math.abs(Math.round(v)).toLocaleString("en-GB");
+R.load("data/results.json", d => {
+  const ref = d.models.find(m => m.id === "reference").sharpe, M = d.models.filter(m => m.id !== "reference").sort((a, b) => b.sharpe - a.sharpe);
+  R.bars("bars", M.map(m => ({ name: m.name, v: m.sharpe, l: R.sg(m.sharpe, 2), on: m.id === "long_memory", tip: `<b>${R.esc(m.name)}</b><br>2025 to 2026: ${gbp(m.net)}, t ${R.sg(m.t, 2)}<br>Oct 2022 to Dec 2024: Sharpe ${R.sg(m.design, 2)}` })), { mark: ref, markLabel: "Present strategy, " + ref, left: 260 });
+  R.table("tab", ["Model", "Sharpe, Oct 2022 to Dec 2024", "Sharpe, 2025 to 2026", "Profit, 2025 to 2026", "t", "Profit at harsher price", "Selected before the score"], d.models.map(m => [m.name, m.design.toFixed(2), m.sharpe.toFixed(2), gbp(m.net), m.t.toFixed(2), gbp(m.block), m.id === "reference" || m.id === "final" ? "" : m.kept ? "Yes" : "No"]));
+  R.lines("line", d.check.dates, [{ name: "Retained model", v: d.check["four-hour"], c: "--s2" }, { name: "Present strategy", v: d.check.reference, c: "--s1" }], "k");
+  R.bars("years", d.years.map(([y, v]) => ({ name: String(y), v: v / 1e3, l: gbp(v), tip: `<b>${y}</b><br>${gbp(v)}` })), { left: 60 });
+  const P = { older: "Oct 2017 to Sep 2020", second: "Oct 2020 to Jun 2021", design: "Oct 2022 to Dec 2024", check: "2025 to 2026" }, K = ["new, hourly at index", "new, hourly, harsher fill", "new, four-hour blocks, harsher fill", "reference, hourly at index", "reference, hourly, harsher fill"];
+  R.table("fills", ["Trade and price", ...Object.values(P)], K.map(k => [({ [K[0]]: "Retained model, hourly at the index", [K[1]]: "Retained model, hourly, harsher price", [K[2]]: "Retained model, four-hour trades, harsher price", [K[3]]: "Present strategy, hourly at the index", [K[4]]: "Present strategy, hourly, harsher price" })[k], ...Object.keys(P).map(p => { const f = d.fills.find(x => x[0] === p && x[1] === k); return `${gbp(f[2])} (Sharpe ${f[3].toFixed(2)})`; })]));
+});
+fetch("data/live.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => { if (!d || !d.first) return;
+  R.$("lv").textContent = `Orders recorded from ${d.first} to ${d.latest_orders}. ${d.days} days scored. ${d.missed.length} missed days count as zero.`;
+  if (d.days) { const t = R.$("lvt"); t.hidden = false; const n = { block: "Four-hour trades, harsher price (main record)", hourly: "Hourly trades at the index", auction: "Auction only", reference: "Present strategy on the same days" };
+    R.table("lvt", ["Record", "Profit", "t, after 30 days"], Object.keys(n).filter(k => d.books[k]).map(k => [n[k], gbp(d.books[k].net), d.books[k].t ?? ""])); } }).catch(console.error);
+</script>
+</body>
+</html>

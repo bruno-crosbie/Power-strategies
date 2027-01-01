@@ -1,0 +1,5 @@
+time,code,note,period,net,per_mwh,t,sharpe,drawdown,double_cost,fill1worse,no_best5,half1,half2,gain,t_gain,corr,mixed_sharpe,mwh,by_year
+02:41,e4b695fa,"v1: risk sizing, day budget, neighbour hours; settings from Oct22-Dec23",design,290952,2.84,5.21,3.66,-15915,205197,222040,237906,225356,65596,-62404,-1.9,0.91,3.6,102598,"{2022: 99275, 2023: 139411, 2024: 52266}"
+02:41,e4b695fa,"v1: risk sizing, day budget, neighbour hours; settings from Oct22-Dec23",older,257253,2.1,8.85,6.02,-11813,156054,177159,236619,190043,67210,-15369,-1.66,0.95,6.18,122304,"{2017: 27971, 2018: 141826, 2019: 59919, 2020: 27537}"
+02:43,1ab6971a,"final code, same rule as v1",design,290952,2.84,5.21,3.66,-15915,205197,222040,237906,225356,65596,-62404,-1.9,0.91,3.6,102598,"{2022: 99275, 2023: 139411, 2024: 52266}"
+02:43,1ab6971a,"final code, same rule as v1",older,257253,2.1,8.85,6.02,-11813,156054,177159,236619,190043,67210,-15369,-1.66,0.95,6.18,122304,"{2017: 27971, 2018: 141826, 2019: 59919, 2020: 27537}"

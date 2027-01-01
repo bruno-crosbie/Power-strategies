@@ -21,3 +21,8 @@ mega/data/
 .mega-live/
 !docs/power-desk/data/
 .gb-live/
+gb-swarm/inputs_live/
+gb-swarm/data/
+!docs/gb-swarm/data/
+.gb-swarm-live/
+gb-swarm/entries/*/cache_*

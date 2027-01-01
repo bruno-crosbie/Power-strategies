@@ -1,0 +1,4 @@
+time,code,note,period,net,per_mwh,t,sharpe,drawdown,double_cost,fill1worse,no_best5,half1,half2,gain,t_gain,corr,mixed_sharpe,mwh,by_year
+02:33,5c743793,implied cable flow in the revision only,design,357768,2.12,4.78,3.4,-25968,231413,273751,295047,276866,80903,4412,0.83,1.0,3.39,168694,"{2022: 82423, 2023: 197058, 2024: 78288}"
+02:34,0b93cfb7,"same, reference orders returned by the entry (bench index error)",design,357768,2.12,4.78,3.4,-25968,231413,273751,295047,276866,80903,4412,0.83,1.0,3.39,168694,"{2022: 82423, 2023: 197058, 2024: 78288}"
+02:34,0b93cfb7,"same, reference orders returned by the entry (bench index error)",older,271429,2.14,8.79,6.05,-11525,178184,211543,246841,201659,69771,-1192,-1.89,1.0,6.06,126604,"{2017: 32162, 2018: 147712, 2019: 63119, 2020: 28435}"

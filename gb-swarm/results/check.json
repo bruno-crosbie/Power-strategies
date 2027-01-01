@@ -1,0 +1,675 @@
+{
+ "period": [
+  "2025-01-01",
+  "2026-12-23"
+ ],
+ "half_size_reference": [
+  2.14,
+  2.72
+ ],
+ "lines": {
+  "reference": {
+   "net": 166503,
+   "per_year": 84232,
+   "per_mwh": 1.42,
+   "t": 3.09,
+   "sharpe": 2.26,
+   "drawdown": -25675,
+   "worst": -15984,
+   "double_cost": 80119,
+   "no_best5": 109483,
+   "half1": 55417,
+   "half2": 111086,
+   "mwh": 117302,
+   "up_days": 0.543,
+   "by_year": {
+    "2025": 55627,
+    "2026": 110876
+   },
+   "fill1worse": 111037,
+   "gain": 0,
+   "t_gain": NaN,
+   "corr": 1.0,
+   "mixed_sharpe": 2.26,
+   "mixed_halves": [
+    1.91,
+    2.57
+   ],
+   "block_fill": {
+    "net": 121128,
+    "sharpe": 1.66,
+    "t": 2.26
+   },
+   "gain_by_year": {
+    "2025": 0,
+    "2026": 0
+   }
+  },
+  "long_memory": {
+   "net": 192667,
+   "per_year": 97467,
+   "per_mwh": 1.92,
+   "t": 3.67,
+   "sharpe": 2.82,
+   "drawdown": -22540,
+   "worst": -15857,
+   "double_cost": 118418,
+   "no_best5": 137160,
+   "half1": 52131,
+   "half2": 140536,
+   "mwh": 100107,
+   "up_days": 0.571,
+   "by_year": {
+    "2025": 52216,
+    "2026": 140450
+   },
+   "fill1worse": 144276,
+   "gain": 26164,
+   "t_gain": 1.58,
+   "corr": 0.95,
+   "mixed_sharpe": 2.58,
+   "mixed_halves": [
+    1.99,
+    3.05
+   ],
+   "block_fill": {
+    "net": 138470,
+    "sharpe": 2.07,
+    "t": 2.66
+   },
+   "gain_by_year": {
+    "2025": -3411,
+    "2026": 29575
+   }
+  },
+  "niv_density": {
+   "net": 76724,
+   "per_year": 38814,
+   "per_mwh": 0.54,
+   "t": 1.76,
+   "sharpe": 1.2,
+   "drawdown": -22280,
+   "worst": -15143,
+   "double_cost": -30527,
+   "no_best5": 31372,
+   "half1": 34809,
+   "half2": 41915,
+   "mwh": 141784,
+   "up_days": 0.525,
+   "by_year": {
+    "2025": 35585,
+    "2026": 41139
+   },
+   "fill1worse": 4007,
+   "gain": -89779,
+   "t_gain": -2.82,
+   "corr": 0.79,
+   "mixed_sharpe": 1.92,
+   "mixed_halves": [
+    1.67,
+    2.14
+   ],
+   "block_fill": {
+    "net": 25237,
+    "sharpe": 0.4,
+    "t": 0.58
+   },
+   "gain_by_year": {
+    "2025": -20042,
+    "2026": -69737
+   }
+  },
+  "flat_index": {
+   "net": 55642,
+   "per_year": 28149,
+   "per_mwh": 3.91,
+   "t": 1.52,
+   "sharpe": 0.94,
+   "drawdown": -26810,
+   "worst": -26658,
+   "double_cost": 44984,
+   "no_best5": -6210,
+   "half1": 14755,
+   "half2": 40887,
+   "mwh": 14214,
+   "up_days": 0.611,
+   "by_year": {
+    "2025": 14775,
+    "2026": 40867
+   },
+   "fill1worse": 48539,
+   "gain": -110861,
+   "t_gain": -2.05,
+   "corr": 0.44,
+   "mixed_sharpe": 2.1,
+   "mixed_halves": [
+    1.39,
+    2.8
+   ],
+   "block_fill": {
+    "net": 38657,
+    "sharpe": 0.73,
+    "t": 1.17
+   },
+   "gain_by_year": {
+    "2025": -40852,
+    "2026": -70009
+   }
+  },
+  "continent": {
+   "net": 166618,
+   "per_year": 84290,
+   "per_mwh": 1.42,
+   "t": 3.07,
+   "sharpe": 2.26,
+   "drawdown": -25572,
+   "worst": -16165,
+   "double_cost": 80148,
+   "no_best5": 109322,
+   "half1": 54936,
+   "half2": 111682,
+   "mwh": 117388,
+   "up_days": 0.542,
+   "by_year": {
+    "2025": 55289,
+    "2026": 111330
+   },
+   "fill1worse": 111066,
+   "gain": 115,
+   "t_gain": 0.03,
+   "corr": 1.0,
+   "mixed_sharpe": 2.27,
+   "mixed_halves": [
+    1.92,
+    2.58
+   ],
+   "block_fill": {
+    "net": 117045,
+    "sharpe": 1.6,
+    "t": 2.16
+   },
+   "gain_by_year": {
+    "2025": -339,
+    "2026": 454
+   }
+  },
+  "network": {
+   "net": 169974,
+   "per_year": 85988,
+   "per_mwh": 1.45,
+   "t": 3.1,
+   "sharpe": 2.3,
+   "drawdown": -26557,
+   "worst": -15845,
+   "double_cost": 83763,
+   "no_best5": 111502,
+   "half1": 57157,
+   "half2": 112818,
+   "mwh": 117129,
+   "up_days": 0.543,
+   "by_year": {
+    "2025": 57374,
+    "2026": 112601
+   },
+   "fill1worse": 114681,
+   "gain": 3471,
+   "t_gain": 1.11,
+   "corr": 1.0,
+   "mixed_sharpe": 2.28,
+   "mixed_halves": [
+    1.95,
+    2.58
+   ],
+   "block_fill": {
+    "net": 126300,
+    "sharpe": 1.72,
+    "t": 2.31
+   },
+   "gain_by_year": {
+    "2025": 1746,
+    "2026": 1725
+   }
+  },
+  "gas_link": {
+   "net": 163379,
+   "per_year": 82651,
+   "per_mwh": 1.31,
+   "t": 3.06,
+   "sharpe": 2.32,
+   "drawdown": -27428,
+   "worst": -15600,
+   "double_cost": 69540,
+   "no_best5": 107887,
+   "half1": 45440,
+   "half2": 117939,
+   "mwh": 124786,
+   "up_days": 0.561,
+   "by_year": {
+    "2025": 45444,
+    "2026": 117935
+   },
+   "fill1worse": 100488,
+   "gain": -3124,
+   "t_gain": -0.15,
+   "corr": 0.91,
+   "mixed_sharpe": 2.36,
+   "mixed_halves": [
+    1.79,
+    2.82
+   ],
+   "block_fill": {
+    "net": 103333,
+    "sharpe": 1.49,
+    "t": 1.93
+   },
+   "gain_by_year": {
+    "2025": -10184,
+    "2026": 7059
+   }
+  },
+  "shape": {
+   "net": -14163,
+   "per_year": -7165,
+   "per_mwh": -1.1,
+   "t": -0.26,
+   "sharpe": -0.17,
+   "drawdown": -56420,
+   "worst": -55899,
+   "double_cost": -20628,
+   "no_best5": -38207,
+   "half1": -39023,
+   "half2": 24860,
+   "mwh": 12931,
+   "up_days": 0.509,
+   "by_year": {
+    "2025": -39278,
+    "2026": 25116
+   },
+   "fill1worse": -14163,
+   "gain": -180666,
+   "t_gain": -2.85,
+   "corr": 0.37,
+   "mixed_sharpe": 1.31,
+   "mixed_halves": [
+    0.31,
+    2.94
+   ],
+   "block_fill": {
+    "net": -14163,
+    "sharpe": -0.17,
+    "t": -0.26
+   },
+   "gain_by_year": {
+    "2025": -94906,
+    "2026": -85760
+   }
+  },
+  "sizing": {
+   "net": 97588,
+   "per_year": 49368,
+   "per_mwh": 1.29,
+   "t": 2.7,
+   "sharpe": 1.86,
+   "drawdown": -20499,
+   "worst": -15090,
+   "double_cost": 35584,
+   "no_best5": 55098,
+   "half1": 25684,
+   "half2": 71904,
+   "mwh": 75606,
+   "up_days": 0.547,
+   "by_year": {
+    "2025": 26056,
+    "2026": 71532
+   },
+   "fill1worse": 49186,
+   "gain": -68915,
+   "t_gain": -2.88,
+   "corr": 0.94,
+   "mixed_sharpe": 2.15,
+   "mixed_halves": [
+    1.63,
+    2.57
+   ],
+   "block_fill": {
+    "net": 72066,
+    "sharpe": 1.41,
+    "t": 2.02
+   },
+   "gain_by_year": {
+    "2025": -29571,
+    "2026": -39344
+   }
+  },
+  "fleet": {
+   "net": 157787,
+   "per_year": 79822,
+   "per_mwh": 1.29,
+   "t": 2.97,
+   "sharpe": 2.16,
+   "drawdown": -26001,
+   "worst": -16171,
+   "double_cost": 66466,
+   "no_best5": 103205,
+   "half1": 52248,
+   "half2": 105538,
+   "mwh": 122399,
+   "up_days": 0.546,
+   "by_year": {
+    "2025": 52485,
+    "2026": 105301
+   },
+   "fill1worse": 97543,
+   "gain": -8717,
+   "t_gain": -1.22,
+   "corr": 0.99,
+   "mixed_sharpe": 2.23,
+   "mixed_halves": [
+    1.84,
+    2.55
+   ],
+   "block_fill": {
+    "net": 112696,
+    "sharpe": 1.56,
+    "t": 2.13
+   },
+   "gain_by_year": {
+    "2025": -3142,
+    "2026": -5574
+   }
+  },
+  "analogue": {
+   "net": 99409,
+   "per_year": 50290,
+   "per_mwh": 0.83,
+   "t": 2.17,
+   "sharpe": 1.63,
+   "drawdown": -25553,
+   "worst": -13026,
+   "double_cost": 4575,
+   "no_best5": 48620,
+   "half1": 5832,
+   "half2": 93577,
+   "mwh": 119199,
+   "up_days": 0.526,
+   "by_year": {
+    "2025": 5699,
+    "2026": 93710
+   },
+   "fill1worse": 28940,
+   "gain": -67094,
+   "t_gain": -2.11,
+   "corr": 0.77,
+   "mixed_sharpe": 2.3,
+   "mixed_halves": [
+    1.53,
+    2.88
+   ],
+   "block_fill": {
+    "net": 22645,
+    "sharpe": 0.37,
+    "t": 0.5
+   },
+   "gain_by_year": {
+    "2025": -49928,
+    "2026": -17165
+   }
+  },
+  "final": {
+   "net": 127415,
+   "per_year": 64458,
+   "per_mwh": 1.34,
+   "t": 2.95,
+   "sharpe": 2.16,
+   "drawdown": -26496,
+   "worst": -21530,
+   "double_cost": 55864,
+   "no_best5": 82754,
+   "half1": 31502,
+   "half2": 95914,
+   "mwh": 94762,
+   "up_days": 0.55,
+   "by_year": {
+    "2025": 31642,
+    "2026": 95773
+   },
+   "fill1worse": 79074,
+   "gain": -39088,
+   "t_gain": -1.99,
+   "corr": 0.94,
+   "mixed_sharpe": 2.28,
+   "mixed_halves": [
+    1.59,
+    2.84
+   ],
+   "block_fill": {
+    "net": 79436,
+    "sharpe": 1.37,
+    "t": 1.85
+   },
+   "gain_by_year": {
+    "2025": -23985,
+    "2026": -15102
+   }
+  },
+  "final, flat": {
+   "net": 87985,
+   "per_year": 44510,
+   "per_mwh": 0.95,
+   "t": 2.99,
+   "sharpe": 2.2,
+   "drawdown": -8945,
+   "worst": -8825,
+   "double_cost": 18389,
+   "no_best5": 53046,
+   "half1": 28244,
+   "half2": 59741,
+   "mwh": 92806,
+   "up_days": 0.554,
+   "by_year": {
+    "2025": 28337,
+    "2026": 59647
+   },
+   "fill1worse": 41599,
+   "gain": -78518,
+   "t_gain": -2.38,
+   "corr": 0.85,
+   "mixed_sharpe": 2.5,
+   "mixed_halves": [
+    2.3,
+    2.74
+   ],
+   "block_fill": {
+    "net": 33302,
+    "sharpe": 0.88,
+    "t": 1.19
+   },
+   "gain_by_year": {
+    "2025": -27290,
+    "2026": -51228
+   }
+  },
+  "ref, flat": {
+   "net": 107543,
+   "per_year": 54405,
+   "per_mwh": 0.87,
+   "t": 2.72,
+   "sharpe": 1.96,
+   "drawdown": -13629,
+   "worst": -10471,
+   "double_cost": 14857,
+   "no_best5": 63495,
+   "half1": 43630,
+   "half2": 63913,
+   "mwh": 123604,
+   "up_days": 0.544,
+   "by_year": {
+    "2025": 43581,
+    "2026": 63962
+   },
+   "fill1worse": 45775,
+   "gain": -58960,
+   "t_gain": -2.25,
+   "corr": 0.88,
+   "mixed_sharpe": 2.34,
+   "mixed_halves": [
+    2.43,
+    2.41
+   ],
+   "block_fill": {
+    "net": 51485,
+    "sharpe": 0.97,
+    "t": 1.35
+   },
+   "gain_by_year": {
+    "2025": -12047,
+    "2026": -46913
+   }
+  }
+ },
+ "correlation": {
+  "reference": {
+   "reference": 1.0,
+   "long_memory": 0.95,
+   "niv_density": 0.79,
+   "flat_index": 0.44,
+   "continent": 1.0,
+   "network": 1.0,
+   "gas_link": 0.91,
+   "shape": 0.37,
+   "sizing": 0.94,
+   "fleet": 0.99,
+   "analogue": 0.77
+  },
+  "long_memory": {
+   "reference": 0.95,
+   "long_memory": 1.0,
+   "niv_density": 0.78,
+   "flat_index": 0.5,
+   "continent": 0.95,
+   "network": 0.95,
+   "gas_link": 0.94,
+   "shape": 0.4,
+   "sizing": 0.92,
+   "fleet": 0.94,
+   "analogue": 0.8
+  },
+  "niv_density": {
+   "reference": 0.79,
+   "long_memory": 0.78,
+   "niv_density": 1.0,
+   "flat_index": 0.45,
+   "continent": 0.78,
+   "network": 0.79,
+   "gas_link": 0.85,
+   "shape": 0.39,
+   "sizing": 0.79,
+   "fleet": 0.79,
+   "analogue": 0.62
+  },
+  "flat_index": {
+   "reference": 0.44,
+   "long_memory": 0.5,
+   "niv_density": 0.45,
+   "flat_index": 1.0,
+   "continent": 0.44,
+   "network": 0.44,
+   "gas_link": 0.48,
+   "shape": 0.74,
+   "sizing": 0.56,
+   "fleet": 0.45,
+   "analogue": 0.45
+  },
+  "continent": {
+   "reference": 1.0,
+   "long_memory": 0.95,
+   "niv_density": 0.78,
+   "flat_index": 0.44,
+   "continent": 1.0,
+   "network": 1.0,
+   "gas_link": 0.91,
+   "shape": 0.37,
+   "sizing": 0.93,
+   "fleet": 0.99,
+   "analogue": 0.77
+  },
+  "network": {
+   "reference": 1.0,
+   "long_memory": 0.95,
+   "niv_density": 0.79,
+   "flat_index": 0.44,
+   "continent": 1.0,
+   "network": 1.0,
+   "gas_link": 0.91,
+   "shape": 0.37,
+   "sizing": 0.93,
+   "fleet": 0.99,
+   "analogue": 0.77
+  },
+  "gas_link": {
+   "reference": 0.91,
+   "long_memory": 0.94,
+   "niv_density": 0.85,
+   "flat_index": 0.48,
+   "continent": 0.91,
+   "network": 0.91,
+   "gas_link": 1.0,
+   "shape": 0.38,
+   "sizing": 0.89,
+   "fleet": 0.91,
+   "analogue": 0.73
+  },
+  "shape": {
+   "reference": 0.37,
+   "long_memory": 0.4,
+   "niv_density": 0.39,
+   "flat_index": 0.74,
+   "continent": 0.37,
+   "network": 0.37,
+   "gas_link": 0.38,
+   "shape": 1.0,
+   "sizing": 0.48,
+   "fleet": 0.38,
+   "analogue": 0.29
+  },
+  "sizing": {
+   "reference": 0.94,
+   "long_memory": 0.92,
+   "niv_density": 0.79,
+   "flat_index": 0.56,
+   "continent": 0.93,
+   "network": 0.93,
+   "gas_link": 0.89,
+   "shape": 0.48,
+   "sizing": 1.0,
+   "fleet": 0.94,
+   "analogue": 0.79
+  },
+  "fleet": {
+   "reference": 0.99,
+   "long_memory": 0.94,
+   "niv_density": 0.79,
+   "flat_index": 0.45,
+   "continent": 0.99,
+   "network": 0.99,
+   "gas_link": 0.91,
+   "shape": 0.38,
+   "sizing": 0.94,
+   "fleet": 1.0,
+   "analogue": 0.76
+  },
+  "analogue": {
+   "reference": 0.77,
+   "long_memory": 0.8,
+   "niv_density": 0.62,
+   "flat_index": 0.45,
+   "continent": 0.77,
+   "network": 0.77,
+   "gas_link": 0.73,
+   "shape": 0.29,
+   "sizing": 0.79,
+   "fleet": 0.76,
+   "analogue": 1.0
+  }
+ }
+}
