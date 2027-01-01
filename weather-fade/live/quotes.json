@@ -66,6 +66,44 @@
       "what": "NBP gas, 2027-01",
       "tradingview": "GWMF2027",
       "trade_by": "2026-12-31"
+    },
+    "power_month 2027-02": {
+      "price": null,
+      "unit": "GBP/MWh",
+      "what": "UK baseload power, 2027-02",
+      "tradingview": "UBLG2027",
+      "trade_by": "2027-01-31"
+    },
+    "gas_month 2027-02": {
+      "price": null,
+      "unit": "p/therm",
+      "what": "NBP gas, 2027-02",
+      "tradingview": "GWMG2027",
+      "trade_by": "2027-01-31"
+    },
+    "power_quarter 2027-Q2": {
+      "price": null,
+      "unit": "GBP/MWh",
+      "what": "UK baseload power, 2027-Q2",
+      "tradingview": "UBLJ2027, UBLK2027, UBLM2027 (enter each month below)",
+      "trade_by": "2027-03-31",
+      "months": {
+        "2027-04": null,
+        "2027-05": null,
+        "2027-06": null
+      }
+    },
+    "gas_quarter 2027-Q2": {
+      "price": null,
+      "unit": "p/therm",
+      "what": "NBP gas, 2027-Q2",
+      "tradingview": "GWMJ2027, GWMK2027, GWMM2027 (enter each month below)",
+      "trade_by": "2027-03-31",
+      "months": {
+        "2027-04": null,
+        "2027-05": null,
+        "2027-06": null
+      }
     }
   }
 }
