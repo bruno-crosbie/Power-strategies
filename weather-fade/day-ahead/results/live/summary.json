@@ -1,12 +1,12 @@
 {
  "live_start": "2026-12-15",
- "updated_utc": "2026-12-31 20:38",
+ "updated_utc": "2027-01-01 20:58",
  "models": {
   "ridge_spread3": {
-   "pnl_gbp": 388.0,
-   "hours_traded": 22,
-   "days_settled": 17,
-   "hit_rate": 0.682,
+   "pnl_gbp": 483.0,
+   "hours_traded": 24,
+   "days_settled": 18,
+   "hit_rate": 0.667,
    "equity": [
     [
      "2026-12-15",
@@ -75,31 +75,30 @@
     [
      "2026-12-31",
      388
+    ],
+    [
+     "2027-01-01",
+     483
     ]
    ],
    "open_positions": [
     {
-     "hour_uk": "2027-01-01 18:00",
-     "side": "sell",
-     "da": 150.11
-    },
-    {
-     "hour_uk": "2027-01-01 19:00",
-     "side": "sell",
-     "da": 145.05
-    },
-    {
      "hour_uk": "2027-01-01 22:00",
      "side": "buy",
      "da": 127.7
+    },
+    {
+     "hour_uk": "2027-01-02 22:00",
+     "side": "buy",
+     "da": 128.3
     }
    ]
   },
   "ridge_limit3": {
-   "pnl_gbp": -2117.0,
-   "hours_traded": 76,
-   "days_settled": 17,
-   "hit_rate": 0.474,
+   "pnl_gbp": -1646.0,
+   "hours_traded": 79,
+   "days_settled": 18,
+   "hit_rate": 0.494,
    "equity": [
     [
      "2026-12-15",
@@ -167,29 +166,43 @@
     ],
     [
      "2026-12-31",
-     -2117
+     -1841
+    ],
+    [
+     "2027-01-01",
+     -1646
     ]
    ],
    "open_positions": [
     {
-     "hour_uk": "2026-12-31 22:00",
-     "side": "buy",
-     "da": 87.8
-    },
-    {
-     "hour_uk": "2027-01-01 15:00",
-     "side": "buy",
-     "da": 150.95
-    },
-    {
-     "hour_uk": "2027-01-01 19:00",
-     "side": "sell",
-     "da": 145.05
-    },
-    {
      "hour_uk": "2027-01-01 22:00",
      "side": "buy",
      "da": 127.7
+    },
+    {
+     "hour_uk": "2027-01-02 02:00",
+     "side": "buy",
+     "da": 121.46
+    },
+    {
+     "hour_uk": "2027-01-02 03:00",
+     "side": "buy",
+     "da": 114.0
+    },
+    {
+     "hour_uk": "2027-01-02 05:00",
+     "side": "buy",
+     "da": 113.94
+    },
+    {
+     "hour_uk": "2027-01-02 15:00",
+     "side": "buy",
+     "da": 143.01
+    },
+    {
+     "hour_uk": "2027-01-02 22:00",
+     "side": "buy",
+     "da": 128.3
     }
    ]
   }
