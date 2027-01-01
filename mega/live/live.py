@@ -172,6 +172,8 @@ def main():
             json.dump(s, open(SITE, "w"), separators=(",", ":"))
     if "GITHUB_OUTPUT" in os.environ:
         open(os.environ["GITHUB_OUTPUT"], "a").write(f"again={str(again).lower()}\n")
+    if start <= now() < day - DAY + CLOSE + pd.Timedelta("1h") and not os.path.exists(f"{HERE}/orders/{day:%Y-%m-%d}.csv"):
+        sys.exit(f"no orders recorded for {day:%Y-%m-%d}")           # a missed day must show as a failed run
 
 
 # ---------------------------------------------------------------- check against the backtest
