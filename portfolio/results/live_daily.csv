@@ -55,3 +55,4 @@ day,model,pnl_gbp,mwh,weight,weighted_pnl_gbp
 2027-01-01,imbalance,0.0,0.0,3.0,0.0
 2027-01-01,ridge_limit3,194.5,20.0,0.5,97.25
 2027-01-01,ridge_spread3,94.2,20.0,3.0,282.6
+2027-01-02,imbalance,582.0,30.55,3.0,1746.0
